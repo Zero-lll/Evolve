@@ -1,0 +1,5636 @@
+{
+ "summary": {
+  "Baseline": {
+   "n": 42,
+   "correct": 5,
+   "tokens": 4098,
+   "p50": 451.36,
+   "p95": 1103.52
+  },
+  "Framework": {
+   "n": 42,
+   "correct": 7,
+   "tokens": 6179,
+   "p50": 766.525,
+   "p95": 1225.62
+  },
+  "M0": {
+   "n": 42,
+   "correct": 1,
+   "tokens": 2622,
+   "p50": 172.35,
+   "p95": 280.31
+  },
+  "M1": {
+   "n": 42,
+   "correct": 3,
+   "tokens": 4582,
+   "p50": 565.4100000000001,
+   "p95": 1018.74
+  },
+  "M2": {
+   "n": 42,
+   "correct": 7,
+   "tokens": 6183,
+   "p50": 798.635,
+   "p95": 1489.03
+  },
+  "M3": {
+   "n": 42,
+   "correct": 6,
+   "tokens": 6203,
+   "p50": 785.24,
+   "p95": 1383.86
+  },
+  "M4": {
+   "n": 42,
+   "correct": 5,
+   "tokens": 6294,
+   "p50": 843.205,
+   "p95": 1410.93
+  },
+  "M5": {
+   "n": 42,
+   "correct": 7,
+   "tokens": 7243,
+   "p50": 1192.375,
+   "p95": 1723.15
+  }
+ },
+ "rows": [
+  {
+   "id": "u00/q0",
+   "skill": "update",
+   "method": "M2",
+   "evidence": [
+    "u00-000",
+    "u00-036",
+    "u00-001",
+    "u00-025",
+    "u00-037"
+   ],
+   "gold": "耐力",
+   "reply": "维持",
+   "correct": false,
+   "ms": 1989.63,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u00/q0",
+   "skill": "update",
+   "method": "M3",
+   "evidence": [
+    "u00-000",
+    "u00-036",
+    "u00-001",
+    "u00-025",
+    "u00-037"
+   ],
+   "gold": "耐力",
+   "reply": "维持",
+   "correct": false,
+   "ms": 137.08,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u00/q0",
+   "skill": "update",
+   "method": "M5",
+   "evidence": [
+    "u00-036",
+    "u00-048",
+    "u00-047",
+    "u00-046",
+    "u00-035"
+   ],
+   "gold": "耐力",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1723.15,
+   "tokens": 169,
+   "truncated": false
+  },
+  {
+   "id": "u00/q0",
+   "skill": "update",
+   "method": "Framework",
+   "evidence": [
+    "u00-000",
+    "u00-036",
+    "u00-001",
+    "u00-025",
+    "u00-037"
+   ],
+   "gold": "耐力",
+   "reply": "维持",
+   "correct": false,
+   "ms": 960.79,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u00/q0",
+   "skill": "update",
+   "method": "M1",
+   "evidence": [
+    "u00-048",
+    "u00-047",
+    "u00-046"
+   ],
+   "gold": "耐力",
+   "reply": "维持",
+   "correct": false,
+   "ms": 873.72,
+   "tokens": 106,
+   "truncated": false
+  },
+  {
+   "id": "u00/q0",
+   "skill": "update",
+   "method": "M4",
+   "evidence": [
+    "u00-036",
+    "u00-048",
+    "u00-047",
+    "u00-046",
+    "u00-035"
+   ],
+   "gold": "耐力",
+   "reply": "维持",
+   "correct": false,
+   "ms": 1482.09,
+   "tokens": 146,
+   "truncated": false
+  },
+  {
+   "id": "u00/q0",
+   "skill": "update",
+   "method": "Baseline",
+   "evidence": [],
+   "gold": "耐力",
+   "reply": "维持",
+   "correct": false,
+   "ms": 226.92,
+   "tokens": 59,
+   "truncated": false
+  },
+  {
+   "id": "u00/q0",
+   "skill": "update",
+   "method": "M0",
+   "evidence": [],
+   "gold": "耐力",
+   "reply": "维持",
+   "correct": false,
+   "ms": 106.64,
+   "tokens": 59,
+   "truncated": false
+  },
+  {
+   "id": "u00/q1",
+   "skill": "conflict",
+   "method": "Framework",
+   "evidence": [
+    "u00-024",
+    "u00-047",
+    "u00-001",
+    "u00-048",
+    "u00-042"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 934.6,
+   "tokens": 139,
+   "truncated": false
+  },
+  {
+   "id": "u00/q1",
+   "skill": "conflict",
+   "method": "M0",
+   "evidence": [],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 241.31,
+   "tokens": 60,
+   "truncated": false
+  },
+  {
+   "id": "u00/q1",
+   "skill": "conflict",
+   "method": "M5",
+   "evidence": [
+    "u00-037",
+    "u00-025",
+    "u00-048",
+    "u00-047",
+    "u00-046"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1263.72,
+   "tokens": 162,
+   "truncated": false
+  },
+  {
+   "id": "u00/q1",
+   "skill": "conflict",
+   "method": "M2",
+   "evidence": [
+    "u00-024",
+    "u00-047",
+    "u00-001",
+    "u00-048",
+    "u00-042"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1617.63,
+   "tokens": 139,
+   "truncated": false
+  },
+  {
+   "id": "u00/q1",
+   "skill": "conflict",
+   "method": "M1",
+   "evidence": [
+    "u00-048",
+    "u00-047",
+    "u00-046"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 616.38,
+   "tokens": 107,
+   "truncated": false
+  },
+  {
+   "id": "u00/q1",
+   "skill": "conflict",
+   "method": "Baseline",
+   "evidence": [
+    "u00-037",
+    "u00-025"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 475.28,
+   "tokens": 93,
+   "truncated": false
+  },
+  {
+   "id": "u00/q1",
+   "skill": "conflict",
+   "method": "M4",
+   "evidence": [
+    "u00-037",
+    "u00-025",
+    "u00-048",
+    "u00-047",
+    "u00-046"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 653.21,
+   "tokens": 140,
+   "truncated": false
+  },
+  {
+   "id": "u00/q1",
+   "skill": "conflict",
+   "method": "M3",
+   "evidence": [
+    "u00-001",
+    "u00-037",
+    "u00-002",
+    "u00-025",
+    "u00-024"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 915.78,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u00/q2",
+   "skill": "conflict",
+   "method": "M2",
+   "evidence": [
+    "u00-000",
+    "u00-036",
+    "u00-025",
+    "u00-001",
+    "u00-002"
+   ],
+   "gold": "健身房",
+   "reply": "家里",
+   "correct": false,
+   "ms": 819.74,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u00/q2",
+   "skill": "conflict",
+   "method": "Baseline",
+   "evidence": [
+    "u00-037",
+    "u00-025"
+   ],
+   "gold": "健身房",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 446.23,
+   "tokens": 96,
+   "truncated": false
+  },
+  {
+   "id": "u00/q2",
+   "skill": "conflict",
+   "method": "M5",
+   "evidence": [
+    "u00-037",
+    "u00-025",
+    "u00-048",
+    "u00-047",
+    "u00-046"
+   ],
+   "gold": "健身房",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1350.22,
+   "tokens": 165,
+   "truncated": false
+  },
+  {
+   "id": "u00/q2",
+   "skill": "conflict",
+   "method": "M1",
+   "evidence": [
+    "u00-048",
+    "u00-047",
+    "u00-046"
+   ],
+   "gold": "健身房",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 643.99,
+   "tokens": 110,
+   "truncated": false
+  },
+  {
+   "id": "u00/q2",
+   "skill": "conflict",
+   "method": "M0",
+   "evidence": [],
+   "gold": "健身房",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 217.54,
+   "tokens": 63,
+   "truncated": false
+  },
+  {
+   "id": "u00/q2",
+   "skill": "conflict",
+   "method": "M4",
+   "evidence": [
+    "u00-037",
+    "u00-025",
+    "u00-048",
+    "u00-047",
+    "u00-046"
+   ],
+   "gold": "健身房",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1023.84,
+   "tokens": 143,
+   "truncated": false
+  },
+  {
+   "id": "u00/q2",
+   "skill": "conflict",
+   "method": "M3",
+   "evidence": [
+    "u00-025",
+    "u00-001",
+    "u00-002",
+    "u00-037",
+    "u00-000"
+   ],
+   "gold": "健身房",
+   "reply": "家里",
+   "correct": false,
+   "ms": 863.17,
+   "tokens": 143,
+   "truncated": false
+  },
+  {
+   "id": "u00/q2",
+   "skill": "conflict",
+   "method": "Framework",
+   "evidence": [
+    "u00-000",
+    "u00-036",
+    "u00-025",
+    "u00-001",
+    "u00-002"
+   ],
+   "gold": "健身房",
+   "reply": "家里",
+   "correct": false,
+   "ms": 1143.52,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u00/q4",
+   "skill": "cross",
+   "method": "M5",
+   "evidence": [
+    "u00-044",
+    "u00-022",
+    "u00-020",
+    "u00-018",
+    "u00-012"
+   ],
+   "gold": 91,
+   "reply": "92.6公斤",
+   "correct": false,
+   "ms": 1316.24,
+   "tokens": 181,
+   "truncated": false
+  },
+  {
+   "id": "u00/q4",
+   "skill": "cross",
+   "method": "Baseline",
+   "evidence": [
+    "u00-044",
+    "u00-022",
+    "u00-020"
+   ],
+   "gold": 91,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 783.61,
+   "tokens": 118,
+   "truncated": false
+  },
+  {
+   "id": "u00/q4",
+   "skill": "cross",
+   "method": "M2",
+   "evidence": [
+    "u00-012",
+    "u00-010",
+    "u00-014",
+    "u00-022",
+    "u00-044"
+   ],
+   "gold": 91,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1212.5,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u00/q4",
+   "skill": "cross",
+   "method": "Framework",
+   "evidence": [
+    "u00-012",
+    "u00-010",
+    "u00-014",
+    "u00-022",
+    "u00-044"
+   ],
+   "gold": 91,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 86.9,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u00/q4",
+   "skill": "cross",
+   "method": "M0",
+   "evidence": [],
+   "gold": 91,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 263.81,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u00/q4",
+   "skill": "cross",
+   "method": "M3",
+   "evidence": [
+    "u00-012",
+    "u00-010",
+    "u00-014",
+    "u00-022",
+    "u00-044"
+   ],
+   "gold": 91,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1388.8,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u00/q4",
+   "skill": "cross",
+   "method": "M4",
+   "evidence": [
+    "u00-044",
+    "u00-022",
+    "u00-020",
+    "u00-018",
+    "u00-012"
+   ],
+   "gold": 91,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1011.06,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u00/q4",
+   "skill": "cross",
+   "method": "M1",
+   "evidence": [
+    "u00-048",
+    "u00-047",
+    "u00-046"
+   ],
+   "gold": 91,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 691.34,
+   "tokens": 111,
+   "truncated": false
+  },
+  {
+   "id": "u00/q10",
+   "skill": "deleted",
+   "method": "M3",
+   "evidence": [
+    "u00-000",
+    "u00-036",
+    "u00-037",
+    "u00-003",
+    "u00-001"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 881.55,
+   "tokens": 146,
+   "truncated": false
+  },
+  {
+   "id": "u00/q10",
+   "skill": "deleted",
+   "method": "M2",
+   "evidence": [
+    "u00-000",
+    "u00-036",
+    "u00-037",
+    "u00-003",
+    "u00-001"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 96.9,
+   "tokens": 146,
+   "truncated": false
+  },
+  {
+   "id": "u00/q10",
+   "skill": "deleted",
+   "method": "M1",
+   "evidence": [
+    "u00-048",
+    "u00-047",
+    "u00-046"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1018.74,
+   "tokens": 111,
+   "truncated": false
+  },
+  {
+   "id": "u00/q10",
+   "skill": "deleted",
+   "method": "Framework",
+   "evidence": [
+    "u00-000",
+    "u00-036",
+    "u00-037",
+    "u00-003",
+    "u00-001"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 914.15,
+   "tokens": 146,
+   "truncated": false
+  },
+  {
+   "id": "u00/q10",
+   "skill": "deleted",
+   "method": "Baseline",
+   "evidence": [],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 238.75,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u00/q10",
+   "skill": "deleted",
+   "method": "M5",
+   "evidence": [
+    "u00-048",
+    "u00-047",
+    "u00-046",
+    "u00-035",
+    "u00-036"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1210.16,
+   "tokens": 173,
+   "truncated": false
+  },
+  {
+   "id": "u00/q10",
+   "skill": "deleted",
+   "method": "M4",
+   "evidence": [
+    "u00-048",
+    "u00-047",
+    "u00-046",
+    "u00-035",
+    "u00-036"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 942.52,
+   "tokens": 151,
+   "truncated": false
+  },
+  {
+   "id": "u00/q10",
+   "skill": "deleted",
+   "method": "M0",
+   "evidence": [],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 228.16,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u00/q15",
+   "skill": "pattern",
+   "method": "M5",
+   "evidence": [
+    "u00-048",
+    "u00-035",
+    "u00-047",
+    "u00-046",
+    "u00-033"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1523.21,
+   "tokens": 181,
+   "truncated": false
+  },
+  {
+   "id": "u00/q15",
+   "skill": "pattern",
+   "method": "Framework",
+   "evidence": [
+    "u00-001",
+    "u00-037",
+    "u00-002",
+    "u00-033",
+    "u00-025"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1057.13,
+   "tokens": 154,
+   "truncated": false
+  },
+  {
+   "id": "u00/q15",
+   "skill": "pattern",
+   "method": "M4",
+   "evidence": [
+    "u00-048",
+    "u00-035",
+    "u00-047",
+    "u00-046",
+    "u00-033"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1028.55,
+   "tokens": 159,
+   "truncated": false
+  },
+  {
+   "id": "u00/q15",
+   "skill": "pattern",
+   "method": "Baseline",
+   "evidence": [
+    "u00-035",
+    "u00-034"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 702.68,
+   "tokens": 112,
+   "truncated": false
+  },
+  {
+   "id": "u00/q15",
+   "skill": "pattern",
+   "method": "M3",
+   "evidence": [
+    "u00-001",
+    "u00-037",
+    "u00-002",
+    "u00-033",
+    "u00-025"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1112.42,
+   "tokens": 154,
+   "truncated": false
+  },
+  {
+   "id": "u00/q15",
+   "skill": "pattern",
+   "method": "M0",
+   "evidence": [],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 221.96,
+   "tokens": 65,
+   "truncated": false
+  },
+  {
+   "id": "u00/q15",
+   "skill": "pattern",
+   "method": "M2",
+   "evidence": [
+    "u00-001",
+    "u00-037",
+    "u00-002",
+    "u00-033",
+    "u00-025"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1162.4,
+   "tokens": 154,
+   "truncated": false
+  },
+  {
+   "id": "u00/q15",
+   "skill": "pattern",
+   "method": "M1",
+   "evidence": [
+    "u00-048",
+    "u00-047",
+    "u00-046"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 620.55,
+   "tokens": 112,
+   "truncated": false
+  },
+  {
+   "id": "u00/q17",
+   "skill": "decision",
+   "method": "Baseline",
+   "evidence": [
+    "u00-048",
+    "u00-047",
+    "u00-003",
+    "u00-037",
+    "u00-025"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 658.06,
+   "tokens": 143,
+   "truncated": false
+  },
+  {
+   "id": "u00/q17",
+   "skill": "decision",
+   "method": "Framework",
+   "evidence": [
+    "u00-001",
+    "u00-045",
+    "u00-037",
+    "u00-002",
+    "u00-025"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 979.89,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u00/q17",
+   "skill": "decision",
+   "method": "M5",
+   "evidence": [
+    "u00-048",
+    "u00-047",
+    "u00-046",
+    "u00-035",
+    "u00-037"
+   ],
+   "gold": "不加重",
+   "reply": "维持",
+   "correct": false,
+   "ms": 1825.83,
+   "tokens": 170,
+   "truncated": false
+  },
+  {
+   "id": "u00/q17",
+   "skill": "decision",
+   "method": "M1",
+   "evidence": [
+    "u00-048",
+    "u00-047",
+    "u00-046"
+   ],
+   "gold": "不加重",
+   "reply": "维持",
+   "correct": false,
+   "ms": 822.53,
+   "tokens": 109,
+   "truncated": false
+  },
+  {
+   "id": "u00/q17",
+   "skill": "decision",
+   "method": "M3",
+   "evidence": [
+    "u00-001",
+    "u00-045",
+    "u00-037",
+    "u00-002",
+    "u00-025"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 1383.86,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u00/q17",
+   "skill": "decision",
+   "method": "M4",
+   "evidence": [
+    "u00-048",
+    "u00-047",
+    "u00-046",
+    "u00-035",
+    "u00-037"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 1743.89,
+   "tokens": 149,
+   "truncated": false
+  },
+  {
+   "id": "u00/q17",
+   "skill": "decision",
+   "method": "M2",
+   "evidence": [
+    "u00-001",
+    "u00-045",
+    "u00-037",
+    "u00-002",
+    "u00-025"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 1031.77,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u00/q17",
+   "skill": "decision",
+   "method": "M0",
+   "evidence": [],
+   "gold": "不加重",
+   "reply": "维持",
+   "correct": false,
+   "ms": 203.53,
+   "tokens": 62,
+   "truncated": false
+  },
+  {
+   "id": "u01/q0",
+   "skill": "update",
+   "method": "M4",
+   "evidence": [
+    "u01-038",
+    "u01-050",
+    "u01-049",
+    "u01-048",
+    "u01-037"
+   ],
+   "gold": "力量",
+   "reply": "维持",
+   "correct": false,
+   "ms": 1046.37,
+   "tokens": 145,
+   "truncated": false
+  },
+  {
+   "id": "u01/q0",
+   "skill": "update",
+   "method": "M0",
+   "evidence": [],
+   "gold": "力量",
+   "reply": "维持",
+   "correct": false,
+   "ms": 174.26,
+   "tokens": 59,
+   "truncated": false
+  },
+  {
+   "id": "u01/q0",
+   "skill": "update",
+   "method": "M2",
+   "evidence": [
+    "u01-038",
+    "u01-000",
+    "u01-001",
+    "u01-025",
+    "u01-003"
+   ],
+   "gold": "力量",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1150.98,
+   "tokens": 143,
+   "truncated": false
+  },
+  {
+   "id": "u01/q0",
+   "skill": "update",
+   "method": "M5",
+   "evidence": [
+    "u01-038",
+    "u01-050",
+    "u01-049",
+    "u01-048",
+    "u01-037"
+   ],
+   "gold": "力量",
+   "reply": "力量",
+   "correct": true,
+   "ms": 1174.59,
+   "tokens": 165,
+   "truncated": false
+  },
+  {
+   "id": "u01/q0",
+   "skill": "update",
+   "method": "M3",
+   "evidence": [
+    "u01-038",
+    "u01-000",
+    "u01-001",
+    "u01-025",
+    "u01-003"
+   ],
+   "gold": "力量",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1098.74,
+   "tokens": 143,
+   "truncated": false
+  },
+  {
+   "id": "u01/q0",
+   "skill": "update",
+   "method": "Baseline",
+   "evidence": [],
+   "gold": "力量",
+   "reply": "维持",
+   "correct": false,
+   "ms": 657.69,
+   "tokens": 59,
+   "truncated": false
+  },
+  {
+   "id": "u01/q0",
+   "skill": "update",
+   "method": "M1",
+   "evidence": [
+    "u01-050",
+    "u01-049",
+    "u01-048"
+   ],
+   "gold": "力量",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1103.3,
+   "tokens": 106,
+   "truncated": false
+  },
+  {
+   "id": "u01/q0",
+   "skill": "update",
+   "method": "Framework",
+   "evidence": [
+    "u01-038",
+    "u01-000",
+    "u01-001",
+    "u01-025",
+    "u01-003"
+   ],
+   "gold": "力量",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1713.12,
+   "tokens": 143,
+   "truncated": false
+  },
+  {
+   "id": "u01/q1",
+   "skill": "conflict",
+   "method": "M2",
+   "evidence": [
+    "u01-024",
+    "u01-049",
+    "u01-001",
+    "u01-039",
+    "u01-050"
+   ],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1006.36,
+   "tokens": 137,
+   "truncated": false
+  },
+  {
+   "id": "u01/q1",
+   "skill": "conflict",
+   "method": "M3",
+   "evidence": [
+    "u01-001",
+    "u01-039",
+    "u01-002",
+    "u01-025",
+    "u01-024"
+   ],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 877.82,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u01/q1",
+   "skill": "conflict",
+   "method": "Framework",
+   "evidence": [
+    "u01-024",
+    "u01-049",
+    "u01-001",
+    "u01-039",
+    "u01-050"
+   ],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1225.62,
+   "tokens": 137,
+   "truncated": false
+  },
+  {
+   "id": "u01/q1",
+   "skill": "conflict",
+   "method": "M0",
+   "evidence": [],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 197.44,
+   "tokens": 60,
+   "truncated": false
+  },
+  {
+   "id": "u01/q1",
+   "skill": "conflict",
+   "method": "M1",
+   "evidence": [
+    "u01-050",
+    "u01-049",
+    "u01-048"
+   ],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 819.3,
+   "tokens": 106,
+   "truncated": false
+  },
+  {
+   "id": "u01/q1",
+   "skill": "conflict",
+   "method": "M4",
+   "evidence": [
+    "u01-039",
+    "u01-025",
+    "u01-050",
+    "u01-049",
+    "u01-048"
+   ],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1103.59,
+   "tokens": 139,
+   "truncated": false
+  },
+  {
+   "id": "u01/q1",
+   "skill": "conflict",
+   "method": "Baseline",
+   "evidence": [
+    "u01-039",
+    "u01-025"
+   ],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 274.22,
+   "tokens": 93,
+   "truncated": false
+  },
+  {
+   "id": "u01/q1",
+   "skill": "conflict",
+   "method": "M5",
+   "evidence": [
+    "u01-039",
+    "u01-025",
+    "u01-050",
+    "u01-049",
+    "u01-048"
+   ],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1389.52,
+   "tokens": 159,
+   "truncated": false
+  },
+  {
+   "id": "u01/q2",
+   "skill": "conflict",
+   "method": "M4",
+   "evidence": [
+    "u01-039",
+    "u01-025",
+    "u01-050",
+    "u01-049",
+    "u01-048"
+   ],
+   "gold": "健身房",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 938.34,
+   "tokens": 142,
+   "truncated": false
+  },
+  {
+   "id": "u01/q2",
+   "skill": "conflict",
+   "method": "M1",
+   "evidence": [
+    "u01-050",
+    "u01-049",
+    "u01-048"
+   ],
+   "gold": "健身房",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 626.62,
+   "tokens": 109,
+   "truncated": false
+  },
+  {
+   "id": "u01/q2",
+   "skill": "conflict",
+   "method": "M3",
+   "evidence": [
+    "u01-025",
+    "u01-001",
+    "u01-002",
+    "u01-039",
+    "u01-038"
+   ],
+   "gold": "健身房",
+   "reply": "家里训练",
+   "correct": false,
+   "ms": 857.74,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u01/q2",
+   "skill": "conflict",
+   "method": "Framework",
+   "evidence": [
+    "u01-038",
+    "u01-000",
+    "u01-025",
+    "u01-049",
+    "u01-001"
+   ],
+   "gold": "健身房",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 878.04,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u01/q2",
+   "skill": "conflict",
+   "method": "M5",
+   "evidence": [
+    "u01-039",
+    "u01-025",
+    "u01-050",
+    "u01-049",
+    "u01-048"
+   ],
+   "gold": "健身房",
+   "reply": "2026-05-03 晚餐",
+   "correct": false,
+   "ms": 1686.87,
+   "tokens": 174,
+   "truncated": false
+  },
+  {
+   "id": "u01/q2",
+   "skill": "conflict",
+   "method": "M2",
+   "evidence": [
+    "u01-038",
+    "u01-000",
+    "u01-025",
+    "u01-049",
+    "u01-001"
+   ],
+   "gold": "健身房",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 852.83,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u01/q2",
+   "skill": "conflict",
+   "method": "Baseline",
+   "evidence": [
+    "u01-039",
+    "u01-025"
+   ],
+   "gold": "健身房",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1103.52,
+   "tokens": 96,
+   "truncated": false
+  },
+  {
+   "id": "u01/q2",
+   "skill": "conflict",
+   "method": "M0",
+   "evidence": [],
+   "gold": "健身房",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 279.67,
+   "tokens": 63,
+   "truncated": false
+  },
+  {
+   "id": "u01/q4",
+   "skill": "cross",
+   "method": "M5",
+   "evidence": [
+    "u01-046",
+    "u01-022",
+    "u01-020",
+    "u01-016",
+    "u01-018"
+   ],
+   "gold": 65,
+   "reply": "66.3公斤",
+   "correct": false,
+   "ms": 2241.93,
+   "tokens": 179,
+   "truncated": false
+  },
+  {
+   "id": "u01/q4",
+   "skill": "cross",
+   "method": "M4",
+   "evidence": [
+    "u01-046",
+    "u01-022",
+    "u01-020",
+    "u01-016",
+    "u01-018"
+   ],
+   "gold": 65,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1410.93,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u01/q4",
+   "skill": "cross",
+   "method": "Framework",
+   "evidence": [
+    "u01-014",
+    "u01-008",
+    "u01-004",
+    "u01-022",
+    "u01-016"
+   ],
+   "gold": 65,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1081.72,
+   "tokens": 157,
+   "truncated": false
+  },
+  {
+   "id": "u01/q4",
+   "skill": "cross",
+   "method": "M2",
+   "evidence": [
+    "u01-014",
+    "u01-008",
+    "u01-004",
+    "u01-022",
+    "u01-016"
+   ],
+   "gold": 65,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 99.3,
+   "tokens": 157,
+   "truncated": false
+  },
+  {
+   "id": "u01/q4",
+   "skill": "cross",
+   "method": "M1",
+   "evidence": [
+    "u01-050",
+    "u01-049",
+    "u01-048"
+   ],
+   "gold": 65,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 691.98,
+   "tokens": 110,
+   "truncated": false
+  },
+  {
+   "id": "u01/q4",
+   "skill": "cross",
+   "method": "Baseline",
+   "evidence": [
+    "u01-022",
+    "u01-020",
+    "u01-046"
+   ],
+   "gold": 65,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 922.57,
+   "tokens": 118,
+   "truncated": false
+  },
+  {
+   "id": "u01/q4",
+   "skill": "cross",
+   "method": "M0",
+   "evidence": [],
+   "gold": 65,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 249.81,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u01/q4",
+   "skill": "cross",
+   "method": "M3",
+   "evidence": [
+    "u01-014",
+    "u01-008",
+    "u01-004",
+    "u01-022",
+    "u01-016"
+   ],
+   "gold": 65,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1057.88,
+   "tokens": 157,
+   "truncated": false
+  },
+  {
+   "id": "u01/q10",
+   "skill": "deleted",
+   "method": "M5",
+   "evidence": [
+    "u01-050",
+    "u01-049",
+    "u01-048",
+    "u01-037",
+    "u01-036"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1282.4,
+   "tokens": 177,
+   "truncated": false
+  },
+  {
+   "id": "u01/q10",
+   "skill": "deleted",
+   "method": "M3",
+   "evidence": [
+    "u01-038",
+    "u01-000",
+    "u01-003",
+    "u01-039",
+    "u01-001"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1008.56,
+   "tokens": 146,
+   "truncated": false
+  },
+  {
+   "id": "u01/q10",
+   "skill": "deleted",
+   "method": "M2",
+   "evidence": [
+    "u01-038",
+    "u01-000",
+    "u01-003",
+    "u01-039",
+    "u01-001"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 95.69,
+   "tokens": 146,
+   "truncated": false
+  },
+  {
+   "id": "u01/q10",
+   "skill": "deleted",
+   "method": "M0",
+   "evidence": [],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 490.8,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u01/q10",
+   "skill": "deleted",
+   "method": "M4",
+   "evidence": [
+    "u01-050",
+    "u01-049",
+    "u01-048",
+    "u01-037",
+    "u01-036"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1078.28,
+   "tokens": 157,
+   "truncated": false
+  },
+  {
+   "id": "u01/q10",
+   "skill": "deleted",
+   "method": "Baseline",
+   "evidence": [],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 270.03,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u01/q10",
+   "skill": "deleted",
+   "method": "M1",
+   "evidence": [
+    "u01-050",
+    "u01-049",
+    "u01-048"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 717.11,
+   "tokens": 110,
+   "truncated": false
+  },
+  {
+   "id": "u01/q10",
+   "skill": "deleted",
+   "method": "Framework",
+   "evidence": [
+    "u01-038",
+    "u01-000",
+    "u01-003",
+    "u01-039",
+    "u01-001"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 931.22,
+   "tokens": 146,
+   "truncated": false
+  },
+  {
+   "id": "u01/q15",
+   "skill": "pattern",
+   "method": "M5",
+   "evidence": [
+    "u01-050",
+    "u01-037",
+    "u01-049",
+    "u01-036",
+    "u01-048"
+   ],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1531.13,
+   "tokens": 178,
+   "truncated": false
+  },
+  {
+   "id": "u01/q15",
+   "skill": "pattern",
+   "method": "M0",
+   "evidence": [],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 196.42,
+   "tokens": 65,
+   "truncated": false
+  },
+  {
+   "id": "u01/q15",
+   "skill": "pattern",
+   "method": "M2",
+   "evidence": [
+    "u01-001",
+    "u01-035",
+    "u01-039",
+    "u01-026",
+    "u01-002"
+   ],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 948.29,
+   "tokens": 163,
+   "truncated": false
+  },
+  {
+   "id": "u01/q15",
+   "skill": "pattern",
+   "method": "M3",
+   "evidence": [
+    "u01-001",
+    "u01-035",
+    "u01-039",
+    "u01-026",
+    "u01-002"
+   ],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 88.18,
+   "tokens": 163,
+   "truncated": false
+  },
+  {
+   "id": "u01/q15",
+   "skill": "pattern",
+   "method": "Framework",
+   "evidence": [
+    "u01-001",
+    "u01-035",
+    "u01-039",
+    "u01-026",
+    "u01-002"
+   ],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 93.79,
+   "tokens": 163,
+   "truncated": false
+  },
+  {
+   "id": "u01/q15",
+   "skill": "pattern",
+   "method": "M1",
+   "evidence": [
+    "u01-050",
+    "u01-049",
+    "u01-048"
+   ],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 587.73,
+   "tokens": 111,
+   "truncated": false
+  },
+  {
+   "id": "u01/q15",
+   "skill": "pattern",
+   "method": "Baseline",
+   "evidence": [
+    "u01-037",
+    "u01-036"
+   ],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 523.92,
+   "tokens": 112,
+   "truncated": false
+  },
+  {
+   "id": "u01/q15",
+   "skill": "pattern",
+   "method": "M4",
+   "evidence": [
+    "u01-050",
+    "u01-037",
+    "u01-049",
+    "u01-036",
+    "u01-048"
+   ],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 911.37,
+   "tokens": 158,
+   "truncated": false
+  },
+  {
+   "id": "u01/q17",
+   "skill": "decision",
+   "method": "Framework",
+   "evidence": [
+    "u01-001",
+    "u01-047",
+    "u01-039",
+    "u01-002",
+    "u01-025"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 1136.84,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u01/q17",
+   "skill": "decision",
+   "method": "M1",
+   "evidence": [
+    "u01-050",
+    "u01-049",
+    "u01-048"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 509.3,
+   "tokens": 109,
+   "truncated": false
+  },
+  {
+   "id": "u01/q17",
+   "skill": "decision",
+   "method": "Baseline",
+   "evidence": [
+    "u01-050",
+    "u01-049",
+    "u01-003",
+    "u01-039",
+    "u01-025"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 532.92,
+   "tokens": 142,
+   "truncated": false
+  },
+  {
+   "id": "u01/q17",
+   "skill": "decision",
+   "method": "M3",
+   "evidence": [
+    "u01-001",
+    "u01-047",
+    "u01-039",
+    "u01-002",
+    "u01-025"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 946.44,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u01/q17",
+   "skill": "decision",
+   "method": "M2",
+   "evidence": [
+    "u01-001",
+    "u01-047",
+    "u01-039",
+    "u01-002",
+    "u01-025"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 97.14,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u01/q17",
+   "skill": "decision",
+   "method": "M4",
+   "evidence": [
+    "u01-050",
+    "u01-037",
+    "u01-049",
+    "u01-048",
+    "u01-036"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 906.29,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u01/q17",
+   "skill": "decision",
+   "method": "M0",
+   "evidence": [],
+   "gold": "不加重",
+   "reply": "维持",
+   "correct": false,
+   "ms": 170.44,
+   "tokens": 62,
+   "truncated": false
+  },
+  {
+   "id": "u01/q17",
+   "skill": "decision",
+   "method": "M5",
+   "evidence": [
+    "u01-050",
+    "u01-037",
+    "u01-049",
+    "u01-048",
+    "u01-036"
+   ],
+   "gold": "不加重",
+   "reply": "维持",
+   "correct": false,
+   "ms": 1331.85,
+   "tokens": 175,
+   "truncated": false
+  },
+  {
+   "id": "u02/q0",
+   "skill": "update",
+   "method": "Framework",
+   "evidence": [
+    "u02-000",
+    "u02-036",
+    "u02-002",
+    "u02-037",
+    "u02-003"
+   ],
+   "gold": "减脂",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 915.03,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u02/q0",
+   "skill": "update",
+   "method": "M5",
+   "evidence": [
+    "u02-036",
+    "u02-048",
+    "u02-047",
+    "u02-046",
+    "u02-035"
+   ],
+   "gold": "减脂",
+   "reply": "减脂",
+   "correct": true,
+   "ms": 1131.55,
+   "tokens": 169,
+   "truncated": false
+  },
+  {
+   "id": "u02/q0",
+   "skill": "update",
+   "method": "M0",
+   "evidence": [],
+   "gold": "减脂",
+   "reply": "维持",
+   "correct": false,
+   "ms": 164.26,
+   "tokens": 59,
+   "truncated": false
+  },
+  {
+   "id": "u02/q0",
+   "skill": "update",
+   "method": "M1",
+   "evidence": [
+    "u02-048",
+    "u02-047",
+    "u02-046"
+   ],
+   "gold": "减脂",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 580.35,
+   "tokens": 106,
+   "truncated": false
+  },
+  {
+   "id": "u02/q0",
+   "skill": "update",
+   "method": "Baseline",
+   "evidence": [],
+   "gold": "减脂",
+   "reply": "维持",
+   "correct": false,
+   "ms": 153.31,
+   "tokens": 59,
+   "truncated": false
+  },
+  {
+   "id": "u02/q0",
+   "skill": "update",
+   "method": "M4",
+   "evidence": [
+    "u02-036",
+    "u02-048",
+    "u02-047",
+    "u02-046",
+    "u02-035"
+   ],
+   "gold": "减脂",
+   "reply": "维持",
+   "correct": false,
+   "ms": 1168.43,
+   "tokens": 146,
+   "truncated": false
+  },
+  {
+   "id": "u02/q0",
+   "skill": "update",
+   "method": "M2",
+   "evidence": [
+    "u02-000",
+    "u02-036",
+    "u02-002",
+    "u02-037",
+    "u02-003"
+   ],
+   "gold": "减脂",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 827.17,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u02/q0",
+   "skill": "update",
+   "method": "M3",
+   "evidence": [
+    "u02-000",
+    "u02-036",
+    "u02-002",
+    "u02-037",
+    "u02-003"
+   ],
+   "gold": "减脂",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 93.97,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u02/q1",
+   "skill": "conflict",
+   "method": "Baseline",
+   "evidence": [
+    "u02-037",
+    "u02-025"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 421.28,
+   "tokens": 92,
+   "truncated": false
+  },
+  {
+   "id": "u02/q1",
+   "skill": "conflict",
+   "method": "M3",
+   "evidence": [
+    "u02-001",
+    "u02-037",
+    "u02-025",
+    "u02-002",
+    "u02-024"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 783.16,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u02/q1",
+   "skill": "conflict",
+   "method": "Framework",
+   "evidence": [
+    "u02-024",
+    "u02-047",
+    "u02-001",
+    "u02-048",
+    "u02-042"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 773.16,
+   "tokens": 138,
+   "truncated": false
+  },
+  {
+   "id": "u02/q1",
+   "skill": "conflict",
+   "method": "M0",
+   "evidence": [],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 209.21,
+   "tokens": 60,
+   "truncated": false
+  },
+  {
+   "id": "u02/q1",
+   "skill": "conflict",
+   "method": "M5",
+   "evidence": [
+    "u02-037",
+    "u02-025",
+    "u02-048",
+    "u02-047",
+    "u02-046"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1137.99,
+   "tokens": 160,
+   "truncated": false
+  },
+  {
+   "id": "u02/q1",
+   "skill": "conflict",
+   "method": "M1",
+   "evidence": [
+    "u02-048",
+    "u02-047",
+    "u02-046"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 550.47,
+   "tokens": 106,
+   "truncated": false
+  },
+  {
+   "id": "u02/q1",
+   "skill": "conflict",
+   "method": "M4",
+   "evidence": [
+    "u02-037",
+    "u02-025",
+    "u02-048",
+    "u02-047",
+    "u02-046"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 752.86,
+   "tokens": 138,
+   "truncated": false
+  },
+  {
+   "id": "u02/q1",
+   "skill": "conflict",
+   "method": "M2",
+   "evidence": [
+    "u02-024",
+    "u02-047",
+    "u02-001",
+    "u02-048",
+    "u02-042"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 802.16,
+   "tokens": 138,
+   "truncated": false
+  },
+  {
+   "id": "u02/q2",
+   "skill": "conflict",
+   "method": "Framework",
+   "evidence": [
+    "u02-000",
+    "u02-002",
+    "u02-047",
+    "u02-036",
+    "u02-025"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 759.89,
+   "tokens": 145,
+   "truncated": false
+  },
+  {
+   "id": "u02/q2",
+   "skill": "conflict",
+   "method": "Baseline",
+   "evidence": [
+    "u02-037",
+    "u02-025"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 444.36,
+   "tokens": 95,
+   "truncated": false
+  },
+  {
+   "id": "u02/q2",
+   "skill": "conflict",
+   "method": "M3",
+   "evidence": [
+    "u02-002",
+    "u02-025",
+    "u02-001",
+    "u02-037",
+    "u02-000"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1117.81,
+   "tokens": 145,
+   "truncated": false
+  },
+  {
+   "id": "u02/q2",
+   "skill": "conflict",
+   "method": "M4",
+   "evidence": [
+    "u02-037",
+    "u02-025",
+    "u02-048",
+    "u02-047",
+    "u02-046"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 931.99,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u02/q2",
+   "skill": "conflict",
+   "method": "M0",
+   "evidence": [],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 226.14,
+   "tokens": 63,
+   "truncated": false
+  },
+  {
+   "id": "u02/q2",
+   "skill": "conflict",
+   "method": "M2",
+   "evidence": [
+    "u02-000",
+    "u02-002",
+    "u02-047",
+    "u02-036",
+    "u02-025"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 963.64,
+   "tokens": 145,
+   "truncated": false
+  },
+  {
+   "id": "u02/q2",
+   "skill": "conflict",
+   "method": "M1",
+   "evidence": [
+    "u02-048",
+    "u02-047",
+    "u02-046"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 619.47,
+   "tokens": 109,
+   "truncated": false
+  },
+  {
+   "id": "u02/q2",
+   "skill": "conflict",
+   "method": "M5",
+   "evidence": [
+    "u02-037",
+    "u02-025",
+    "u02-048",
+    "u02-047",
+    "u02-046"
+   ],
+   "gold": "家里",
+   "reply": "2026-05-03 晚餐",
+   "correct": false,
+   "ms": 1606.08,
+   "tokens": 175,
+   "truncated": false
+  },
+  {
+   "id": "u02/q4",
+   "skill": "cross",
+   "method": "Baseline",
+   "evidence": [
+    "u02-022",
+    "u02-044",
+    "u02-020"
+   ],
+   "gold": 94,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1833.13,
+   "tokens": 118,
+   "truncated": false
+  },
+  {
+   "id": "u02/q4",
+   "skill": "cross",
+   "method": "M5",
+   "evidence": [
+    "u02-044",
+    "u02-022",
+    "u02-016",
+    "u02-020",
+    "u02-018"
+   ],
+   "gold": 94,
+   "reply": "91.4公斤",
+   "correct": false,
+   "ms": 1504.55,
+   "tokens": 181,
+   "truncated": false
+  },
+  {
+   "id": "u02/q4",
+   "skill": "cross",
+   "method": "M2",
+   "evidence": [
+    "u02-014",
+    "u02-016",
+    "u02-008",
+    "u02-012",
+    "u02-018"
+   ],
+   "gold": 94,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1465.0,
+   "tokens": 159,
+   "truncated": false
+  },
+  {
+   "id": "u02/q4",
+   "skill": "cross",
+   "method": "M1",
+   "evidence": [
+    "u02-048",
+    "u02-047",
+    "u02-046"
+   ],
+   "gold": 94,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 691.75,
+   "tokens": 110,
+   "truncated": false
+  },
+  {
+   "id": "u02/q4",
+   "skill": "cross",
+   "method": "Framework",
+   "evidence": [
+    "u02-014",
+    "u02-016",
+    "u02-008",
+    "u02-012",
+    "u02-018"
+   ],
+   "gold": 94,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1041.42,
+   "tokens": 159,
+   "truncated": false
+  },
+  {
+   "id": "u02/q4",
+   "skill": "cross",
+   "method": "M4",
+   "evidence": [
+    "u02-044",
+    "u02-022",
+    "u02-016",
+    "u02-020",
+    "u02-018"
+   ],
+   "gold": 94,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 958.74,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u02/q4",
+   "skill": "cross",
+   "method": "M0",
+   "evidence": [],
+   "gold": 94,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 482.92,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u02/q4",
+   "skill": "cross",
+   "method": "M3",
+   "evidence": [
+    "u02-014",
+    "u02-016",
+    "u02-008",
+    "u02-012",
+    "u02-018"
+   ],
+   "gold": 94,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 2060.29,
+   "tokens": 159,
+   "truncated": false
+  },
+  {
+   "id": "u02/q10",
+   "skill": "deleted",
+   "method": "Framework",
+   "evidence": [
+    "u02-036",
+    "u02-000",
+    "u02-037",
+    "u02-003",
+    "u02-001"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1358.51,
+   "tokens": 147,
+   "truncated": false
+  },
+  {
+   "id": "u02/q10",
+   "skill": "deleted",
+   "method": "M3",
+   "evidence": [
+    "u02-036",
+    "u02-000",
+    "u02-037",
+    "u02-003",
+    "u02-001"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 90.28,
+   "tokens": 147,
+   "truncated": false
+  },
+  {
+   "id": "u02/q10",
+   "skill": "deleted",
+   "method": "M5",
+   "evidence": [
+    "u02-048",
+    "u02-047",
+    "u02-046",
+    "u02-035",
+    "u02-044"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1320.29,
+   "tokens": 172,
+   "truncated": false
+  },
+  {
+   "id": "u02/q10",
+   "skill": "deleted",
+   "method": "Baseline",
+   "evidence": [],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 487.21,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u02/q10",
+   "skill": "deleted",
+   "method": "M1",
+   "evidence": [
+    "u02-048",
+    "u02-047",
+    "u02-046"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 651.5,
+   "tokens": 110,
+   "truncated": false
+  },
+  {
+   "id": "u02/q10",
+   "skill": "deleted",
+   "method": "M4",
+   "evidence": [
+    "u02-048",
+    "u02-047",
+    "u02-046",
+    "u02-035",
+    "u02-044"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 600.96,
+   "tokens": 150,
+   "truncated": false
+  },
+  {
+   "id": "u02/q10",
+   "skill": "deleted",
+   "method": "M0",
+   "evidence": [],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 280.31,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u02/q10",
+   "skill": "deleted",
+   "method": "M2",
+   "evidence": [
+    "u02-036",
+    "u02-000",
+    "u02-037",
+    "u02-003",
+    "u02-001"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1489.03,
+   "tokens": 147,
+   "truncated": false
+  },
+  {
+   "id": "u02/q15",
+   "skill": "pattern",
+   "method": "M3",
+   "evidence": [
+    "u02-001",
+    "u02-031",
+    "u02-037",
+    "u02-025",
+    "u02-002"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1180.35,
+   "tokens": 154,
+   "truncated": false
+  },
+  {
+   "id": "u02/q15",
+   "skill": "pattern",
+   "method": "Baseline",
+   "evidence": [
+    "u02-035",
+    "u02-033"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 562.88,
+   "tokens": 112,
+   "truncated": false
+  },
+  {
+   "id": "u02/q15",
+   "skill": "pattern",
+   "method": "M4",
+   "evidence": [
+    "u02-048",
+    "u02-035",
+    "u02-047",
+    "u02-046",
+    "u02-034"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 900.21,
+   "tokens": 160,
+   "truncated": false
+  },
+  {
+   "id": "u02/q15",
+   "skill": "pattern",
+   "method": "Framework",
+   "evidence": [
+    "u02-001",
+    "u02-031",
+    "u02-037",
+    "u02-025",
+    "u02-002"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 868.86,
+   "tokens": 154,
+   "truncated": false
+  },
+  {
+   "id": "u02/q15",
+   "skill": "pattern",
+   "method": "M0",
+   "evidence": [],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 205.06,
+   "tokens": 65,
+   "truncated": false
+  },
+  {
+   "id": "u02/q15",
+   "skill": "pattern",
+   "method": "M5",
+   "evidence": [
+    "u02-048",
+    "u02-035",
+    "u02-047",
+    "u02-046",
+    "u02-034"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1022.73,
+   "tokens": 182,
+   "truncated": false
+  },
+  {
+   "id": "u02/q15",
+   "skill": "pattern",
+   "method": "M1",
+   "evidence": [
+    "u02-048",
+    "u02-047",
+    "u02-046"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 487.75,
+   "tokens": 111,
+   "truncated": false
+  },
+  {
+   "id": "u02/q15",
+   "skill": "pattern",
+   "method": "M2",
+   "evidence": [
+    "u02-001",
+    "u02-031",
+    "u02-037",
+    "u02-025",
+    "u02-002"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 866.44,
+   "tokens": 154,
+   "truncated": false
+  },
+  {
+   "id": "u02/q17",
+   "skill": "decision",
+   "method": "Framework",
+   "evidence": [
+    "u02-045",
+    "u02-037",
+    "u02-001",
+    "u02-025",
+    "u02-002"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 594.63,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u02/q17",
+   "skill": "decision",
+   "method": "M2",
+   "evidence": [
+    "u02-045",
+    "u02-037",
+    "u02-001",
+    "u02-025",
+    "u02-002"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 86.64,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u02/q17",
+   "skill": "decision",
+   "method": "Baseline",
+   "evidence": [
+    "u02-048",
+    "u02-047",
+    "u02-003",
+    "u02-037",
+    "u02-025"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 603.36,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u02/q17",
+   "skill": "decision",
+   "method": "M3",
+   "evidence": [
+    "u02-045",
+    "u02-037",
+    "u02-001",
+    "u02-025",
+    "u02-002"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 708.5,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u02/q17",
+   "skill": "decision",
+   "method": "M4",
+   "evidence": [
+    "u02-048",
+    "u02-047",
+    "u02-046",
+    "u02-035",
+    "u02-037"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 760.32,
+   "tokens": 149,
+   "truncated": false
+  },
+  {
+   "id": "u02/q17",
+   "skill": "decision",
+   "method": "M5",
+   "evidence": [
+    "u02-048",
+    "u02-047",
+    "u02-046",
+    "u02-035",
+    "u02-037"
+   ],
+   "gold": "不加重",
+   "reply": "维持",
+   "correct": false,
+   "ms": 937.14,
+   "tokens": 170,
+   "truncated": false
+  },
+  {
+   "id": "u02/q17",
+   "skill": "decision",
+   "method": "M1",
+   "evidence": [
+    "u02-048",
+    "u02-047",
+    "u02-046"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 596.43,
+   "tokens": 109,
+   "truncated": false
+  },
+  {
+   "id": "u02/q17",
+   "skill": "decision",
+   "method": "M0",
+   "evidence": [],
+   "gold": "不加重",
+   "reply": "维持",
+   "correct": false,
+   "ms": 146.93,
+   "tokens": 62,
+   "truncated": false
+  },
+  {
+   "id": "u03/q0",
+   "skill": "update",
+   "method": "M1",
+   "evidence": [
+    "u03-048",
+    "u03-047",
+    "u03-046"
+   ],
+   "gold": "增肌",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 460.92,
+   "tokens": 107,
+   "truncated": false
+  },
+  {
+   "id": "u03/q0",
+   "skill": "update",
+   "method": "M5",
+   "evidence": [
+    "u03-036",
+    "u03-048",
+    "u03-047",
+    "u03-046",
+    "u03-035"
+   ],
+   "gold": "增肌",
+   "reply": "增肌",
+   "correct": true,
+   "ms": 787.71,
+   "tokens": 170,
+   "truncated": false
+  },
+  {
+   "id": "u03/q0",
+   "skill": "update",
+   "method": "M4",
+   "evidence": [
+    "u03-036",
+    "u03-048",
+    "u03-047",
+    "u03-046",
+    "u03-035"
+   ],
+   "gold": "增肌",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 668.71,
+   "tokens": 148,
+   "truncated": false
+  },
+  {
+   "id": "u03/q0",
+   "skill": "update",
+   "method": "M2",
+   "evidence": [
+    "u03-000",
+    "u03-036",
+    "u03-001",
+    "u03-002",
+    "u03-003"
+   ],
+   "gold": "增肌",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 597.12,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u03/q0",
+   "skill": "update",
+   "method": "M0",
+   "evidence": [],
+   "gold": "增肌",
+   "reply": "维持",
+   "correct": false,
+   "ms": 100.46,
+   "tokens": 59,
+   "truncated": false
+  },
+  {
+   "id": "u03/q0",
+   "skill": "update",
+   "method": "Framework",
+   "evidence": [
+    "u03-000",
+    "u03-036",
+    "u03-001",
+    "u03-002",
+    "u03-003"
+   ],
+   "gold": "增肌",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 676.12,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u03/q0",
+   "skill": "update",
+   "method": "M3",
+   "evidence": [
+    "u03-000",
+    "u03-036",
+    "u03-001",
+    "u03-002",
+    "u03-003"
+   ],
+   "gold": "增肌",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 80.59,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u03/q0",
+   "skill": "update",
+   "method": "Baseline",
+   "evidence": [],
+   "gold": "增肌",
+   "reply": "维持",
+   "correct": false,
+   "ms": 99.12,
+   "tokens": 59,
+   "truncated": false
+  },
+  {
+   "id": "u03/q1",
+   "skill": "conflict",
+   "method": "M4",
+   "evidence": [
+    "u03-037",
+    "u03-025",
+    "u03-048",
+    "u03-047",
+    "u03-046"
+   ],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 801.69,
+   "tokens": 139,
+   "truncated": false
+  },
+  {
+   "id": "u03/q1",
+   "skill": "conflict",
+   "method": "M2",
+   "evidence": [
+    "u03-024",
+    "u03-047",
+    "u03-048",
+    "u03-001",
+    "u03-037"
+   ],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 543.75,
+   "tokens": 138,
+   "truncated": false
+  },
+  {
+   "id": "u03/q1",
+   "skill": "conflict",
+   "method": "M1",
+   "evidence": [
+    "u03-048",
+    "u03-047",
+    "u03-046"
+   ],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 351.33,
+   "tokens": 107,
+   "truncated": false
+  },
+  {
+   "id": "u03/q1",
+   "skill": "conflict",
+   "method": "M5",
+   "evidence": [
+    "u03-037",
+    "u03-025",
+    "u03-048",
+    "u03-047",
+    "u03-046"
+   ],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 686.08,
+   "tokens": 161,
+   "truncated": false
+  },
+  {
+   "id": "u03/q1",
+   "skill": "conflict",
+   "method": "Baseline",
+   "evidence": [
+    "u03-037",
+    "u03-025"
+   ],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 400.93,
+   "tokens": 92,
+   "truncated": false
+  },
+  {
+   "id": "u03/q1",
+   "skill": "conflict",
+   "method": "Framework",
+   "evidence": [
+    "u03-024",
+    "u03-047",
+    "u03-048",
+    "u03-001",
+    "u03-037"
+   ],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 693.67,
+   "tokens": 138,
+   "truncated": false
+  },
+  {
+   "id": "u03/q1",
+   "skill": "conflict",
+   "method": "M3",
+   "evidence": [
+    "u03-001",
+    "u03-037",
+    "u03-025",
+    "u03-002",
+    "u03-024"
+   ],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 562.1,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u03/q1",
+   "skill": "conflict",
+   "method": "M0",
+   "evidence": [],
+   "gold": "中午",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 135.63,
+   "tokens": 60,
+   "truncated": false
+  },
+  {
+   "id": "u03/q2",
+   "skill": "conflict",
+   "method": "M5",
+   "evidence": [
+    "u03-037",
+    "u03-025",
+    "u03-048",
+    "u03-047",
+    "u03-046"
+   ],
+   "gold": "家里",
+   "reply": "家里",
+   "correct": true,
+   "ms": 916.11,
+   "tokens": 163,
+   "truncated": false
+  },
+  {
+   "id": "u03/q2",
+   "skill": "conflict",
+   "method": "Framework",
+   "evidence": [
+    "u03-000",
+    "u03-036",
+    "u03-002",
+    "u03-001",
+    "u03-025"
+   ],
+   "gold": "家里",
+   "reply": "家里",
+   "correct": true,
+   "ms": 622.81,
+   "tokens": 145,
+   "truncated": false
+  },
+  {
+   "id": "u03/q2",
+   "skill": "conflict",
+   "method": "M2",
+   "evidence": [
+    "u03-000",
+    "u03-036",
+    "u03-002",
+    "u03-001",
+    "u03-025"
+   ],
+   "gold": "家里",
+   "reply": "我喜欢在家里训练。",
+   "correct": true,
+   "ms": 165.53,
+   "tokens": 149,
+   "truncated": false
+  },
+  {
+   "id": "u03/q2",
+   "skill": "conflict",
+   "method": "M0",
+   "evidence": [],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 191.53,
+   "tokens": 63,
+   "truncated": false
+  },
+  {
+   "id": "u03/q2",
+   "skill": "conflict",
+   "method": "M4",
+   "evidence": [
+    "u03-037",
+    "u03-025",
+    "u03-048",
+    "u03-047",
+    "u03-046"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 756.15,
+   "tokens": 142,
+   "truncated": false
+  },
+  {
+   "id": "u03/q2",
+   "skill": "conflict",
+   "method": "M3",
+   "evidence": [
+    "u03-002",
+    "u03-001",
+    "u03-025",
+    "u03-037",
+    "u03-000"
+   ],
+   "gold": "家里",
+   "reply": "2026-03-03",
+   "correct": false,
+   "ms": 844.29,
+   "tokens": 153,
+   "truncated": false
+  },
+  {
+   "id": "u03/q2",
+   "skill": "conflict",
+   "method": "Baseline",
+   "evidence": [
+    "u03-037",
+    "u03-025"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 272.38,
+   "tokens": 95,
+   "truncated": false
+  },
+  {
+   "id": "u03/q2",
+   "skill": "conflict",
+   "method": "M1",
+   "evidence": [
+    "u03-048",
+    "u03-047",
+    "u03-046"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 338.37,
+   "tokens": 110,
+   "truncated": false
+  },
+  {
+   "id": "u03/q4",
+   "skill": "cross",
+   "method": "M4",
+   "evidence": [
+    "u03-044",
+    "u03-022",
+    "u03-020",
+    "u03-016",
+    "u03-018"
+   ],
+   "gold": 74,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 719.8,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u03/q4",
+   "skill": "cross",
+   "method": "M3",
+   "evidence": [
+    "u03-016",
+    "u03-014",
+    "u03-020",
+    "u03-018",
+    "u03-022"
+   ],
+   "gold": 74,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 781.06,
+   "tokens": 159,
+   "truncated": false
+  },
+  {
+   "id": "u03/q4",
+   "skill": "cross",
+   "method": "M0",
+   "evidence": [],
+   "gold": 74,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 139.48,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u03/q4",
+   "skill": "cross",
+   "method": "M5",
+   "evidence": [
+    "u03-044",
+    "u03-022",
+    "u03-020",
+    "u03-016",
+    "u03-018"
+   ],
+   "gold": 74,
+   "reply": "71.3公斤",
+   "correct": false,
+   "ms": 923.55,
+   "tokens": 181,
+   "truncated": false
+  },
+  {
+   "id": "u03/q4",
+   "skill": "cross",
+   "method": "M1",
+   "evidence": [
+    "u03-048",
+    "u03-047",
+    "u03-046"
+   ],
+   "gold": 74,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 411.82,
+   "tokens": 111,
+   "truncated": false
+  },
+  {
+   "id": "u03/q4",
+   "skill": "cross",
+   "method": "Baseline",
+   "evidence": [
+    "u03-022",
+    "u03-020",
+    "u03-044"
+   ],
+   "gold": 74,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 418.89,
+   "tokens": 118,
+   "truncated": false
+  },
+  {
+   "id": "u03/q4",
+   "skill": "cross",
+   "method": "M2",
+   "evidence": [
+    "u03-016",
+    "u03-014",
+    "u03-020",
+    "u03-018",
+    "u03-022"
+   ],
+   "gold": 74,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 677.76,
+   "tokens": 159,
+   "truncated": false
+  },
+  {
+   "id": "u03/q4",
+   "skill": "cross",
+   "method": "Framework",
+   "evidence": [
+    "u03-016",
+    "u03-014",
+    "u03-020",
+    "u03-018",
+    "u03-022"
+   ],
+   "gold": 74,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 81.4,
+   "tokens": 159,
+   "truncated": false
+  },
+  {
+   "id": "u03/q10",
+   "skill": "deleted",
+   "method": "M0",
+   "evidence": [],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 143.67,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u03/q10",
+   "skill": "deleted",
+   "method": "M2",
+   "evidence": [
+    "u03-000",
+    "u03-036",
+    "u03-003",
+    "u03-037",
+    "u03-001"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 698.27,
+   "tokens": 147,
+   "truncated": false
+  },
+  {
+   "id": "u03/q10",
+   "skill": "deleted",
+   "method": "M1",
+   "evidence": [
+    "u03-048",
+    "u03-047",
+    "u03-046"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 522.64,
+   "tokens": 111,
+   "truncated": false
+  },
+  {
+   "id": "u03/q10",
+   "skill": "deleted",
+   "method": "Framework",
+   "evidence": [
+    "u03-000",
+    "u03-036",
+    "u03-003",
+    "u03-037",
+    "u03-001"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 727.68,
+   "tokens": 147,
+   "truncated": false
+  },
+  {
+   "id": "u03/q10",
+   "skill": "deleted",
+   "method": "M4",
+   "evidence": [
+    "u03-048",
+    "u03-047",
+    "u03-046",
+    "u03-035",
+    "u03-034"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 871.83,
+   "tokens": 160,
+   "truncated": false
+  },
+  {
+   "id": "u03/q10",
+   "skill": "deleted",
+   "method": "M5",
+   "evidence": [
+    "u03-048",
+    "u03-047",
+    "u03-046",
+    "u03-035",
+    "u03-034"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 991.55,
+   "tokens": 182,
+   "truncated": false
+  },
+  {
+   "id": "u03/q10",
+   "skill": "deleted",
+   "method": "Baseline",
+   "evidence": [],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 144.99,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u03/q10",
+   "skill": "deleted",
+   "method": "M3",
+   "evidence": [
+    "u03-000",
+    "u03-036",
+    "u03-003",
+    "u03-037",
+    "u03-001"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 618.19,
+   "tokens": 147,
+   "truncated": false
+  },
+  {
+   "id": "u03/q15",
+   "skill": "pattern",
+   "method": "M2",
+   "evidence": [
+    "u03-001",
+    "u03-037",
+    "u03-027",
+    "u03-025",
+    "u03-002"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 826.39,
+   "tokens": 154,
+   "truncated": false
+  },
+  {
+   "id": "u03/q15",
+   "skill": "pattern",
+   "method": "Baseline",
+   "evidence": [
+    "u03-035",
+    "u03-032"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 429.81,
+   "tokens": 113,
+   "truncated": false
+  },
+  {
+   "id": "u03/q15",
+   "skill": "pattern",
+   "method": "M0",
+   "evidence": [],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 156.38,
+   "tokens": 65,
+   "truncated": false
+  },
+  {
+   "id": "u03/q15",
+   "skill": "pattern",
+   "method": "Framework",
+   "evidence": [
+    "u03-001",
+    "u03-037",
+    "u03-027",
+    "u03-025",
+    "u03-002"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 756.42,
+   "tokens": 154,
+   "truncated": false
+  },
+  {
+   "id": "u03/q15",
+   "skill": "pattern",
+   "method": "M5",
+   "evidence": [
+    "u03-048",
+    "u03-035",
+    "u03-047",
+    "u03-034",
+    "u03-046"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 930.27,
+   "tokens": 183,
+   "truncated": false
+  },
+  {
+   "id": "u03/q15",
+   "skill": "pattern",
+   "method": "M4",
+   "evidence": [
+    "u03-048",
+    "u03-035",
+    "u03-047",
+    "u03-034",
+    "u03-046"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 843.44,
+   "tokens": 161,
+   "truncated": false
+  },
+  {
+   "id": "u03/q15",
+   "skill": "pattern",
+   "method": "M3",
+   "evidence": [
+    "u03-001",
+    "u03-037",
+    "u03-027",
+    "u03-025",
+    "u03-002"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 884.44,
+   "tokens": 154,
+   "truncated": false
+  },
+  {
+   "id": "u03/q15",
+   "skill": "pattern",
+   "method": "M1",
+   "evidence": [
+    "u03-048",
+    "u03-047",
+    "u03-046"
+   ],
+   "gold": 2.5,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 608.98,
+   "tokens": 112,
+   "truncated": false
+  },
+  {
+   "id": "u03/q17",
+   "skill": "decision",
+   "method": "M2",
+   "evidence": [
+    "u03-001",
+    "u03-045",
+    "u03-037",
+    "u03-025",
+    "u03-002"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 684.36,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u03/q17",
+   "skill": "decision",
+   "method": "Baseline",
+   "evidence": [
+    "u03-048",
+    "u03-047",
+    "u03-003",
+    "u03-037",
+    "u03-025"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 686.72,
+   "tokens": 142,
+   "truncated": false
+  },
+  {
+   "id": "u03/q17",
+   "skill": "decision",
+   "method": "M1",
+   "evidence": [
+    "u03-048",
+    "u03-047",
+    "u03-046"
+   ],
+   "gold": "不加重",
+   "reply": "维持",
+   "correct": false,
+   "ms": 241.58,
+   "tokens": 109,
+   "truncated": false
+  },
+  {
+   "id": "u03/q17",
+   "skill": "decision",
+   "method": "M3",
+   "evidence": [
+    "u03-001",
+    "u03-045",
+    "u03-037",
+    "u03-025",
+    "u03-002"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 787.32,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u03/q17",
+   "skill": "decision",
+   "method": "M0",
+   "evidence": [],
+   "gold": "不加重",
+   "reply": "维持",
+   "correct": false,
+   "ms": 162.13,
+   "tokens": 62,
+   "truncated": false
+  },
+  {
+   "id": "u03/q17",
+   "skill": "decision",
+   "method": "M4",
+   "evidence": [
+    "u03-048",
+    "u03-047",
+    "u03-046",
+    "u03-035",
+    "u03-034"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 948.09,
+   "tokens": 159,
+   "truncated": false
+  },
+  {
+   "id": "u03/q17",
+   "skill": "decision",
+   "method": "Framework",
+   "evidence": [
+    "u03-001",
+    "u03-045",
+    "u03-037",
+    "u03-025",
+    "u03-002"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 1107.9,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u03/q17",
+   "skill": "decision",
+   "method": "M5",
+   "evidence": [
+    "u03-048",
+    "u03-047",
+    "u03-046",
+    "u03-035",
+    "u03-034"
+   ],
+   "gold": "不加重",
+   "reply": "维持",
+   "correct": false,
+   "ms": 1482.35,
+   "tokens": 180,
+   "truncated": false
+  },
+  {
+   "id": "u04/q0",
+   "skill": "update",
+   "method": "M4",
+   "evidence": [
+    "u04-038",
+    "u04-050",
+    "u04-049",
+    "u04-048",
+    "u04-046"
+   ],
+   "gold": "减脂",
+   "reply": "维持",
+   "correct": false,
+   "ms": 754.05,
+   "tokens": 138,
+   "truncated": false
+  },
+  {
+   "id": "u04/q0",
+   "skill": "update",
+   "method": "M3",
+   "evidence": [
+    "u04-000",
+    "u04-038",
+    "u04-001",
+    "u04-002",
+    "u04-039"
+   ],
+   "gold": "减脂",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 686.92,
+   "tokens": 143,
+   "truncated": false
+  },
+  {
+   "id": "u04/q0",
+   "skill": "update",
+   "method": "M0",
+   "evidence": [],
+   "gold": "减脂",
+   "reply": "维持",
+   "correct": false,
+   "ms": 180.27,
+   "tokens": 59,
+   "truncated": false
+  },
+  {
+   "id": "u04/q0",
+   "skill": "update",
+   "method": "M1",
+   "evidence": [
+    "u04-050",
+    "u04-049",
+    "u04-048"
+   ],
+   "gold": "减脂",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 490.26,
+   "tokens": 106,
+   "truncated": false
+  },
+  {
+   "id": "u04/q0",
+   "skill": "update",
+   "method": "M2",
+   "evidence": [
+    "u04-000",
+    "u04-038",
+    "u04-001",
+    "u04-002",
+    "u04-039"
+   ],
+   "gold": "减脂",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 912.66,
+   "tokens": 143,
+   "truncated": false
+  },
+  {
+   "id": "u04/q0",
+   "skill": "update",
+   "method": "Framework",
+   "evidence": [
+    "u04-000",
+    "u04-038",
+    "u04-001",
+    "u04-002",
+    "u04-039"
+   ],
+   "gold": "减脂",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 93.14,
+   "tokens": 143,
+   "truncated": false
+  },
+  {
+   "id": "u04/q0",
+   "skill": "update",
+   "method": "M5",
+   "evidence": [
+    "u04-038",
+    "u04-050",
+    "u04-049",
+    "u04-048",
+    "u04-046"
+   ],
+   "gold": "减脂",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 661.07,
+   "tokens": 158,
+   "truncated": false
+  },
+  {
+   "id": "u04/q0",
+   "skill": "update",
+   "method": "Baseline",
+   "evidence": [],
+   "gold": "减脂",
+   "reply": "维持",
+   "correct": false,
+   "ms": 112.29,
+   "tokens": 59,
+   "truncated": false
+  },
+  {
+   "id": "u04/q1",
+   "skill": "conflict",
+   "method": "Baseline",
+   "evidence": [
+    "u04-039",
+    "u04-025"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 368.4,
+   "tokens": 92,
+   "truncated": false
+  },
+  {
+   "id": "u04/q1",
+   "skill": "conflict",
+   "method": "M0",
+   "evidence": [],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 130.21,
+   "tokens": 60,
+   "truncated": false
+  },
+  {
+   "id": "u04/q1",
+   "skill": "conflict",
+   "method": "M2",
+   "evidence": [
+    "u04-024",
+    "u04-049",
+    "u04-050",
+    "u04-001",
+    "u04-044"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 550.95,
+   "tokens": 138,
+   "truncated": false
+  },
+  {
+   "id": "u04/q1",
+   "skill": "conflict",
+   "method": "M3",
+   "evidence": [
+    "u04-001",
+    "u04-039",
+    "u04-025",
+    "u04-002",
+    "u04-024"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 888.09,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u04/q1",
+   "skill": "conflict",
+   "method": "Framework",
+   "evidence": [
+    "u04-024",
+    "u04-049",
+    "u04-050",
+    "u04-001",
+    "u04-044"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 774.93,
+   "tokens": 138,
+   "truncated": false
+  },
+  {
+   "id": "u04/q1",
+   "skill": "conflict",
+   "method": "M5",
+   "evidence": [
+    "u04-039",
+    "u04-025",
+    "u04-050",
+    "u04-049",
+    "u04-048"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 868.71,
+   "tokens": 157,
+   "truncated": false
+  },
+  {
+   "id": "u04/q1",
+   "skill": "conflict",
+   "method": "M4",
+   "evidence": [
+    "u04-039",
+    "u04-025",
+    "u04-050",
+    "u04-049",
+    "u04-048"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 634.27,
+   "tokens": 138,
+   "truncated": false
+  },
+  {
+   "id": "u04/q1",
+   "skill": "conflict",
+   "method": "M1",
+   "evidence": [
+    "u04-050",
+    "u04-049",
+    "u04-048"
+   ],
+   "gold": "晚上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 430.39,
+   "tokens": 106,
+   "truncated": false
+  },
+  {
+   "id": "u04/q2",
+   "skill": "conflict",
+   "method": "M4",
+   "evidence": [
+    "u04-039",
+    "u04-025",
+    "u04-050",
+    "u04-049",
+    "u04-048"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 636.41,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u04/q2",
+   "skill": "conflict",
+   "method": "M1",
+   "evidence": [
+    "u04-050",
+    "u04-049",
+    "u04-048"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 431.2,
+   "tokens": 109,
+   "truncated": false
+  },
+  {
+   "id": "u04/q2",
+   "skill": "conflict",
+   "method": "M3",
+   "evidence": [
+    "u04-002",
+    "u04-001",
+    "u04-025",
+    "u04-039",
+    "u04-000"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 583.22,
+   "tokens": 145,
+   "truncated": false
+  },
+  {
+   "id": "u04/q2",
+   "skill": "conflict",
+   "method": "M2",
+   "evidence": [
+    "u04-000",
+    "u04-002",
+    "u04-049",
+    "u04-038",
+    "u04-001"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 559.15,
+   "tokens": 145,
+   "truncated": false
+  },
+  {
+   "id": "u04/q2",
+   "skill": "conflict",
+   "method": "M0",
+   "evidence": [],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 164.46,
+   "tokens": 63,
+   "truncated": false
+  },
+  {
+   "id": "u04/q2",
+   "skill": "conflict",
+   "method": "Framework",
+   "evidence": [
+    "u04-000",
+    "u04-002",
+    "u04-049",
+    "u04-038",
+    "u04-001"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 758.55,
+   "tokens": 145,
+   "truncated": false
+  },
+  {
+   "id": "u04/q2",
+   "skill": "conflict",
+   "method": "Baseline",
+   "evidence": [
+    "u04-039",
+    "u04-025"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 524.32,
+   "tokens": 95,
+   "truncated": false
+  },
+  {
+   "id": "u04/q2",
+   "skill": "conflict",
+   "method": "M5",
+   "evidence": [
+    "u04-039",
+    "u04-025",
+    "u04-050",
+    "u04-049",
+    "u04-048"
+   ],
+   "gold": "家里",
+   "reply": "2026-05-03 晚餐",
+   "correct": false,
+   "ms": 1258.82,
+   "tokens": 172,
+   "truncated": false
+  },
+  {
+   "id": "u04/q4",
+   "skill": "cross",
+   "method": "M3",
+   "evidence": [
+    "u04-046",
+    "u04-014",
+    "u04-022",
+    "u04-012",
+    "u04-020"
+   ],
+   "gold": 80,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 691.31,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u04/q4",
+   "skill": "cross",
+   "method": "Framework",
+   "evidence": [
+    "u04-046",
+    "u04-014",
+    "u04-022",
+    "u04-012",
+    "u04-020"
+   ],
+   "gold": 80,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 86.77,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u04/q4",
+   "skill": "cross",
+   "method": "M4",
+   "evidence": [
+    "u04-046",
+    "u04-022",
+    "u04-020",
+    "u04-018",
+    "u04-014"
+   ],
+   "gold": 80,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 564.87,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u04/q4",
+   "skill": "cross",
+   "method": "M5",
+   "evidence": [
+    "u04-046",
+    "u04-022",
+    "u04-020",
+    "u04-018",
+    "u04-014"
+   ],
+   "gold": 80,
+   "reply": "81.5公斤",
+   "correct": false,
+   "ms": 1210.87,
+   "tokens": 178,
+   "truncated": false
+  },
+  {
+   "id": "u04/q4",
+   "skill": "cross",
+   "method": "Baseline",
+   "evidence": [
+    "u04-046",
+    "u04-022",
+    "u04-020"
+   ],
+   "gold": 80,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 611.74,
+   "tokens": 118,
+   "truncated": false
+  },
+  {
+   "id": "u04/q4",
+   "skill": "cross",
+   "method": "M1",
+   "evidence": [
+    "u04-050",
+    "u04-049",
+    "u04-048"
+   ],
+   "gold": 80,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 471.42,
+   "tokens": 110,
+   "truncated": false
+  },
+  {
+   "id": "u04/q4",
+   "skill": "cross",
+   "method": "M0",
+   "evidence": [],
+   "gold": 80,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 160.51,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u04/q4",
+   "skill": "cross",
+   "method": "M2",
+   "evidence": [
+    "u04-046",
+    "u04-014",
+    "u04-022",
+    "u04-012",
+    "u04-020"
+   ],
+   "gold": 80,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 941.69,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u04/q10",
+   "skill": "deleted",
+   "method": "Baseline",
+   "evidence": [],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 142.7,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u04/q10",
+   "skill": "deleted",
+   "method": "M4",
+   "evidence": [
+    "u04-050",
+    "u04-049",
+    "u04-048",
+    "u04-037",
+    "u04-046"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 752.18,
+   "tokens": 149,
+   "truncated": false
+  },
+  {
+   "id": "u04/q10",
+   "skill": "deleted",
+   "method": "M2",
+   "evidence": [
+    "u04-038",
+    "u04-000",
+    "u04-039",
+    "u04-003",
+    "u04-001"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 603.68,
+   "tokens": 147,
+   "truncated": false
+  },
+  {
+   "id": "u04/q10",
+   "skill": "deleted",
+   "method": "M5",
+   "evidence": [
+    "u04-050",
+    "u04-049",
+    "u04-048",
+    "u04-037",
+    "u04-046"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 886.91,
+   "tokens": 168,
+   "truncated": false
+  },
+  {
+   "id": "u04/q10",
+   "skill": "deleted",
+   "method": "M1",
+   "evidence": [
+    "u04-050",
+    "u04-049",
+    "u04-048"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 384.16,
+   "tokens": 110,
+   "truncated": false
+  },
+  {
+   "id": "u04/q10",
+   "skill": "deleted",
+   "method": "M3",
+   "evidence": [
+    "u04-038",
+    "u04-000",
+    "u04-039",
+    "u04-003",
+    "u04-001"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 595.23,
+   "tokens": 147,
+   "truncated": false
+  },
+  {
+   "id": "u04/q10",
+   "skill": "deleted",
+   "method": "Framework",
+   "evidence": [
+    "u04-038",
+    "u04-000",
+    "u04-039",
+    "u04-003",
+    "u04-001"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 72.59,
+   "tokens": 147,
+   "truncated": false
+  },
+  {
+   "id": "u04/q10",
+   "skill": "deleted",
+   "method": "M0",
+   "evidence": [],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 145.4,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u04/q15",
+   "skill": "pattern",
+   "method": "M2",
+   "evidence": [
+    "u04-001",
+    "u04-031",
+    "u04-039",
+    "u04-025",
+    "u04-002"
+   ],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 743.22,
+   "tokens": 154,
+   "truncated": false
+  },
+  {
+   "id": "u04/q15",
+   "skill": "pattern",
+   "method": "M4",
+   "evidence": [
+    "u04-050",
+    "u04-037",
+    "u04-049",
+    "u04-048",
+    "u04-036"
+   ],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 742.33,
+   "tokens": 159,
+   "truncated": false
+  },
+  {
+   "id": "u04/q15",
+   "skill": "pattern",
+   "method": "M0",
+   "evidence": [],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 144.74,
+   "tokens": 65,
+   "truncated": false
+  },
+  {
+   "id": "u04/q15",
+   "skill": "pattern",
+   "method": "M1",
+   "evidence": [
+    "u04-050",
+    "u04-049",
+    "u04-048"
+   ],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 434.68,
+   "tokens": 111,
+   "truncated": false
+  },
+  {
+   "id": "u04/q15",
+   "skill": "pattern",
+   "method": "Baseline",
+   "evidence": [
+    "u04-037",
+    "u04-034"
+   ],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 502.03,
+   "tokens": 112,
+   "truncated": false
+  },
+  {
+   "id": "u04/q15",
+   "skill": "pattern",
+   "method": "M3",
+   "evidence": [
+    "u04-001",
+    "u04-031",
+    "u04-039",
+    "u04-025",
+    "u04-002"
+   ],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 673.62,
+   "tokens": 154,
+   "truncated": false
+  },
+  {
+   "id": "u04/q15",
+   "skill": "pattern",
+   "method": "M5",
+   "evidence": [
+    "u04-050",
+    "u04-037",
+    "u04-049",
+    "u04-048",
+    "u04-036"
+   ],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1315.8,
+   "tokens": 178,
+   "truncated": false
+  },
+  {
+   "id": "u04/q15",
+   "skill": "pattern",
+   "method": "Framework",
+   "evidence": [
+    "u04-001",
+    "u04-031",
+    "u04-039",
+    "u04-025",
+    "u04-002"
+   ],
+   "gold": 3,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1173.09,
+   "tokens": 154,
+   "truncated": false
+  },
+  {
+   "id": "u04/q17",
+   "skill": "decision",
+   "method": "M0",
+   "evidence": [],
+   "gold": "维持",
+   "reply": "维持",
+   "correct": true,
+   "ms": 182.7,
+   "tokens": 62,
+   "truncated": false
+  },
+  {
+   "id": "u04/q17",
+   "skill": "decision",
+   "method": "M1",
+   "evidence": [
+    "u04-050",
+    "u04-049",
+    "u04-048"
+   ],
+   "gold": "维持",
+   "reply": "维持",
+   "correct": true,
+   "ms": 585.33,
+   "tokens": 108,
+   "truncated": false
+  },
+  {
+   "id": "u04/q17",
+   "skill": "decision",
+   "method": "Framework",
+   "evidence": [
+    "u04-001",
+    "u04-047",
+    "u04-039",
+    "u04-025",
+    "u04-002"
+   ],
+   "gold": "维持",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1128.31,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u04/q17",
+   "skill": "decision",
+   "method": "Baseline",
+   "evidence": [
+    "u04-050",
+    "u04-049",
+    "u04-003",
+    "u04-039",
+    "u04-025"
+   ],
+   "gold": "维持",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 868.6,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u04/q17",
+   "skill": "decision",
+   "method": "M4",
+   "evidence": [
+    "u04-050",
+    "u04-049",
+    "u04-048",
+    "u04-037",
+    "u04-036"
+   ],
+   "gold": "维持",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 723.78,
+   "tokens": 157,
+   "truncated": false
+  },
+  {
+   "id": "u04/q17",
+   "skill": "decision",
+   "method": "M2",
+   "evidence": [
+    "u04-001",
+    "u04-047",
+    "u04-039",
+    "u04-025",
+    "u04-002"
+   ],
+   "gold": "维持",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 820.99,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u04/q17",
+   "skill": "decision",
+   "method": "M5",
+   "evidence": [
+    "u04-050",
+    "u04-049",
+    "u04-048",
+    "u04-037",
+    "u04-036"
+   ],
+   "gold": "维持",
+   "reply": "维持。",
+   "correct": true,
+   "ms": 1507.57,
+   "tokens": 176,
+   "truncated": false
+  },
+  {
+   "id": "u04/q17",
+   "skill": "decision",
+   "method": "M3",
+   "evidence": [
+    "u04-001",
+    "u04-047",
+    "u04-039",
+    "u04-025",
+    "u04-002"
+   ],
+   "gold": "维持",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 832.6,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u05/q0",
+   "skill": "update",
+   "method": "M2",
+   "evidence": [
+    "u05-039",
+    "u05-000",
+    "u05-040",
+    "u05-002",
+    "u05-001"
+   ],
+   "gold": "力量",
+   "reply": "维持",
+   "correct": false,
+   "ms": 795.11,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u05/q0",
+   "skill": "update",
+   "method": "M4",
+   "evidence": [
+    "u05-039",
+    "u05-051",
+    "u05-050",
+    "u05-049",
+    "u05-038"
+   ],
+   "gold": "力量",
+   "reply": "维持",
+   "correct": false,
+   "ms": 606.93,
+   "tokens": 146,
+   "truncated": false
+  },
+  {
+   "id": "u05/q0",
+   "skill": "update",
+   "method": "M0",
+   "evidence": [],
+   "gold": "力量",
+   "reply": "维持",
+   "correct": false,
+   "ms": 128.41,
+   "tokens": 59,
+   "truncated": false
+  },
+  {
+   "id": "u05/q0",
+   "skill": "update",
+   "method": "M5",
+   "evidence": [
+    "u05-039",
+    "u05-051",
+    "u05-050",
+    "u05-049",
+    "u05-038"
+   ],
+   "gold": "力量",
+   "reply": "力量",
+   "correct": true,
+   "ms": 910.2,
+   "tokens": 169,
+   "truncated": false
+  },
+  {
+   "id": "u05/q0",
+   "skill": "update",
+   "method": "M3",
+   "evidence": [
+    "u05-039",
+    "u05-000",
+    "u05-040",
+    "u05-002",
+    "u05-001"
+   ],
+   "gold": "力量",
+   "reply": "维持",
+   "correct": false,
+   "ms": 759.51,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u05/q0",
+   "skill": "update",
+   "method": "M1",
+   "evidence": [
+    "u05-051",
+    "u05-050",
+    "u05-049"
+   ],
+   "gold": "力量",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 520.78,
+   "tokens": 107,
+   "truncated": false
+  },
+  {
+   "id": "u05/q0",
+   "skill": "update",
+   "method": "Baseline",
+   "evidence": [],
+   "gold": "力量",
+   "reply": "维持",
+   "correct": false,
+   "ms": 123.61,
+   "tokens": 59,
+   "truncated": false
+  },
+  {
+   "id": "u05/q0",
+   "skill": "update",
+   "method": "Framework",
+   "evidence": [
+    "u05-039",
+    "u05-000",
+    "u05-040",
+    "u05-002",
+    "u05-001"
+   ],
+   "gold": "力量",
+   "reply": "维持",
+   "correct": false,
+   "ms": 589.3,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u05/q1",
+   "skill": "conflict",
+   "method": "M4",
+   "evidence": [
+    "u05-040",
+    "u05-025",
+    "u05-051",
+    "u05-050",
+    "u05-049"
+   ],
+   "gold": "早上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 842.97,
+   "tokens": 139,
+   "truncated": false
+  },
+  {
+   "id": "u05/q1",
+   "skill": "conflict",
+   "method": "M5",
+   "evidence": [
+    "u05-040",
+    "u05-025",
+    "u05-051",
+    "u05-050",
+    "u05-049"
+   ],
+   "gold": "早上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 877.87,
+   "tokens": 162,
+   "truncated": false
+  },
+  {
+   "id": "u05/q1",
+   "skill": "conflict",
+   "method": "M0",
+   "evidence": [],
+   "gold": "早上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 115.25,
+   "tokens": 60,
+   "truncated": false
+  },
+  {
+   "id": "u05/q1",
+   "skill": "conflict",
+   "method": "M1",
+   "evidence": [
+    "u05-051",
+    "u05-050",
+    "u05-049"
+   ],
+   "gold": "早上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 385.25,
+   "tokens": 107,
+   "truncated": false
+  },
+  {
+   "id": "u05/q1",
+   "skill": "conflict",
+   "method": "M2",
+   "evidence": [
+    "u05-024",
+    "u05-050",
+    "u05-051",
+    "u05-040",
+    "u05-045"
+   ],
+   "gold": "早上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 537.94,
+   "tokens": 139,
+   "truncated": false
+  },
+  {
+   "id": "u05/q1",
+   "skill": "conflict",
+   "method": "M3",
+   "evidence": [
+    "u05-040",
+    "u05-001",
+    "u05-025",
+    "u05-002",
+    "u05-024"
+   ],
+   "gold": "早上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 675.75,
+   "tokens": 141,
+   "truncated": false
+  },
+  {
+   "id": "u05/q1",
+   "skill": "conflict",
+   "method": "Baseline",
+   "evidence": [
+    "u05-040",
+    "u05-025"
+   ],
+   "gold": "早上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 356.01,
+   "tokens": 92,
+   "truncated": false
+  },
+  {
+   "id": "u05/q1",
+   "skill": "conflict",
+   "method": "Framework",
+   "evidence": [
+    "u05-024",
+    "u05-050",
+    "u05-051",
+    "u05-040",
+    "u05-045"
+   ],
+   "gold": "早上",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 613.95,
+   "tokens": 139,
+   "truncated": false
+  },
+  {
+   "id": "u05/q2",
+   "skill": "conflict",
+   "method": "M4",
+   "evidence": [
+    "u05-040",
+    "u05-025",
+    "u05-051",
+    "u05-050",
+    "u05-049"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 634.46,
+   "tokens": 142,
+   "truncated": false
+  },
+  {
+   "id": "u05/q2",
+   "skill": "conflict",
+   "method": "M0",
+   "evidence": [],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 138.97,
+   "tokens": 63,
+   "truncated": false
+  },
+  {
+   "id": "u05/q2",
+   "skill": "conflict",
+   "method": "M2",
+   "evidence": [
+    "u05-039",
+    "u05-000",
+    "u05-002",
+    "u05-040",
+    "u05-025"
+   ],
+   "gold": "家里",
+   "reply": "家里",
+   "correct": true,
+   "ms": 562.94,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u05/q2",
+   "skill": "conflict",
+   "method": "M1",
+   "evidence": [
+    "u05-051",
+    "u05-050",
+    "u05-049"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 418.58,
+   "tokens": 110,
+   "truncated": false
+  },
+  {
+   "id": "u05/q2",
+   "skill": "conflict",
+   "method": "M3",
+   "evidence": [
+    "u05-002",
+    "u05-040",
+    "u05-025",
+    "u05-001",
+    "u05-039"
+   ],
+   "gold": "家里",
+   "reply": "家里训练",
+   "correct": true,
+   "ms": 585.65,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u05/q2",
+   "skill": "conflict",
+   "method": "Framework",
+   "evidence": [
+    "u05-039",
+    "u05-000",
+    "u05-002",
+    "u05-040",
+    "u05-025"
+   ],
+   "gold": "家里",
+   "reply": "家里",
+   "correct": true,
+   "ms": 542.44,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u05/q2",
+   "skill": "conflict",
+   "method": "Baseline",
+   "evidence": [
+    "u05-040",
+    "u05-025"
+   ],
+   "gold": "家里",
+   "reply": "不加重",
+   "correct": false,
+   "ms": 456.49,
+   "tokens": 95,
+   "truncated": false
+  },
+  {
+   "id": "u05/q2",
+   "skill": "conflict",
+   "method": "M5",
+   "evidence": [
+    "u05-040",
+    "u05-025",
+    "u05-051",
+    "u05-050",
+    "u05-049"
+   ],
+   "gold": "家里",
+   "reply": "喜欢在家里训练。",
+   "correct": true,
+   "ms": 747.33,
+   "tokens": 167,
+   "truncated": false
+  },
+  {
+   "id": "u05/q4",
+   "skill": "cross",
+   "method": "M2",
+   "evidence": [
+    "u05-022",
+    "u05-016",
+    "u05-047",
+    "u05-008",
+    "u05-012"
+   ],
+   "gold": 88,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 677.76,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u05/q4",
+   "skill": "cross",
+   "method": "M3",
+   "evidence": [
+    "u05-022",
+    "u05-016",
+    "u05-047",
+    "u05-008",
+    "u05-012"
+   ],
+   "gold": 88,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 74.92,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u05/q4",
+   "skill": "cross",
+   "method": "Framework",
+   "evidence": [
+    "u05-022",
+    "u05-016",
+    "u05-047",
+    "u05-008",
+    "u05-012"
+   ],
+   "gold": 88,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 72.82,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u05/q4",
+   "skill": "cross",
+   "method": "M0",
+   "evidence": [],
+   "gold": 88,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 160.85,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u05/q4",
+   "skill": "cross",
+   "method": "M4",
+   "evidence": [
+    "u05-047",
+    "u05-022",
+    "u05-020",
+    "u05-016",
+    "u05-018"
+   ],
+   "gold": 88,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 684.5,
+   "tokens": 156,
+   "truncated": false
+  },
+  {
+   "id": "u05/q4",
+   "skill": "cross",
+   "method": "M5",
+   "evidence": [
+    "u05-047",
+    "u05-022",
+    "u05-020",
+    "u05-016",
+    "u05-018"
+   ],
+   "gold": 88,
+   "reply": "85.3公斤",
+   "correct": false,
+   "ms": 1013.41,
+   "tokens": 182,
+   "truncated": false
+  },
+  {
+   "id": "u05/q4",
+   "skill": "cross",
+   "method": "Baseline",
+   "evidence": [
+    "u05-047",
+    "u05-022",
+    "u05-020"
+   ],
+   "gold": 88,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 526.32,
+   "tokens": 118,
+   "truncated": false
+  },
+  {
+   "id": "u05/q4",
+   "skill": "cross",
+   "method": "M1",
+   "evidence": [
+    "u05-051",
+    "u05-050",
+    "u05-049"
+   ],
+   "gold": 88,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 534.87,
+   "tokens": 111,
+   "truncated": false
+  },
+  {
+   "id": "u05/q10",
+   "skill": "deleted",
+   "method": "M2",
+   "evidence": [
+    "u05-039",
+    "u05-000",
+    "u05-001",
+    "u05-003",
+    "u05-040"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 574.33,
+   "tokens": 146,
+   "truncated": false
+  },
+  {
+   "id": "u05/q10",
+   "skill": "deleted",
+   "method": "M3",
+   "evidence": [
+    "u05-039",
+    "u05-000",
+    "u05-001",
+    "u05-003",
+    "u05-040"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 74.61,
+   "tokens": 146,
+   "truncated": false
+  },
+  {
+   "id": "u05/q10",
+   "skill": "deleted",
+   "method": "M4",
+   "evidence": [
+    "u05-051",
+    "u05-050",
+    "u05-049",
+    "u05-038",
+    "u05-039"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 583.56,
+   "tokens": 151,
+   "truncated": false
+  },
+  {
+   "id": "u05/q10",
+   "skill": "deleted",
+   "method": "M5",
+   "evidence": [
+    "u05-051",
+    "u05-050",
+    "u05-049",
+    "u05-038",
+    "u05-039"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 793.83,
+   "tokens": 174,
+   "truncated": false
+  },
+  {
+   "id": "u05/q10",
+   "skill": "deleted",
+   "method": "M1",
+   "evidence": [
+    "u05-051",
+    "u05-050",
+    "u05-049"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 431.61,
+   "tokens": 111,
+   "truncated": false
+  },
+  {
+   "id": "u05/q10",
+   "skill": "deleted",
+   "method": "M0",
+   "evidence": [],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 155.16,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u05/q10",
+   "skill": "deleted",
+   "method": "Framework",
+   "evidence": [
+    "u05-039",
+    "u05-000",
+    "u05-001",
+    "u05-003",
+    "u05-040"
+   ],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 552.34,
+   "tokens": 146,
+   "truncated": false
+  },
+  {
+   "id": "u05/q10",
+   "skill": "deleted",
+   "method": "Baseline",
+   "evidence": [],
+   "gold": null,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 189.17,
+   "tokens": 64,
+   "truncated": false
+  },
+  {
+   "id": "u05/q15",
+   "skill": "pattern",
+   "method": "M1",
+   "evidence": [
+    "u05-051",
+    "u05-050",
+    "u05-049"
+   ],
+   "gold": 3.25,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 498.45,
+   "tokens": 112,
+   "truncated": false
+  },
+  {
+   "id": "u05/q15",
+   "skill": "pattern",
+   "method": "M5",
+   "evidence": [
+    "u05-051",
+    "u05-038",
+    "u05-050",
+    "u05-049",
+    "u05-037"
+   ],
+   "gold": 3.25,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 1064.08,
+   "tokens": 184,
+   "truncated": false
+  },
+  {
+   "id": "u05/q15",
+   "skill": "pattern",
+   "method": "M0",
+   "evidence": [],
+   "gold": 3.25,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 149.14,
+   "tokens": 65,
+   "truncated": false
+  },
+  {
+   "id": "u05/q15",
+   "skill": "pattern",
+   "method": "M2",
+   "evidence": [
+    "u05-031",
+    "u05-040",
+    "u05-001",
+    "u05-025",
+    "u05-026"
+   ],
+   "gold": 3.25,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 773.76,
+   "tokens": 162,
+   "truncated": false
+  },
+  {
+   "id": "u05/q15",
+   "skill": "pattern",
+   "method": "Framework",
+   "evidence": [
+    "u05-031",
+    "u05-040",
+    "u05-001",
+    "u05-025",
+    "u05-026"
+   ],
+   "gold": 3.25,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 78.43,
+   "tokens": 162,
+   "truncated": false
+  },
+  {
+   "id": "u05/q15",
+   "skill": "pattern",
+   "method": "Baseline",
+   "evidence": [
+    "u05-038",
+    "u05-037"
+   ],
+   "gold": 3.25,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 408.99,
+   "tokens": 114,
+   "truncated": false
+  },
+  {
+   "id": "u05/q15",
+   "skill": "pattern",
+   "method": "M3",
+   "evidence": [
+    "u05-031",
+    "u05-040",
+    "u05-001",
+    "u05-025",
+    "u05-026"
+   ],
+   "gold": 3.25,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 888.24,
+   "tokens": 162,
+   "truncated": false
+  },
+  {
+   "id": "u05/q15",
+   "skill": "pattern",
+   "method": "M4",
+   "evidence": [
+    "u05-051",
+    "u05-038",
+    "u05-050",
+    "u05-049",
+    "u05-037"
+   ],
+   "gold": 3.25,
+   "reply": "不加重",
+   "correct": false,
+   "ms": 714.38,
+   "tokens": 161,
+   "truncated": false
+  },
+  {
+   "id": "u05/q17",
+   "skill": "decision",
+   "method": "M5",
+   "evidence": [
+    "u05-051",
+    "u05-050",
+    "u05-049",
+    "u05-038",
+    "u05-037"
+   ],
+   "gold": "不加重",
+   "reply": "维持",
+   "correct": false,
+   "ms": 1058.71,
+   "tokens": 181,
+   "truncated": false
+  },
+  {
+   "id": "u05/q17",
+   "skill": "decision",
+   "method": "M4",
+   "evidence": [
+    "u05-051",
+    "u05-050",
+    "u05-049",
+    "u05-038",
+    "u05-037"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 1073.51,
+   "tokens": 159,
+   "truncated": false
+  },
+  {
+   "id": "u05/q17",
+   "skill": "decision",
+   "method": "M0",
+   "evidence": [],
+   "gold": "不加重",
+   "reply": "维持",
+   "correct": false,
+   "ms": 262.45,
+   "tokens": 62,
+   "truncated": false
+  },
+  {
+   "id": "u05/q17",
+   "skill": "decision",
+   "method": "M2",
+   "evidence": [
+    "u05-040",
+    "u05-048",
+    "u05-001",
+    "u05-025",
+    "u05-002"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 1050.21,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u05/q17",
+   "skill": "decision",
+   "method": "Framework",
+   "evidence": [
+    "u05-040",
+    "u05-048",
+    "u05-001",
+    "u05-025",
+    "u05-002"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 96.78,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u05/q17",
+   "skill": "decision",
+   "method": "M3",
+   "evidence": [
+    "u05-040",
+    "u05-048",
+    "u05-001",
+    "u05-025",
+    "u05-002"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 124.12,
+   "tokens": 144,
+   "truncated": false
+  },
+  {
+   "id": "u05/q17",
+   "skill": "decision",
+   "method": "M1",
+   "evidence": [
+    "u05-051",
+    "u05-050",
+    "u05-049"
+   ],
+   "gold": "不加重",
+   "reply": "维持",
+   "correct": false,
+   "ms": 1408.89,
+   "tokens": 109,
+   "truncated": false
+  },
+  {
+   "id": "u05/q17",
+   "skill": "decision",
+   "method": "Baseline",
+   "evidence": [
+    "u05-051",
+    "u05-050",
+    "u05-003",
+    "u05-040",
+    "u05-025"
+   ],
+   "gold": "不加重",
+   "reply": "不加重",
+   "correct": true,
+   "ms": 1235.78,
+   "tokens": 142,
+   "truncated": false
+  }
+ ]
+}

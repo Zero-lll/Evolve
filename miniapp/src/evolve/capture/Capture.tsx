@@ -110,9 +110,9 @@ export default function Capture({voice,old,initial,close}: Props) {
       {draft.events.map((x,i) => <View key={i} className='ev-item'>
         <Text className='ev-hint'>{x.date} · {x.fields.verbatim ? '随记' : labels[x.topic]}{x.ttl_days ? ' · 有效 ' + x.ttl_days + ' 天' : ''}</Text>
         <Text>{detail(x)}</Text>
-        {x.previous_text && <Text className='ev-warning'>将替换「{x.previous_text}」</Text>}
+        {x.previous_text && <Text className='ev-warning'>{x.operation === 'DELETE' ? '将删除这条记录及关联补记' : '将替换「' + x.previous_text + '」'}</Text>}
       </View>)}
-      <Button className='ev-primary' disabled={busy} onClick={() => decide('confirm')}>确认记录</Button>
+      <Button className='ev-primary' disabled={busy} onClick={() => decide('confirm')}>{draft.events.some(x => x.operation === 'DELETE') ? '确认删除' : '确认记录'}</Button>
       <Button disabled={busy} onClick={() => decide('reject')}>返回修改</Button>
     </> : <>
       <Textarea className='ev-field' maxlength={800} value={text} disabled={busy}

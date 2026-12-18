@@ -39,7 +39,7 @@ function ic(n, size = 22) {
 const titles = ['首页', '计划', '教练', '成长', '记忆']
 const labels = {
   workout: '训练',
-  effort: '主观感受',
+  energy: '精神', effort: '主观感受',
   sleep: '睡眠',
   weight: '体重观察',
   goal: '目标',
@@ -115,7 +115,7 @@ function logText(m) {
         ' × ' +
         f.sets +
         ' 组 × ' +
-        f.reps +
+        (Array.isArray(f.reps_by_set) ? f.reps_by_set.join(' / ') : f.reps) +
         ' 次'
     : esc(m.evidence)
 }
@@ -645,7 +645,7 @@ async function preview(asNote = false, inputText = null) {
               logText(m) +
               '</p><small>' +
               (m.ttl_days ? '发生日起 ' + m.ttl_days + ' 天内有效' : '长期保留') +
-              (m.replaces ? ' · 将替换「' + esc(m.previous_text) + '」' : '') +
+              (m.operation === 'DELETE' ? ' · 将删除记录及关联补记' : m.replaces ? ' · 将替换「' + esc(m.previous_text) + '」' : '') +
               (m.topic === 'weight' ? ' · 不改个人档案' : '') +
               '</small>',
           ),
@@ -653,7 +653,7 @@ async function preview(asNote = false, inputText = null) {
         .join('') +
       '<div class="actions">' +
       btn('revise', '返回编辑') +
-      btn('confirm', '确认记录', 'cta') +
+      btn('confirm', draft.events.some(x => x.operation === 'DELETE') ? '确认删除' : '确认记录', 'cta') +
       '</div>',
   )
   draft.text = text

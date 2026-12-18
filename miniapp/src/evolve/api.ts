@@ -3,10 +3,11 @@ import { apiRequest } from '../core/request'
 type Source = 'text' | 'voice' | 'voice_edited'
 type Fragment = {
   topic: string
+  operation?: string
   kind: 'semantic' | 'episodic' | 'procedural'
   date: string
   evidence: string
-  fields: Record<string, string | number | boolean | null>
+  fields: Record<string, string | number | boolean | number[] | null>
   ttl_days?: number
   previous_text?: string
   valid_until: string | null

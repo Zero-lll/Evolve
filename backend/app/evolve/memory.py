@@ -13,13 +13,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.evolve.extraction import extract
 from app.evolve.inference import embed
+from app.evolve.references import actual_sets, repetitions, resolve
 from app.models.agent import AgentMemory as Memory
 from app.models.agent import AgentMessage, AgentRun
 from app.models.agent import AgentProposal as Proposal
 from app.models.exercise import Exercise
 from app.models.profile import WeightLog
 from app.models.workout import SessionExercise, WorkoutSession
-from app.schemas.workout import SessionExerciseCreate, SetData, WorkoutSessionCreate
+from app.schemas.workout import SessionExerciseCreate, WorkoutSessionCreate
 from app.services.custom_exercises import visible_exercise
 from app.services.training_lifecycle import (
     TRAINING_TIMEZONE,
@@ -36,7 +37,11 @@ def now():
 
 
 def owned(uid):
-    return (Memory.user_id == uid, Memory.status == "active", Memory.confirmed_at.is_not(None))
+    return (
+        Memory.user_id == uid,
+        Memory.status == "active",
+        Memory.confirmed_at.is_not(None),
+    )
 
 
 def live(uid, moment):
@@ -56,7 +61,9 @@ def view(row):
         created_at=row.created_at,
         updated_at=row.updated_at,
         valid_until=row.valid_until,
-        status="expired" if row.valid_until and row.valid_until <= now() else row.status,
+        status="expired"
+        if row.valid_until and row.valid_until <= now()
+        else row.status,
         privacy="owner_only",
         source_event_id=row.source_event_id,
         **row.value_data,
@@ -73,7 +80,9 @@ def expiry(event):
 
 
 async def _owned(db, uid, mid):
-    item = await db.scalar(select(Memory).where(*owned(uid), Memory.id == mid).with_for_update())
+    item = await db.scalar(
+        select(Memory).where(*owned(uid), Memory.id == mid).with_for_update()
+    )
     if item is None:
         raise HTTPException(404, "未找到该记忆，可能已被替换。")
     return item
@@ -86,7 +95,9 @@ async def invalidate(db, uid, *, include_plans=True, except_id=None):
         )
         await db.execute(
             update(AgentMessage)
-            .where(AgentMessage.run_id.in_(private_runs), AgentMessage.role == "assistant")
+            .where(
+                AgentMessage.run_id.in_(private_runs), AgentMessage.role == "assistant"
+            )
             .values(content="记忆已更新，请重新提问。", content_data={})
         )
     # At most one live capture per user. Drop stale previews including their text.
@@ -123,8 +134,8 @@ async def _duplicates(db, uid, event, old):
             if old and row.id == old.value_data.get("session_exercise_id"):
                 continue
             if len(row.sets_data) == fields["sets"] and all(
-                s.get("reps") == fields["reps"] and s.get("weight_kg") == fields["weight_kg"]
-                for s in row.sets_data
+                s.get("reps") == rep and s.get("weight_kg") == fields["weight_kg"]
+                for s, rep in zip(row.sets_data, repetitions(fields), strict=True)
             ):
                 return True
     elif event["topic"] == "weight":
@@ -160,37 +171,61 @@ async def preview(db: AsyncSession, uid, body):
         default_day=date.fromisoformat(old.value_data["date"]) if old else None,
         previous_text=old.value_data["evidence"] if old else None,
     )
+    contextual = await resolve(db, uid, body, now(), training_today(), owned(uid))
+    if contextual is not None:
+        events, errors, old = contextual
     if old and (len(events) != 1 or events[0]["topic"] != old.value_data["topic"]):
         errors.append("纠正时请只提供一条同类型记录。")
     slots = set()
     for item in events:
         topic = item["topic"]
+        if item.get("operation") == "DELETE":
+            item.update(
+                replaces=old.id,
+                previous_text=old.value_data["evidence"],
+                valid_until=None,
+            )
+            continue
+        item.update(
+            operation="ADD",
+            importance=0.9 if topic in ("goal", "routine", "preference") else 0.5,
+        )
         if old and old.value_data.get("topic") != topic:
             continue
         slot = item["slot"]
         if slot is None:
             # Stable identity even when a different unit describes the same set.
             content = str(item["fields"]) if topic == "workout" else item["evidence"]
-            slot = f"{topic}:{item['date']}:" + hashlib.sha256(content.encode()).hexdigest()
+            slot = (
+                f"{topic}:{item['date']}:"
+                + hashlib.sha256(content.encode()).hexdigest()
+            )
             item["slot"] = slot
         if slot in slots:
             errors.append("同一批次有重复或冲突的信息，请核对。")
         slots.add(slot)
-        existing = await db.scalar(select(Memory).where(*owned(uid), Memory.memory_key == slot))
+        existing = await db.scalar(
+            select(Memory).where(*owned(uid), Memory.memory_key == slot)
+        )
         if existing and old and existing.id != old.id:
             errors.append("已有同日期或同类记录，请直接选择该条纠正。")
         previous = old or existing
         if previous:
+            item["operation"] = "UPDATE"
             if not old and previous.value_data["date"] > item["date"]:
                 errors.append("较早的记录不能覆盖更新的记忆。")
             if (
                 previous.value_data["evidence"] == item["evidence"]
-                and previous.value_data["date"] == item["date"]
+                and (
+                    previous.value_data["date"] == item["date"]
+                    or topic in ("goal", "preference", "routine")
+                )
             ) or (
                 topic in ("workout", "weight")
                 and previous.value_data["fields"] == item["fields"]
                 and previous.value_data["date"] == item["date"]
             ):
+                item["operation"] = "NONE"
                 errors.append("已记录相同内容，请勿重复提交。")
             item["replaces"] = previous.id
             # Expose the replaced value only in this owner's preview, never in a new memory.
@@ -198,7 +233,15 @@ async def preview(db: AsyncSession, uid, body):
         if await _duplicates(db, uid, item, previous):
             errors.append("历史中已有相同的记录，请核对。")
         item["valid_until"] = expiry(item).isoformat() if expiry(item) else None
-    response = {"events": events, "questions": list(dict.fromkeys(errors)), "proposal_id": None}
+    if len(events) > 1 and not errors:
+        for item in events:
+            if item["operation"] == "ADD":
+                item["operation"] = "MERGE"
+    response = {
+        "events": events,
+        "questions": list(dict.fromkeys(errors)),
+        "proposal_id": None,
+    }
     if old and old.value_data.get("source") == "proposal":
         raise HTTPException(409, "不能改写历史提案决定，可以添加反馈或删除记忆。")
     if not errors:
@@ -213,7 +256,9 @@ async def preview(db: AsyncSession, uid, body):
         )
         db.add(draft)
         await db.flush()
-        response.update(proposal_id=draft.id, version=draft.version, expires_at=draft.expires_at)
+        response.update(
+            proposal_id=draft.id, version=draft.version, expires_at=draft.expires_at
+        )
     await db.commit()
     return response
 
@@ -249,10 +294,7 @@ async def _retire(db, uid, row, status, replacement=None):
             for key, value in classification_snapshot(current).items():
                 setattr(exercise, key, value)
             exercise.target_sets = f["sets"]
-            exercise.sets_data = [
-                SetData(reps=f["reps"], weight_kg=f["weight_kg"]).model_dump()
-                for _ in range(f["sets"])
-            ]
+            exercise.sets_data = [x.model_dump() for x in actual_sets(f)]
             replacement.update(session_id=session.id, session_exercise_id=exercise.id)
         else:
             await db.delete(exercise)
@@ -263,7 +305,9 @@ async def _retire(db, uid, row, status, replacement=None):
             await db.delete(session)
     if data.get("weight_log_id"):
         log = await db.scalar(
-            select(WeightLog).where(WeightLog.user_id == uid, WeightLog.id == data["weight_log_id"])
+            select(WeightLog).where(
+                WeightLog.user_id == uid, WeightLog.id == data["weight_log_id"]
+            )
         )
         if log:
             await db.delete(log)
@@ -296,7 +340,7 @@ async def _stage_workouts(db, uid, events):
             exercises.append(
                 SessionExerciseCreate(
                     exercise_id=f["exercise_id"],
-                    sets_data=[SetData(reps=f["reps"], weight_kg=f["weight_kg"])] * f["sets"],
+                    sets_data=actual_sets(f),
                 )
             )
         session = await stage_manual_session(
@@ -315,7 +359,7 @@ async def _stage_workouts(db, uid, events):
                 for x in links
                 if x.exercise_id == f["exercise_id"]
                 and len(x.sets_data) == f["sets"]
-                and x.sets_data[0]["reps"] == f["reps"]
+                and [s["reps"] for s in x.sets_data] == repetitions(f)
                 and x.sets_data[0]["weight_kg"] == f["weight_kg"]
             )
             item.update(session_id=session.id, session_exercise_id=link.id)
@@ -325,7 +369,11 @@ async def decide(db, uid, pid, body):
     await lock_training_user(db, uid)
     draft = await db.scalar(
         select(Proposal)
-        .where(Proposal.id == pid, Proposal.user_id == uid, Proposal.proposal_type == CAPTURE)
+        .where(
+            Proposal.id == pid,
+            Proposal.user_id == uid,
+            Proposal.proposal_type == CAPTURE,
+        )
         .with_for_update()
     )
     if not draft:
@@ -345,12 +393,22 @@ async def decide(db, uid, pid, body):
         payload = draft.payload_data
         events = payload["events"]
         rows = []
+        removed = []
         for item in events:
-            previous = await _owned(db, uid, item["replaces"]) if item.get("replaces") else None
+            previous = (
+                await _owned(db, uid, item["replaces"])
+                if item.get("replaces")
+                else None
+            )
+            if item.get("operation") == "DELETE":
+                await _retire(db, uid, previous, "deleted")
+                removed.append(previous.id)
+                continue
             if await _duplicates(db, uid, item, previous):
                 raise HTTPException(409, "历史记录已变化，请重新预览。")
             if previous:
                 await _retire(db, uid, previous, "superseded", item)
+        events = [x for x in events if x.get("operation") != "DELETE"]
         await _stage_workouts(db, uid, events)
         for item in events:
             if item["topic"] == "weight":
@@ -379,14 +437,21 @@ async def decide(db, uid, pid, body):
                 source_event_id=pid,
                 confidence=1,
                 embedding=await embed(item["evidence"]),
-                value_data={**item, "source": payload["source"], "origin": "user_confirmed"},
+                value_data={
+                    **item,
+                    "source": payload["source"],
+                    "origin": "user_confirmed",
+                },
             )
             db.add(row)
             rows.append(row.id)
         await invalidate(db, uid, except_id=pid)
         draft.status = "applied"
         draft.confirmed_at = draft.applied_at = moment
-        draft.result_data = {"memory_ids": rows}
+        draft.result_data = {
+            "memory_ids": rows,
+            **({"deleted_ids": removed} if removed else {}),
+        }
         draft.payload_data = {}
     draft.version += 1
     draft.decision_action = body.action
