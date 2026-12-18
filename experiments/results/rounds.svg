@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="268" viewBox="0 0 760 268">
+<rect width="760" height="268" rx="10" fill="white"/>
+<g font-family="sans-serif" font-size="16" fill="#254139">
+<text x="26" y="37" font-size="20">开发集 · 答对题数 / 114</text><text x="575" y="37">查询 P95</text>
+<text x="28" y="85">Baseline</text>
+<rect x="127" y="69" width="325" height="18" fill="#eef2ef"/>
+<rect x="127" y="69" width="205.26" height="18" fill="#50745d"/>
+<text x="471" y="85">72/114</text>
+<text x="575" y="85">26.001 ms</text>
+<text x="28" y="132">R1</text>
+<rect x="127" y="116" width="325" height="18" fill="#eef2ef"/>
+<rect x="127" y="116" width="239.47" height="18" fill="#50745d"/>
+<text x="471" y="132">84/114</text>
+<text x="575" y="132">33.523 ms</text>
+<text x="28" y="179">R2</text>
+<rect x="127" y="163" width="325" height="18" fill="#eef2ef"/>
+<rect x="127" y="163" width="290.79" height="18" fill="#50745d"/>
+<text x="471" y="179">102/114</text>
+<text x="575" y="179">21.356 ms</text>
+<text x="28" y="226">R3</text>
+<rect x="127" y="210" width="325" height="18" fill="#eef2ef"/>
+<rect x="127" y="210" width="325.00" height="18" fill="#50745d"/>
+<text x="471" y="226">114/114</text>
+<text x="575" y="226">15.275 ms</text>
+</g></svg>

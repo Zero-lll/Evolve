@@ -91,7 +91,7 @@ async def ingest(db,person):
                 obj=await db.get(Memory,mid)
                 op='UPDATE' if obj.replaces_id else 'ADD'
                 keys[eid]=mid
-                for key in [mid,obj.value_data.get("session_id"),obj.value_data.get("weight_log_id")]:
+                for key in [mid,obj.value_data.get("session_id"),obj.value_data.get("session_exercise_id"),obj.value_data.get("weight_log_id")]:
                     if key:links[key]=eid
         ops.append(dict(id=eid,op=op,ref=links.get(obj.replaces_id) if op=="UPDATE" else None,ms=round((time.perf_counter()-t)*1000,3)))
     day=END
