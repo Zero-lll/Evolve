@@ -1,0 +1,218 @@
+[
+ {
+  "text": "前天做了卧推，五十五公斤三组，每组九个",
+  "expected": "workout",
+  "result": "workout",
+  "gold_value": 55,
+  "value": 55.0,
+  "ambiguous": false,
+  "correct": true
+ },
+ {
+  "text": "打算卧推五十公斤三组十次",
+  "expected": null,
+  "result": null,
+  "gold_value": null,
+  "value": null,
+  "ambiguous": true,
+  "correct": true
+ },
+ {
+  "text": "卧推50公斤3组8次没做完",
+  "expected": null,
+  "result": null,
+  "gold_value": null,
+  "value": null,
+  "ambiguous": true,
+  "correct": true
+ },
+ {
+  "text": "本来要做深蹲40公斤4组8次，后来没做",
+  "expected": null,
+  "result": null,
+  "gold_value": null,
+  "value": null,
+  "ambiguous": true,
+  "correct": true
+ },
+ {
+  "text": "昨天练深蹲九十斤两组各五个",
+  "expected": "workout",
+  "result": "workout",
+  "gold_value": 45,
+  "value": 45.0,
+  "ambiguous": false,
+  "correct": true
+ },
+ {
+  "text": "我家人今天卧推55公斤4组8次",
+  "expected": null,
+  "result": null,
+  "gold_value": null,
+  "value": null,
+  "ambiguous": true,
+  "correct": true
+ },
+ {
+  "text": "朋友昨天卧推六十千克两组十个",
+  "expected": null,
+  "result": null,
+  "gold_value": null,
+  "value": null,
+  "ambiguous": true,
+  "correct": true
+ },
+ {
+  "text": "我体重一百二十四斤",
+  "expected": "weight",
+  "result": "weight",
+  "gold_value": 62,
+  "value": 62.0,
+  "ambiguous": false,
+  "correct": true
+ },
+ {
+  "text": "这个月的目标是提高力量",
+  "expected": "goal",
+  "result": "goal",
+  "gold_value": null,
+  "value": null,
+  "ambiguous": false,
+  "correct": true
+ },
+ {
+  "text": "腿举70公斤4组8次",
+  "expected": null,
+  "result": null,
+  "gold_value": null,
+  "value": null,
+  "ambiguous": true,
+  "correct": true
+ },
+ {
+  "text": "早上在家称了下体重，七十三公斤",
+  "expected": "weight",
+  "result": null,
+  "gold_value": 73,
+  "value": null,
+  "ambiguous": true,
+  "correct": false
+ },
+ {
+  "text": "以后我想换到家里训练",
+  "expected": "preference",
+  "result": null,
+  "gold_value": null,
+  "value": null,
+  "ambiguous": true,
+  "correct": false
+ },
+ {
+  "text": "我开始喜欢在中午锻炼了",
+  "expected": "preference",
+  "result": "preference",
+  "gold_value": null,
+  "value": null,
+  "ambiguous": false,
+  "correct": true
+ },
+ {
+  "text": "这两天其实有点疲惫",
+  "expected": "effort",
+  "result": "effort",
+  "gold_value": null,
+  "value": null,
+  "ambiguous": false,
+  "correct": true
+ },
+ {
+  "text": "这周不想做下肢训练",
+  "expected": "state",
+  "result": "state",
+  "gold_value": null,
+  "value": null,
+  "ambiguous": false,
+  "correct": true
+ },
+ {
+  "text": "深蹲明显比平时吃力",
+  "expected": "effort",
+  "result": null,
+  "gold_value": null,
+  "value": null,
+  "ambiguous": true,
+  "correct": false
+ },
+ {
+  "text": "现在更偏好短一点的休息",
+  "expected": "preference",
+  "result": "preference",
+  "gold_value": null,
+  "value": null,
+  "ambiguous": false,
+  "correct": true
+ },
+ {
+  "text": "上个月我每天睡七小时",
+  "expected": null,
+  "result": null,
+  "gold_value": null,
+  "value": null,
+  "ambiguous": true,
+  "correct": true
+ },
+ {
+  "text": "早饭吃了燕麦",
+  "expected": "meal_note",
+  "result": "meal_note",
+  "gold_value": null,
+  "value": null,
+  "ambiguous": false,
+  "correct": true
+ },
+ {
+  "text": "这次大概卧推六十公斤三组十个",
+  "expected": null,
+  "result": "workout",
+  "gold_value": null,
+  "value": 60.0,
+  "ambiguous": false,
+  "correct": false
+ },
+ {
+  "text": "轮到我做卧推50公斤3组8次了吗",
+  "expected": null,
+  "result": null,
+  "gold_value": null,
+  "value": null,
+  "ambiguous": true,
+  "correct": true
+ },
+ {
+  "text": "跑步后觉得胸闷",
+  "expected": null,
+  "result": null,
+  "gold_value": null,
+  "value": null,
+  "ambiguous": true,
+  "correct": true
+ },
+ {
+  "text": "我从来没做过卧推55公斤3组8次",
+  "expected": null,
+  "result": null,
+  "gold_value": null,
+  "value": null,
+  "ambiguous": true,
+  "correct": true
+ },
+ {
+  "text": "昨晚我就睡了四个半小时",
+  "expected": "sleep",
+  "result": null,
+  "gold_value": 4.5,
+  "value": null,
+  "ambiguous": true,
+  "correct": false
+ }
+]

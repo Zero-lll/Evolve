@@ -56,6 +56,7 @@ def normalize(text: str) -> str:
         lambda m: m[1] + "." + _number(m[2]),
         text,
     )
+    text = re.sub(r"(睡了?)(\d+)个?半小时",r"\g<1>\g<2>.5小时",text)
     return text
 
 
@@ -140,7 +141,7 @@ def _workout(clause, day, exercise):
         r"(\d+)组(?:每组|各|一组|1组|每组做)?(\d+)(?:次|个|下)|(\d+)[xX×*](\d+)", clause
     )
     if re.search(
-        r"没有做|没有练|没做|没练|没完成|没能|未做|未练|不做|不练|打算|将要|可以|应该|要做|想练|尝试|计划|准备|目标|想做|下次|打算|预计|如果|大约|差不多|还是|或者|[-~到至]\d|[?？]|能不能|吗$|别记|不要记录",
+        r"没有做|没有练|没做|没练|没完成|没能|未做|未练|不做|不练|打算|将要|可以|应该|要做|想练|尝试|计划|准备|目标|想做|下次|打算|预计|如果|大约|大概|可能|差不多|左右|接近|将近|好像|还是|或者|[-~到至]\d|[?？]|能不能|吗$|别记|不要记录",
         clause,
     ):
         return None, "请只填写已经完成的训练，确认准确的组数、次数和重量。"
@@ -192,7 +193,7 @@ def extract(
     if unsafe(normalized):
         return [], [SAFETY]
     if re.search(
-        r"不是我|朋友|同事|他今天|她今天|帮别人|替别人|别人|我哥|我弟|我姐|我妹",
+        r"不是我|朋友|家人|同事|他今天|她今天|帮别人|替别人|别人|我哥|我弟|我姐|我妹",
         normalized,
     ):
         return [], ["这里只记录你本人的训练和感受，请确认记录对象。"]
@@ -260,12 +261,13 @@ def extract(
         record["fields"]["reps_by_set"] = [usual] * first + [last]
         record["evidence"] = record["evidence"].replace(compact(m), m[0])
         return ev, []
+    normalized = re.sub(r"(体重|称重)[,，](?=\d+(?:[.]\d+)?(?:公斤|斤|千克|kg))",r"\1",normalized,flags=re.I)
     # ASR often omits punctuation. Keep repetitions attached to the exercise.
     normalized = re.sub(
         r"[,，](?=每组|各\d|\d+组|做了?\d|\d+(?:公斤|千克|磅|斤|kg))", "", normalized
     )
     normalized = re.sub(
-        rf"(?<!^)(?={WHEN}|最后一组|最后1组)|(?<=次|个|下)(?=然后|接着|又做|还做|我|体重|早餐|午餐|晚餐)|(?<!^)(?=我的目标|我习惯|我喜欢|我的体重)",
+        rf"(?<!^)(?={WHEN}|最后一组|最后1组)|(?<!称了下)(?<=次|个|下)(?=然后|接着|又做|还做|我|体重|早餐|午餐|晚餐)|(?<!^)(?=我的目标|我习惯|我喜欢|我的体重)",
         "，",
         normalized,
     )
@@ -308,7 +310,7 @@ def extract(
         if len(clause) > 180:
             questions.append("请分成更短的句子，每句最多 180 字。")
             continue
-        if re.search(r"取消|别记录|不要记|不是|好像|可能|[?？]|吗$", clause):
+        if re.search(r"取消|别记录|不要记|不是|好像|可能|大致|差不多|大概|大约|左右|[?？]|吗$", clause):
             questions.append("请删除不确定的内容或改为明确陈述。")
             continue
         if re.search(r"\d+组", clause) and re.search(
