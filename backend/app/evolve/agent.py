@@ -15,7 +15,7 @@ def personal_query(text):
         and not re.search("修改|生成|创建|删除|帮我记|帮我改|更新|替换|取消|忘掉", text)
         and bool(
             re.search(
-                r"记得我|我的(?:训练)?(?:习惯|偏好|长期记忆)|我喜欢(?:几点|什么时候|什么时间)|我习惯怎么|按我的偏好|我之前的目标",
+                r"每周复盘|每周平均|过去四周|训练完成率|记得我|我的(?:训练)?(?:习惯|偏好|长期记忆)|我喜欢(?:几点|什么时候|什么时间)|我习惯怎么|按我的偏好|我之前的目标",
                 text,
             )
         )
@@ -46,7 +46,13 @@ async def private_turn(db, run, message):
         reference_session_id=ref.get("session_id"),
         reference_exercise_id=ref.get("exercise_id"),
     )
-    meta = {"evolve_private": True}
+    keys = (
+        [x["memory_id"] for x in answer["evidence"]]
+        + [x["session_id"] for x in answer["history"]]
+        + [x["id"] for x in answer["journal"]]
+    )
+    keys += answer.get("review", {}).get("source_ids", [])
+    meta = {"evolve_private": True, "evidence_ids": list(dict.fromkeys(keys))}
     if answer["history"]:
         meta["training_reference"] = {
             k: answer["history"][0][k] for k in ("session_id", "exercise_id")

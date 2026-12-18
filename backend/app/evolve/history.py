@@ -21,7 +21,9 @@ from app.services.workout_queries import sets_metrics
 async def journal_entries(db, uid, fact, question, day):
     """Look up current records in RepLoop itself, even when no memory was captured."""
     if fact == "weight":
-        query = select(WeightLog).where(WeightLog.user_id == uid, WeightLog.recorded_at <= now())
+        query = select(WeightLog).where(
+            WeightLog.user_id == uid, WeightLog.recorded_at <= now()
+        )
         if day:
             start = start_of(day.isoformat())
             query = query.where(
@@ -40,21 +42,27 @@ async def journal_entries(db, uid, fact, question, day):
         ]
     if fact == "meal_note":
         meal = re.search("早餐|午餐|晚餐|加餐", question)
-        query = select(MealLog).where(MealLog.user_id == uid, MealLog.logged_at <= training_today())
+        query = select(MealLog).where(
+            MealLog.user_id == uid, MealLog.logged_at <= training_today()
+        )
         if day:
             query = query.where(MealLog.logged_at == day)
         if meal:
             query = query.where(MealLog.meal_type == meal[0])
         logs = list(
             await db.scalars(
-                query.order_by(MealLog.logged_at.desc(), MealLog.created_at.desc()).limit(3)
+                query.order_by(
+                    MealLog.logged_at.desc(), MealLog.created_at.desc()
+                ).limit(3)
             )
         )
         foods = {}
         for item in await db.scalars(
             select(MealItem).where(MealItem.meal_id.in_([x.id for x in logs]))
         ):
-            foods.setdefault(item.meal_id, []).append(f"{item.food_name} {item.amount_g:g} 克")
+            foods.setdefault(item.meal_id, []).append(
+                f"{item.food_name} {item.amount_g:g} 克"
+            )
         return [
             {
                 "type": "meal",
@@ -68,6 +76,21 @@ async def journal_entries(db, uid, fact, question, day):
     return []
 
 
+async def named_movement(db, uid, question):
+    names = (
+        await db.scalars(select(Exercise.name_zh).where(visible_exercise(uid)))
+    ).all()
+    return max(
+        (
+            n
+            for n in [*names, "卧推", "深蹲", "硬拉", "引体向上", "俯卧撑"]
+            if n and n in question
+        ),
+        key=len,
+        default=None,
+    )
+
+
 async def workout_history(db, uid, question, day, session_id, exercise_id):
     q = (
         select(WorkoutSession, SessionExercise)
@@ -78,12 +101,7 @@ async def workout_history(db, uid, question, day, session_id, exercise_id):
             WorkoutSession.trained_at <= training_today(),
         )
     )
-    names = (await db.scalars(select(Exercise.name_zh).where(visible_exercise(uid)))).all()
-    name = max(
-        (n for n in [*names, "卧推", "深蹲", "硬拉", "引体向上", "俯卧撑"] if n and n in question),
-        key=len,
-        default=None,
-    )
+    name = await named_movement(db, uid, question)
     if name:
         q = q.where(SessionExercise.exercise_name == name)
     elif session_id and exercise_id:
@@ -148,5 +166,9 @@ async def workout_history(db, uid, question, day, session_id, exercise_id):
 
 
 def history_line(row):
-    weight = f"，最高 {row['max_weight_kg']:g} kg" if row["max_weight_kg"] is not None else ""
+    weight = (
+        f"，最高 {row['max_weight_kg']:g} kg"
+        if row["max_weight_kg"] is not None
+        else ""
+    )
     return f"{row['date']} {row['exercise']}完成 {row['sets']} 组，共 {row['reps']} 次{weight}。"

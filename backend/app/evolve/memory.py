@@ -89,17 +89,6 @@ async def _owned(db, uid, mid):
 
 
 async def invalidate(db, uid, *, include_plans=True, except_id=None):
-    if include_plans:
-        private_runs = select(AgentRun.id).where(
-            AgentRun.user_id == uid, AgentRun.primary_intent == "evolve_private"
-        )
-        await db.execute(
-            update(AgentMessage)
-            .where(
-                AgentMessage.run_id.in_(private_runs), AgentMessage.role == "assistant"
-            )
-            .values(content="记忆已更新，请重新提问。", content_data={})
-        )
     # At most one live capture per user. Drop stale previews including their text.
     query = select(Proposal).where(
         Proposal.user_id == uid,
@@ -263,7 +252,35 @@ async def preview(db: AsyncSession, uid, body):
     return response
 
 
+async def redact_references(db, uid, row):
+    """Remove dependent private answers; legacy unindexed answers fail closed."""
+    private_runs = select(AgentRun.id).where(
+        AgentRun.user_id == uid, AgentRun.primary_intent == "evolve_private"
+    )
+    keys = [row.id] + [
+        row.value_data[k]
+        for k in ("session_id", "weight_log_id")
+        if row.value_data.get(k)
+    ]
+    data = AgentMessage.content_data
+    matching = or_(
+        data["evidence_ids"].is_(None),
+        *(data.contains({"evidence_ids": [k]}) for k in keys),
+    )
+    await db.execute(
+        update(AgentMessage)
+        .where(
+            AgentMessage.run_id.in_(private_runs),
+            AgentMessage.role == "assistant",
+            matching,
+        )
+        .values(content="记忆已更新，请重新提问。", content_data={"evidence_ids": []})
+        .execution_options(synchronize_session=False)
+    )
+
+
 async def _retire(db, uid, row, status, replacement=None):
+    await redact_references(db, uid, row)
     # Only undo an Evolve-owned historical entry. Leave unrelated sets intact.
     data = row.value_data
     if data.get("session_exercise_id"):

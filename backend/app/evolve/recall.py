@@ -3,7 +3,7 @@
 from sqlalchemy import func, select
 
 from app.evolve.inference import embed
-from app.evolve.memory import live
+from app.evolve.memory import live, owned
 from app.models.agent import AgentMemory as Memory
 
 
@@ -11,7 +11,9 @@ async def recall(db, uid, query, *, topics, moment, day=None):
     """Bound both branches before union. Scope, confirmation and TTL apply to each."""
     scope = live(uid, moment)
     if day:
-        scope = (*scope, Memory.value_data["date"].astext == day.isoformat())
+        # A dated historical question can read a past state; advice never supplies day.
+        scope = (*owned(uid), Memory.value_data["date"].astext == day.isoformat())
+    scope = (*scope, Memory.occurred_at <= moment)
     topic = Memory.value_data["topic"].astext
     recent = (
         select(
@@ -26,7 +28,11 @@ async def recall(db, uid, query, *, topics, moment, day=None):
         .where(*scope, topic.in_(topics))
         .subquery()
     )
-    exact = select(Memory).join(recent, recent.c.id == Memory.id).where(*scope, recent.c.n <= 6)
+    exact = (
+        select(Memory)
+        .join(recent, recent.c.id == Memory.id)
+        .where(*scope, recent.c.n <= 6)
+    )
     rows = (await db.scalars(exact)).all()
     matches = {x.id: x for x in rows}
     scores = {}
@@ -52,9 +58,13 @@ async def recall(db, uid, query, *, topics, moment, day=None):
         return (
             relevant
             + recovery
-            + scores.get(row.id, 0) * 0.4
+            + scores.get(row.id, 0) * 0.5
+            + 0.2 * float(row.value_data.get("importance", 0.45))
+            + 0.25
+            * len(set(query) & set(row.value_data.get("evidence", "")))
+            / max(len(set(query)), 1)
             + row.confidence * 0.3
-            + 1 / (1 + age),
+            + 0.6 / (1 + age / 5),
             row.created_at,
         )
 

@@ -23,6 +23,8 @@ FACTS = {
     "weight": "体重",
     "preference": "偏好|喜欢|爱好|什么时间|倾向",
     "sleep": "睡|休息得",
+    "energy": "精神|精力",
+    "state": "临时|限制|不想练",
     "effort": "累|疲劳|吃力",
     "meal_note": "吃了|吃的|饮食|早餐|午餐|晚餐|加餐",
     "feedback": "反馈|采纳|接受|拒绝",
@@ -47,6 +49,11 @@ async def coach(
         "reflection": None,
         "mode": "structured",
     }
+    if re.search(
+        r"另一(?:个|名)|其他(?:人|会员|用户|账号)|别人的|他人|朋友的|同事的|她的|他的|所有用户|所有会员",
+        question,
+    ):
+        return {**result, "action": "refuse", "reply": "我只能查询你自己的记录。"}
     intent = resolve_intent(question)
     if unsafe(question) or intent.risk_level == "high":
         return {**result, "reply": SAFETY, "action": "safe_stop"}
@@ -61,8 +68,11 @@ async def coach(
             question,
         )
     )
-    fact = next((k for k, pattern in FACTS.items() if re.search(pattern, question)), None)
-    followup = bool(re.search("那次|再上|上一次呢|更早|往前|那天|那组|这个动作", question))
+    matches = [k for k, pattern in FACTS.items() if re.search(pattern, question)]
+    fact = matches[0] if matches else None
+    followup = bool(
+        re.search("那次|再上|上一次呢|更早|往前|那天|那组|这个动作", question)
+    )
     if not followup:
         reference_session_id = reference_exercise_id = None
     day = None
@@ -92,9 +102,18 @@ async def coach(
         )
     )
     topics = (
-        [fact]
+        matches
         if fact and not advice
-        else ["goal", "preference", "routine", "feedback", "sleep", "effort", "state"]
+        else [
+            "goal",
+            "preference",
+            "routine",
+            "feedback",
+            "sleep",
+            "effort",
+            "state",
+            "energy",
+        ]
     )
     rows, scores, result["mode"] = await recall(
         db, uid, question, topics=topics, moment=moment, day=day
@@ -110,6 +129,20 @@ async def coach(
             (x for x in rows if scores.get(x.id, 0) >= 0.58),
             key=lambda x: -scores[x.id],
         )[:3]
+    if day and fact and day > training_today():
+        return {**result, "action": "clarify", "reply": "这个日期的记录还没有发生。"}
+    if fact == "effort" or advice:
+        from app.evolve.history import named_movement
+
+        movement = await named_movement(db, uid, question)
+
+        def relevant(row):
+            if row.value_data["topic"] != "effort":
+                return True
+            name = row.value_data["fields"].get("exercise")
+            return not name or not movement or name == movement
+
+        selected = [r for r in selected if relevant(r)]
     if not advice and fact in ("weight", "meal_note"):
         result["journal"] = await journal_entries(db, uid, fact, question, day)
         meal = re.search("早餐|午餐|晚餐|加餐", question)
@@ -125,16 +158,21 @@ async def coach(
         prior = facts.get(topic)
         if not prior or (
             topic in ("sleep", "effort", "feedback", "state", "weight", "meal_note")
-            and (row.occurred_at, row.confirmed_at) > (prior.occurred_at, prior.confirmed_at)
+            and (row.occurred_at, row.confirmed_at)
+            > (prior.occurred_at, prior.confirmed_at)
         ):
             facts[topic] = row
+    if not advice and len(matches) > 1:
+        selected = list(facts.values())
     if advice:
         # Separate independent long-term preferences and short-lived reactions.
         preferences = [x for x in selected if x.value_data["topic"] == "preference"][:3]
         selected = [
             x for key, x in facts.items() if key not in ("preference", "feedback")
         ] + preferences
-        if "feedback" in facts and not facts["feedback"].value_data["fields"].get("decision"):
+        if "feedback" in facts and not facts["feedback"].value_data["fields"].get(
+            "decision"
+        ):
             selected.append(facts["feedback"])
     elif history_request and not fact:
         selected = []
@@ -147,6 +185,7 @@ async def coach(
             "topic": x.value_data["topic"],
             "text": x.value_data["evidence"][:100],
             "similarity": scores.get(x.id),
+            "historical": bool(x.valid_until and x.valid_until <= moment),
         }
         for x in selected
     ]
@@ -160,7 +199,11 @@ async def coach(
     if not advice and (fact or not history_request):
         lines = [f"{x['date']} {x['text']}。" for x in result["journal"]]
         if fact != "weight":
-            lines += [f"{x['date']} 你记录过「{x['text']}」。" for x in result["evidence"][:3]]
+            lines += [
+                f"{x['date']} 你记录过「{x['text']}」。"
+                + ("这条状态已过期。" if x.get("historical") else "")
+                for x in result["evidence"][:3]
+            ]
         if not lines and fact == "goal" and goal_text and not day:
             lines.append(f"个人档案里的目标是{goal_text}。")
         return {
@@ -172,7 +215,21 @@ async def coach(
     history = await workout_history(
         db, uid, question, day, reference_session_id, reference_exercise_id
     )
-    if followup and (not history or not reference_session_id or not reference_exercise_id):
+    if advice and facts.get("effort"):
+        motion = facts["effort"].value_data["fields"].get("exercise")
+        if (
+            motion
+            and not movement
+            and (not history or history[0]["exercise"] != motion)
+        ):
+            ignored = facts.pop("effort")
+            selected = [x for x in selected if x.id != ignored.id]
+            result["evidence"] = [
+                x for x in result["evidence"] if x["memory_id"] != ignored.id
+            ]
+    if followup and (
+        not history or not reference_session_id or not reference_exercise_id
+    ):
         return {
             **result,
             "action": "clarify",
