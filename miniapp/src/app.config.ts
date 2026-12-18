@@ -41,7 +41,7 @@ export default defineAppConfig({
     backgroundTextStyle: 'dark',
     backgroundColor: '#f5f7f2',
     navigationBarBackgroundColor: navigationTheme.backgroundColor,
-    navigationBarTitleText: '训练搭子',
+    navigationBarTitleText: 'Evolve',
     navigationBarTextStyle: navigationTheme.textStyle
   }
 })

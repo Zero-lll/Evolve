@@ -25,9 +25,8 @@ export default function Index () {
 
   return (
     <View className='index'>
-      <View className='brand-mark'>练</View>
-      <Text className='brand-name'>训练搭子</Text>
-      <Text className='brand-subtitle'>每一组，都算数</Text>
+      <Text className='brand-name'>Evolve<Text className='brand-dot'>.</Text></Text>
+      <Text className='brand-subtitle'>练完了，随口记一笔。</Text>
     </View>
   )
 }

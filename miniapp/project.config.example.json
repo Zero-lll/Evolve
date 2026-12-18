@@ -1,7 +1,7 @@
 {
-  "description": "Fitness Agent WeChat Mini Program",
+  "description": "Evolve · 长期记忆型私人教练",
   "miniprogramRoot": "dist/",
-  "projectname": "fitness-agent-miniapp",
+  "projectname": "evolve-miniapp",
   "appid": "touristappid",
   "setting": {
     "urlCheck": true,

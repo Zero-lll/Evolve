@@ -39,13 +39,16 @@ def main():
         if k.upper()
         in {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "USERPROFILE", "LOCALAPPDATA", "APPDATA"}
     }
+    # The review service gets a fresh signing key for each process.
     env.update(
-        DATABASE_URL=f"postgresql+asyncpg://evolve_preview:{password}@127.0.0.1:55438/evolve_demo",
-        SECRET_KEY=secrets.token_hex(32),
-        EVOLVE_MODELS=str(ENV / "models"),
-        EVOLVE_PLAN_PROPOSALS="true",
-        AGENT_ASYNC_WORKER_ENABLED="false",
-        PYTHONUTF8="1",
+        {
+            "DATABASE_URL": f"postgresql+asyncpg://evolve_preview:{password}@127.0.0.1:55438/evolve_demo",
+            "SECRET_KEY": secrets.token_hex(32),
+            "EVOLVE_MODELS": str(ENV / "models"),
+            "EVOLVE_PLAN_PROPOSALS": "true",
+            "AGENT_ASYNC_WORKER_ENABLED": "false",
+            "PYTHONUTF8": "1",
+        }
     )
     with (ENV / "preview.log").open("w", encoding="utf8") as log:
         proc = subprocess.Popen(

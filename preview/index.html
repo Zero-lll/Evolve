@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Evolve · 教练体验</title>
+    <link rel="icon" href="/preview/favicon.svg">
+    <link rel="stylesheet" href="/preview/styles.css" />
+  </head>
+  <body>
+    <main id="app" class="gallery">
+      <div class="phone">
+        <div id="painting"></div>
+        <header id="header" class="spread">
+          <button id="back" data-act="go0" aria-label="返回首页" class="inside glassIcon"></button>
+          <div class="logo">Evolve<i>.</i></div>
+          <div class="utilities">
+            <span class="demo">模拟数据</span>
+            <button data-act="record" aria-label="记一笔" class="inside glassIcon" id="insideMic"></button>
+            <button data-act="art" class="glassIcon" id="artIcon" aria-label="换一幅画" title="换一幅画"></button>
+            <button data-act="music" class="glassIcon" id="musicIcon" aria-label="背景音乐"></button>
+          </div>
+          <div id="sectionTitle" class="spread"></div>
+        </header>
+        <div id="content" class="content"></div>
+        <nav id="nav" aria-label="主要功能"></nav>
+        <div id="shade"><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" tabindex="-1"></div></div>
+        <div id="toast" class="hidden" role="status"></div>
+      </div>
+    </main>
+    <script src="/preview/app.js"></script>
+  </body>
+</html>

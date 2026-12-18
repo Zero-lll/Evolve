@@ -1,109 +1,105 @@
-# 本地运行循练 RepLoop
+# 在本地运行 Evolve
 
-本指南用于运行自己的开发环境。想体验作者提供的小程序，请先按 [README 中的说明](../README.md#申请体验)联系作者加入体验成员。
+[返回项目首页](../README.md) · [小程序配置](../miniapp/README.md) · [开发与验证记录](development-log.md)
 
-## 准备环境
+只想试一遍「说一句 → 核对 → 问教练」，用[独立演示](#demo)。要改首页或登录流程，用[正式客户端](#client)。二者都调用 [Evolve 后端](../backend/app/evolve)，各自使用独立的数据库。
 
-- Git。
-- Docker 与 Docker Compose，用于运行 PostgreSQL、Redis 和 FastAPI。
-- Node.js，以及与 `miniapp/package.json` 中 `packageManager` 一致的 pnpm 版本。
-- 微信开发者工具。
-- 使用 AI 功能时，需要自己的 DeepSeek API Key；使用微信登录时，需要自己的小程序 AppID 与 AppSecret。
+## 第一次准备环境
 
-以下命令使用 PowerShell，适用于新克隆的仓库。如果已经有本地配置，请编辑原文件，不要用模板覆盖。
-
-## 1. 获取源码并配置后端
+下面的命令从仓库根目录开始，使用 Windows PowerShell、Python 3.13 和带 pgvector 的 PostgreSQL 16。客户端开发还需要 Node.js 和 pnpm，本文使用 Node.js 24 和 pnpm 11.19.0。
 
 ```powershell
-git clone https://github.com/ZeHleven/RepLoop.git
-cd RepLoop
-Copy-Item .env.example .env
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r backend/requirements.txt
 ```
 
-编辑根目录 `.env`：
-
-| 配置 | 说明 |
-| --- | --- |
-| `DATABASE_URL`、`REDIS_URL` | 本地 Docker 开发可使用模板中的容器地址 |
-| `SECRET_KEY` | 替换为自己生成的随机密钥 |
-| `DEEPSEEK_API_KEY` | 启用 AI 对话与相关 AI 接口时填写 |
-| `WECHAT_APP_ID`、`WECHAT_APP_SECRET` | 使用微信登录时填写；AppSecret 只放在后端 |
-| `RAG_ENABLED` | 初次运行保留 `false` |
-
-未配置模型密钥时，可以先调试普通业务接口；需要模型的 AI 接口会提示服务未配置。邮箱注册和登录可用于本地开发，不依赖微信身份接入。
-
-模板中的各领域 Proposal 功能开关默认关闭。如果需要体验 Agent 发起修改的流程，请阅读[部署包说明中的开关说明](../deploy/cloudbase/README.md)，按需逐项启用并验证。启用后仍需用户确认才能执行。
-
-## 2. 启动后端
+可以先试文字记录。要使用普通话转写和语义检索，在根目录执行以下命令。下载脚本会校验模型文件，默认放在 `.venv/models`。语音和向量推理运行在后端机器上，缺少模型时不会自动转到在线服务。
 
 ```powershell
-docker compose up -d --build
-docker compose ps -a
+python -m pip install -r backend/requirements-evolve.txt
+python scripts/fetch_evolve_models.py
+$env:EVOLVE_MODELS = (Resolve-Path .venv/models).Path
 ```
 
-Compose 会先等待数据库与 Redis 就绪，再由 `bootstrap` 完成迁移、导入动作和食物数据，最后启动 API。首次构建需要下载镜像与依赖。
+在本机 PostgreSQL 中新建要使用的空库，在该库中执行 `CREATE EXTENSION IF NOT EXISTS vector;`。为应用账号授予建表和迁移权限。数据库名按用途分开。
 
-- API 文档：[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-- 存活检查：[http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
-- 就绪检查：[http://127.0.0.1:8000/ready](http://127.0.0.1:8000/ready)
-- 本地 Caddy 代理：[http://127.0.0.1:8080](http://127.0.0.1:8080)
+| 用途 | 数据库 | 身份 |
+| --- | --- | --- |
+| 交互演示 | `evolve_demo` | 自动创建并复用一个模拟身份 |
+| 客户端开发 | `evolve_dev` | 微信登录或已有邮箱账号 |
+| 自动化测试 | `evolve_test` | 仅供测试，表内数据会被清空 |
 
-如果 API 尚未启动，先查看初始化与服务日志：
+在当前终端设置连接并初始化。把连接串中的 `USER` 和 `PASSWORD` 换成本机数据库账号和密码。使用客户端时，把库名换为 `evolve_dev`，在该库上单独执行一次。不要提交本地凭据。
 
 ```powershell
-docker compose logs bootstrap fastapi
+$env:DATABASE_URL = 'postgresql+asyncpg://USER:PASSWORD@127.0.0.1:5432/evolve_demo'
+$env:SECRET_KEY = python -c "import secrets; print(secrets.token_hex(32))"
+$env:EVOLVE_PLAN_PROPOSALS = 'true'
+Set-Location backend
+python -m alembic upgrade head
+python scripts/seed_exercises.py
+python scripts/seed_foods.py
 ```
 
-## 3. 启动微信小程序开发构建
+后续后端命令在 `backend` 中执行。切换终端后需要重新激活虚拟环境、设置环境变量。开发账号需要保持登录时，保留同一个本地 `SECRET_KEY`，重新生成会让旧令牌失效。也可以使用已忽略的 `backend/.env`。计划提案默认关闭，上面的开关用于试用确认流程。
 
-在新的终端中进入仓库的 `miniapp` 目录：
+<a id="demo"></a>
+
+## 独立演示
 
 ```powershell
-cd miniapp
-Copy-Item project.config.example.json project.config.json
+python -m scripts.evolve_demo
 ```
 
-创建 `miniapp/.env.development.local`，填入本地 API 地址：
+打开 [127.0.0.1:18126](http://127.0.0.1:18126/)。服务会检查数据库主机是 `127.0.0.1` 且库名为 `evolve_demo`。所有浏览器共用一个模拟账号，刷新或重启后保留已确认的数据。仅限本机试用，请勿输入真实健康信息或对外转发端口。
 
-```dotenv
-TARO_APP_API_BASE_URL="http://127.0.0.1:8000/api/v1"
-```
+1. 点「打字记录」，输入「今天卧推 60 公斤，做了 4 组，每组 8 次，最后一组特别吃力，昨天也没睡好」。
+2. 核对动作、组数和两条短期状态，选择确认。进入「记忆」查看或纠正。
+3. 问教练「上次卧推怎么样？」再问「再上一次呢？」。展开依据，核对日期。
+4. 问「下一练怎么安排？」。有可执行建议时可预览差异，保留原计划或确认调整。
+
+[演示页面](../preview)包含独立的 HTML、样式和脚本。`scripts/preview_local.py` 依赖原开发机已有的 `EvolveLocal16` 本地目录，其他机器请用上面的通用启动方式。
+
+<a id="client"></a>
+
+## 正式客户端
+
+确认当前连接的是已迁移的 `evolve_dev`，然后启动有身份校验的 API。
 
 ```powershell
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+在另一个终端从仓库根目录执行以下命令。
+
+```powershell
+Set-Location miniapp
 pnpm install --frozen-lockfile
-pnpm dev:weapp
-```
-
-在微信开发者工具中导入 `miniapp` 文件夹，编译产物目录由 `project.config.json` 指向 `dist/`。访问本机 HTTP 接口时，仅在本地开发设置中关闭合法域名与 HTTPS 校验。
-
-模板中的 `touristappid` 用于本地预览。需要微信登录或真机调试时，按[小程序说明](../miniapp/README.md)配置自己的 AppID 与网络入口；手机上的 `127.0.0.1` 指向手机本身，不能直接访问电脑后端。
-
-## 4. 修改与验证
-
-小程序的主要入口：
-
-| 需求 | 代码位置 |
-| --- | --- |
-| 训练过程、逐组记录、组间休息 | `miniapp/src/pages/workout-active/` |
-| 个性化计划预览与修改 | `miniapp/src/pages/plan-builder/`、`plan-editor/` |
-| 历史记录与进度 | `miniapp/src/pages/history/` |
-| 饮食记录与汇总 | `miniapp/src/pages/nutrition/` |
-| Agent 对话界面 | `miniapp/src/pages/agent/` |
-| 个人资料与体重 | `miniapp/src/pages/me/`、`weight/` |
-
-修改小程序后，在 `miniapp` 目录运行：
-
-```powershell
+if (!(Test-Path project.config.json)) { Copy-Item project.config.example.json project.config.json }
+$env:TARO_APP_API_BASE_URL = 'http://127.0.0.1:8000/api/v1'
 pnpm typecheck
-pnpm test:build-contract
+pnpm test:evolve
 pnpm build:weapp
 ```
 
-同时在微信开发者工具中走一遍受影响的流程。涉及后端行为时，按改动范围运行 `backend/tests/` 中的相关测试；涉及 Agent 的设计与契约，请同时阅读 [Agent 文档](agent/README.md)。
+用微信开发者工具导入 `miniapp`。模板使用游客 AppID，微信登录需要自行配置测试身份，见[客户端说明](../miniapp/README.md)。登录后，未完成档案的用户先进入引导。真机需要使用手机可访问的后端域名。
 
-## 部署自己的版本
+构建 H5 时，将 `TARO_APP_API_BASE_URL` 设为浏览器可访问的同源 API 地址，执行 `pnpm build:h5`。静态服务器以 `miniapp/dist` 为根目录，把 `/api/v1` 原样代理到后端。H5 和小程序共用输出目录，切换平台时请重新构建。完整 Agent 的在线模型配置独立于本地记忆和语音演示，参见[环境变量模板](../.env.example)。
 
-自行部署需要使用自己的微信小程序身份、数据库与模型服务配置，并自行承担相应服务费用和维护工作。后端部署产物的生成方式见[云托管部署包说明](../deploy/cloudbase/README.md)。
+<a id="tests"></a>
 
-`.env`、AppSecret、模型 API Key、数据库密码和真实用户数据不应提交到 Git。公开分享自己的版本时，请使用配置模板和示例数据。
+## 回归测试
 
+**测试夹具会清空数据表。** 仅在已创建的专用空库 `evolve_test` 上执行，勿指向演示库、开发库或线上环境。以下在已激活虚拟环境的 `backend` 目录执行。
+
+```powershell
+$env:TEST_DATABASE_URL = 'postgresql+asyncpg://USER:PASSWORD@127.0.0.1:5432/evolve_test'
+$env:DATABASE_URL = $env:TEST_DATABASE_URL
+$env:AGENT_QUERY_EVAL_DATABASE_URL = $env:TEST_DATABASE_URL
+$env:SECRET_KEY = python -c "import secrets; print(secrets.token_hex(32))"
+$env:DEEPSEEK_API_KEY = ''
+python -m pytest -q tests/evolve tests/test_release_contract.py
+```
+
+前端在 `miniapp` 下执行 `pnpm test:evolve` 检查核心路径，`node --test tests/*.test.mjs` 运行客户端测试。微信构建完成后还会检查产物配置和路由。模拟数据与合成音频走查无法覆盖真实设备的麦克风授权、弱网表现或长期训练效果。

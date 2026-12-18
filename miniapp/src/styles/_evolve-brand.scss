@@ -1,0 +1,13 @@
+@mixin wordmark {
+  color: #254333;
+  font: italic 700 74px Georgia, serif;
+  letter-spacing: -2px;
+  .brand-dot { color: #e3a22c; }
+}
+
+@mixin subtitle {
+  margin-top: 18px;
+  color: #596a62;
+  font-size: 28px;
+  letter-spacing: 2px;
+}

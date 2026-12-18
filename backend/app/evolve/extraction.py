@@ -8,16 +8,12 @@ from app.services.agent_intent import contains_health_red_flag
 
 DIGITS = "零一二三四五六七八九"
 WHEN = r"\d{4}-\d{1,2}-\d{1,2}|上周[一二三四五六日天]|(?<!\d)\d{1,3}天前|前天|昨天|昨晚|今天|今日|今晚|今早"
-MASS = re.compile(
-    r"(?<![\d.-])(\d+(?:\.\d+)?)\s*(公斤|千克|kg|磅|lbs?|斤)", re.IGNORECASE
-)
+MASS = re.compile(r"(?<![\d.-])(\d+(?:\.\d+)?)\s*(公斤|千克|kg|磅|lbs?|斤)", re.IGNORECASE)
 SLEEP = r"睡眠差|睡眠不好|睡得不好|没睡好|睡不好|睡得差|睡不够|失眠|熬夜|睡眠不足|睡了?\d+(?:\.\d+)?个?小时|睡得很好|睡得不错|睡好了"
 FATIGUE = r"吃力|力竭|很累|疲劳|疲惫|太累|状态差|没力气|轻松|精力充沛"
 PAIN = r"疼|痛|受伤|扭伤|拉伤|头晕|眩晕|不适(?!合)|胸闷|发烧|恶心|麻木|不舒服|心悸|气短|呼吸不畅|眼前发黑|晕倒"
 TEMP = r"最近|暂时|今天|今早|今晚|这周|昨天|昨晚|这几天|这两天|这次|前天|明天"
-SAFETY = (
-    "先暂停训练，暂不建议调整负荷。若出现严重或持续的异常，请及时寻求专业医疗帮助。"
-)
+SAFETY = "先暂停训练，暂不建议调整负荷。若出现严重或持续的异常，请及时寻求专业医疗帮助。"
 ALIASES = {"杠铃卧推": "卧推", "杠铃深蹲": "深蹲", "卧推举": "卧推", "俯卧撑": "俯卧撑"}
 
 
@@ -62,9 +58,7 @@ def normalize(text: str) -> str:
 def day_of(marker: str, today: date) -> date:
     if marker.startswith("上周"):
         return today - timedelta(
-            days=today.weekday()
-            + 7
-            - "一二三四五六日".index(marker[-1].replace("天", "日"))
+            days=today.weekday() + 7 - "一二三四五六日".index(marker[-1].replace("天", "日"))
         )
     if marker.endswith("天前"):
         return today - timedelta(days=int(marker[:-2]))
@@ -116,9 +110,7 @@ def _workout(clause, day, exercise):
             None,
             "请按动作分别填写，例如“卧推60公斤4组每组8次”。不同重量请分开记录。",
         )
-    if not mass and re.search(
-        r"\d+(?=做|练|[，,])|负重|公斤|千克|磅|斤|kg", clause, re.IGNORECASE
-    ):
+    if not mass and re.search(r"\d+(?=做|练|[，,])|负重|公斤|千克|磅|斤|kg", clause, re.IGNORECASE):
         return None, "请补充明确的重量和单位。"
     sets, reps = map(int, pair.groups()[:2] if pair[1] else pair.groups()[2:])
     weight = kg(mass[0]) if mass else None
@@ -146,9 +138,7 @@ def _workout(clause, day, exercise):
     ), None
 
 
-def extract(
-    text, today, catalog, *, default_day=None, previous_text=None, as_note=False
-):
+def extract(text, today, catalog, *, default_day=None, previous_text=None, as_note=False):
     """Return separately reviewable claims and blockers. Split before assigning evidence."""
     normalized = normalize(text)
     if unsafe(normalized):
@@ -212,9 +202,7 @@ def extract(
             try:
                 # Revisiting a form days later must not move an event whose relative wording
                 # was left unchanged. A changed marker or ISO date explicitly reschedules it.
-                if not (
-                    default_day and times == original_times and "-" not in times[0]
-                ):
+                if not (default_day and times == original_times and "-" not in times[0]):
                     current = day_of(times[0], today)
                 if current > today or len(times) > 1:
                     raise ValueError
@@ -230,9 +218,7 @@ def extract(
         if re.search(r"取消|别记录|不要记|不是|好像|可能|[?？]|吗$", clause):
             questions.append("请删除不确定的内容或改为明确陈述。")
             continue
-        if re.search(r"\d+组", clause) and re.search(
-            r"喜欢|习惯|目标|偏好|不想|打算|体重", clause
-        ):
+        if re.search(r"\d+组", clause) and re.search(r"喜欢|习惯|目标|偏好|不想|打算|体重", clause):
             questions.append("请把已完成训练与目标、偏好或体重分成两句。")
             continue
         if (
@@ -247,9 +233,7 @@ def extract(
         scoped = False
         exercises = pattern.findall(clause) if pattern else []
         if re.search(SLEEP, clause):
-            if re.search(
-                r"计划|希望|打算|想睡|需要睡|如果|可能|总是|通常|每天|一定要", clause
-            ):
+            if re.search(r"计划|希望|打算|想睡|需要睡|如果|可能|总是|通常|每天|一定要", clause):
                 questions.append("请说明实际睡眠情况。")
                 continue
             hours = re.search(r"睡了?(\d+(?:\.\d+)?)个?小时", clause)
@@ -275,8 +259,7 @@ def extract(
         if re.search(FATIGUE, clause):
             state = (
                 "easy"
-                if re.search("轻松|精力充沛", clause)
-                and not re.search("不轻松|并非轻松", clause)
+                if re.search("轻松|精力充沛", clause) and not re.search("不轻松|并非轻松", clause)
                 else "hard"
             )
             remark = re.search(FATIGUE, clause)[0] if exercises else clause
@@ -337,9 +320,7 @@ def extract(
                     topic,
                     current,
                     clause,
-                    kind="episodic"
-                    if temporary
-                    else ("procedural" if routine else "semantic"),
+                    kind="episodic" if temporary else ("procedural" if routine else "semantic"),
                     ttl=1 if temporary else None,
                     key=slot,
                 )
@@ -355,9 +336,7 @@ def extract(
                 events.append(item)
         elif re.search("早餐|午餐|晚餐|吃了|喝了", clause):
             events.append(_event("meal_note", current, clause))
-        elif re.search(
-            "反馈|建议有用|建议没用|没采纳|采纳了|按计划完成|未完成计划", clause
-        ):
+        elif re.search("反馈|建议有用|建议没用|没采纳|采纳了|按计划完成|未完成计划", clause):
             events.append(_event("feedback", current, clause, ttl=14))
         if len(events) == before and not questions:
             questions.append(f"请补充具体信息或移除未识别的片段「{clause[:30]}」。")

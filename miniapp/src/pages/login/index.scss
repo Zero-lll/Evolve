@@ -1,39 +1,14 @@
-.login-page {
-  background: linear-gradient(180deg, #163d2b 0, #163d2b 350px, #f5f7f2 350px);
-}
+@use '../../styles/evolve-brand' as brand;
 
+.login-page { background: white; }
 .login-hero {
   display: flex;
-  padding: 46px 12px 58px;
+  padding: 84px 12px 66px;
   flex-direction: column;
-  align-items: flex-start;
-  color: #ffffff;
-}
-
-.login-mark {
-  display: flex;
-  width: 80px;
-  height: 80px;
   align-items: center;
-  justify-content: center;
-  border-radius: 24px;
-  background: #d5f06e;
-  color: #163d2b;
-  font-size: 44px;
-  font-weight: 900;
 }
-
-.login-title {
-  margin-top: 28px;
-  font-size: 46px;
-  font-weight: 800;
-}
-
-.login-subtitle {
-  margin-top: 10px;
-  color: #c3d4c9;
-  font-size: 26px;
-}
+.login-title { @include brand.wordmark; }
+.login-subtitle { @include brand.subtitle; }
 
 .login-card {
   margin-top: -18px;

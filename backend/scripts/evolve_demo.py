@@ -16,12 +16,14 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from app.config import settings
 from app.database import AsyncSessionLocal
 from app.deps import get_current_user
+from app.evolve import api as evolve
+from app.evolve.memory import decide, preview
+from app.evolve.schemas import Capture, Decision
 from app.models.exercise import Exercise
 from app.models.profile import UserProfile
 from app.models.user import User
 from app.models.workout import PlannedExercise, WorkoutPlan
-from app.routers import evolve, proposals
-from app.services.evolve_memory import decide, preview
+from app.routers import proposals
 from app.services.training_lifecycle import training_today
 
 url = make_url(settings.DATABASE_URL)
@@ -30,7 +32,7 @@ if url.host != "127.0.0.1" or url.database != "evolve_demo":
 PORT = 18126
 # Keep the synthetic review identity stable across midnight and restarts.
 UID = "evolve-local-review"
-DESIGN = Path(__file__).resolve().parents[2] / "docs" / "evolve-preview.html"
+DESIGN = Path(__file__).resolve().parents[2] / "preview" / "index.html"
 
 
 @asynccontextmanager
@@ -54,13 +56,9 @@ async def lifespan(app):
             )
         app.state.review_uid = uid
         if not await db.get(User, uid):
-            db.add(
-                User(id=uid, email=uid + "@example.invalid", password_hash="disabled")
-            )
+            db.add(User(id=uid, email=uid + "@example.invalid", password_hash="disabled"))
             await db.flush()
-            plan = WorkoutPlan(
-                user_id=uid, name="上肢力量", goal="muscle_gain", days_per_week=1
-            )
+            plan = WorkoutPlan(user_id=uid, name="上肢力量", goal="muscle_gain", days_per_week=1)
             db.add_all(
                 [
                     plan,
@@ -107,32 +105,29 @@ async def lifespan(app):
                 ],
                 "昨天没睡好",
             ]:
-                draft = await preview(db, uid, evolve.Capture(text=text))
+                draft = await preview(db, uid, Capture(text=text))
                 if not draft["proposal_id"]:
                     raise RuntimeError(draft["questions"])
                 await decide(
                     db,
                     uid,
                     draft["proposal_id"],
-                    evolve.Decision(action="confirm", expected_version=1),
+                    Decision(action="confirm", expected_version=1),
                 )
     yield
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
-app.mount(
-    "/media",
-    StaticFiles(directory=DESIGN.with_name("evolve-media")),
-    name="evolve-media",
-)
+app.mount("/preview", StaticFiles(directory=DESIGN.parent), name="preview")
+# Keep artwork and music working for an older tab still open during a local upgrade.
+app.add_api_route("/media/{name}", evolve.media, methods=["GET"])
 
 
 async def demo_user(request: evolve.Request, db: evolve.DB):
     if (
         request.headers.get("x-evolve-preview") != "local"
-        or request.headers.get("origin", f"http://127.0.0.1:{PORT}")
-        != f"http://127.0.0.1:{PORT}"
+        or request.headers.get("origin", f"http://127.0.0.1:{PORT}") != f"http://127.0.0.1:{PORT}"
     ):
         raise HTTPException(403)
     return await db.get(User, request.app.state.review_uid)
@@ -141,16 +136,6 @@ async def demo_user(request: evolve.Request, db: evolve.DB):
 app.dependency_overrides[get_current_user] = demo_user
 app.include_router(evolve.router, prefix="/api/v1")
 app.include_router(proposals.router, prefix="/api/v1")
-
-
-@app.get("/lakeside.png")
-async def lakeside():
-    return FileResponse(DESIGN.with_name("lakeside.png"))
-
-
-@app.get("/long-cang.ttf")
-async def handwriting():
-    return FileResponse(DESIGN.with_name("long-cang.ttf"), media_type="font/ttf")
 
 
 @app.get("/favicon.ico")
@@ -165,7 +150,7 @@ async def design():
         headers={
             "Cache-Control": "no-store",
             "X-Frame-Options": "DENY",
-            "Content-Security-Policy": "default-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'",
+            "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'",
         },
     )
 

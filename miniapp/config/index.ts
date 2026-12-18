@@ -7,7 +7,7 @@ import { projectRuntimeDefineConstants } from './runtime-env'
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
 export default defineConfig<'webpack5'>(async (merge) => {
   const baseConfig: UserConfigExport<'webpack5'> = {
-    projectName: 'fitness-agent-miniapp',
+    projectName: 'evolve-miniapp',
     date: '2026-8-18',
     designWidth: 750,
     deviceRatio: {

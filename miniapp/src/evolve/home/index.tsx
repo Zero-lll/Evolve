@@ -3,11 +3,15 @@ import { Button, Image, Text, View } from '@tarojs/components'
 import Taro, { useDidHide, useDidShow } from '@tarojs/taro'
 import { isAuthenticated } from '../../core/storage'
 import { errorMessage } from '../../core/request'
-import { evolveApi, type Dashboard, type Memory } from '../../services/evolve'
+import { evolveApi, type Dashboard, type Memory } from '../api'
 import { icon, paintings, tracks } from './assets'
 import { media, nextPainting, useAmbience } from './ambience'
-import Capture from './Capture'
-import { Coach, Growth, History, Plan, day, tab } from './Panels'
+import Capture from '../capture/Capture'
+import { Coach } from '../coach/Coach'
+import { Growth } from '../growth/Growth'
+import { MemoryList } from '../memory/MemoryList'
+import { Plan } from '../plans/Plan'
+import { day, tab } from '../navigation'
 import './index.scss'
 
 const titles = {
@@ -103,7 +107,7 @@ export default function EvolveHome() {
       {state && (page === 'today' || page === 'overview') && <Plan state={state} today={page === 'today'} />}
       {state && page === 'coach' && <Coach key={revision} state={state} refresh={refresh} />}
       {page === 'growth' && <Growth key={revision} />}
-      {page === 'memory' && <History key={revision} edit={old => setCapture({voice:false,old})} refresh={refresh} />}
+      {page === 'memory' && <MemoryList key={revision} edit={old => setCapture({voice:false,old})} refresh={refresh} />}
       {page === 'menu' && <>
         {['训练与计划', '饮食与营养','完整 Agent','个人档案'].map((label,i) =>
           <Button className='ev-link' key={label} onClick={() => tab(['workouts','nutrition','agent','me'][i])}>{label} ›</Button>)}

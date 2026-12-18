@@ -47,8 +47,8 @@ router = APIRouter(prefix="/agent", tags=["agent"])
 RUN_ERROR_MESSAGES = {
     "model_budget_exhausted": "你的5元体验额度已用完，或剩余额度不足以完成本次请求。",
     "model_budget_unavailable": "模型费用暂时无法核实，已暂停调用以保护你的体验额度。请联系管理员。",
-    "ai_service_error": "训练搭子暂时无法连接 AI 服务，请稍后重试。",
-    "agent_runtime_error": "训练搭子暂时无法完成请求，请稍后重试。",
+    "ai_service_error": "Evolve 暂时无法连接 AI 服务，请稍后重试。",
+    "agent_runtime_error": "Evolve 暂时无法完成请求，请稍后重试。",
     "worker_runtime_error": "后台处理暂时失败，请稍后重新发送。",
     "worker_attempts_exhausted": "后台处理多次中断，请重新发送。",
     "invalid_queued_run": "请求状态不完整，请重新发送。",

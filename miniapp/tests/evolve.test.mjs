@@ -8,7 +8,7 @@ test('Evolve landing keeps onboarding and forwards authenticated capture only on
   const auth = runtime('../../src/services/auth.ts', {'../core/request':request,'../core/storage':{}}).exports
   assert.equal(auth.routeForProfile(false), '/pages/onboarding/index')
   assert.equal(auth.routeForProfile(true), '/evolve/home/index')
-  const { evolveApi } = runtime('../../src/services/evolve.ts', {'../core/request':request}).exports
+  const { evolveApi } = runtime('../../src/evolve/api.ts', {'../core/request':request}).exports
   await evolveApi.preview('感觉还好', 'voice_edited', 'old', true)
   assert.equal(requests.length, 1)
   assert.equal(requests[0][0], '/evolve/preview')
@@ -21,7 +21,7 @@ test('Evolve landing keeps onboarding and forwards authenticated capture only on
 })
 
 test('coach follow-up sends scoped IDs only, without history text or permission to write', async () => {
-  const { evolveApi } = runtime('../../src/services/evolve.ts', {
+  const { evolveApi } = runtime('../../src/evolve/api.ts', {
     '../core/request':{ apiRequest: async (_,opts) => opts.data }
   }).exports
   const request = await evolveApi.coach('再上一次呢', false, {session_id:'s', exercise_id:'x', exercise:'卧推', reps:42})
@@ -35,7 +35,7 @@ test('WeChat microphone cancels without transcribing and unlinks temporary audio
     onStart: cb => { ready = cb }, onStop: cb => { stopped = cb }, onError: () => {},
     start: value => { options = value; ready() }, stop: () => stopped({tempFilePath:'audio.wav'})
   }
-  const recorder = runtime('../../src/evolve/home/record.ts', {
+  const recorder = runtime('../../src/evolve/capture/record.ts', {
     '@tarojs/taro': {__esModule:true,default:{
       getRecorderManager: () => manager,
       getFileSystemManager: () => ({

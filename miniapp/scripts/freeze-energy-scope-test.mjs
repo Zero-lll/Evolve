@@ -32,5 +32,5 @@ const manifest={kind:'isolated-energy-scope-test-not-for-upload',...meta,api_bas
 await writeFile(path.join(destination,'manifest.json'),JSON.stringify(manifest,null,2)+'\n')
 await cp('qa',path.join(destination,'evidence'),{recursive:true})
 const patch=execFileSync('git',['diff','--binary'],{cwd:repository});await writeFile(path.join(destination,'tracked-source.patch'),patch)
-await cp(path.join(repository,'docs/session-energy-scope-20260912.md'),path.join(destination,'README.md'))
+await cp(path.join(repository,'docs/reploop/session-energy-scope-20260912.md'),path.join(destination,'README.md'))
 console.log(JSON.stringify({directory:target,...meta,bytes:manifest.total_bytes,sha256:manifest.bundle_sha256},null,2))

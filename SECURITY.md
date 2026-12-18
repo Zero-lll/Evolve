@@ -1,6 +1,6 @@
 # Security Policy
 
-Fitness Agent handles authentication, health screening answers and workout history. Treat all deployments as systems containing sensitive personal data.
+Evolve handles authentication, health screening answers and workout history. Treat all deployments as systems containing sensitive personal data.
 
 ## Reporting a vulnerability
 

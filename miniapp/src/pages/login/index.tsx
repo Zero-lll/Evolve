@@ -58,9 +58,8 @@ export default function LoginPage () {
   return (
     <View className='login-page page'>
       <View className='login-hero'>
-        <View className='login-mark'>练</View>
-        <Text className='login-title'>继续你的训练</Text>
-        <Text className='login-subtitle'>记录每组表现，看见长期进步</Text>
+        <Text className='login-title'>Evolve<Text className='brand-dot'>.</Text></Text>
+        <Text className='login-subtitle'>练完了，随口记一笔。</Text>
       </View>
 
       <View className='login-card card'>

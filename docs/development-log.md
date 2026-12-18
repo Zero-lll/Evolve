@@ -1,10 +1,16 @@
 # Evolve · 本地开发与设计评审
 
-2026-12-18 · 基线 [RepLoop 7d2315c](https://github.com/ZeHleven/RepLoop/tree/7d2315ca6f3ee61b0ab7204d1c37d697abafc372)。原项目版权归 ZeHleven，MIT 及第三方声明随仓库保留。用户提出长期记忆型教练产品方向，确认本地优先、延后部署。Codex 在原有训练模型、权限、Agent 和提案执行器上增量实现本阶段功能。第五稿视觉已确认，正式 Taro 首页已接入。
+2026-12-18 · 基线 [RepLoop 7d2315c](https://github.com/ZeHleven/RepLoop/tree/7d2315ca6f3ee61b0ab7204d1c37d697abafc372)。原项目版权归 ZeHleven，MIT 及第三方声明随仓库保留。项目在原有训练模型、权限、Agent 和提案执行器上增量开发。第五稿首页已接入 Taro，当前以本地验证为主。
+
+## 2026-12-19 · 目录调整
+
+正式客户端位于 [miniapp/src/evolve](../miniapp/src/evolve)，业务模块位于 [backend/app/evolve](../backend/app/evolve)。[独立预览](../preview) 只使用模拟账号。下文按开发阶段记录当时的验证情况和素材来源。当前启动步骤见[本地运行](getting-started.md)。
+
+本轮目录调整后，Evolve 后端与打包检查共 195 项通过，客户端 362 项通过。TypeScript、H5、微信小程序构建通过。H5 有两条包体积提示。新增[记录核对](screenshots/capture.png)和[个性化建议及依据](screenshots/advice.png)两张正式前端示例，使用本机模拟数据。
 
 ## 2026-12-19 · 正式端接入
 
-登录完成且已填写档案的用户进入 Evolve 首页。首次使用仍需完成引导。点左上角 Evolve 可回到训练、饮食、Agent、个人档案。在原训练和我的页面可返回新首页。主页保留九幅画和五段音乐。素材通过受限文件列表读取，运行后端时需保留仓库里的 docs/evolve-media。微信开发工具使用本机可达的 API 地址，真机无法通过 127.0.0.1 访问开发电脑。
+登录完成且已填写档案的用户进入 Evolve 首页。首次使用仍需完成引导。点左上角 Evolve 可回到训练、饮食、Agent、个人档案。在原训练和我的页面可返回新首页。主页保留九幅画和五段音乐。素材通过受限文件列表读取，运行后端时需保留仓库里的 backend/app/evolve/media。微信开发工具使用本机可达的 API 地址，真机无法通过 127.0.0.1 访问开发电脑。
 
 - 记一笔支持本地转写、补充文字、只作随记、预览替换及确认。完成的训练和体重按原数据模型写入。单次口述可以包含多个动作和不同日期。临时意愿不覆盖长期偏好。
 - 教练能查原版训练、饮食、体重记录和当前计划。提问“上次卧推怎么样”，接着问“再上一次呢”。客户端只传上条记录的两个标识，后端重新检查所属账号、完成状态与动作。原 Agent 的私有问答按会话隔离。
@@ -14,7 +20,7 @@
 
 ### 正式前端本地走查
 
-[登录后首页](./evolve-h5-home.png) · [历史比较与依据](./evolve-h5-coach.png) · [记忆列表](./evolve-h5-memory.png)
+[登录后首页](screenshots/home.png) · [历史比较与依据](screenshots/coach.png) · [记忆列表](screenshots/memory.png)
 
 使用独立 H5 测试进程、模拟身份和合成声音在 Chrome 390 × 844 下走查。通过原版邮箱登录进入首页，核对提案前后的组数，两次确认后进入训练页。语音识别出的 60 kg、4 组、每组 8 次在刷新后可查询。纠正为 62.5 kg、3 组、每组 8 次后，教练再次查询返回 24 次。截图为合成数据的交互过程。真实设备的微信录音权限、网络和音频兼容性仍需另验。
 
@@ -30,13 +36,13 @@
 4. 教练 → 下一练怎么安排？查看依据和待验证的假设。单独预览调整。确认会生成新的活动计划版本，影响后续训练，保留原计划则记录拒绝。
 5. 在「记忆」中按类型筛选、纠正或删除。关联的补记训练或体重记录会同步变化，已批准的计划不会被自动撤销。
 
-[打开本地交互预览](http://127.0.0.1:18126/?v=6) · [手机首页](./evolve-mobile-review.png) · [画廊](./evolve-gallery-review.png) · [自然声与音乐](./evolve-sound-review.png) · [今日计划](./evolve-today-review.png) · [总计划](./evolve-plan-review.png) · [页面源码](./evolve-preview.html)
+[打开本地交互预览](http://127.0.0.1:18126/?v=6) · [手机首页](design/mobile.png) · [画廊](design/gallery.png) · [自然声与音乐](design/sound.png) · [今日计划](design/today.png) · [总计划](design/plan.png) · [页面源码](../preview/index.html)
 
 ## 第五稿 · 音乐和画廊
 
 打开页面会从《晚霞》开始，接着播放《听海》《清泉流水》《风吹麦浪》《夏夜》，默认按此顺序循环。点音符可以换曲、暂停或切换到单曲循环。保留浏览器中上次设置的音量。浏览器如限制自动播放，会在用户首次轻点时重试。若第一步是录音，会先保持安静。切到后台或录音时暂停，回来或结束录音时再继续。手动暂停后不会自行恢复，重新加载后从第一首开始。
 
-[《夏夜》](./evolve-media/summer-night.mp3) 采用 Lisa Redfern 的 Summer night 虫鸣录音，见 [Blanket 音频授权表](https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md)。源文件标记为 Public Domain，已调整音量、处理循环衔接并转为 MP3。
+[《夏夜》](../backend/app/evolve/media/summer-night.mp3) 采用 Lisa Redfern 的 Summer night 虫鸣录音，见 [Blanket 音频授权表](https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md)。源文件标记为 Public Domain，已调整音量、处理循环衔接并转为 MP3。
 
 九幅画随机轮换。每次打开或刷新抽取一幅没看过的画，应用内导航保持画面。手动选画会计入本轮。新一轮自动抽取时避开上一轮的末幅。跨次去重依赖当前浏览器允许本地存储。
 
@@ -74,7 +80,7 @@
 
 其他机器需自行准备独立本地 PG16 与 vector 扩展。安装 backend/requirements.txt 和 backend/requirements-evolve.txt。仓库根目录执行 `python scripts/fetch_evolve_models.py` 校验并安装模型到 .venv/models，设置 EVOLVE_MODELS 为该目录绝对路径。未配置模型时结构化检索仍可用。模型未提交到 Git，来源为 [BGE-small-zh-v1.5 ONNX](https://huggingface.co/Xenova/bge-small-zh-v1.5) 和 [sherpa-onnx Paraformer 中文包](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models)，发布前需复核模型和样例授权。
 
-仅在服务端设置 DATABASE_URL、SECRET_KEY 等，调整提案需显式启用 EVOLVE_PLAN_PROPOSALS。后端目录执行 `python -m alembic upgrade head`、`python scripts/seed_exercises.py`、`python scripts/seed_foods.py`。0034 采用向前迁移，回退应用保留新列。测试须单独指定可清空的 TEST_DATABASE_URL，原 conftest 会清空表。切勿指向开发库、演示库或云端。在 backend 运行 `python -m pytest -q tests/test_evolve.py`。
+仅在服务端设置 DATABASE_URL、SECRET_KEY 等，调整提案需显式启用 EVOLVE_PLAN_PROPOSALS。后端目录执行 `python -m alembic upgrade head`、`python scripts/seed_exercises.py`、`python scripts/seed_foods.py`。0034 采用向前迁移，回退应用保留新列。测试须单独指定可清空的 TEST_DATABASE_URL，原 conftest 会清空表。切勿指向开发库、演示库或云端。在 backend 运行 `python -m pytest -q tests/evolve`。
 
 ## 本地实验记录
 
@@ -92,7 +98,7 @@
 
 语音入口直接请求录音，结束后先核对转写。原话随记按记录当日计 3 天有效，不推算训练量或长期偏好。使用本地独立浏览器和模拟麦克风播放合成中文样例，验证到三条待确认记录并取消。单测 27/27 通过。首次真实使用仍需浏览器麦克风授权。
 
-湖畔插画由图像生成工具为本次预览创作。标题使用本地 [Long Cang 字体子集](./long-cang-OFL.txt)，字体和图片均从本机加载。
+湖畔插画由图像生成工具为本次预览创作。标题使用本地 [Long Cang 字体子集](design/long-cang-OFL.txt)，字体和图片均从本机加载。
 
 ### 视觉评审第三稿
 
@@ -114,7 +120,7 @@
 
 自然声经过音量处理、首尾交叠和 MP3 转码，单曲循环，沿用原有的录音暂停逻辑。素材来源和授权见 [Blanket 音频清单](https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md) 和 [Noisekun 音频清单](https://github.com/mateusfg7/Noisekun/blob/main/README.md#sounds)。
 
-- [风吹麦浪](./evolve-media/meadow.mp3) 混合 felix.blume 的 Wind（Porrumentzio 编辑）与 Stek59 的 Leaves（Mateus Felipe 编辑）。两段素材均为 CC0，麦浪感来自混音。
-- [清泉流水](./evolve-media/spring.mp3) 使用 gluckose 的 Stream（CC0）。
+- [风吹麦浪](../backend/app/evolve/media/meadow.mp3) 混合 felix.blume 的 Wind（Porrumentzio 编辑）与 Stek59 的 Leaves（Mateus Felipe 编辑）。两段素材均为 CC0，麦浪感来自混音。
+- [清泉流水](../backend/app/evolve/media/spring.mp3) 使用 gluckose 的 Stream（CC0）。
 
 在本机 320 × 568、390 × 844 和 1280 × 750 预览。验证了休息日、切换星期、临时训练、计时、手动记录核对、教练提问、记忆筛选和三段自然声切换。播放清泉流水时以模拟麦克风输入中文样例，录音中暂停、结束后恢复。测试草稿已取消。

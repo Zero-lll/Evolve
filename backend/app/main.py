@@ -8,8 +8,9 @@ from sqlalchemy import text
 
 from app.config import settings
 from app.database import AsyncSessionLocal
+from app.evolve.api import router as evolve_router
 from app.routers import (
-    agent, auth, chat, evolve, exercises, foods, meals, profile, proposals, workouts,
+    agent, auth, chat, exercises, foods, meals, profile, proposals, workouts,
 )
 from app.deps import get_current_user
 from app.models.user import User
@@ -44,7 +45,7 @@ async def lifespan(_app: FastAPI):
                 await asyncio.gather(worker_task, return_exceptions=True)
 
 
-app = FastAPI(title="Fitness Agent API", version="0.5.47", lifespan=lifespan)
+app = FastAPI(title="Evolve API", version="0.1.1", lifespan=lifespan)
 
 
 @app.exception_handler(AIServiceError)
@@ -59,7 +60,7 @@ async def model_budget_error_handler(request: Request, exc: ModelBudgetError):
                         content={"detail": str(exc), "code": exc.code})
 
 
-app.include_router(evolve.router, prefix="/api/v1")
+app.include_router(evolve_router, prefix="/api/v1")
 app.include_router(auth.router, prefix="/api/v1")
 app.include_router(profile.router, prefix="/api/v1")
 app.include_router(exercises.router, prefix="/api/v1")

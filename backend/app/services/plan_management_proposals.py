@@ -1130,7 +1130,7 @@ async def decide_manual_plan_proposal(
         proposal.rejected_at = moment
         proposal.last_error_code = None
         if proposal.coach_basis:
-            from app.services.evolve_coach import remember_decision
+            from app.evolve.proposals import remember_decision
             await remember_decision(db, proposal, moment)
         await db.commit()
         await db.refresh(proposal)
@@ -1140,7 +1140,7 @@ async def decide_manual_plan_proposal(
         payload = _parse_manual_payload(proposal)
         async with db.begin_nested():
             if proposal.coach_basis:
-                from app.services.evolve_coach import verify_basis
+                from app.evolve.proposals import verify_basis
                 await verify_basis(db, proposal, moment)
             if isinstance(payload, PlanAdjustmentPayloadV2):
                 plan_id, plan_fingerprint = await _apply_adjustment_v2(
@@ -1162,7 +1162,7 @@ async def decide_manual_plan_proposal(
             proposal.confirmed_at = moment
             proposal.applied_at = moment
             if proposal.coach_basis:
-                from app.services.evolve_coach import remember_decision
+                from app.evolve.proposals import remember_decision
                 await remember_decision(db, proposal, moment)
             proposal.last_error_code = None
             await db.flush()

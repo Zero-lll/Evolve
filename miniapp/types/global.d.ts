@@ -31,7 +31,7 @@ declare namespace NodeJS {
      * @see https://taro-docs.jd.com/docs/next/env-mode-config#特殊环境变量-taro_app_id
      */
     TARO_APP_ID: string
-    /** Fitness Agent 后端 API 根地址，包含 /api/v1。 */
+    /** Evolve 后端 API 根地址，包含 /api/v1。 */
     TARO_APP_API_BASE_URL?: string
     /** 微信云托管环境 ID；与服务名同时存在时启用 callContainer。 */
     TARO_APP_CLOUD_ENV?: string

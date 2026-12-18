@@ -151,7 +151,7 @@ export default function WorkoutsPage () {
       >
         <View className='agent-entry-mark'>练</View>
         <View className='agent-entry-copy'>
-          <Text className='agent-entry-title'>问问训练搭子</Text>
+          <Text className='agent-entry-title'>问问 Evolve</Text>
           <Text className='agent-entry-subtitle'>查计划、下一练、训练记录和进度</Text>
         </View>
         <Text className='agent-entry-action'>对话 →</Text>

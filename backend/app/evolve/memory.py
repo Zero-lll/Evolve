@@ -11,6 +11,8 @@ from fastapi import HTTPException
 from sqlalchemy import or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.evolve.extraction import extract
+from app.evolve.inference import embed
 from app.models.agent import AgentMemory as Memory
 from app.models.agent import AgentMessage, AgentRun
 from app.models.agent import AgentProposal as Proposal
@@ -19,8 +21,6 @@ from app.models.profile import WeightLog
 from app.models.workout import SessionExercise, WorkoutSession
 from app.schemas.workout import SessionExerciseCreate, SetData, WorkoutSessionCreate
 from app.services.custom_exercises import visible_exercise
-from app.services.evolve_extract import extract
-from app.services.evolve_local import embed
 from app.services.training_lifecycle import (
     TRAINING_TIMEZONE,
     lock_training_user,
@@ -250,7 +250,8 @@ async def _retire(db, uid, row, status, replacement=None):
                 setattr(exercise, key, value)
             exercise.target_sets = f["sets"]
             exercise.sets_data = [
-                SetData(reps=f["reps"], weight_kg=f["weight_kg"]).model_dump() for _ in range(f["sets"])
+                SetData(reps=f["reps"], weight_kg=f["weight_kg"]).model_dump()
+                for _ in range(f["sets"])
             ]
             replacement.update(session_id=session.id, session_exercise_id=exercise.id)
         else:
@@ -303,7 +304,9 @@ async def _stage_workouts(db, uid, events):
         )
         await db.flush()
         links = (
-            await db.scalars(select(SessionExercise).where(SessionExercise.session_id == session.id))
+            await db.scalars(
+                select(SessionExercise).where(SessionExercise.session_id == session.id)
+            )
         ).all()
         for item in batch:
             f = item["fields"]
@@ -390,3 +393,19 @@ async def decide(db, uid, pid, body):
     draft.decision_client_request_id = f"capture:{pid}"
     await db.commit()
     return dict(status=draft.status, **(draft.result_data or {}))
+
+
+async def list_memories(db, uid, *, include_expired, limit, offset):
+    conditions = owned(uid) if include_expired else live(uid, now())
+    rows = await db.scalars(
+        select(Memory)
+        .where(*conditions)
+        .order_by(
+            Memory.occurred_at.desc(),
+            Memory.created_at.desc(),
+            Memory.id,
+        )
+        .offset(offset)
+        .limit(limit)
+    )
+    return [view(row) for row in rows]

@@ -146,7 +146,7 @@ logger = logging.getLogger(__name__)
 production_diagnostic_logger = logging.getLogger("uvicorn.error")
 
 
-SYSTEM_PROMPT = """你是 Fitness Agent，一位中文健身对话助手。
+SYSTEM_PROMPT = """你是 Evolve，一位用中文交流的私人健身教练。
 
 能力边界：
 - 一般健身知识可以直接回答；用户自己的资料、计划、训练和进度必须以工具结果为准。
@@ -1592,7 +1592,7 @@ async def _execute_agent_run(
                 artifact=artifact_reference_value,
             )
 
-        from app.services.evolve_coach import personal_query, private_turn
+        from app.evolve.agent import personal_query, private_turn
 
         local_read = user_message.startswith("/教练 ") or (
             not conversation.pending_clarification and personal_query(user_message)

@@ -2,19 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Button, Text, Textarea, View } from '@tarojs/components'
 import Taro, { useDidHide } from '@tarojs/taro'
 import { errorMessage } from '../../core/request'
-import { evolveApi, type Memory, type Preview } from '../../services/evolve'
+import { evolveApi, type Memory, type Preview } from '../api'
 import { record, type Recording } from './record'
 
-export const labels: Record<string, string> = {
-  workout: '训练', effort: '感受', sleep: '睡眠', weight: '体重', goal: '目标',
-  routine: '习惯', preference: '偏好', state: '临时状态', meal_note: '饮食随记', feedback: '反馈'
-}
-export function detail(item: Preview['events'][number]) {
-  const f = item.fields
-  if (item.topic === 'workout') return f.exercise + ' · ' + (f.weight_kg == null ? '自重' : f.weight_kg + ' kg') +
-    ' · ' + f.sets + ' 组 × ' + f.reps + ' 次'
-  return item.evidence
-}
+import { detail, labels } from '../format'
 
 type Props = { voice: boolean; old?: Memory; initial?: string; close: (saved: boolean) => void }
 

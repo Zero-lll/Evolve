@@ -60,7 +60,7 @@ const quickPrompts = [
 const welcomeMessage: DisplayMessage = {
   id: 'welcome',
   role: 'assistant',
-  content: '你好，我是训练搭子。可以一起看看训练安排、饮食记录，或聊聊你的健身问题。\n\n需要修改数据时，我会先给你一份前后对比提案，等你确认后再执行。今天想聊什么？',
+  content: '你好，我是 Evolve。可以一起看看训练安排、饮食记录，或聊聊你的健身问题。\n\n需要修改数据时，我会先给你一份前后对比提案，等你确认后再执行。今天想聊什么？',
   cards: [],
   proposal: null
 }
@@ -309,7 +309,7 @@ export default function AgentPage () {
         }
         if (run.status === 'failed') {
           clearPendingAgentRequest()
-          throw new Error(run.error_message || '训练搭子暂时无法完成请求，请重新发送')
+          throw new Error(run.error_message || '教练暂时无法完成请求，请重新发送')
         }
         setSendingLabel(run.status === 'queued' ? '正在排队，等待后台处理…' : '正在后台查询并思考…')
         if (Date.now() - startedAt >= MAX_AGENT_WAIT_MS) {
@@ -322,7 +322,7 @@ export default function AgentPage () {
       if (visible.current && pollGeneration.current === generation) {
         setError(getPendingAgentRequest()
           ? `连接中断或暂时无法获取结果：${errorMessage(requestError, '请检查网络')}。原请求已保留，可继续获取回答。`
-          : errorMessage(requestError, '训练搭子暂时无法完成请求'))
+          : errorMessage(requestError, '教练暂时无法完成请求'))
       }
     } finally {
       if (pollGeneration.current === generation) {
@@ -395,7 +395,7 @@ export default function AgentPage () {
       <View className='agent-header'>
         <View>
           <Text className='agent-eyebrow'>查询与提案能力已开启</Text>
-          <Text className='agent-title'>和训练搭子聊聊</Text>
+          <Text className='agent-title'>和 Evolve 聊聊</Text>
           <Text className='agent-build'>{miniappBuildLabel()}</Text>
         </View>
         <View className='agent-header-actions'>

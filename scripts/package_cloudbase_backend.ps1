@@ -1,6 +1,6 @@
 param(
     [ValidatePattern('^[0-9A-Za-z][0-9A-Za-z._-]{0,39}$')]
-    [string]$Version = "0.5.47",
+    [string]$Version = "0.1.1",
     [ValidateRange(0.01, 1024)]
     [double]$MaxPackageSizeMB = 25
 )
@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $backendPath = (Resolve-Path (Join-Path $repoRoot "backend")).Path
 $outputDirectory = Join-Path $repoRoot "deploy\cloudbase"
-$outputPath = Join-Path $outputDirectory "fitness-agent-backend-$Version.zip"
+$outputPath = Join-Path $outputDirectory "evolve-backend-$Version.zip"
 
 function Assert-ZipEntryBoundaries {
     param(
@@ -346,6 +346,12 @@ $required = @(
     "./alembic/versions/0031_expand_food_library.py",
     "./alembic/versions/0032_agent_queue_position.py",
     "./alembic/versions/0033_model_budget.py",
+    "./alembic/versions/0034_evolve_memory.py",
+    "./app/evolve/api.py",
+    "./app/evolve/coach.py",
+    "./app/evolve/memory.py",
+    "./app/evolve/media/iris.jpg",
+    "./app/evolve/media/afterglow.mp3",
     "./app/models/model_budget.py",
     "./app/services/model_budget.py",
     "./app/services/agent_symptom_scope.py",
