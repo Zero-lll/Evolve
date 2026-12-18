@@ -93,7 +93,7 @@ export default function OnboardingPage () {
     try {
       const profile = await profileApi.get()
       if (profile.onboarding_completed) {
-        await Taro.reLaunch({ url: '/pages/workouts/index' })
+        await Taro.reLaunch({ url: '/evolve/home/index' })
         return
       }
       setDraft(draftFromProfile(profile))

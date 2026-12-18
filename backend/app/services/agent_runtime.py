@@ -1592,12 +1592,16 @@ async def _execute_agent_run(
                 artifact=artifact_reference_value,
             )
 
-        if user_message.startswith("/教练 ") and not (artifact_action or clarification_action):
-            from app.services.evolve_coach import coach
+        from app.services.evolve_coach import personal_query, private_turn
+
+        local_read = user_message.startswith("/教练 ") or (
+            not conversation.pending_clarification and personal_query(user_message)
+        )
+        if local_read and not (artifact_action or clarification_action):
             from app.services.training_lifecycle import lock_training_user
             await lock_training_user(db, run.user_id)
             await _lock_run_ownership(db, run_id=run.id, expected_attempt_count=expected_attempt_count)
-            private = await coach(db, run.user_id, user_message[4:404])
+            private, private_meta = await private_turn(db, run, user_message)
             run.primary_intent = "evolve_private"
             run.model_name = "local-evolve"
             run.status = "completed"
@@ -1609,7 +1613,7 @@ async def _execute_agent_run(
             if run.execution_mode == "safe_stop":
                 run.risk_level = "high"
             db.add(AgentMessage(conversation_id=conversation.id, run_id=run.id, role="assistant",
-                content=private["reply"], content_data={"evolve_private": True}))
+                content=private["reply"], content_data=private_meta))
             await db.commit()
             return AgentRuntimeResult(reply=private["reply"], run_id=run.id)
 

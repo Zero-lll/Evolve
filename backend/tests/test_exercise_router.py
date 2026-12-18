@@ -18,8 +18,21 @@ def _make_exercise(**kwargs) -> Exercise:
 
 
 @pytest.mark.asyncio
-async def test_list_exercises_empty(client):
-    resp = await client.get("/api/v1/exercises")
+async def test_list_exercises_empty(client, db_session, monkeypatch):
+    # Other modules seed the same catalog. Keep this empty view local to this request.
+    from sqlalchemy import update
+    from app.database import get_db
+    from app.main import app
+
+    async def transaction():
+        yield db_session
+
+    monkeypatch.setitem(app.dependency_overrides, get_db, transaction)
+    try:
+        await db_session.execute(update(Exercise).values(is_active=False))
+        resp = await client.get("/api/v1/exercises")
+    finally:
+        await db_session.rollback()
     assert resp.status_code == 200
     assert resp.json() == []
 

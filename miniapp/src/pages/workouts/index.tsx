@@ -140,6 +140,7 @@ export default function WorkoutsPage () {
           <Text className='eyebrow'>今天也要稳稳进步</Text>
           <Text className='page-title'>开始训练</Text>
         </View>
+        <Button className='secondary-button' style={{margin:0}} onClick={() => Taro.reLaunch({ url: '/evolve/home/index' })}>Evolve 首页</Button>
       </View>
 
       {error && <View className='error-banner'>{error}<Button className='secondary-button workouts-retry' onClick={() => load()}>重新加载</Button></View>}

@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { runtime } from './helpers/page-runtime.mjs'
+
+test('Evolve landing keeps onboarding and forwards authenticated capture only on decision', async () => {
+  const requests = []
+  const request = { apiRequest: async (path,opts) => requests.push([path,opts]) }
+  const auth = runtime('../../src/services/auth.ts', {'../core/request':request,'../core/storage':{}}).exports
+  assert.equal(auth.routeForProfile(false), '/pages/onboarding/index')
+  assert.equal(auth.routeForProfile(true), '/evolve/home/index')
+  const { evolveApi } = runtime('../../src/services/evolve.ts', {'../core/request':request}).exports
+  await evolveApi.preview('感觉还好', 'voice_edited', 'old', true)
+  assert.equal(requests.length, 1)
+  assert.equal(requests[0][0], '/evolve/preview')
+  assert.deepEqual(requests[0][1].data, {text:'感觉还好',source:'voice_edited',replace_id:'old',as_note:true})
+  await evolveApi.decide('draft', 2, 'reject')
+  assert.deepEqual(requests[1][1].data, {action:'reject', expected_version:2})
+  await evolveApi.erase({memory_id:'memory/1',version:4})
+  assert.equal(requests[2][0], '/evolve/memories/memory%2F1')
+  assert.deepEqual(requests[2][1].query, {version:4})
+})
+
+test('coach follow-up sends scoped IDs only, without history text or permission to write', async () => {
+  const { evolveApi } = runtime('../../src/services/evolve.ts', {
+    '../core/request':{ apiRequest: async (_,opts) => opts.data }
+  }).exports
+  const request = await evolveApi.coach('再上一次呢', false, {session_id:'s', exercise_id:'x', exercise:'卧推', reps:42})
+  assert.deepEqual(request, {question:'再上一次呢',propose:false,reference_session_id:'s',reference_exercise_id:'x'})
+})
+
+test('WeChat microphone cancels without transcribing and unlinks temporary audio on either outcome', () => {
+  let ready, stopped, options
+  const files = [], results = []
+  const manager = {
+    onStart: cb => { ready = cb }, onStop: cb => { stopped = cb }, onError: () => {},
+    start: value => { options = value; ready() }, stop: () => stopped({tempFilePath:'audio.wav'})
+  }
+  const recorder = runtime('../../src/evolve/home/record.ts', {
+    '@tarojs/taro': {__esModule:true,default:{
+      getRecorderManager: () => manager,
+      getFileSystemManager: () => ({
+        unlink: ({filePath}) => files.push(filePath),
+        readFile: ({success,complete}) => { success({ data:new ArrayBuffer(44) }); complete() }
+      })
+    }}
+  }, { process:{env:{TARO_ENV:'weapp'}} }).exports
+  const callbacks = {ready: () => {},done: wav => results.push(wav.byteLength),failed: assert.fail}
+  recorder.record(callbacks).cancel()
+  assert.equal(results.length,0)
+  recorder.record(callbacks).finish()
+  assert.deepEqual(results,[44])
+  assert.deepEqual(files,['audio.wav','audio.wav'])
+  assert.equal(options.sampleRate,16000)
+  assert.equal(options.format,'wav')
+  assert.equal(options.numberOfChannels,1)
+})
+
+test('all paintings rotate without replacement and sounds keep the approved order', () => {
+  let saved
+  const files = runtime('../../src/evolve/home/assets.ts').exports
+  const env = runtime('../../src/evolve/home/ambience.ts',{
+    '../../core/request': {API_BASE_URL:'http://127.0.0.1:8000/api/v1'},
+    '@tarojs/taro': {__esModule:true,default:{
+      getStorageSync: () => saved, setStorageSync: (_,data) => { saved = data }
+    }}
+  }).exports
+  const first = files.paintings.map(() => env.nextPainting())
+  assert.equal(new Set(first).size,files.paintings.length)
+  assert.notEqual(first.at(-1),env.nextPainting())
+  assert.deepEqual(files.tracks.map(t => t.title),['晚霞','听海','清泉流水','风吹麦浪','夏夜'])
+})

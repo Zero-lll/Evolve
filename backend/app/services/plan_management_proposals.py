@@ -729,7 +729,10 @@ async def create_manual_plan_adjustment_proposal(
         target=target,
         before=before,
         after=after,
-        changes=changes,
+        changes=(
+            [change.model_copy(update={"reason": "教练根据已确认的近期状态建议减少一组"}) for change in changes]
+            if coach_basis else changes
+        ),
         rationale=(["根据已确认的近期状态，建议减少目标组数。该变更适用于后续计划。"]
                    if coach_basis else ["本提案完全根据你在计划编辑器中保存的草稿生成。"]),
         safety_notes=["确认时会重新检查活动计划版本、动作可用性和最新健康资料。"],

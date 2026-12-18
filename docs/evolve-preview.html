@@ -1405,10 +1405,11 @@
           ? btn('review', '<span>有一份计划调整，等你确认</span>' + ic(17, 18), 'spread pending')
           : ''
         if (!advice) return '<h2>想聊点什么？</h2>' + prompt + pending + shortcuts
-        const evidence = advice.evidence.length || advice.history.length
+        const evidence = advice.evidence.length || advice.history.length || advice.journal?.length
           ? '<details><summary class="spread">教练参考了什么？<span class="expand">' + ic(8, 18) +
             '</span></summary>' + advice.evidence.map((x) =>
               line(esc(x.text), x.date, tag(labels[x.topic] || '记录'))).join('') +
+            (advice.journal || []).map((x) => line(esc(x.text), x.date)).join('') +
             advice.history.map((x) => line(esc(x.exercise) + ' · ' + x.sets + ' 组 / ' + x.reps + ' 次', x.date)).join('') +
             '</details>'
           : ''
@@ -1418,7 +1419,7 @@
             (advice.reflection ? '<small>待验证 · ' + esc(advice.reflection.text) + '</small>' : '') +
             (advice.action === 'suggest' && !state.pending
               ? '<div class="actions">' + btn('propose', '预览计划调整', 'cta') + '</div>' : ''), 'coach') +
-          pending + evidence + prompt
+          pending + evidence + (advice.history.length && !advice.proposal ? btn('earlier', '再上一次呢？', 'textAction') : '') + prompt
       }
       let activity = ''
       function growth() {
@@ -1506,8 +1507,16 @@
             .join(':')
       }
       setInterval(tick, 500)
+      async function readMemories() {
+        const results = []
+        for (;;) {
+          const batch = await api('evolve/memories?limit=200&offset=' + results.length)
+          results.push(...batch)
+          if (batch.length < 200) return results
+        }
+      }
       async function refresh() {
-        const [latest, memories] = await Promise.all([api('demo'), api('evolve/memories?limit=200')])
+        const [latest, memories] = await Promise.all([api('evolve/dashboard'), readMemories()])
         if (state?.today !== latest.today) {
           selectedDay = null
           trainingDay = null
@@ -1658,7 +1667,11 @@
       }
       async function ask(q, propose = false) {
         if (!q?.trim()) return toast('想聊什么？写一句就好。')
-        advice = await api('evolve/coach', { question: q.trim(), propose })
+        const ref = advice?.history[0]
+        advice = await api('evolve/coach', {
+          question: q.trim(), propose,
+          reference_session_id: ref?.session_id, reference_exercise_id: ref?.exercise_id,
+        })
         question = q.trim()
         page = 2
         await refresh()
@@ -1913,6 +1926,7 @@
           const text = '今天' + exercise.name + kg + '公斤做了' + $('sets').value + '组，每组' + $('reps').value + '次'
           return preview(false, text)
         }
+        if (a === 'earlier') return ask('再上一次呢？')
         if (a === 'ask') return ask($('question').value)
         if (a === 'last') return ask('上次卧推练得怎么样？')
         if (a === 'pref') return ask('还记得我的习惯吗？')

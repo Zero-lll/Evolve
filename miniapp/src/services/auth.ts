@@ -57,6 +57,6 @@ export async function authenticateWithWeChat(
 
 export function routeForProfile(onboardingCompleted: boolean): string {
   return onboardingCompleted
-    ? '/pages/workouts/index'
+    ? '/evolve/home/index'
     : '/pages/onboarding/index'
 }

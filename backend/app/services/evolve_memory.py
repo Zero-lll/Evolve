@@ -158,6 +158,7 @@ async def preview(db: AsyncSession, uid, body):
         catalog,
         as_note=body.as_note,
         default_day=date.fromisoformat(old.value_data["date"]) if old else None,
+        previous_text=old.value_data["evidence"] if old else None,
     )
     if old and (len(events) != 1 or events[0]["topic"] != old.value_data["topic"]):
         errors.append("纠正时请只提供一条同类型记录。")

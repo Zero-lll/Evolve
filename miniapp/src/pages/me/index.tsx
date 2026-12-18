@@ -82,6 +82,11 @@ export default function MePage () {
 
           <View className='card me-menu'>
             <MenuItem
+              title='Evolve 首页'
+              subtitle='记一笔、私人教练和我的记忆'
+              onClick={() => Taro.reLaunch({ url: '/evolve/home/index' })}
+            />
+            <MenuItem
               title='个人档案'
               subtitle='基础资料、目标和训练偏好'
               onClick={() => Taro.navigateTo({ url: '/pages/profile-edit/index' })}

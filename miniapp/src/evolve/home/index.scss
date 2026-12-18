@@ -1,0 +1,184 @@
+.ev {
+  box-sizing: border-box;
+  min-height: 100vh;
+  font-size: 30px;
+  line-height: 1.7;
+  color: #202b28;
+  background: white;
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0 12px;
+    min-height: 84px;
+    max-width: 100%;
+    border: 0;
+    border-radius: 0;
+    font-size: 29px;
+    line-height: 1.45;
+    color: inherit;
+    background: transparent;
+    &::after { border: 0; }
+    &[disabled]:not([disabled="false"]) { opacity: .55; }
+  }
+  image, taro-image-core { width: 42px; height: 42px; }
+  .ev-art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: #24352e;
+    background-size: cover;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(6,15,22,.32),rgba(3,15,21,.09) 46%,rgba(5,16,14,.56));
+    }
+  }
+  .ev-top, .ev-nav, .ev-pair {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .ev-top { padding: 42px 44px 0; }
+  .ev-logo {
+    width: auto;
+    flex: none;
+    margin-right: auto;
+    padding: 0;
+    font: italic 700 54px Georgia, serif;
+    letter-spacing: -2px;
+    transform: rotate(-3deg);
+    text-shadow: 0 2px 14px rgba(0,0,0,.4);
+    text, taro-text-core { color: #fdc862; }
+  }
+  .ev-round, .ev-mic, .ev-pair button {
+    background: rgba(21,34,39,.46);
+    backdrop-filter: blur(34px) saturate(1.15);
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.17);
+  }
+  .ev-round { flex: none; width: 84px; border-radius: 50%; box-shadow: none; }
+  .ev-on {
+    background: white;
+    image, taro-image-core { filter: brightness(.2); }
+  }
+  .ev-alert { background: rgba(0,0,0,.65); }
+  .ev-center {
+    display: flex;
+    flex: 1;
+    min-height: 438px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 62px;
+  }
+  .ev-mic {
+    width: 330px;
+    height: 330px;
+    border-radius: 84px;
+    flex-direction: column;
+    justify-content: space-evenly;
+    font-size: 52px;
+    letter-spacing: 4px;
+    image, taro-image-core { width: 80px; height: 80px; }
+    .ev-date { font-size: 28px; letter-spacing: 1px; }
+  }
+  .ev-type {
+    margin-top: 25px;
+    gap: 12px;
+    image, taro-image-core { width: 32px; height: 32px; }
+  }
+  .ev-pair {
+    justify-content: space-between;
+    padding: 0 34px;
+    gap: 30px;
+    button {
+      width: 48%;
+      padding: 26px 18px 26px 30px;
+      justify-content: space-between;
+      text-align: left;
+      font-size: 42px;
+      font-weight: 700;
+      border-radius: 30px;
+      image, taro-image-core { width: 30px; height: 30px; flex-shrink: 0; }
+    }
+    .ev-tag {
+      display: block;
+      margin-top: 4px;
+      color: #ffdb90;
+      font-size: 26px;
+      font-weight: 500;
+      max-width: 235px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+  .ev-nav {
+    justify-content: space-around;
+    padding: 54px 34px calc(50px + env(safe-area-inset-bottom));
+    button {
+      flex: 1;
+      flex-direction: column;
+      font-size: 26px;
+      gap: 14px;
+      image, taro-image-core { width: 48px; height: 48px; }
+    }
+  }
+  .ev-type, .ev-nav button { text-shadow: 0 2px 10px #111; }
+  .ev-content {
+    padding: 46px 44px calc(80px + env(safe-area-inset-bottom));
+    overflow-wrap: anywhere;
+  }
+  .ev-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 84px;
+    button { width: auto; padding: 0; flex-shrink: 0; color: #37634f; }
+  }
+  .ev-row .ev-field { flex: 1; min-width: 0; }
+  .ev-head { margin-bottom: 52px; }
+  .ev-title { font-size: 42px; font-weight: 600; }
+  .ev-heading, .ev-hint, .ev-warning { display: block; margin: 18px 0; }
+  .ev-heading { font-size: 35px; font-weight: 600; }
+  .ev-hint, .ev-warning { font-size: 26px; color: #626e67; }
+  .ev-warning { color: #984325; }
+  .ev-link, .ev-item { padding: 30px 0; border-bottom: 2px solid #e8ede9; }
+  .ev-link { justify-content: space-between; text-align: left; font-size: 32px; }
+  .ev-primary {
+    background: #254333;
+    color: white;
+    border-radius: 60px;
+    min-height: 96px;
+    margin: 44px 0 20px;
+  }
+  .ev-field {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    font-size: 31px;
+    padding: 22px;
+    height: 96px;
+    border: 2px solid #d7ded9;
+    border-radius: 20px;
+    margin: 36px 0;
+  }
+  textarea.ev-field, taro-textarea-core.ev-field { height: 306px; }
+  .ev-listening { margin-top: 22vh; text-align: center; font-size: 42px; }
+  .ev-print { width: 100%; height: auto; }
+}
+.ev-home {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+@media (max-height: 700px) {
+  .ev .ev-top { padding-top: 16px; }
+  .ev .ev-center { padding-top: 0; min-height: 380px; }
+  .ev .ev-nav { padding-top: 34px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+}

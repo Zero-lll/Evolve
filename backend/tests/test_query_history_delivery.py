@@ -1,5 +1,6 @@
 """Replay the 2026-11-08 live failures; keep query revisions read-only."""
 from copy import deepcopy
+from datetime import date
 import json
 from pathlib import Path
 from unittest.mock import AsyncMock
@@ -50,6 +51,8 @@ def test_unknown_duration_is_not_zero_or_inferred_from_other_fields(kind, durati
 @pytest.mark.asyncio
 @pytest.mark.parametrize('case', FIXTURE['cases'], ids=lambda c: c['task_id'])
 async def test_original_model_read_route_is_not_rejected_or_retried(monkeypatch, case):
+    # This is a recorded relative-date request. Replay on its business day.
+    monkeypatch.setattr("app.services.agent_query_reports.report_today", lambda: date(2026, 11, 9))
     monkeypatch.setattr(settings, 'DEEPSEEK_API_KEY', 'synthetic-replay-only')
     payload = case['provider_routes'][0]['route']
     route = model.IntentRouteDecision.model_validate({**payload, 'decision_action': None, 'artifact_action': None})

@@ -23,6 +23,7 @@ export default defineAppConfig({
     'pages/history/index',
     'pages/workout-detail/index'
   ],
+  subPackages: [{ root: 'evolve', pages: ['home/index'] }],
   tabBar: {
     custom: true,
     color: '#708077',

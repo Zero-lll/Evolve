@@ -6,19 +6,6 @@ from pathlib import Path
 from typing import Annotated
 
 import uvicorn
-from app.config import settings
-from app.database import AsyncSessionLocal
-from app.deps import get_current_user
-from app.models.agent import AgentProposal
-from app.models.exercise import Exercise
-from app.models.profile import UserProfile
-from app.models.user import User
-from app.models.workout import PlannedExercise, WorkoutPlan
-from app.routers import evolve, proposals
-from app.services.evolve_coach import GOALS
-from app.services.evolve_memory import CAPTURE, decide, now, preview
-from app.services.training_lifecycle import training_today
-from app.services.workout_queries import build_plan_detail
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -26,26 +13,59 @@ from sqlalchemy import select
 from sqlalchemy.engine import make_url
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from app.config import settings
+from app.database import AsyncSessionLocal
+from app.deps import get_current_user
+from app.models.exercise import Exercise
+from app.models.profile import UserProfile
+from app.models.user import User
+from app.models.workout import PlannedExercise, WorkoutPlan
+from app.routers import evolve, proposals
+from app.services.evolve_memory import decide, preview
+from app.services.training_lifecycle import training_today
+
 url = make_url(settings.DATABASE_URL)
 if url.host != "127.0.0.1" or url.database != "evolve_demo":
     raise RuntimeError("Use an isolated local evolve_demo database")
 PORT = 18126
-UID = "evolve-local-" + training_today().isoformat()
+# Keep the synthetic review identity stable across midnight and restarts.
+UID = "evolve-local-review"
 DESIGN = Path(__file__).resolve().parents[2] / "docs" / "evolve-preview.html"
 
 
 @asynccontextmanager
 async def lifespan(app):
     async with AsyncSessionLocal() as db:
-        if not await db.get(User, UID):
-            db.add(User(id=UID, email=UID + "@example.invalid", password_hash="disabled"))
+        uid = UID
+        if uid == "evolve-local-review" and not await db.get(User, uid):
+            # Adopt the last synthetic review account from builds that rotated by date.
+            uid = (
+                await db.scalar(
+                    select(User.id)
+                    .where(
+                        User.id.op("~")(r"^evolve-local-[0-9]{4}-[0-9]{2}-[0-9]{2}$"),
+                        User.email == User.id + "@example.invalid",
+                        User.password_hash == "disabled",
+                    )
+                    .order_by(User.id.desc())
+                    .limit(1)
+                )
+                or uid
+            )
+        app.state.review_uid = uid
+        if not await db.get(User, uid):
+            db.add(
+                User(id=uid, email=uid + "@example.invalid", password_hash="disabled")
+            )
             await db.flush()
-            plan = WorkoutPlan(user_id=UID, name="上肢力量", goal="muscle_gain", days_per_week=1)
+            plan = WorkoutPlan(
+                user_id=uid, name="上肢力量", goal="muscle_gain", days_per_week=1
+            )
             db.add_all(
                 [
                     plan,
                     UserProfile(
-                        user_id=UID,
+                        user_id=uid,
                         onboarding_completed=True,
                         primary_goal="muscle_gain",
                         experience_level="intermediate",
@@ -76,31 +96,46 @@ async def lifespan(app):
                 "我的目标是增肌，我喜欢晚上训练，我习惯先热身",
                 *[
                     f"{training_today() - timedelta(days=d)}卧推{w}公斤4组每组8次"
-                    for d, w in [(16, 45), (13, 50), (10, 50), (7, 55), (4, 55), (2, 57.5)]
+                    for d, w in [
+                        (16, 45),
+                        (13, 50),
+                        (10, 50),
+                        (7, 55),
+                        (4, 55),
+                        (2, 57.5),
+                    ]
                 ],
                 "昨天没睡好",
             ]:
-                draft = await preview(db, UID, evolve.Capture(text=text))
+                draft = await preview(db, uid, evolve.Capture(text=text))
                 if not draft["proposal_id"]:
                     raise RuntimeError(draft["questions"])
                 await decide(
-                    db, UID, draft["proposal_id"], evolve.Decision(action="confirm", expected_version=1)
+                    db,
+                    uid,
+                    draft["proposal_id"],
+                    evolve.Decision(action="confirm", expected_version=1),
                 )
     yield
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
-app.mount("/media", StaticFiles(directory=DESIGN.with_name("evolve-media")), name="evolve-media")
+app.mount(
+    "/media",
+    StaticFiles(directory=DESIGN.with_name("evolve-media")),
+    name="evolve-media",
+)
 
 
 async def demo_user(request: evolve.Request, db: evolve.DB):
     if (
         request.headers.get("x-evolve-preview") != "local"
-        or request.headers.get("origin", f"http://127.0.0.1:{PORT}") != f"http://127.0.0.1:{PORT}"
+        or request.headers.get("origin", f"http://127.0.0.1:{PORT}")
+        != f"http://127.0.0.1:{PORT}"
     ):
         raise HTTPException(403)
-    return await db.get(User, UID)
+    return await db.get(User, request.app.state.review_uid)
 
 
 app.dependency_overrides[get_current_user] = demo_user
@@ -137,40 +172,7 @@ async def design():
 
 @app.get("/api/v1/demo")
 async def state(user: Annotated[User, Depends(demo_user)], db: evolve.DB):
-    plan = await db.scalar(
-        select(WorkoutPlan).where(
-            WorkoutPlan.user_id == user.id, WorkoutPlan.is_active, WorkoutPlan.hidden_at.is_(None)
-        )
-    )
-    today = training_today()
-    detail = await build_plan_detail(db, plan) if plan else None
-    pending = await db.scalar(
-        select(AgentProposal).where(
-            AgentProposal.user_id == user.id,
-            AgentProposal.proposal_type != CAPTURE,
-            AgentProposal.status == "pending_confirmation",
-            AgentProposal.expires_at > now(),
-        )
-    )
-    return {
-        "plan": (detail.display_name or detail.name) if detail else None,
-        "goal": GOALS.get(detail.goal, detail.goal) if detail else None,
-        "duration_weeks": detail.duration_weeks if detail else 0,
-        "days_per_week": detail.days_per_week if detail else 0,
-        "weekday": today.isoweekday(),
-        "exercises": [
-            {
-                "name": item.exercise_name,
-                "day": item.day_of_week,
-                "sets": item.sets,
-                "reps": item.reps,
-                "rest": item.rest_seconds,
-            }
-            for item in (detail.exercises if detail else [])
-        ],
-        "pending": pending.id if pending else None,
-        "today": today,
-    }
+    return await evolve.dashboard(user, db)
 
 
 if __name__ == "__main__":

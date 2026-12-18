@@ -9,7 +9,7 @@ import {
 } from './storage'
 import type { TokenResponse } from '../types/api'
 
-const API_BASE_URL = (
+export const API_BASE_URL = (
   __FITNESS_API_BASE_URL__ || 'http://127.0.0.1:8000/api/v1'
 ).replace(/\/$/, '')
 const CLOUD_ENV = __FITNESS_CLOUD_ENV__
