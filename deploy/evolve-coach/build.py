@@ -86,7 +86,8 @@ def application():
             if (
                 not p.is_file()
                 or rel.parts[0] in ("Scripts", "bin", ".done")
-                or p.suffix in (".pyc", ".exe")
+                or "tests" in rel.parts
+                or p.suffix in (".pyc", ".exe", ".onnx", ".wav")
             ):
                 continue
             layer.add(

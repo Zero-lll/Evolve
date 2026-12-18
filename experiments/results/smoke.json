@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "fixture": "speech.json[0]",
+  "transcript": "今天卧推六十公斤四组每组八次",
+  "voice_start_and_transcription_ms": 4547,
+  "previewed_kg": 60,
+  "decision_replay": true,
+  "corrected_kg": 65,
+  "after_delete_kg": 57.0
+}

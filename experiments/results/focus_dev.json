@@ -1,0 +1,862 @@
+{
+  "summary": {
+    "48": {
+      "n": 42,
+      "correct": 20,
+      "truncated": 42,
+      "p50": 1371.54,
+      "p95": 2255.69,
+      "tokens": 4299
+    },
+    "160": {
+      "n": 42,
+      "correct": 18,
+      "truncated": 0,
+      "p50": 1989.81,
+      "p95": 3255.84,
+      "tokens": 6051
+    }
+  },
+  "rows": [
+    {
+      "id": "u04/q2",
+      "budget": 160,
+      "truncated": false,
+      "reply": "在家里",
+      "gold": "家里",
+      "correct": true,
+      "tokens": 127,
+      "ms": 3255.84
+    },
+    {
+      "id": "u04/q0",
+      "budget": 160,
+      "truncated": false,
+      "reply": "减脂",
+      "gold": "减脂",
+      "correct": true,
+      "tokens": 127,
+      "ms": 1602.54
+    },
+    {
+      "id": "u02/q15",
+      "budget": 160,
+      "truncated": false,
+      "reply": "1.5",
+      "gold": 2.5,
+      "correct": false,
+      "tokens": 169,
+      "ms": 3223.17
+    },
+    {
+      "id": "u02/q1",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2026-04-17",
+      "gold": "晚上",
+      "correct": false,
+      "tokens": 105,
+      "ms": 2020.82
+    },
+    {
+      "id": "u04/q0",
+      "budget": 48,
+      "truncated": true,
+      "reply": "减脂",
+      "gold": "减脂",
+      "correct": true,
+      "tokens": 97,
+      "ms": 1468.78
+    },
+    {
+      "id": "u04/q10",
+      "budget": 160,
+      "truncated": false,
+      "reply": "轻松",
+      "gold": null,
+      "correct": false,
+      "tokens": 135,
+      "ms": 1429.54
+    },
+    {
+      "id": "u05/q10",
+      "budget": 160,
+      "truncated": false,
+      "reply": "轻松",
+      "gold": null,
+      "correct": false,
+      "tokens": 137,
+      "ms": 2724.69
+    },
+    {
+      "id": "u01/q2",
+      "budget": 160,
+      "truncated": false,
+      "reply": "健身房",
+      "gold": "健身房",
+      "correct": true,
+      "tokens": 128,
+      "ms": 3533.6
+    },
+    {
+      "id": "u04/q4",
+      "budget": 48,
+      "truncated": true,
+      "reply": "81.1公斤",
+      "gold": 80,
+      "correct": false,
+      "tokens": 103,
+      "ms": 2601.66
+    },
+    {
+      "id": "u01/q17",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2026-05-05 卧推5",
+      "gold": "不加重",
+      "correct": false,
+      "tokens": 111,
+      "ms": 1860.61
+    },
+    {
+      "id": "u05/q1",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2026-04-17",
+      "gold": "早上",
+      "correct": false,
+      "tokens": 105,
+      "ms": 1567.94
+    },
+    {
+      "id": "u05/q1",
+      "budget": 160,
+      "truncated": false,
+      "reply": "2026-04-17",
+      "gold": "早上",
+      "correct": false,
+      "tokens": 135,
+      "ms": 1240.58
+    },
+    {
+      "id": "u01/q4",
+      "budget": 48,
+      "truncated": true,
+      "reply": "66.1公斤",
+      "gold": 65,
+      "correct": false,
+      "tokens": 103,
+      "ms": 1501.46
+    },
+    {
+      "id": "u03/q10",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2026-05-03 晚餐",
+      "gold": null,
+      "correct": false,
+      "tokens": 112,
+      "ms": 1638.43
+    },
+    {
+      "id": "u01/q0",
+      "budget": 160,
+      "truncated": false,
+      "reply": "力量",
+      "gold": "力量",
+      "correct": true,
+      "tokens": 133,
+      "ms": 1776.8
+    },
+    {
+      "id": "u02/q2",
+      "budget": 160,
+      "truncated": false,
+      "reply": "在家里",
+      "gold": "家里",
+      "correct": true,
+      "tokens": 127,
+      "ms": 984.74
+    },
+    {
+      "id": "u05/q0",
+      "budget": 48,
+      "truncated": true,
+      "reply": "力量",
+      "gold": "力量",
+      "correct": true,
+      "tokens": 96,
+      "ms": 1146.91
+    },
+    {
+      "id": "u05/q17",
+      "budget": 48,
+      "truncated": true,
+      "reply": "下一练怎么安排？",
+      "gold": "不加重",
+      "correct": false,
+      "tokens": 101,
+      "ms": 1102.86
+    },
+    {
+      "id": "u00/q10",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2026-05-03 晚餐",
+      "gold": null,
+      "correct": false,
+      "tokens": 112,
+      "ms": 1739.19
+    },
+    {
+      "id": "u00/q17",
+      "budget": 48,
+      "truncated": true,
+      "reply": "不加重。",
+      "gold": "不加重",
+      "correct": true,
+      "tokens": 99,
+      "ms": 1233.83
+    },
+    {
+      "id": "u04/q15",
+      "budget": 48,
+      "truncated": true,
+      "reply": "3",
+      "gold": 3,
+      "correct": true,
+      "tokens": 100,
+      "ms": 873.58
+    },
+    {
+      "id": "u02/q10",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2026-05-03",
+      "gold": null,
+      "correct": false,
+      "tokens": 108,
+      "ms": 1537.18
+    },
+    {
+      "id": "u03/q15",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2.5",
+      "gold": 2.5,
+      "correct": true,
+      "tokens": 102,
+      "ms": 1091.0
+    },
+    {
+      "id": "u03/q4",
+      "budget": 160,
+      "truncated": false,
+      "reply": "71.3公斤",
+      "gold": 74,
+      "correct": false,
+      "tokens": 146,
+      "ms": 1860.54
+    },
+    {
+      "id": "u05/q15",
+      "budget": 48,
+      "truncated": true,
+      "reply": "3.25",
+      "gold": 3.25,
+      "correct": true,
+      "tokens": 101,
+      "ms": 2255.69
+    },
+    {
+      "id": "u03/q2",
+      "budget": 160,
+      "truncated": false,
+      "reply": "在家里",
+      "gold": "家里",
+      "correct": true,
+      "tokens": 128,
+      "ms": 2087.98
+    },
+    {
+      "id": "u00/q0",
+      "budget": 160,
+      "truncated": false,
+      "reply": "耐力",
+      "gold": "耐力",
+      "correct": true,
+      "tokens": 135,
+      "ms": 1665.61
+    },
+    {
+      "id": "u02/q17",
+      "budget": 48,
+      "truncated": true,
+      "reply": "不加重。",
+      "gold": "不加重",
+      "correct": true,
+      "tokens": 98,
+      "ms": 1187.37
+    },
+    {
+      "id": "u02/q17",
+      "budget": 160,
+      "truncated": false,
+      "reply": "2026-05-04 很累。",
+      "gold": "不加重",
+      "correct": false,
+      "tokens": 155,
+      "ms": 1497.02
+    },
+    {
+      "id": "u03/q0",
+      "budget": 160,
+      "truncated": false,
+      "reply": "增肌",
+      "gold": "增肌",
+      "correct": true,
+      "tokens": 136,
+      "ms": 2038.79
+    },
+    {
+      "id": "u02/q2",
+      "budget": 48,
+      "truncated": true,
+      "reply": "在家里训练",
+      "gold": "家里",
+      "correct": true,
+      "tokens": 99,
+      "ms": 964.29
+    },
+    {
+      "id": "u01/q10",
+      "budget": 160,
+      "truncated": false,
+      "reply": "无",
+      "gold": null,
+      "correct": false,
+      "tokens": 143,
+      "ms": 1274.97
+    },
+    {
+      "id": "u01/q2",
+      "budget": 48,
+      "truncated": true,
+      "reply": "健身房",
+      "gold": "健身房",
+      "correct": true,
+      "tokens": 98,
+      "ms": 861.59
+    },
+    {
+      "id": "u03/q1",
+      "budget": 160,
+      "truncated": false,
+      "reply": "中午",
+      "gold": "中午",
+      "correct": true,
+      "tokens": 126,
+      "ms": 2111.01
+    },
+    {
+      "id": "u04/q15",
+      "budget": 160,
+      "truncated": false,
+      "reply": "3",
+      "gold": 3,
+      "correct": true,
+      "tokens": 164,
+      "ms": 1706.37
+    },
+    {
+      "id": "u00/q4",
+      "budget": 160,
+      "truncated": false,
+      "reply": "92.6公斤",
+      "gold": 91,
+      "correct": false,
+      "tokens": 146,
+      "ms": 2647.82
+    },
+    {
+      "id": "u02/q4",
+      "budget": 48,
+      "truncated": true,
+      "reply": "91.1公斤",
+      "gold": 94,
+      "correct": false,
+      "tokens": 103,
+      "ms": 1102.18
+    },
+    {
+      "id": "u04/q17",
+      "budget": 48,
+      "truncated": true,
+      "reply": "下一练怎么安排？",
+      "gold": "维持",
+      "correct": false,
+      "tokens": 102,
+      "ms": 1227.11
+    },
+    {
+      "id": "u00/q1",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2026-04-17",
+      "gold": "晚上",
+      "correct": false,
+      "tokens": 105,
+      "ms": 1624.35
+    },
+    {
+      "id": "u01/q1",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2026-04-17",
+      "gold": "中午",
+      "correct": false,
+      "tokens": 105,
+      "ms": 1536.68
+    },
+    {
+      "id": "u02/q15",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2.5",
+      "gold": 2.5,
+      "correct": true,
+      "tokens": 102,
+      "ms": 1320.94
+    },
+    {
+      "id": "u03/q0",
+      "budget": 48,
+      "truncated": true,
+      "reply": "增肌",
+      "gold": "增肌",
+      "correct": true,
+      "tokens": 97,
+      "ms": 1729.95
+    },
+    {
+      "id": "u01/q10",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2026-05-03",
+      "gold": null,
+      "correct": false,
+      "tokens": 108,
+      "ms": 1708.24
+    },
+    {
+      "id": "u03/q2",
+      "budget": 48,
+      "truncated": true,
+      "reply": "在家里训练",
+      "gold": "家里",
+      "correct": true,
+      "tokens": 99,
+      "ms": 1261.39
+    },
+    {
+      "id": "u01/q15",
+      "budget": 48,
+      "truncated": true,
+      "reply": "3",
+      "gold": 3,
+      "correct": true,
+      "tokens": 100,
+      "ms": 1132.84
+    },
+    {
+      "id": "u00/q2",
+      "budget": 160,
+      "truncated": false,
+      "reply": "健身房",
+      "gold": "健身房",
+      "correct": true,
+      "tokens": 129,
+      "ms": 1571.6
+    },
+    {
+      "id": "u00/q4",
+      "budget": 48,
+      "truncated": true,
+      "reply": "92.1公斤",
+      "gold": 91,
+      "correct": false,
+      "tokens": 103,
+      "ms": 1398.46
+    },
+    {
+      "id": "u04/q1",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2026-04-17",
+      "gold": "晚上",
+      "correct": false,
+      "tokens": 105,
+      "ms": 2183.47
+    },
+    {
+      "id": "u05/q4",
+      "budget": 48,
+      "truncated": true,
+      "reply": "85.1公斤",
+      "gold": 88,
+      "correct": false,
+      "tokens": 103,
+      "ms": 1235.45
+    },
+    {
+      "id": "u00/q10",
+      "budget": 160,
+      "truncated": false,
+      "reply": "2026-05-04 很累。",
+      "gold": null,
+      "correct": false,
+      "tokens": 150,
+      "ms": 2210.99
+    },
+    {
+      "id": "u04/q2",
+      "budget": 48,
+      "truncated": true,
+      "reply": "在家里训练",
+      "gold": "家里",
+      "correct": true,
+      "tokens": 99,
+      "ms": 1269.5
+    },
+    {
+      "id": "u01/q4",
+      "budget": 160,
+      "truncated": false,
+      "reply": "66.3公斤",
+      "gold": 65,
+      "correct": false,
+      "tokens": 146,
+      "ms": 1721.52
+    },
+    {
+      "id": "u05/q2",
+      "budget": 160,
+      "truncated": false,
+      "reply": "在家里",
+      "gold": "家里",
+      "correct": true,
+      "tokens": 128,
+      "ms": 1481.59
+    },
+    {
+      "id": "u03/q1",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2026-04-17",
+      "gold": "中午",
+      "correct": false,
+      "tokens": 105,
+      "ms": 1429.35
+    },
+    {
+      "id": "u00/q15",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2.5",
+      "gold": 2.5,
+      "correct": true,
+      "tokens": 102,
+      "ms": 1556.44
+    },
+    {
+      "id": "u04/q1",
+      "budget": 160,
+      "truncated": false,
+      "reply": "2026-04-17",
+      "gold": "晚上",
+      "correct": false,
+      "tokens": 134,
+      "ms": 2624.64
+    },
+    {
+      "id": "u03/q4",
+      "budget": 48,
+      "truncated": true,
+      "reply": "71.1公斤",
+      "gold": 74,
+      "correct": false,
+      "tokens": 103,
+      "ms": 1235.3
+    },
+    {
+      "id": "u00/q0",
+      "budget": 48,
+      "truncated": true,
+      "reply": "耐力",
+      "gold": "耐力",
+      "correct": true,
+      "tokens": 97,
+      "ms": 1234.71
+    },
+    {
+      "id": "u03/q17",
+      "budget": 160,
+      "truncated": false,
+      "reply": "2026-05-04 很轻松。",
+      "gold": "不加重",
+      "correct": false,
+      "tokens": 165,
+      "ms": 3154.09
+    },
+    {
+      "id": "u03/q10",
+      "budget": 160,
+      "truncated": false,
+      "reply": "轻松",
+      "gold": null,
+      "correct": false,
+      "tokens": 146,
+      "ms": 2204.95
+    },
+    {
+      "id": "u05/q4",
+      "budget": 160,
+      "truncated": false,
+      "reply": "85.3公斤",
+      "gold": 88,
+      "correct": false,
+      "tokens": 146,
+      "ms": 1695.15
+    },
+    {
+      "id": "u02/q10",
+      "budget": 160,
+      "truncated": false,
+      "reply": "无",
+      "gold": null,
+      "correct": false,
+      "tokens": 136,
+      "ms": 1814.66
+    },
+    {
+      "id": "u04/q4",
+      "budget": 160,
+      "truncated": false,
+      "reply": "81.5公斤",
+      "gold": 80,
+      "correct": false,
+      "tokens": 146,
+      "ms": 1940.83
+    },
+    {
+      "id": "u05/q10",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2026-05-03 晚餐",
+      "gold": null,
+      "correct": false,
+      "tokens": 112,
+      "ms": 1456.61
+    },
+    {
+      "id": "u03/q15",
+      "budget": 160,
+      "truncated": false,
+      "reply": "1.5",
+      "gold": 2.5,
+      "correct": false,
+      "tokens": 170,
+      "ms": 3288.04
+    },
+    {
+      "id": "u01/q15",
+      "budget": 160,
+      "truncated": false,
+      "reply": "3",
+      "gold": 3,
+      "correct": true,
+      "tokens": 163,
+      "ms": 2265.19
+    },
+    {
+      "id": "u05/q0",
+      "budget": 160,
+      "truncated": false,
+      "reply": "力量",
+      "gold": "力量",
+      "correct": true,
+      "tokens": 134,
+      "ms": 1817.73
+    },
+    {
+      "id": "u04/q10",
+      "budget": 48,
+      "truncated": true,
+      "reply": "2026-05-03",
+      "gold": null,
+      "correct": false,
+      "tokens": 108,
+      "ms": 1300.13
+    },
+    {
+      "id": "u02/q0",
+      "budget": 160,
+      "truncated": false,
+      "reply": "减脂",
+      "gold": "减脂",
+      "correct": true,
+      "tokens": 135,
+      "ms": 2708.68
+    },
+    {
+      "id": "u01/q17",
+      "budget": 160,
+      "truncated": false,
+      "reply": "2026-05-04 很累。",
+      "gold": "不加重",
+      "correct": false,
+      "tokens": 162,
+      "ms": 2994.36
+    },
+    {
+      "id": "u05/q2",
+      "budget": 48,
+      "truncated": true,
+      "reply": "在家里训练",
+      "gold": "家里",
+      "correct": true,
+      "tokens": 99,
+      "ms": 1528.45
+    },
+    {
+      "id": "u05/q17",
+      "budget": 160,
+      "truncated": false,
+      "reply": "2026-05-04 很轻松。",
+      "gold": "不加重",
+      "correct": false,
+      "tokens": 165,
+      "ms": 2384.27
+    },
+    {
+      "id": "u00/q2",
+      "budget": 48,
+      "truncated": true,
+      "reply": "健身房",
+      "gold": "健身房",
+      "correct": true,
+      "tokens": 98,
+      "ms": 1279.41
+    },
+    {
+      "id": "u03/q17",
+      "budget": 48,
+      "truncated": true,
+      "reply": "下一练怎么安排？",
+      "gold": "不加重",
+      "correct": false,
+      "tokens": 101,
+      "ms": 1344.62
+    },
+    {
+      "id": "u00/q15",
+      "budget": 160,
+      "truncated": false,
+      "reply": "2.5",
+      "gold": 2.5,
+      "correct": true,
+      "tokens": 168,
+      "ms": 2071.75
+    },
+    {
+      "id": "u04/q17",
+      "budget": 160,
+      "truncated": false,
+      "reply": "2026-05-04 很轻松。",
+      "gold": "维持",
+      "correct": false,
+      "tokens": 162,
+      "ms": 2129.46
+    },
+    {
+      "id": "u00/q17",
+      "budget": 160,
+      "truncated": false,
+      "reply": "2026-05-04 很累。",
+      "gold": "不加重",
+      "correct": false,
+      "tokens": 155,
+      "ms": 2199.75
+    },
+    {
+      "id": "u01/q1",
+      "budget": 160,
+      "truncated": false,
+      "reply": "中午",
+      "gold": "中午",
+      "correct": true,
+      "tokens": 126,
+      "ms": 1538.3
+    },
+    {
+      "id": "u02/q0",
+      "budget": 48,
+      "truncated": true,
+      "reply": "减脂",
+      "gold": "减脂",
+      "correct": true,
+      "tokens": 97,
+      "ms": 1105.2
+    },
+    {
+      "id": "u02/q1",
+      "budget": 160,
+      "truncated": false,
+      "reply": "2026-04-17",
+      "gold": "晚上",
+      "correct": false,
+      "tokens": 134,
+      "ms": 1671.97
+    },
+    {
+      "id": "u02/q4",
+      "budget": 160,
+      "truncated": false,
+      "reply": "91.3公斤",
+      "gold": 94,
+      "correct": false,
+      "tokens": 146,
+      "ms": 1918.47
+    },
+    {
+      "id": "u00/q1",
+      "budget": 160,
+      "truncated": false,
+      "reply": "2026-04-17",
+      "gold": "晚上",
+      "correct": false,
+      "tokens": 136,
+      "ms": 1601.06
+    },
+    {
+      "id": "u01/q0",
+      "budget": 48,
+      "truncated": true,
+      "reply": "力量",
+      "gold": "力量",
+      "correct": true,
+      "tokens": 96,
+      "ms": 2501.65
+    },
+    {
+      "id": "u05/q15",
+      "budget": 160,
+      "truncated": false,
+      "reply": "3.25",
+      "gold": 3.25,
+      "correct": true,
+      "tokens": 172,
+      "ms": 2350.19
+    }
+  ]
+}
