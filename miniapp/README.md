@@ -1,6 +1,6 @@
 # Evolve 移动端
 
-微信小程序和 H5 共用 Taro 4.2.1、React 18 和 TypeScript。需要先搭建服务时，请从[本地运行指南](../docs/getting-started.md)开始。只试模拟数据可用[独立演示](../preview)。
+微信小程序和 H5 共用 Taro 4.2.1、React 18 和 TypeScript。需要先搭建服务时，请从[本地运行指南](../docs/getting-started.md)开始。三套模拟数据使用[V2 正式 H5](../docs/getting-started.md#showcase)。[旧版预览](../preview)单独保留。
 
 ## 从启动到第一笔记录
 
@@ -8,6 +8,7 @@
 
 | 要修改的功能 | 代码位置 |
 | --- | --- |
+| 四周出勤、训练日选择、时间线和教练画像 | [Review.tsx](src/evolve/growth/Review.tsx) |
 | 首页、画作、音乐和面板切换 | [home](src/evolve/home) · [navigation.ts](src/evolve/navigation.ts) |
 | 语音、文字、预览与确认 | [capture](src/evolve/capture) |
 | 教练问答、依据和建议 | [coach](src/evolve/coach) |

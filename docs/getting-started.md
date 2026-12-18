@@ -2,7 +2,7 @@
 
 [返回项目首页](../README.md) · [小程序配置](../miniapp/README.md) · [开发与验证记录](development-log.md)
 
-只想试一遍「说一句 → 核对 → 问教练」，用[独立演示](#demo)。要改首页或登录流程，用[正式客户端](#client)。二者都调用 [Evolve 后端](../backend/app/evolve)，各自使用独立的数据库。
+先体验 V2 的周报、记忆和建议，用[正式 H5 合成账号](#showcase)。原[独立演示](#demo)保留用于视觉对照。常规登录见[正式客户端](#client)。三种入口各自使用独立的数据库。
 
 ## 第一次准备环境
 
@@ -26,11 +26,12 @@ $env:EVOLVE_MODELS = (Resolve-Path .venv/models).Path
 
 | 用途 | 数据库 | 身份 |
 | --- | --- | --- |
+| V2 正式 H5 演示 | `evolve_showcase` | 每次选场景新建一个模拟身份 |
 | 交互演示 | `evolve_demo` | 自动创建并复用一个模拟身份 |
 | 客户端开发 | `evolve_dev` | 微信登录或已有邮箱账号 |
 | 自动化测试 | `evolve_test` | 仅供测试，表内数据会被清空 |
 
-在当前终端设置连接并初始化。把连接串中的 `USER` 和 `PASSWORD` 换成本机数据库账号和密码。使用客户端时，把库名换为 `evolve_dev`，在该库上单独执行一次。不要提交本地凭据。
+在当前终端设置连接并初始化。把连接串中的 `USER` 和 `PASSWORD` 换成本机数据库账号和密码。体验 V2 时先将示例中的库名 `evolve_demo` 改为 `evolve_showcase`。使用客户端时，把库名换为 `evolve_dev`，在该库上单独执行一次。不要提交本地凭据。
 
 ```powershell
 $env:DATABASE_URL = 'postgresql+asyncpg://USER:PASSWORD@127.0.0.1:5432/evolve_demo'
@@ -43,6 +44,28 @@ python scripts/seed_foods.py
 ```
 
 后续后端命令在 `backend` 中执行。切换终端后需要重新激活虚拟环境、设置环境变量。开发账号需要保持登录时，保留同一个本地 `SECRET_KEY`，重新生成会让旧令牌失效。也可以使用已忽略的 `backend/.env`。计划提案默认关闭，上面的开关用于试用确认流程。
+
+<a id="showcase"></a>
+
+## V2 正式 H5 演示
+
+确保已在专用 `evolve_showcase` 库完成上面的迁移和两个 seed 脚本。运行时必须为 `127.0.0.1`，不要放到公网。下面从仓库根目录、同一虚拟环境开始。客户端依赖已安装可省略 install。
+
+```powershell
+Set-Location miniapp
+pnpm install --frozen-lockfile
+$env:TARO_APP_API_BASE_URL = 'http://127.0.0.1:18128/api/v1'
+pnpm build:h5
+if ($LASTEXITCODE) { throw 'H5 build failed' }
+New-Item -ItemType Directory -Path ../.venv/showcase -Force | Out-Null
+Copy-Item -Path 'dist/*' -Destination '../.venv/showcase' -Recurse -Force
+Set-Location ..
+.\scripts\showcase.ps1
+```
+
+如果已有 `deploy/evolve-coach/evolve-h5-2.0.0.zip`，可在根目录用 `Expand-Archive deploy/evolve-coach/evolve-h5-2.0.0.zip .venv/showcase -Force` 代替前端构建和复制，再运行 `.\scripts\showcase.ps1`。访问 [127.0.0.1:18128/try](http://127.0.0.1:18128/try)，按[演示脚本](product/README.md)选择用户。入口用新身份重置，重启脚本会生成新的签名密钥，需重新选择场景。转写依赖已校验的本地模型，浏览器需要允许麦克风权限。
+
+演示开关为 `EVOLVE_SYNTHETIC=true`、`EVOLVE_ANALYTICS=true` 和 `EVOLVE_PLAN_PROPOSALS=true`。运营表只做本机合成验证。设置其他应用真实密钥的环境不要用于演示。正式服务和 Docker 不加载这个演示入口。
 
 <a id="demo"></a>
 
@@ -100,6 +123,8 @@ $env:AGENT_QUERY_EVAL_DATABASE_URL = $env:TEST_DATABASE_URL
 $env:SECRET_KEY = python -c "import secrets; print(secrets.token_hex(32))"
 $env:DEEPSEEK_API_KEY = ''
 python -m pytest -q tests/evolve tests/test_release_contract.py
+# 与仓库离线持续集成一致，排除三组外部服务任务
+python -m pytest -q --tb=short --ignore=evals/tests/test_agent_tasks.py --ignore=evals/tests/test_multiturn_tasks.py --ignore=evals/tests/test_revision_tasks.py
 ```
 
 前端在 `miniapp` 下执行 `pnpm test:evolve` 检查核心路径，`node --test tests/*.test.mjs` 运行客户端测试。微信构建完成后还会检查产物配置和路由。模拟数据与合成音频走查无法覆盖真实设备的麦克风授权、弱网表现或长期训练效果。

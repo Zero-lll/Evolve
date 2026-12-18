@@ -2,6 +2,23 @@
 
 2026-12-18 · 基线 [RepLoop 7d2315c](https://github.com/ZeHleven/RepLoop/tree/7d2315ca6f3ee61b0ab7204d1c37d697abafc372)。原项目版权归 ZeHleven，MIT 及第三方声明随仓库保留。项目在原有训练模型、权限、Agent 和提案执行器上增量开发。第五稿首页已接入 Taro，当前以本地验证为主。
 
+## 2026-12-19 · V2 交付记录
+
+| 阶段 | Git 记录 | 决策和验证 |
+|---|---|---|
+| P0 | 8f755c8 → e499f65 | 保留 baseline/v2-8f755c8，扫描基线文件与提交，冻结时间、身份、事件和证据。原版后端离线 2,124 项、前端 362 项通过 |
+| P1 | ffe8548 | 审阅七条路线，实测 LangGraph、SQL、BGE、MiniLM 和本地 Qwen。未引入在线记忆服务。[选择依据](research/selection.md) |
+| P2 | 3e041cd → 41e1b04 → 2dff5fc | 先做口语纠正和动作状态，再修历史检索与证据失效，最后实现四周决策。开发集 72 → 84 → 102 → 114，分母 114 |
+| P3 | 3124715、05a0fb6 | 冻结 18 人通过 342/342。额外措辞测试有遗漏。首次周报引用使用动作 ID，评测脚本只认场次，补齐映射并再次跑通 342 道。保留[失败与负面结果](evaluation/README.md) |
+| P4 | b7065ac、33e2a9b | H5 与微信接入画像、时间线和复盘。演示库每次生成新身份。修复普通减组误读训练天数字段导致的 5 个提案失败。新增埋点和独立镜像，验证 [WAV 确认、更正和撤销](../experiments/results/smoke.json) |
+| P5 | 本次说明及各目录 README | 汇总 [PRD](product/README.md)、[系统架构](architecture/README.md)、[复现实验](../experiments/README.md)、[求职案例](portfolio/README.md)。本地分支 evolve/v2，未推送、未发布 |
+
+**交付检查**　[原始结果](../experiments/results/tests.json)保留了失败和复测。备用库名缺少下划线后缀，100 个测试夹具拒绝该配置。回到专用 evolve_test 后同一套离线回归全部 2,145 项通过，1,277 条警告。排除仓库持续集成同样排除的三个外部任务文件。前端 362 项通过，TypeScript 零错误，H5 有两条体积警告，微信构建检查 27 个脚本。浏览器以 390 × 844 核对周报、采纳和拒绝、换账号及画像。H5 的内部动作 ID 已从变更说明隐藏。
+
+**资源检查**　模拟批量写入后查询有长尾，更新表统计后再测两次。低参数模型加长上下文未稳定提高得分。三份 ZIP、Linux 镜像归档和 [SHA-256 清单](../experiments/results/artifacts.json)已核验。归档从校验过的 Linux 基础层和 wheels 本地组装。无 Docker 引擎，容器启动和容器重启、微信真机与 CloudBase 环境均未验证。没有新增付费或真实用户运营数据。
+
+下文为历史阶段记录。当前版本使用 [V2 运行说明](getting-started.md#showcase)。
+
 ## 2026-12-19 · 目录调整
 
 正式客户端位于 [miniapp/src/evolve](../miniapp/src/evolve)，业务模块位于 [backend/app/evolve](../backend/app/evolve)。[独立预览](../preview) 只使用模拟账号。下文按开发阶段记录当时的验证情况和素材来源。当前启动步骤见[本地运行](getting-started.md)。

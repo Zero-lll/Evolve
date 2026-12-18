@@ -16,5 +16,47 @@
   "v2-r1": [
     "..............................................                           [100%]",
     "46 passed, 269 warnings in 48.08s"
-  ]
+  ],
+  "v2-regression": [
+    "5 failed, 2139 passed, 1260 warnings in 1072.65s (0:17:52)"
+  ],
+  "v2-recheck": [
+    "60 passed, 406 warnings in 124.22s (0:02:04)"
+  ],
+  "v2-all-fixed": [
+    "2045 passed, 1212 warnings, 100 errors in 640.28s (0:10:40)"
+  ],
+  "v2-fixed-guards": [
+    "199 passed, 409 warnings in 117.36s (0:01:57)"
+  ],
+  "v2-offline-final": [
+    "2145 passed, 1277 warnings in 718.98s (0:11:58)"
+  ],
+  "v2node": [
+    "ℹ tests 362",
+    "ℹ suites 0",
+    "ℹ pass 362",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 30798.8772"
+  ],
+  "v2types-last": [
+    "tsc exit 0"
+  ],
+  "v2h5": [
+    "webpack 5.91.0 compiled with \u001b[1m\u001b[33m2 warnings\u001b[39m\u001b[22m in 50817 ms"
+  ],
+  "v2weapp": [
+    "WeChat build contract passed (27 JavaScript files checked)."
+  ],
+  "notes": {
+    "v2-regression": "First P4 run. Five plan-feedback failures caused by assuming every proposal had a weekly day count. Fixed and retested.",
+    "v2-all-fixed": "Alternate scratch database name lacked the _test suffix. 100 evaluation fixtures rejected configuration before execution.",
+    "v2-offline-final": "Clean full run on dedicated evolve_test using the repository CI exclusions. No external model tasks.",
+    "v2node": "node --test tests/*.test.mjs",
+    "v2h5": "Two webpack size advisories for asset and entrypoint.",
+    "mobile": "Local 390 x 844 H5 browser. Confirmed 5 to 3, switched profile, rejected another change, and checked event rows. No physical device."
+  }
 }

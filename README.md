@@ -1,4 +1,4 @@
-<h1 align="center">Evolve</h1>
+<h1 align="center">Evolve 2.0</h1>
 
 <p align="center"><strong>练完了，随口记一笔。</strong></p>
 
@@ -22,6 +22,24 @@
 </p>
 
 上图来自正式客户端的 H5 构建，使用本地模拟账号和示例数据。当前版本在本地开发和验证，微信真机体验与长期效果仍待验证。
+
+## 练得少了，教练会怎么回应？
+
+假如你计划每周练五天，过去四周只练了 3、4、3、3 天。Evolve 会展示平均每周 3.25 天，按当前目标完成了 65%。它会问你要不要改成每周三练。你可以重新挑训练日，查看将移除的动作，也可以维持原计划。下次复盘会区分接受建议和实际执行。
+
+<p align="center">
+  <img src="docs/screenshots/weekly.png" width="30%" alt="完整四周复盘和下一周提案">
+  <img src="docs/screenshots/about.png" width="30%" alt="可核对的个人记忆、版本和待确认的发现">
+  <img src="docs/screenshots/timeline.png" width="30%" alt="成长时间线和教练观察">
+</p>
+
+[三分钟体验脚本](docs/product/README.md) · [正式 H5 的三套合成身份](docs/getting-started.md#showcase) · [长期记忆架构](docs/architecture/README.md) · [项目案例与面试素材](docs/portfolio/README.md)
+
+### 这次升级如何验证
+
+- 在 24 个合成用户、1,241 次交互中按身份留出 18 人。冻结测试的 342 道问题中，[基线](experiments/results/baseline_test.json)通过 216 道，[V2](experiments/results/final_test.json)通过 342 道。这些问题共享 19 类模板，尚不能说明真实人群的准确率。
+- [小模型生成对照](experiments/results/ablation_test.json)里表现最佳的两组只答对 21/126。正式版的私人教练用本地语音识别、结构化数据、可选向量检索和受控工具给出回答。具体数字和计划执行都要有可核对的依据。
+- [审计](docs/research/audit.md) · [技术选型](docs/research/selection.md) · [评测与失败案例](docs/evaluation/README.md) · [复现](experiments/README.md) · [本地 Docker 部署包](deploy/evolve-coach/README.md)
 
 ## 一次记录，之后可以怎样用
 
@@ -54,11 +72,12 @@
 
 ## 在本地运行
 
-先按[本地运行指南](docs/getting-started.md)准备 PostgreSQL、Python 环境和可选的本地语音模型。两种入口使用不同的身份和数据库。
+先按[本地运行指南](docs/getting-started.md)准备 PostgreSQL、Python 环境和可选的本地语音模型。以下入口使用不同的身份和数据库。
 
 | 想做什么 | 从哪里开始 |
 | --- | --- |
-| 试一遍记录、提问和计划调整 | [本机演示](docs/getting-started.md#demo)使用专用演示库和同一个模拟账号，请只填示例数据 |
+| 体验 V2 复盘、提案与记忆 | [正式 H5](docs/getting-started.md#showcase)使用专用合成数据库，可切换三种身份 |
+| 试一遍原版记录与提问 | [本机演示](docs/getting-started.md#demo)使用专用演示库和同一个模拟账号，请只填示例数据 |
 | 开发微信小程序或 H5 | [正式客户端](docs/getting-started.md#client)连接需要登录的 FastAPI 服务 |
 | 验证修改 | [回归测试](docs/getting-started.md#tests)使用可清空的测试库 |
 

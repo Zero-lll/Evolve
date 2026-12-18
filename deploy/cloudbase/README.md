@@ -47,13 +47,15 @@ AGENT_NUTRITION_PROPOSALS_ENABLED=false
 
 提案读取与修改入口分别处理。关闭开关不会删除已存提案，但不能承诺所有已有提案仍可确认或拒绝：旧计划提案接口的确认和拒绝同样检查 `AGENT_PLAN_ADJUSTMENT_PROPOSALS_ENABLED`。停用能力前必须核对待处理提案及对应接口行为；Agent 没有直接修改业务表的通用工具。
 
-## 0032 迁移与 worker 切换
+## V2 迁移与 worker 切换
+
+当前独立服务阅读[本地镜像和资源评估](../evolve-coach/README.md)。V2 包含 0033 模型预算、0034 Evolve 记忆、0035 本地事件表。下文的 0032 队列说明仅涉及历史兼容。
 
 `0032_agent_queue_position.py` 在 `agent_runs` 新增可空的 `queue_position`，并增加同会话位置唯一约束及正数检查约束。新版本的任务排序和 `/ready` 查询依赖该列，必须先迁移、再启动新版本处理请求。
 
 1. 在入口层暂停新的 Agent 请求，检查 `queued` / `running` 任务并等待完成；无法排空时，先制定并演练剩余任务处置，不能直接当作已完成或清除。`AGENT_ENABLED=false` 不等于停止入队，`AGENT_ASYNC_WORKER_ENABLED=false` 也只停止相应进程启动 worker，不替代入口控制。
 2. 停止全部旧 API / worker 进程，保存数据库备份及旧版本产物、完整 SHA 和部署配置记录。避免新旧 worker 同时消费同一队列。
-3. 由一个迁移执行者运行 `python -m alembic upgrade head`，再以 `python -m alembic current` 核对版本为 `0032`。可以使用一次性迁移任务；若临时设置 `RUN_DB_MIGRATIONS_ON_STARTUP=true`，只启动一个迁移执行者，成功后后续实例设为 `false`。`scripts/start_server.sh` 会在启动 uvicorn 前执行迁移，不应让多实例同时尝试迁移。
+3. 由一个迁移执行者运行 `python -m alembic upgrade head`，再以 `python -m alembic current` 核对版本为 `0035`。可以使用一次性迁移任务；若临时设置 `RUN_DB_MIGRATIONS_ON_STARTUP=true`，只启动一个迁移执行者，成功后后续实例设为 `false`。`scripts/start_server.sh` 会在启动 uvicorn 前执行迁移，不应让多实例同时尝试迁移。
 4. 启动新版本，先核对 `/health` 和 `/ready`。`/ready` 检查必要列可查询，并返回 `agent_worker_enabled` 配置值；它不等于 worker 活性检查，也不替代 Alembic 版本核对。
 5. 在隔离环境验证正常 API 入队、worker 领取、租约续期、终态和重复提交结果，检查同会话任务顺序及提案确认边界；需要启用写入提案的验证仍限定合成账号与隔离数据库。生产启动后按已审查的运行验证方案观察队列是否前进、是否发生持续重试或积压，再恢复流量。worker 开关在进程启动时读取，改变配置需要重启对应进程。
 

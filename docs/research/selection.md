@@ -39,3 +39,11 @@
 - [真实应用回放](../../experiments/results/baseline_dev.json)使用事务、规则、原版教练与本地模型，在开发集 114 题中答对 72 题。证据召回均值 0.750。真实服务的延迟包含数据库和模型调用。
 - [同语料检索](../../experiments/results/retrieval_dev.json)共 78 个有证据且非整周聚合的问题。SQLite 结构化检索 0.9615，LangGraph 原生向量 0.8141、扩召到 20 条再做业务过滤 0.9006，带时间过滤的混合排序 0.9679，附加词面重排 0.9712。这个层次预编码向量，计时不含编码。混合原型的表现不能当作正式服务验收。多语言 MiniLM 384 维的纯向量 0.7949 低于 [BGE](https://huggingface.co/BAAI/bge-small-zh-v1.5) 512 维。候选 [MiniLM 量化版](https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2) 只用于实验。
 - [抽取第一轮](../../experiments/results/extract_llm.json)本地 [Qwen2.5 0.5B Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF)（Apache-2.0），通过 [llama.cpp](https://github.com/ggml-org/llama.cpp) 的 Python 绑定运行。常见失败是返回空对象。[加入五个示例和严格 JSON Schema 后](../../experiments/results/extract_tuned.json)，B 的 F1 从 0.0444 提升到 0.3590。D 达到 0.6207，但误报 20 个字段，规则仅 1 个。E 仅计校验后交给人确认的内容，不虚拟用户决定。确定性规则优先，遇到不清楚的输入请求核对。不能把小模型结果推广到未测的商业模型。
+
+## 封存复核与上线选择
+
+[测试用户的检索对照](../../experiments/results/retrieval_test.json)覆盖 233 道证据题。SQL Recall@5 为 95.71%，BGE 与 LangGraph 原生检索均为 80.47%，加时间和状态管理后为 96.57%，轻量重排为 97.32%。比较的共同输入为合成记忆文本，SQL 是 SQLite 原型，正式 PostgreSQL 在另一路端到端回放验证。重排多出的 0.75 个百分点依赖少量动作词，先保留为候选。
+
+[同模型对照](../../experiments/results/ablation_test.json)共 1,008 次生成。M5 仅通过 16/126，弱于 M2 和 Framework 的 21/126。复核发现无关训练建议干扰了事实问答。[只向相关意图提供统计信息](../../experiments/results/focus_dev.json)在开发集有所改善，仍不能支撑无监督写入。因此正式私人路径保留原业务工具和 PostgreSQL，把 Qwen 与 LangGraph 留在可复现实验中。商业大模型暂未验证。需要重新评估的条件包括真人多轮表达出现大量规则漏识别、查询涉及多实体关系或独立评测证实重排收益稳定。
+
+性能诊断还发现新库批量写入后可能有慢查询。对大批量导入的运维建议是导入结束后更新目标表统计，见[四次实测](../evaluation/README.md)。日常不对每次写入执行 ANALYZE。
