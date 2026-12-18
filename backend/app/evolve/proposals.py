@@ -107,6 +107,15 @@ async def verify_basis(db, proposal, moment):
 
 
 async def remember_decision(db, proposal, moment):
+    from app.evolve.events import track
+
+    track(
+        db,
+        proposal.user_id,
+        "advice_accept" if proposal.decision_action == "confirm" else "advice_reject",
+        flow=proposal.id,
+        source="weekly" if proposal.coach_basis.get("weekly") else "sets",
+    )
     evidence = (
         "接受了减少训练组数的调整"
         if proposal.decision_action == "confirm"

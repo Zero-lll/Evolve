@@ -1,6 +1,6 @@
 {
   "name": "evolve-miniapp",
-  "version": "0.1.1",
+  "version": "2.0.0",
   "private": true,
   "description": "Evolve · 长期记忆型私人教练，微信小程序与 H5 客户端",
   "templateInfo": {

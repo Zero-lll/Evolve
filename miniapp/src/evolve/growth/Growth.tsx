@@ -1,3 +1,4 @@
+import { Review } from './Review'
 import { useEffect, useState } from 'react'
 import { Button, Text, View } from '@tarojs/components'
 import { errorMessage } from '../../core/request'
@@ -12,6 +13,7 @@ export function Growth() {
     workoutApi.progress().then(setResult).catch(e => setError(errorMessage(e,'暂时无法读取进度。')))
   },[])
   return <>
+    <Review />
     {error && <Text className='ev-warning'>{error}</Text>}
     {result && <View className='ev-item'>
       <Text className='ev-hint'>最近 {result.weeks} 周</Text>

@@ -708,6 +708,8 @@ async def complete_session(
         started_at = started_at.replace(tzinfo=timezone.utc)
     elapsed_minutes = max(1, round((now - started_at).total_seconds() / 60))
     session.status = "completed"
+    from app.evolve.events import track
+    track(db,session.user_id,"plan_execution",flow=session.id)
     session.completed_at = now
     session.duration_min = body.duration_min or elapsed_minutes
     if body.notes is not None:

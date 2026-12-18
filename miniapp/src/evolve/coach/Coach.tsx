@@ -53,7 +53,7 @@ export function Coach({state, refresh}: {state: Dashboard; refresh: () => Promis
       <Button disabled={busy} onClick={() => ask(input)}>{busy ? '稍等…' : '提问'}</Button>
     </View>
     {error && <Text className='ev-warning'>{error}</Text>}
-    {(advice ? ['下一练怎么安排？'] : ['上次训练表现怎么样？','下一练怎么安排？','还记得我的习惯吗？']).map(q =>
+    {(advice ? ['下一练怎么安排？'] : ['上次训练表现怎么样？','下一练怎么安排？','还记得我的习惯吗？','过去四周训练完成率？']).map(q =>
       <Button key={q} disabled={busy} className='ev-link' onClick={() => ask(q)}>{q}</Button>)}
     <Button className='ev-link' onClick={() => tab('agent')}>完整 Agent 与会话历史 ›</Button>
   </>

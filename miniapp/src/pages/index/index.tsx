@@ -1,7 +1,7 @@
 import { View, Text } from '@tarojs/components'
 import Taro, { useLoad } from '@tarojs/taro'
 
-import { isAuthenticated } from '../../core/storage'
+import { isAuthenticated, saveTokens, clearTokens } from '../../core/storage'
 import { routeForProfile } from '../../services/auth'
 import { profileApi } from '../../services/profile'
 import './index.scss'
@@ -9,6 +9,15 @@ import './index.scss'
 export default function Index () {
   useLoad(() => {
     const redirect = async () => {
+      if (process.env.TARO_ENV === 'h5' && window.location.origin === 'http://127.0.0.1:18128') {
+        const raw = sessionStorage.getItem('evolve-showcase')
+        if (raw) {
+          sessionStorage.removeItem('evolve-showcase')
+          const login = JSON.parse(raw)
+          clearTokens()
+          saveTokens(login.access, login.refresh)
+        }
+      }
       if (!isAuthenticated()) {
         await Taro.reLaunch({ url: '/pages/login/index' })
         return

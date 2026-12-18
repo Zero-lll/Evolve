@@ -1,0 +1,11 @@
+{
+  "process": "fresh FastAPI TestClient processes, persistent local PostgreSQL",
+  "including_import_start_request_shutdown_ms": [
+    16576,
+    15622
+  ],
+  "new_profile_in_first": true,
+  "same_account_report_and_profile_count": true,
+  "sample": 1,
+  "docker": false
+}

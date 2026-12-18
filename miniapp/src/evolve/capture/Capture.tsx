@@ -7,7 +7,19 @@ import { record, type Recording } from './record'
 
 import { detail, labels } from '../format'
 
-type Props = { voice: boolean; old?: Memory; initial?: string; close: (saved: boolean) => void }
+type Props = { voice: boolean; old?: Memory; initial?: string; close: (saved: boolean, feedback?: string) => void }
+
+function captureFeedback(draft: Preview) {
+  const events = draft.events
+  if (events.some(x => x.operation === 'DELETE')) return '已撤销这条记录'
+  if (events.some(x => x.operation === 'UPDATE')) return '已更新，之后会按新记录来'
+  const movement = events.find(x => x.topic === 'workout')
+  const goal = events.find(x => x.topic === 'goal')
+  if (goal) return '记住了，后续建议会参考你的目标'
+  if (events.some(x => ['sleep','effort','energy','state'].includes(x.topic))) return '已记下近况，只在短期内参考'
+  if (movement) return '已记下' + movement.fields.exercise + '，可在成长里回看'
+  return '已记下'
+}
 
 export default function Capture({voice,old,initial,close}: Props) {
   const [text, setText] = useState(initial ?? old?.evidence ?? '')
@@ -19,6 +31,8 @@ export default function Capture({voice,old,initial,close}: Props) {
   const recording = useRef<Recording>()
   const generation = useRef(0)
   const locked = useRef(false)
+  const opened = useRef(Date.now())
+  const flow = useRef(Date.now().toString(16) + Math.random().toString(16).slice(2).padEnd(12, '0'))
 
   function cancelVoice() {
     generation.current++
@@ -39,7 +53,10 @@ export default function Capture({voice,old,initial,close}: Props) {
     try {
       recording.current = record({
         failed,
-        ready: () => { if (generation.current === id) setPhase('listening') },
+        ready: () => { if (generation.current === id) {
+          setPhase('listening')
+          void evolveApi.voiceStart(flow.current).catch(() => undefined)
+        } },
         done: async wav => {
           if (generation.current !== id) return
           setPhase('sending')
@@ -76,7 +93,7 @@ export default function Capture({voice,old,initial,close}: Props) {
     if (!text.trim()) return setError('先写一句想记住的事吧。')
     void run(async () => {
       const source = !original ? 'text' : original === text ? 'voice' : 'voice_edited'
-      const result = await evolveApi.preview(text.trim(), source, old?.memory_id, note)
+      const result = await evolveApi.preview(text.trim(), source, old?.memory_id, note, flow.current, Math.min(86400000, Math.max(0, Date.now() - opened.current)))
       if (result.questions.length) setError(result.questions.join(' '))
       else setDraft(result)
     })
@@ -92,7 +109,7 @@ export default function Capture({voice,old,initial,close}: Props) {
           Taro.showToast({title:'预览未撤回，过期后失效',icon:'none'})
         }
       }
-      if (leave || action === 'confirm') close(action === 'confirm')
+      if (leave || action === 'confirm') close(action === 'confirm', draft && captureFeedback(draft))
       else setDraft(undefined)
     })
   }

@@ -72,7 +72,12 @@ async def coach(
             "review": metrics,
             "tools": ["training_history", "plan_execution", "patterns"],
             "journal": [
-                dict(id=x["id"], date=x["date"], text=x["text"], type="training")
+                {
+                    "id": x["id"],
+                    "date": x["date"],
+                    "text": x["text"],
+                    "type": "training",
+                }
                 for x in metrics["timeline"]
                 if x["kind"] == "training"
             ][:5],

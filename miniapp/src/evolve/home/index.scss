@@ -182,3 +182,23 @@
   .ev .ev-center { padding-top: 0; min-height: 380px; }
   .ev .ev-nav { padding-top: 34px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
 }
+
+.ev {
+  .ev-switch, .ev-weeks, .ev-days, .ev-fold { display: flex; align-items: center; gap: 22px; }
+  .ev-switch { border-bottom: 2px solid #e8ede9; }
+  .ev-switch button { color: #6b786f; padding: 0; margin-right: 20px; }
+  .ev-switch .chosen { color: #254333; font-weight: 600; border-bottom: 4px solid #254333; }
+  .ev-weeks { align-items: flex-end; margin: 48px 0 26px; }
+  .ev-weeks > view, .ev-weeks > taro-view-core { flex: 1; text-align: center; }
+  .ev-bar { width: 48px; border-radius: 8px 8px 2px 2px; background: #56765c; margin: 12px auto 0; }
+  .ev-weeks .ev-hint { font-size: 23px; }
+  .ev-days { flex-wrap: wrap; gap: 14px; }
+  .ev-days button { padding: 0 22px; border-radius: 32px; border: 2px solid #dfe5e1; }
+  .ev-days .kept { background: #254333; color: white; }
+  .ev-line { display: block; margin-top: 10px; }
+  .ev-fold { width: 100%; justify-content: space-between; padding: 0; font-size: 32px; }
+  .ev-fold text, .ev-fold taro-text-core { color: #65736c; font-size: 26px; }
+  .ev-claim { margin: 24px 0; }
+  .ev-claim .ev-hint { margin: 6px 0; }
+  .ev-about { padding-top: 0; }
+}

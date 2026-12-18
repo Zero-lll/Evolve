@@ -39,7 +39,7 @@ export type Advice = {
   reply: string
   evidence: Array<{ memory_id: string; text: string; date: string; topic: string }>
   history: Array<{ session_id: string; exercise_id: string; exercise: string; date: string; sets: number; reps: number }>
-  action: 'suggest' | 'answer' | 'clarify' | 'safe_stop'
+  action: 'suggest' | 'answer' | 'clarify' | 'safe_stop' | 'refuse'
   proposal: { id: string; version: number } | null
   reflection: { status: 'unverified'; text: string } | null
 }
@@ -55,13 +55,29 @@ export type Dashboard = {
   exercises: Array<{ name: string; day: number; sets: number; reps: string; rest: number }>
 }
 
+export type Insights = {
+  start: string; through: string; weeks: number[]; average: number; sample: number; confidence: string
+  completion_pct: number | null; target: number | null; suggested: number | null; training_days: number[]
+  linked_days: number; fully_executed_days: number; fingerprint: string; patterns: string[]
+  weight_delta: number | null
+  performance: Array<{ exercise: string; samples: number; peak_kg: number; first_kg: number; latest_kg: number }>
+  profile: Array<{ id: string; text: string; date: string; topic: string; source: string; version: number }>
+  timeline: Array<{ id: string; text: string; date: string; kind: string }>
+  decisions: { accepted: number; rejected: number; observed: number }
+}
+
 export const evolveApi = {
+  insights: (about=false) => apiRequest<Insights>('/evolve/insights',{query:{about}}),
+  weekly: (fingerprint:string,keepDays:number[],requestId:string) => apiRequest<{id:string}>('/evolve/weekly',{
+    method:'POST',data:{fingerprint,keep_days:keepDays,request_id:requestId}
+  }),
   dashboard: () => apiRequest<Dashboard>('/evolve/dashboard'),
   transcribe: (wav: ArrayBuffer) => apiRequest<{ text: string; source: 'voice' }>(
     '/evolve/transcribe', { method: 'POST', contentType: 'audio/wav', data: wav, timeout: 30000 }
   ),
-  preview: (text: string, source: Source = 'text', replaceId?: string, asNote = false) => apiRequest<Preview>(
-    '/evolve/preview', { method: 'POST', data: { text, source, replace_id: replaceId, as_note: asNote } }
+  voiceStart: (flow: string) => apiRequest<void>('/evolve/voice-start', {method: 'POST',data: {flow}}),
+  preview: (text: string, source: Source = 'text', replaceId?: string, asNote = false, flow?: string, duration?: number) => apiRequest<Preview>(
+    '/evolve/preview', { method: 'POST', data: { text, source, replace_id: replaceId, as_note: asNote, ...(flow ? {flow, duration_ms: duration} : {}) } }
   ),
   decide: (id: string, version: number, action: 'confirm' | 'reject') =>
     apiRequest<{ status: 'applied' | 'rejected'; memory_ids?: string[] }>(

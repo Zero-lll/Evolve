@@ -5,3 +5,7 @@
 .venv
 .env
 tests
+
+.env.*
+scripts/evolve_showcase.py
+*.log

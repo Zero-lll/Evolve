@@ -1,16 +1,16 @@
 # Evolve 后端打包说明
 
-当前开发版本为 `0.1.1`，数据库目标为 Alembic `0034`。这里只保留打包与部署参考。Evolve 目前在本地开发，未部署到 CloudBase。模型、录音和个人数据库均不在部署包中。
+当前开发版本为 `2.0.0`，数据库目标为 Alembic `0035`。这里只保留打包与部署参考。Evolve 目前在本地开发，未部署到 CloudBase。模型、录音和个人数据库均不在部署包中。
 
 ## 构建与发布门禁
 
 Release ZIP 是可重复生成的部署产物，不提交到 Git。在候选版本的干净检出中运行：
 
 ```powershell
-.\scripts\package_cloudbase_backend.ps1 -Version 0.1.1
+.\scripts\package_cloudbase_backend.ps1 -Version 2.0.0
 ```
 
-输出为 `deploy/cloudbase/evolve-backend-0.1.1.zip`。核对包内 `app/build_metadata.json` 的 `build_version`、`build_commit` 和 `source_dirty=false`；小程序构建也必须对应 `0.1.1` 与相同完整 SHA。打包脚本检查敏感文件、测试目录、缓存、Python 字节码、必需文件和 ZIP 边界；成功打包本身不证明发布门禁已通过。
+输出为 `deploy/cloudbase/evolve-backend-2.0.0.zip`。核对包内 `app/build_metadata.json` 的 `build_version`、`build_commit` 和 `source_dirty=false`；小程序构建也必须对应 `2.0.0` 与相同完整 SHA。打包脚本检查敏感文件、测试目录、缓存、Python 字节码、必需文件和 ZIP 边界；成功打包本身不证明发布门禁已通过。
 
 正式发布前，在 GitHub `main` 分支手动运行 `Daily Meal Live Model Release Gate`，将已提交候选的完整 SHA 填入 `candidate_sha`。该工作流检出指定 SHA，先验证全领域真实模型语义路由，再对同一 SHA 顺序执行两轮全天饮食端到端评测；每轮都要求原句 10/10、20 条同义表达至少 19/20、优化器不可用次数为零，并验证未确认写入和意外 Proposal 均为零。评测报告只包含脱敏状态和统计，不记录个人资料、食品候选或模型原文。迁移、部署和回退仍需在与生产配置对应的隔离环境演练。
 

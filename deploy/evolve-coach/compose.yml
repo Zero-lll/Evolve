@@ -1,0 +1,35 @@
+name: evolve-coach
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: evolve
+      POSTGRES_DB: evolve
+      POSTGRES_PASSWORD: ${EVOLVE_DB_PASSWORD:?set a fresh alphanumeric password}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U evolve -d evolve"]
+      interval: 4s
+      timeout: 4s
+      retries: 15
+  evolve-coach:
+    image: evolve-coach:2.0.0
+    pull_policy: never
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SECRET_KEY: ${EVOLVE_SECRET:?set a unique random signing key}
+      DATABASE_URL: postgresql+asyncpg://evolve:${EVOLVE_DB_PASSWORD}@db:5432/evolve
+      EVOLVE_MODELS: /models
+      EVOLVE_ANALYTICS: "false"
+      EVOLVE_PLAN_PROPOSALS: "true"
+      AGENT_ASYNC_WORKER_ENABLED: "false"
+      WEB_CONCURRENCY: "1"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ${EVOLVE_MODELS_DIR:-../../.venv/models}:/models:ro
+volumes:
+  data:

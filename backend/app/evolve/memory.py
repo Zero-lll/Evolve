@@ -11,6 +11,7 @@ from fastapi import HTTPException
 from sqlalchemy import or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.evolve.events import track
 from app.evolve.extraction import extract
 from app.evolve.inference import embed
 from app.evolve.references import actual_sets, repetitions, resolve
@@ -222,10 +223,16 @@ async def preview(db: AsyncSession, uid, body):
         if await _duplicates(db, uid, item, previous):
             errors.append("历史中已有相同的记录，请核对。")
         item["valid_until"] = expiry(item).isoformat() if expiry(item) else None
+    # Multiple movements on the same day become a single manual workout.
     if len(events) > 1 and not errors:
+        days = defaultdict(list)
         for item in events:
-            if item["operation"] == "ADD":
-                item["operation"] = "MERGE"
+            if item["operation"] == "ADD" and item["topic"] == "workout":
+                days[item["date"]].append(item)
+        for batch in days.values():
+            if len(batch) > 1:
+                for item in batch:
+                    item["operation"] = "MERGE"
     response = {
         "events": events,
         "questions": list(dict.fromkeys(errors)),
@@ -233,13 +240,25 @@ async def preview(db: AsyncSession, uid, body):
     }
     if old and old.value_data.get("source") == "proposal":
         raise HTTPException(409, "不能改写历史提案决定，可以添加反馈或删除记忆。")
+    track(
+        db,
+        uid,
+        "extract_blocked" if errors else "extract_ready",
+        flow=body.flow,
+        source=body.source,
+    )
     if not errors:
         moment = now()
         draft = Proposal(
             user_id=uid,
             proposal_type=CAPTURE,
             origin="manual_editor",
-            payload_data={"events": events, "source": body.source},
+            payload_data={
+                "events": events,
+                "source": body.source,
+                "flow": body.flow,
+                "duration": body.duration_ms,
+            },
             created_at=moment,
             expires_at=moment + timedelta(minutes=15),
         )
@@ -328,6 +347,8 @@ async def _retire(db, uid, row, status, replacement=None):
         )
         if log:
             await db.delete(log)
+    if status == "deleted":
+        track(db, uid, "memory_delete")
     row.status = status
     row.value_data = {}
     row.embedding = None
@@ -462,7 +483,30 @@ async def decide(db, uid, pid, body):
             )
             db.add(row)
             rows.append(row.id)
+            track(
+                db,
+                uid,
+                "memory_update" if previous else "memory_add",
+                flow=payload.get("flow"),
+                source=payload["source"],
+            )
         await invalidate(db, uid, except_id=pid)
+        if rows:
+            duration = payload.get("duration")
+            if duration is not None:
+                duration = min(
+                    86400000,
+                    duration
+                    + int(max(0, (moment - draft.created_at).total_seconds() * 1000)),
+                )
+            track(
+                db,
+                uid,
+                "capture_confirm",
+                flow=payload.get("flow"),
+                source=payload["source"],
+                duration=duration,
+            )
         draft.status = "applied"
         draft.confirmed_at = draft.applied_at = moment
         draft.result_data = {

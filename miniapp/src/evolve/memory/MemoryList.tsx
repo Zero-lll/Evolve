@@ -1,3 +1,4 @@
+import { Review } from '../growth/Review'
 import { useEffect, useRef, useState } from 'react'
 import { Button, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
@@ -69,6 +70,7 @@ export function MemoryList({edit,refresh}: {edit: (m?: Memory) => void; refresh:
     finally { setBusy(false) }
   }
   return <>
+    <Review about />
     <View className='ev-row'>
       <Button disabled={busy} onClick={() => setExpired(!expired)}>{expired ? '仅看有效记忆' : '包含过期记忆'}</Button>
       <Button disabled={busy} onClick={exportRecords}>导出记忆</Button>

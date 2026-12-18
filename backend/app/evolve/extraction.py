@@ -56,7 +56,7 @@ def normalize(text: str) -> str:
         lambda m: m[1] + "." + _number(m[2]),
         text,
     )
-    text = re.sub(r"(睡了?)(\d+)个?半小时",r"\g<1>\g<2>.5小时",text)
+    text = re.sub(r"(睡了?)(\d+)个?半小时", r"\g<1>\g<2>.5小时", text)
     return text
 
 
@@ -261,7 +261,12 @@ def extract(
         record["fields"]["reps_by_set"] = [usual] * first + [last]
         record["evidence"] = record["evidence"].replace(compact(m), m[0])
         return ev, []
-    normalized = re.sub(r"(体重|称重)[,，](?=\d+(?:[.]\d+)?(?:公斤|斤|千克|kg))",r"\1",normalized,flags=re.I)
+    normalized = re.sub(
+        r"(体重|称重)[,，](?=\d+(?:[.]\d+)?(?:公斤|斤|千克|kg))",
+        r"\1",
+        normalized,
+        flags=re.IGNORECASE,
+    )
     # ASR often omits punctuation. Keep repetitions attached to the exercise.
     normalized = re.sub(
         r"[,，](?=每组|各\d|\d+组|做了?\d|\d+(?:公斤|千克|磅|斤|kg))", "", normalized
@@ -310,7 +315,10 @@ def extract(
         if len(clause) > 180:
             questions.append("请分成更短的句子，每句最多 180 字。")
             continue
-        if re.search(r"取消|别记录|不要记|不是|好像|可能|大致|差不多|大概|大约|左右|[?？]|吗$", clause):
+        if re.search(
+            r"取消|别记录|不要记|不是|好像|可能|大致|差不多|大概|大约|左右|[?？]|吗$",
+            clause,
+        ):
             questions.append("请删除不确定的内容或改为明确陈述。")
             continue
         if re.search(r"\d+组", clause) and re.search(

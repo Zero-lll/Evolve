@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     # No remote embedding / ASR fallback. Enable with a local model directory.
     EVOLVE_MODELS: str = ""
     EVOLVE_PLAN_PROPOSALS: bool = False
+    EVOLVE_ANALYTICS: bool = False
+    EVOLVE_SYNTHETIC: bool = False
     DATABASE_URL: str
     REDIS_URL: str = "redis://redis:6379"
     SECRET_KEY: str

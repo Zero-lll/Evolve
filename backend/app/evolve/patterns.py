@@ -39,17 +39,17 @@ def frequency(today, dates, goal):
         if enough and goal and avg <= goal - 1 and rate < 85
         else None
     )
-    return dict(
-        start=str(start),
-        through=str(end - timedelta(days=1)),
-        weeks=counts,
-        average=avg,
-        target=goal,
-        completion_pct=rate,
-        sample=sum(counts),
-        confidence="中" if enough else "不足",
-        suggested=suggested,
-    )
+    return {
+        "start": str(start),
+        "through": str(end - timedelta(days=1)),
+        "weeks": counts,
+        "average": avg,
+        "target": goal,
+        "completion_pct": rate,
+        "sample": sum(counts),
+        "confidence": "中" if enough else "不足",
+        "suggested": suggested,
+    }
 
 
 def summary(report):
@@ -99,6 +99,7 @@ async def review(db, uid):
         )
     )
     samples = defaultdict(list)
+    best_so_far = {}
     sessions = {}
     fulfilled = set()
     timed = {}
@@ -116,17 +117,18 @@ async def review(db, uid):
             default=0,
         )
         tag = x.exercise_name or "训练"
-        values = samples[tag]
-        record = bool(values and best > max(z[1] for z in values))
-        values.append((d, best, volume))
+        record = tag in best_so_far and best > best_so_far[tag]
+        best_so_far[tag] = max(best, best_so_far.get(tag, 0))
+        if d < end:
+            samples[tag].append((d, best, volume))
         timeline.append(
-            dict(
-                date=str(d),
-                text=f"{tag} · {sets} 组 {reps} 次"
+            {
+                "date": str(d),
+                "text": f"{tag} · {sets} 组 {reps} 次"
                 + (" · 近四周新高" if record else ""),
-                id=x.id,
-                kind="training",
-            )
+                "id": x.id,
+                "kind": "training",
+            }
         )
         sessions[s.id] = s
         proofs.add(s.id)
@@ -158,16 +160,16 @@ async def review(db, uid):
         plan_id=plan.id if plan else None,
         linked_days=len(did),
         fully_executed_days=len(fulfilled),
-        missed=[dict(exercise_id=k, n=n) for k, n in potential.items() if n >= 3],
+        missed=[{"exercise_id": k, "n": n} for k, n in potential.items() if n >= 3],
     )
     report["performance"] = [
-        dict(
-            exercise=k,
-            samples=len(v),
-            peak_kg=max(x[1] for x in v),
-            first_kg=v[0][1],
-            latest_kg=v[-1][1],
-        )
+        {
+            "exercise": k,
+            "samples": len(v),
+            "peak_kg": max(x[1] for x in v),
+            "first_kg": v[0][1],
+            "latest_kg": v[-1][1],
+        }
         for k, v in sorted(samples.items(), key=lambda kv: -len(kv[1]))
         if len(v) >= 2
     ][:6]
@@ -189,7 +191,7 @@ async def review(db, uid):
             .where(
                 WeightLog.user_id == uid,
                 WeightLog.recorded_at >= start_of(str(start)),
-                WeightLog.recorded_at <= moment,
+                WeightLog.recorded_at < start_of(str(end)),
             )
             .order_by(WeightLog.recorded_at)
         )
@@ -227,18 +229,23 @@ async def review(db, uid):
             "state",
         ):
             profile.append(
-                dict(
-                    id=row.id,
-                    topic=t,
-                    date=item["date"],
-                    text=item["evidence"],
-                    source=item.get("source"),
-                    version=row.version,
-                )
+                {
+                    "id": row.id,
+                    "topic": t,
+                    "date": item["date"],
+                    "text": item["evidence"],
+                    "source": item.get("source") or "text",
+                    "version": row.version,
+                }
             )
         if t == "goal" or f.get("decision"):
             timeline.append(
-                dict(id=row.id, date=item["date"], text=item["evidence"], kind=t)
+                {
+                    "id": row.id,
+                    "date": item["date"],
+                    "text": item["evidence"],
+                    "kind": t,
+                }
             )
         if row.occurred_at >= moment - timedelta(days=90) and f.get("decision"):
             counts[f["decision"]] += 1
@@ -261,6 +268,7 @@ async def review(db, uid):
     if response and response[0].confirmed_at > moment - timedelta(days=7):
         report["suggested"] = None
     if counts["reject"] >= 3 and counts["reject"] > counts["confirm"]:
+        report["suggested"] = None
         insights.append("最近多次保留了原计划。接下来只在你主动要求时预览调整。")
     plans = {}
     for row in decisions:
@@ -277,11 +285,11 @@ async def review(db, uid):
                 and f.get("after_sets") == sets_metrics(x.sets_data)[0]
             ):
                 followups.append(row.id)
-    report["decisions"] = dict(
-        accepted=counts["confirm"],
-        rejected=counts["reject"],
-        observed=len(set(followups)),
-    )
+    report["decisions"] = {
+        "accepted": counts["confirm"],
+        "rejected": counts["reject"],
+        "observed": len(set(followups)),
+    }
     report["patterns"] = insights
     report["profile"] = profile[:32]
     report["timeline"] = sorted(timeline, key=lambda x: x["date"], reverse=True)[:60]

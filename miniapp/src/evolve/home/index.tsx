@@ -91,11 +91,11 @@ export default function EvolveHome() {
     </View>
   )
   return <View className='ev ev-panel' style={safeStyle}>
-    {capture ? <Capture voice={capture.voice} old={capture.old} close={saved => {
+    {capture ? <Capture voice={capture.voice} old={capture.old} close={(saved,feedback) => {
       setCapture(undefined)
       if (saved) {
         void refresh()
-        Taro.showToast({title:'已记下',icon:'success'})
+        Taro.showToast({title:feedback || '已记下',icon:'none',duration:2100})
       }
     }} /> : <View className='ev-content'>
       <View className='ev-row ev-head'>
@@ -109,6 +109,8 @@ export default function EvolveHome() {
       {page === 'growth' && <Growth key={revision} />}
       {page === 'memory' && <MemoryList key={revision} edit={old => setCapture({voice:false,old})} refresh={refresh} />}
       {page === 'menu' && <>
+        {process.env.TARO_ENV === 'h5' && window.location.origin === 'http://127.0.0.1:18128' &&
+          <Button className='ev-link' onClick={() => window.location.replace('/try')}>重置体验 · 切换模拟账号 ›</Button>}
         {['训练与计划', '饮食与营养','完整 Agent','个人档案'].map((label,i) =>
           <Button className='ev-link' key={label} onClick={() => tab(['workouts','nutrition','agent','me'][i])}>{label} ›</Button>)}
       </>}

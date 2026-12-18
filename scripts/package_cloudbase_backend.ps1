@@ -1,6 +1,6 @@
 param(
     [ValidatePattern('^[0-9A-Za-z][0-9A-Za-z._-]{0,39}$')]
-    [string]$Version = "0.1.1",
+    [string]$Version = "2.0.0",
     [ValidateRange(0.01, 1024)]
     [double]$MaxPackageSizeMB = 25
 )
@@ -200,6 +200,7 @@ $excludedDirectoryNames = @(
     ".pnpm-store"
 )
 $excludedFilePatterns = @(
+    "evolve_showcase.py",
     ".env",
     ".env.*",
     "*.pyc",
@@ -328,6 +329,7 @@ if ($forbidden) {
 
 $required = @(
     "./Dockerfile",
+    "./requirements-evolve.txt",
     "./alembic/versions/0013_agent_run_queue.py",
     "./alembic/versions/0014_agent_run_serialization.py",
     "./alembic/versions/0015_agent_conversation_understanding.py",
@@ -347,6 +349,9 @@ $required = @(
     "./alembic/versions/0032_agent_queue_position.py",
     "./alembic/versions/0033_model_budget.py",
     "./alembic/versions/0034_evolve_memory.py",
+    "./alembic/versions/0035_evolve_events.py",
+    "./app/evolve/patterns.py",
+    "./app/evolve/events.py",
     "./app/evolve/api.py",
     "./app/evolve/coach.py",
     "./app/evolve/memory.py",

@@ -305,8 +305,8 @@ function ChangeCard ({ change }: { change: PlanChangeV2 }) {
 }
 
 function displayValues (values: Record<string, unknown>): string {
-  const labels: Record<string, string> = { duration_weeks: '周期', days_per_week: '每周天数', training_days: '训练日', exercise_name: '动作', day_of_week: '周', order_index: '顺序', sets: '组数', reps: '次数', rest_seconds: '休息秒', recommended_weight_kg: '重量' }
-  return Object.entries(values).map(([key, value]) => `${labels[key] || key} ${Array.isArray(value) ? value.map(day => `周${weekday(Number(day))}`).join('、') : value == null ? '未指定' : value}`).join(' · ') || '无'
+  const labels: Record<string, string> = { category: '类型', duration_weeks: '周期', days_per_week: '每周天数', training_days: '训练日', exercise_name: '动作', day_of_week: '周', order_index: '顺序', sets: '组数', reps: '次数', rest_seconds: '休息秒', recommended_weight_kg: '重量' }
+  return Object.entries(values).filter(([key]) => !['exercise_id', 'item_key'].includes(key)).map(([key, value]) => `${labels[key] || key} ${Array.isArray(value) ? value.map(day => `周${weekday(Number(day))}`).join('、') : value == null ? '未指定' : value}`).join(' · ') || '无'
 }
 
 function changeLabel (value: PlanChangeV2['change_type']): string {

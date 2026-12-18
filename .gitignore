@@ -27,6 +27,7 @@ node_modules/
 
 # Runtime data and release artifacts are rebuilt from source.
 deploy/**/*.zip
+deploy/evolve-coach/*.tar
 
 # Local project records retained outside the public portfolio snapshot.
 frontend/

@@ -15,7 +15,8 @@ from app.deps import get_current_user
 from app.evolve import inference, memory
 from app.evolve.coach import coach
 from app.evolve.dashboard import read_dashboard
-from app.evolve.schemas import Capture, Decision, Question, WeeklyRequest
+from app.evolve.events import track
+from app.evolve.schemas import Capture, Decision, Question, StartVoice, WeeklyRequest
 from app.models.user import User
 from app.services.plan_management_proposals import PlanProposalError
 
@@ -49,9 +50,20 @@ async def memories(
     limit: int = Query(50, ge=1, le=200),
     offset: int = Query(0, ge=0),
 ):
-    return await memory.list_memories(
+    data = await memory.list_memories(
         db, user.id, include_expired=include_expired, limit=limit, offset=offset
     )
+
+    if offset == 0:
+        track(db, user.id, "memory_view")
+        await db.commit()
+    return data
+
+
+@router.post("/voice-start", status_code=204)
+async def voice_start(body: StartVoice, user: Account, db: DB):
+    track(db, user.id, "voice_start", flow=body.flow, source="voice")
+    await db.commit()
 
 
 @router.delete("/memories/{mid}", status_code=204)
@@ -114,10 +126,13 @@ async def transcribe(request: Request, user: Account):
 
 
 @router.get("/insights")
-async def insights(user: Account, db: DB):
+async def insights(user: Account, db: DB, about: bool = False):
     from app.evolve.patterns import review
 
-    return await review(db, user.id)
+    data = await review(db, user.id)
+    track(db, user.id, "profile_view" if about else "report_view")
+    await db.commit()
+    return data
 
 
 @router.post("/weekly")
@@ -132,7 +147,10 @@ async def weekly(body: WeeklyRequest, user: Account, db: DB):
 
 @router.get("/dashboard")
 async def dashboard(user: Account, db: DB):
-    return await read_dashboard(db, user.id)
+    data = await read_dashboard(db, user.id)
+    track(db, user.id, "home_view")
+    await db.commit()
+    return data
 
 
 # Public, bundled artwork and offline soundtracks only. Never serve arbitrary paths.

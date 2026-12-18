@@ -8,6 +8,8 @@ from pydantic import BaseModel, ConfigDict, Field
 class Capture(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     text: str = Field(min_length=1, max_length=800)
+    flow: str | None = Field(default=None, pattern=r"^[a-f0-9]{16,40}$")
+    duration_ms: int | None = Field(default=None, ge=0, le=86400000)
     as_note: bool = False
     source: Literal["text", "voice", "voice_edited"] = "text"
     replace_id: str | None = Field(default=None, min_length=1, max_length=80)
@@ -17,6 +19,11 @@ class Decision(BaseModel):
     model_config = ConfigDict(extra="forbid")
     action: Literal["confirm", "reject"]
     expected_version: int = Field(ge=1)
+
+
+class StartVoice(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    flow: str = Field(pattern=r"^[a-f0-9]{16,40}$")
 
 
 class WeeklyRequest(BaseModel):

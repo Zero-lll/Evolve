@@ -757,6 +757,12 @@ async def create_manual_plan_adjustment_proposal(
         status="pending_confirmation",
         expires_at=moment + timedelta(hours=48),
     )
+    if coach_basis:
+        from uuid import uuid4
+        from app.evolve.events import track
+        proposal.id = proposal.id or str(uuid4())
+        track(db, user_id, "advice_created", flow=proposal.id,
+              source="weekly" if coach_basis.get("weekly") else "sets")
     db.add(proposal)
     return await _commit_proposal_creation(
         db,
