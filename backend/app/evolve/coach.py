@@ -59,6 +59,24 @@ async def coach(
         return {**result, "reply": SAFETY, "action": "safe_stop"}
     if re.search("不要调整|不调整|别改|不改|取消|保持原计划|维持原计划", question):
         return {**result, "reply": "保留原计划，不生成新提案。", "action": "answer"}
+    if re.search(
+        "复盘|训练频率|平均.*几次|完成率|每周.*几练|常练|四周|周报|行为规律", question
+    ):
+        from app.evolve.patterns import review
+
+        metrics = await review(db, uid)
+        return {
+            **result,
+            "reply": metrics["text"],
+            "action": "answer",
+            "review": metrics,
+            "tools": ["training_history", "plan_execution", "patterns"],
+            "journal": [
+                dict(id=x["id"], date=x["date"], text=x["text"], type="training")
+                for x in metrics["timeline"]
+                if x["kind"] == "training"
+            ][:5],
+        }
     if propose:
         await lock_training_user(db, uid)
     moment = now()

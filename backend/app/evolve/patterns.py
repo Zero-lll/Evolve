@@ -1,0 +1,303 @@
+"""Compute behavior from surviving owner records. Never persist inferred preferences."""
+
+import hashlib
+import json
+from collections import Counter, defaultdict
+from datetime import timedelta
+from statistics import mean
+
+from sqlalchemy import select
+
+from app.evolve.memory import now, owned, start_of
+from app.models.agent import AgentMemory as Memory
+from app.models.profile import WeightLog
+from app.models.workout import (
+    PlannedExercise,
+    SessionExercise,
+    WorkoutPlan,
+    WorkoutSession,
+)
+from app.services.training_lifecycle import TRAINING_TIMEZONE, training_today
+from app.services.workout_queries import sets_metrics
+
+
+def frequency(today, dates, goal):
+    """Closed local weeks. A second session on the same day never fills a second planned day."""
+    end = today - timedelta(days=today.weekday())
+    start = end - timedelta(weeks=4)
+    counts = [0] * 4
+    for day in set(dates):
+        if start <= day < end:
+            counts[(day - start).days // 7] += 1
+    rate = (
+        round(100 * sum(min(goal, n) for n in counts) / (4 * goal), 2) if goal else None
+    )
+    enough = sum(n > 0 for n in counts) >= 3 and sum(counts) >= 6
+    avg = mean(counts)
+    suggested = (
+        max(1, round(avg))
+        if enough and goal and avg <= goal - 1 and rate < 85
+        else None
+    )
+    return dict(
+        start=str(start),
+        through=str(end - timedelta(days=1)),
+        weeks=counts,
+        average=avg,
+        target=goal,
+        completion_pct=rate,
+        sample=sum(counts),
+        confidence="中" if enough else "不足",
+        suggested=suggested,
+    )
+
+
+def summary(report):
+    rate = report["completion_pct"]
+    label = f"过去四个完整周，实际训练天数分别是{'、'.join(map(str, report['weeks']))}，平均每周 {report['average']:g} 次。"
+    if rate is not None:
+        label += f"按当前每周 {report['target']} 练计算，完成率 {rate:g}%。"
+    if report["suggested"]:
+        label += f"可以先试试每周 {report['suggested']} 练。核对保留的训练日后再决定。"
+    elif report["confidence"] == "不足":
+        label += "记录还少，暂不推断长期习惯。"
+    return label
+
+
+async def review(db, uid):
+    today = training_today()
+    moment = now()
+    end = today - timedelta(days=today.weekday())
+    start = end - timedelta(days=28)
+    plan = await db.scalar(
+        select(WorkoutPlan).where(
+            WorkoutPlan.user_id == uid,
+            WorkoutPlan.is_active,
+            WorkoutPlan.hidden_at.is_(None),
+        )
+    )
+    schedule = defaultdict(set)
+    if plan:
+        for ex in await db.scalars(
+            select(PlannedExercise).where(PlannedExercise.plan_id == plan.id)
+        ):
+            schedule[ex.day_of_week].add(ex.exercise_id)
+    history = list(
+        await db.execute(
+            select(WorkoutSession, SessionExercise)
+            .join(SessionExercise)
+            .where(
+                WorkoutSession.user_id == uid,
+                WorkoutSession.status == "completed",
+                WorkoutSession.trained_at.between(start, today),
+            )
+            .order_by(
+                WorkoutSession.trained_at,
+                WorkoutSession.created_at,
+                SessionExercise.order_index,
+            )
+        )
+    )
+    samples = defaultdict(list)
+    sessions = {}
+    fulfilled = set()
+    timed = {}
+    did = defaultdict(set)
+    potential = Counter()
+    timeline = []
+    proofs = set()
+    for s, x in history:
+        sets, reps, volume = sets_metrics(x.sets_data)
+        if not sets:
+            continue
+        d = s.trained_at
+        best = max(
+            (a.get("weight_kg") or 0 for a in x.sets_data if a.get("reps", 0)),
+            default=0,
+        )
+        tag = x.exercise_name or "训练"
+        values = samples[tag]
+        record = bool(values and best > max(z[1] for z in values))
+        values.append((d, best, volume))
+        timeline.append(
+            dict(
+                date=str(d),
+                text=f"{tag} · {sets} 组 {reps} 次"
+                + (" · 近四周新高" if record else ""),
+                id=x.id,
+                kind="training",
+            )
+        )
+        sessions[s.id] = s
+        proofs.add(s.id)
+        if d >= end:
+            continue
+        # Manual entries do not tell us the actual time of exercise.
+        if (
+            s.plan_id
+            and s.started_at
+            and s.started_at.astimezone(TRAINING_TIMEZONE).date() == d
+        ):
+            h = s.started_at.astimezone(TRAINING_TIMEZONE).hour
+            timed[s.id] = "上午" if h < 12 else ("下午" if h < 18 else "晚上")
+        if plan and s.plan_id == plan.id and s.day_of_week in schedule:
+            key = (d - timedelta(days=d.weekday()), s.day_of_week)
+            did[key].add(x.exercise_id)
+    for key, done in did.items():
+        planned = schedule[key[1]]
+        if planned.issubset(done):
+            fulfilled.add(key)
+        potential.update(planned - done)
+    report = frequency(
+        today,
+        [s.trained_at for s in sessions.values()],
+        plan.days_per_week if plan else None,
+    )
+    report.update(
+        training_days=sorted(schedule),
+        plan_id=plan.id if plan else None,
+        linked_days=len(did),
+        fully_executed_days=len(fulfilled),
+        missed=[dict(exercise_id=k, n=n) for k, n in potential.items() if n >= 3],
+    )
+    report["performance"] = [
+        dict(
+            exercise=k,
+            samples=len(v),
+            peak_kg=max(x[1] for x in v),
+            first_kg=v[0][1],
+            latest_kg=v[-1][1],
+        )
+        for k, v in sorted(samples.items(), key=lambda kv: -len(kv[1]))
+        if len(v) >= 2
+    ][:6]
+    insights = []
+    if timed:
+        label, n = Counter(timed.values()).most_common(1)[0]
+        if n >= 4 and n / len(timed) >= 0.65:
+            insights.append(
+                f"{len(timed)} 次有真实开始时间的训练里，{n} 次在{label}。这也是你喜欢的时间吗？"
+            )
+    if report["performance"] and report["performance"][0]["samples"] >= 4:
+        top = report["performance"][0]
+        insights.append(
+            f"{top['exercise']}记录了 {top['samples']} 次。是你喜欢的动作，还是计划安排得多？"
+        )
+    weights = list(
+        await db.scalars(
+            select(WeightLog)
+            .where(
+                WeightLog.user_id == uid,
+                WeightLog.recorded_at >= start_of(str(start)),
+                WeightLog.recorded_at <= moment,
+            )
+            .order_by(WeightLog.recorded_at)
+        )
+    )
+    proofs.update(w.id for w in weights)
+    report["weight_delta"] = (
+        round(weights[-1].weight_kg - weights[0].weight_kg, 2)
+        if len(weights) >= 2
+        else None
+    )
+    memories = list(
+        await db.scalars(
+            select(Memory)
+            .where(*owned(uid), Memory.occurred_at <= moment)
+            .order_by(Memory.occurred_at.desc(), Memory.confirmed_at.desc())
+        )
+    )
+    counts = Counter()
+    sleep = {}
+    decisions = []
+    profile = []
+    response = []
+    for row in memories:
+        item = row.value_data
+        t = item["topic"]
+        f = item["fields"]
+        live = not row.valid_until or row.valid_until > moment
+        if live and t in (
+            "goal",
+            "routine",
+            "preference",
+            "sleep",
+            "effort",
+            "energy",
+            "state",
+        ):
+            profile.append(
+                dict(
+                    id=row.id,
+                    topic=t,
+                    date=item["date"],
+                    text=item["evidence"],
+                    source=item.get("source"),
+                    version=row.version,
+                )
+            )
+        if t == "goal" or f.get("decision"):
+            timeline.append(
+                dict(id=row.id, date=item["date"], text=item["evidence"], kind=t)
+            )
+        if row.occurred_at >= moment - timedelta(days=90) and f.get("decision"):
+            counts[f["decision"]] += 1
+            proofs.add(row.id)
+            decisions.append(row)
+            if f.get("weekly"):
+                response.append(row)
+        if t == "sleep" and row.occurred_at >= start_of(str(start - timedelta(days=1))):
+            sleep[row.occurred_at.astimezone(TRAINING_TIMEZONE).date()] = f.get("state")
+            proofs.add(row.id)
+    for name, values in samples.items():
+        groups = defaultdict(list)
+        for d, w, _ in values:
+            if w > 0:
+                groups[sleep.get(d - timedelta(days=1))].append(w)
+        if len(groups["poor"]) >= 3 and len(groups["good"]) >= 3:
+            insights.append(
+                f"{name}在自述没睡好和睡得好后的平均最高重量分别为 {mean(groups['poor']):g} 和 {mean(groups['good']):g} kg。只是同期记录，是否有关仍待验证。"
+            )
+    if response and response[0].confirmed_at > moment - timedelta(days=7):
+        report["suggested"] = None
+    if counts["reject"] >= 3 and counts["reject"] > counts["confirm"]:
+        insights.append("最近多次保留了原计划。接下来只在你主动要求时预览调整。")
+    plans = {}
+    for row in decisions:
+        f = row.value_data["fields"]
+        if f["decision"] == "confirm" and f.get("plan_id"):
+            plans[f["plan_id"]] = row
+    followups = []
+    for s, x in history:
+        row = plans.get(s.plan_id)
+        if row and s.completed_at and s.completed_at > row.confirmed_at:
+            f = row.value_data["fields"]
+            if f.get("weekly") or (
+                x.exercise_id == f.get("exercise_id")
+                and f.get("after_sets") == sets_metrics(x.sets_data)[0]
+            ):
+                followups.append(row.id)
+    report["decisions"] = dict(
+        accepted=counts["confirm"],
+        rejected=counts["reject"],
+        observed=len(set(followups)),
+    )
+    report["patterns"] = insights
+    report["profile"] = profile[:32]
+    report["timeline"] = sorted(timeline, key=lambda x: x["date"], reverse=True)[:60]
+    report["source_ids"] = sorted(proofs)
+    basis = [
+        report[k]
+        for k in (
+            "start",
+            "through",
+            "weeks",
+            "target",
+            "plan_id",
+            "suggested",
+            "source_ids",
+        )
+    ]
+    report["fingerprint"] = hashlib.sha256(json.dumps(basis).encode()).hexdigest()
+    report["text"] = summary(report)
+    return report

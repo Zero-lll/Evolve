@@ -53,7 +53,8 @@ async def embed(text: str):
             return await asyncio.to_thread(_encode, settings.EVOLVE_MODELS, text)
         except Exception as exc:  # noqa: BLE001 - optional native engines have distinct exception types
             _logger.warning(
-                "Local embedding unavailable (%s), structured recall only", type(exc).__name__
+                "Local embedding unavailable (%s), structured recall only",
+                type(exc).__name__,
             )
     return None
 
@@ -63,7 +64,9 @@ def _recognizer(root: str):
     import sherpa_onnx
 
     folder = Path(root) / "sherpa-onnx-paraformer-zh-small-2024-03-09"
-    if not root or not all((folder / f).is_file() for f in ("model.int8.onnx", "tokens.txt")):
+    if not root or not all(
+        (folder / f).is_file() for f in ("model.int8.onnx", "tokens.txt")
+    ):
         raise RuntimeError("ASR unavailable")
     return sherpa_onnx.OfflineRecognizer.from_paraformer(
         paraformer=str(folder / "model.int8.onnx"),

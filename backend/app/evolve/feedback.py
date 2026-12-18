@@ -25,7 +25,11 @@ async def latest_feedback(db, uid):
             WorkoutSession.trained_at.between(
                 training_today() - timedelta(days=2), training_today()
             ),
-            (data["difficulty_feedback"].astext.in_(["too_easy", "just_right", "too_hard"]))
+            (
+                data["difficulty_feedback"].astext.in_(
+                    ["too_easy", "just_right", "too_hard"]
+                )
+            )
             | (data["pain_level"].astext.in_([str(n) for n in range(1, 11)])),
         )
         .order_by(
@@ -68,7 +72,9 @@ async def latest_execution(db, uid, decision, item, plan):
                 (WorkoutSession.plan_id == plan.id) | WorkoutSession.plan_id.is_(None),
                 SessionExercise.exercise_id == item.exercise_id,
             )
-            .order_by(WorkoutSession.trained_at.desc(), WorkoutSession.completed_at.desc())
+            .order_by(
+                WorkoutSession.trained_at.desc(), WorkoutSession.completed_at.desc()
+            )
             .limit(1)
         )
     ).first()

@@ -37,7 +37,9 @@ class CoachingContext:
     history: list[dict]
 
 
-async def advise(db, question: str, context: CoachingContext, *, propose: bool, result: dict):
+async def advise(
+    db, question: str, context: CoachingContext, *, propose: bool, result: dict
+):
     uid, moment, profile = context.uid, context.moment, context.profile
     facts, selected = context.facts, context.selected
     history, goal_text = context.history, context.goal_text
@@ -48,7 +50,11 @@ async def advise(db, question: str, context: CoachingContext, *, propose: bool, 
             WorkoutPlan.hidden_at.is_(None),
         )
     )
-    if plan and (await evaluate_plan_safety(db, plan=plan, profile=profile)).status != "compatible":
+    if (
+        plan
+        and (await evaluate_plan_safety(db, plan=plan, profile=profile)).status
+        != "compatible"
+    ):
         return {
             **result,
             "action": "safe_stop",
@@ -119,8 +125,12 @@ async def advise(db, question: str, context: CoachingContext, *, propose: bool, 
     if use_feedback:
         level = training_feedback["difficulty"]
         hard = level == "too_hard"
-        description = {"too_easy": "偏轻松", "just_right": "刚好", "too_hard": "太难"}[level]
-        lines.append(f"你在 {training_feedback['date']} 的训练反馈中选择了「{description}」。")
+        description = {"too_easy": "偏轻松", "just_right": "刚好", "too_hard": "太难"}[
+            level
+        ]
+        lines.append(
+            f"你在 {training_feedback['date']} 的训练反馈中选择了「{description}」。"
+        )
         result["journal"].append(
             {
                 "type": "feedback",
@@ -182,14 +192,20 @@ async def advise(db, question: str, context: CoachingContext, *, propose: bool, 
         return {**result, "reply": "".join(lines), "action": "clarify"}
     snapshot = await build_plan_snapshot_v2(db, plan=plan)
     result["plan"] = {"name": plan.name, "plan_id": plan.id}
-    requested = (await db.scalars(select(Exercise.name_zh).where(visible_exercise(uid)))).all()
+    requested = (
+        await db.scalars(select(Exercise.name_zh).where(visible_exercise(uid)))
+    ).all()
     matched_names = {n for n in requested if n and n in question}
     specific = {
-        n for n in matched_names if not any(n != other and n in other for other in matched_names)
+        n
+        for n in matched_names
+        if not any(n != other and n in other for other in matched_names)
     }
     named = [x for x in snapshot.exercises if x.exercise_name in specific]
     target = named or [
-        x for x in snapshot.exercises if history and x.exercise_id == history[0]["exercise_id"]
+        x
+        for x in snapshot.exercises
+        if history and x.exercise_id == history[0]["exercise_id"]
     ]
     if specific and (not named or len(specific) != 1):
         return {
@@ -200,7 +216,9 @@ async def advise(db, question: str, context: CoachingContext, *, propose: bool, 
     if not target and not history and len(snapshot.exercises) == 1:
         target = snapshot.exercises
     if len(target) != 1 or target[0].sets <= 1:
-        lines.append("请指定一个计划中至少两组的动作，重复动作需在计划编辑器中选择训练日。")
+        lines.append(
+            "请指定一个计划中至少两组的动作，重复动作需在计划编辑器中选择训练日。"
+        )
         return {**result, "reply": "".join(lines), "action": "clarify"}
     item = target[0]
     # A separate note must not hide a recent decision for the same plan and movement.
@@ -238,7 +256,9 @@ async def advise(db, question: str, context: CoachingContext, *, propose: bool, 
                     return {**result, "action": "clarify", "reply": "".join(lines)}
             # Backdated entries are not new evidence of the effect of an adjustment.
             reported_hard = (
-                use_feedback and hard and training_feedback["id"] == (execution or {}).get("id")
+                use_feedback
+                and hard
+                and training_feedback["id"] == (execution or {}).get("id")
             )
             if not execution or (
                 not reported_hard
@@ -250,7 +270,9 @@ async def advise(db, question: str, context: CoachingContext, *, propose: bool, 
                     for x in (sleep, effort)
                 )
             ):
-                lines.append("你已经确认过减量，先记录执行后的感受，再决定是否继续调整。")
+                lines.append(
+                    "你已经确认过减量，先记录执行后的感受，再决定是否继续调整。"
+                )
                 return {**result, "action": "answer", "reply": "".join(lines)}
         elif not propose:
             lines.append("你上次拒绝了调整，先保留原计划。需要重新调整时请明确提出。")

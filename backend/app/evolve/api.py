@@ -15,7 +15,7 @@ from app.deps import get_current_user
 from app.evolve import inference, memory
 from app.evolve.coach import coach
 from app.evolve.dashboard import read_dashboard
-from app.evolve.schemas import Capture, Decision, Question
+from app.evolve.schemas import Capture, Decision, Question, WeeklyRequest
 from app.models.user import User
 from app.services.plan_management_proposals import PlanProposalError
 
@@ -24,7 +24,9 @@ def private_response(response: Response):
     response.headers["Cache-Control"] = "private, no-store"
 
 
-router = APIRouter(prefix="/evolve", tags=["Evolve"], dependencies=[Depends(private_response)])
+router = APIRouter(
+    prefix="/evolve", tags=["Evolve"], dependencies=[Depends(private_response)]
+)
 Account = Annotated[User, Depends(get_current_user)]
 DB = Annotated[AsyncSession, Depends(get_db)]
 
@@ -111,6 +113,23 @@ async def transcribe(request: Request, user: Account):
     return {"text": text, "source": "voice"}
 
 
+@router.get("/insights")
+async def insights(user: Account, db: DB):
+    from app.evolve.patterns import review
+
+    return await review(db, user.id)
+
+
+@router.post("/weekly")
+async def weekly(body: WeeklyRequest, user: Account, db: DB):
+    from app.evolve.proposals import weekly_candidate
+
+    try:
+        return await weekly_candidate(db, user.id, body)
+    except PlanProposalError as exc:
+        raise HTTPException(exc.status_code, exc.message) from exc
+
+
 @router.get("/dashboard")
 async def dashboard(user: Account, db: DB):
     return await read_dashboard(db, user.id)
@@ -140,4 +159,6 @@ PUBLIC_ASSETS = {
 async def media(name: str):
     if name not in PUBLIC_ASSETS or not (MEDIA / name).is_file():
         raise HTTPException(404, "素材不存在")
-    return FileResponse(MEDIA / name, headers={"Cache-Control": "public, max-age=86400"})
+    return FileResponse(
+        MEDIA / name, headers={"Cache-Control": "public, max-age=86400"}
+    )

@@ -28,7 +28,7 @@ async def resolve(db, uid, body, moment, today, scope):
     correction = re.fullmatch(
         r"(?:刚才|刚刚|我)?(?:说错了?|记错了?)?[,]?不是(\d+(?:\.\d+)?(?:公斤|千克|kg|斤|磅)),?(?:应该)?是(\d+(?:\.\d+)?(?:公斤|千克|kg|斤|磅))",
         s,
-        re.I,
+        re.IGNORECASE,
     )
     repeat = re.fullmatch(
         r"(?:今天|这次)?(?:跟|和)?上次一样[,，]?(?:不过|但是|但)?少做了?1组", s
