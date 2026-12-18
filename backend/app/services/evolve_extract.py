@@ -121,13 +121,18 @@ def _workout(clause, day, exercise):
     ), None
 
 
-def extract(text, today, catalog, *, default_day=None):
+def extract(text, today, catalog, *, default_day=None, as_note=False):
     """Return separately reviewable claims and blockers. Split before assigning evidence."""
     normalized = normalize(text)
     if unsafe(normalized):
         return [], [SAFETY]
     if re.search(r"不是我|朋友|同事|他今天|她今天|帮别人|替别人|别人|我哥|我弟|我姐|我妹", normalized):
         return [], ["这里只记录你本人的训练和感受，请确认记录对象。"]
+    if as_note:
+        if re.search("别记|不要记|不记录|取消", normalized):
+            return [], ["这段话似乎是在取消记录。请核对一下。"]
+        # A dated reflection, not a claim about sets, preferences or the user's plan.
+        return [_event("feedback", default_day or today, text.strip(), {"verbatim": True}, ttl=3)], []
     if re.search(
         r"不应该|不打算|不要录入|没有?很累|不累|不吃力|不算吃力|不太吃力|没[有]?力竭|不疲劳|不轻松|没有失眠|不舒服|不是|别记|不要记|不记录|不确定|取消|将来|不打算",
         normalized,

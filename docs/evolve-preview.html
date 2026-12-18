@@ -5,22 +5,31 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Evolve · 教练体验</title>
     <style>
+      @font-face {
+        font-family: LongCang;
+        src: url('/long-cang.ttf') format('truetype');
+        font-display: swap;
+      }
       * {
         box-sizing: border-box;
       }
+      :root {
+        color-scheme: light;
+        --ink: #21211f;
+        --muted: #757574;
+        --rule: #ececea;
+        --orange: #f0743b;
+        --hand: LongCang, KaiTi, serif;
+      }
       body {
         margin: 0;
-        background: #e8ede7;
-        color: #17352c;
+        color: var(--ink);
+        background: white;
         font:
-          14px/1.55 'Segoe UI',
+          15px/1.7 'PingFang SC',
           'Microsoft YaHei',
           sans-serif;
-        --ink: #103b30;
-        --accent: #d7fa77;
-        --sub: #687b72;
-        --bg: #f7f8f4;
-        --line: #e4eae3;
+        -webkit-font-smoothing: antialiased;
       }
       button,
       input,
@@ -29,23 +38,24 @@
         color: inherit;
       }
       button {
-        background: none;
-        border: 0;
         cursor: pointer;
+        background: none;
         padding: 0;
+        border: 0;
         transition:
-          transform 0.15s,
-          background 0.2s;
+          opacity 0.2s,
+          transform 0.15s;
+        touch-action: manipulation;
       }
       button:active {
-        transform: scale(0.97);
-      }
-      button:disabled {
-        opacity: 0.42;
-        pointer-events: none;
+        transform: scale(0.975);
       }
       button:focus-visible {
-        outline: 2px solid #75ac3a;
+        outline: 2px solid #296bb0;
+        outline-offset: 3px;
+      }
+      button:disabled {
+        opacity: 0.5;
       }
       h1,
       h2,
@@ -53,529 +63,569 @@
       p {
         margin: 0;
       }
+      b,
+      h2,
+      h3 {
+        font-weight: 550;
+      }
+      h2 {
+        font-size: 25px;
+        letter-spacing: 1px;
+      }
+      h3 {
+        font-size: 17px;
+        letter-spacing: 0.6px;
+      }
       svg {
         display: block;
         flex-shrink: 0;
       }
       small,
-      .sub {
-        color: var(--sub);
-        font-size: 12px;
+      .sub,
+      .meta {
+        font-size: 13px;
+        color: var(--muted);
       }
       .row,
       .spread,
-      .logo,
-      nav,
-      .pill,
-      .cta,
       .btn,
+      .cta,
       .actions,
-      .tag,
-      .day {
+      .circle,
+      .pill,
+      .recorder,
+      .type,
+      .wave,
+      .voiceNow {
         display: flex;
         align-items: center;
-        gap: 9px;
+        gap: 10px;
       }
       .spread {
         justify-content: space-between;
       }
-      .row > div {
+      .row > div,
+      .spread > div {
         min-width: 0;
       }
-      .logo {
-        font: italic 850 25px/1 Arial;
-        letter-spacing: -1.4px;
-      }
-      .logo svg {
-        width: 32px;
-        height: 30px;
-      }
-      .caps {
-        font: 650 11px/1.5 Arial;
-        letter-spacing: 1.8px;
-      }
       main {
-        min-height: 100dvh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: clamp(70px, 10vw, 170px);
-        padding: 24px;
-      }
-      aside {
-        width: 360px;
-      }
-      aside h1 {
-        font-size: 49px;
-        letter-spacing: -2px;
-        line-height: 1.25;
-        margin: 20px 0;
-      }
-      aside p {
-        font-size: 15px;
-        color: #526a5e;
-        line-height: 1.95;
-      }
-      aside .caps {
-        color: #5a7867;
-      }
-      .index {
-        display: grid;
-        gap: 3px;
-        margin: 28px 0 32px;
-      }
-      .index button {
-        text-align: left;
-        border-bottom: 1px solid #d1dad2;
-        padding: 12px 0;
-        display: grid;
-        grid-template-columns: 38px 84px 1fr;
-        align-items: center;
-      }
-      .index button.on {
-        color: #11392f;
-        font-weight: 700;
-      }
-      .index button.on .num {
-        background: var(--ink);
-        color: var(--accent);
-      }
-      .num {
-        font: 600 11px Arial;
-        color: #577367;
-        display: grid;
-        place-content: center;
-        width: 26px;
-        height: 26px;
-        border-radius: 50%;
+        max-width: 1120px;
+        margin: auto;
       }
       .phone {
-        width: 402px;
-        height: min(880px, calc(100dvh - 48px));
-        min-height: 610px;
-        background: var(--bg);
-        border: 7px solid #18372f;
-        border-radius: 46px;
-        overflow: hidden;
-        box-shadow:
-          0 32px 70px #1b3d2c28,
-          0 5px 12px #253c2b11;
+        height: 100vh;
+        height: 100dvh;
         display: flex;
         flex-direction: column;
         position: relative;
       }
       header {
-        padding: 22px 21px 10px;
+        padding: max(20px, env(safe-area-inset-top)) 7% 10px;
       }
-      .tag {
-        font-size: 11px;
-        border-radius: 20px;
-        background: #e9efe7;
-        padding: 5px 10px;
-        color: #4b6858;
-        font-weight: 600;
-        gap: 6px;
+      .logo {
+        font:
+          italic bold 26px/1.25 Georgia,
+          serif;
+        letter-spacing: -1.4px;
+        transform: rotate(-3deg);
       }
-      .dot {
-        height: 6px;
-        width: 6px;
-        border-radius: 50%;
-        background: #72a35f;
+      .logo i {
+        color: #ec6c2c;
+      }
+      .demo {
+        color: #848482;
+        font-size: 12px;
+        letter-spacing: 0.7px;
       }
       .content {
-        overflow-y: auto;
-        padding: 12px 19px 26px;
-        scrollbar-width: none;
         flex: 1;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: #ddd white;
       }
       .enter {
-        animation: enter 0.22s ease-out;
+        width: min(86%, 580px);
+        margin: auto;
+        padding: 32px 0 42px;
+        animation: fade 0.18s ease-out;
       }
-      @keyframes enter {
+      @keyframes fade {
         from {
-          opacity: 0.3;
-          transform: translateY(5px);
+          opacity: 0.4;
         }
       }
-      h2 {
-        font-size: 26px;
-        line-height: 1.28;
-        letter-spacing: -1px;
+      .content.home .enter {
+        display: flex;
+        width: 100%;
+        min-height: 100%;
+        padding: 0;
       }
-      h3 {
-        font-size: 16px;
-        letter-spacing: -0.3px;
+      .landing {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-evenly;
+        gap: 12px;
+        padding: 16px 0 26px;
       }
-      h4 {
-        font-size: 13px;
-        margin: 0 0 8px;
+      .greeting {
+        align-self: flex-start;
+        margin-left: 10%;
+        transform: rotate(-4deg);
+        position: relative;
+        letter-spacing: 2px;
+        font: 400 min(10.8vw, 5.6dvh, 49px)/1.03 var(--hand);
       }
-      .section {
-        margin: 21px 1px 11px;
+      .greeting span {
+        display: block;
+        margin-left: 1em;
+          white-space: nowrap;
+        margin-top: 6px;
       }
-      .link {
-        font-size: 13px;
-        color: #3a6854;
+      .sun {
+        color: var(--orange);
+        position: absolute;
+        left: 3.1em;
+        top: -0.06em;
+        width: 1.02em;
+        height: 1.02em;
+        transform: rotate(9deg);
+      }
+      .landscape {
+        display: block;
+        width: min(95%, 54dvh, 465px);
+        height: auto;
+        filter: brightness(1.025);
+      }
+      .capture {
+        width: min(83%, 344px);
+        text-align: center;
+        display: grid;
+        gap: 14px;
+        justify-items: center;
+      }
+      .invite {
+        font-size: 14px;
+        letter-spacing: 1.1px;
+        color: #656460;
+        line-height: 1.9;
+        margin-bottom: 7px;
+      }
+      .recorder {
+        background: #232321;
+        color: white;
+        height: 74px;
+        width: 100%;
+        justify-content: center;
+        gap: 14px;
+        border-radius: 6px;
+        position: relative;
+        font-size: 23px;
+        font-weight: 500;
+        letter-spacing: 3px;
+      }
+      .recorder .wave {
+        position: absolute;
+        right: 7%;
+        gap: 3px;
+      }
+      .wave i {
+        width: 2px;
+        border-radius: 4px;
+        display: block;
+        background: currentColor;
+      }
+      .type {
+        font-size: 14px;
+        color: #646460;
+        min-height: 42px;
+        letter-spacing: 1.5px;
+        justify-content: center;
+      }
+      nav {
+        display: flex;
+        border-top: 1px solid var(--rule);
+        justify-content: space-around;
+        padding: 7px 3% max(14px, env(safe-area-inset-bottom));
+        background: white;
+      }
+      nav button {
+        font-size: 15px;
+        letter-spacing: 1px;
+        color: #898987;
+        flex: 1;
+        min-height: 52px;
+        white-space: nowrap;
+      }
+      nav button.on {
+        color: #191917;
         font-weight: 600;
       }
-      .circle {
-        height: 38px;
-        width: 38px;
-        border-radius: 50%;
-        background: #e9f0e7;
-        display: grid;
-        place-content: center;
-        flex-shrink: 0;
+      .section {
+        margin: 34px 0 5px;
       }
-      .week {
-        display: flex;
-        justify-content: space-between;
-        margin: 15px 1px;
+      .line {
+        padding: 19px 0;
+        border-bottom: 1px solid var(--rule);
       }
-      .day {
-        gap: 2px;
-        flex-direction: column;
-        justify-content: center;
-        width: 39px;
-        height: 63px;
-        border-radius: 18px;
-        font: 600 16px/1.3 Arial;
+      .line .sub {
+        margin-top: 4px;
       }
-      .day small {
-        font-size: 11px;
-        font-weight: 400;
+      .box {
+        margin: 4px 0 14px;
+        overflow-wrap: anywhere;
       }
-      .day i {
-        height: 4px;
-        width: 4px;
-        border-radius: 100%;
-        background: transparent;
+      .box p {
+        margin: 8px 0;
+        font-size: 15px;
+        line-height: 2;
+        color: #373735;
+        white-space: pre-wrap;
       }
-      .day i.hit {
-        background: #6d9772;
+      .coach {
+        margin: 29px 0 20px;
+        padding: 0;
       }
-      .day.today {
-        background: var(--ink);
-        color: white;
+      .coach p {
+        line-height: 2.15;
       }
-      .today small {
-        color: var(--accent);
-      }
-      .hero {
-        isolation: isolate;
-        position: relative;
-        background: #113b32;
-        overflow: hidden;
-        border-radius: 25px;
-        color: white;
-        padding: 19px 19px 18px;
-        min-height: 193px;
-      }
-      .hero .art {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        z-index: -1;
-      }
-      .hero h2 {
-        margin: 8px 0 5px;
-        font-size: 29px;
-      }
-      .hero .caps {
-        color: #d7fa88;
-      }
-      .hero p {
+      .tag,
+      .link {
         font-size: 13px;
-        color: #e2f2e9;
+        color: #676762;
+        white-space: nowrap;
       }
-      .pill,
+      .link {
+        padding: 5px 0;
+        text-decoration: underline;
+        text-underline-offset: 5px;
+        text-decoration-color: #c6c6c1;
+      }
+      .danger,
+      .warn {
+        color: #ae4519;
+      }
+      .warn {
+        font-size: 14px;
+        margin-top: 14px;
+      }
+      .actions {
+        margin-top: 21px;
+        gap: 14px;
+      }
+      .btn,
       .cta,
-      .btn {
+      .pill,
+      .chip {
         justify-content: center;
-        font-weight: 650;
-        border-radius: 15px;
-        padding: 13px 16px;
-        gap: 8px;
-      }
-      .pill {
-        background: var(--accent);
-        color: #123b30;
-        font-size: 13px;
-        padding: 10px 16px;
-        margin-top: 26px;
-        border-radius: 30px;
-        width: fit-content;
+        padding: 11px 19px;
+        border: 1px solid #bdbdbb;
+        border-radius: 4px;
+        white-space: nowrap;
       }
       .cta {
-        background: var(--ink);
+        background: #232321;
         color: white;
         flex: 1;
-      }
-      .btn {
-        background: #e9efe8;
-        color: var(--ink);
-      }
-      .danger {
-        color: #ac433d;
+        min-height: 51px;
+        border-color: var(--ink);
       }
       .wide {
         width: 100%;
       }
-      .box {
-        background: white;
-        border: 1px solid var(--line);
-        border-radius: 21px;
-        padding: 16px;
-        margin: 10px 0;
-        box-shadow: 0 2px 5px #18382503;
-        overflow-wrap: anywhere;
+      .chip {
+        padding: 7px 11px;
+        font-size: 13px;
+        border-color: #dededb;
       }
-      .box p {
-        line-height: 1.75;
-        color: #40594f;
-        margin: 9px 0;
-      }
-      .coach {
-        background: #eef4e8;
-        border: 1px solid #dfebd9;
-      }
-      .coach .circle {
-        width: 30px;
-        height: 30px;
-        background: #d5f18e;
-      }
-      .coach .sub {
-        font-size: 11px;
-      }
-      .actions {
-        margin-top: 14px;
-      }
-      .metric {
-        font: 700 32px/1.3 Arial;
-        letter-spacing: -1.3px;
-      }
-      .meta {
-        font-size: 11px;
-        color: var(--sub);
-        font-weight: 500;
-        letter-spacing: 0;
-      }
-      .recorder {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 12px 13px;
-        border: 1px solid #e3e9dd;
-        border-radius: 20px;
-        background: white;
-        width: 100%;
-        margin: 13px 0;
-        text-align: left;
-      }
-      .recorder .circle {
-        background: var(--ink);
-        color: var(--accent);
+      .circle {
         width: 44px;
         height: 44px;
+        border: 1px solid #dededb;
+        justify-content: center;
+        border-radius: 50%;
+        flex-shrink: 0;
       }
-      .recorder b,
-      .recorder small {
-        display: block;
+      .panel {
+        padding: 18px 0;
+        margin-bottom: 36px;
       }
-      .wave {
-        margin-left: auto;
-        display: flex;
-        align-items: center;
-        gap: 3px;
-        height: 32px;
+      .timer,
+      .metric {
+        font:
+          400 43px/1.35 Georgia,
+          serif;
+        font-variant-numeric: tabular-nums;
       }
-      .wave i {
-        width: 3px;
-        background: #6c9268;
-        border-radius: 5px;
-      }
-      nav {
-        background: #fff;
-        border-top: 1px solid var(--line);
-        justify-content: space-around;
-        gap: 0;
-        padding: 10px 5px calc(12px + env(safe-area-inset-bottom));
-      }
-      nav button {
-        display: grid;
-        place-items: center;
-        gap: 5px;
-        color: #7b8983;
-        font-size: 11px;
-        width: 20%;
-      }
-      nav button.on {
-        color: #103c30;
-        font-weight: 700;
-      }
-      nav button.on svg {
-        stroke-width: 2.25;
-      }
-      nav button:nth-child(3) svg {
-        background: var(--accent);
-        border-radius: 15px;
-        width: 42px;
-        height: 36px;
-        padding: 7px;
-        color: var(--ink);
-        margin-top: -12px;
-      }
-      .line {
-        padding: 13px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .line:last-child {
-        border-bottom: 0;
-      }
-      .line:first-child {
-        padding-top: 0;
-      }
-      .line b {
-        font-size: 15px;
-      }
-      .level {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-      .level .box {
-        margin: 0;
+      .metric {
+        font-size: 37px;
       }
       .chart {
         display: flex;
-        gap: 11px;
+        gap: 15px;
         align-items: end;
-        height: 135px;
-        margin-top: 20px;
+        height: 145px;
+        margin: 14px 0;
       }
       .bar {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: flex-end;
-        gap: 5px;
+        gap: 8px;
         flex: 1;
         height: 100%;
-        font: 600 11px Arial;
+        font: 13px Arial;
       }
       .bar i {
-        width: 100%;
-        border-radius: 6px;
-        background: #b9d4bc;
+        width: 52%;
+        border-radius: 3px 3px 0 0;
+        background: #a4bfdb;
       }
       .bar:last-child i {
-        background: var(--ink);
+        background: #326dab;
+      }
+      .bar .meta {
+        font-size: 11px;
+      }
+      details {
+        border-bottom: 1px solid var(--rule);
+        padding: 16px 0;
+      }
+      summary {
+        cursor: pointer;
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary p {
+        margin-top: 4px;
+      }
+      details[open] summary .expand {
+        transform: rotate(45deg);
+      }
+      .expand {
+        display: inline-flex;
+        align-items: center;
+        color: #888;
+      }
+      details .line {
+        border: 0;
+        padding-bottom: 0;
+      }
+      textarea,
+      input {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #d7d7d4;
+        background: white;
+        border-radius: 4px;
+        resize: vertical;
+        outline-color: #222;
+        font-size: 16px;
+      }
+      textarea {
+        min-height: 125px;
+        margin: 18px 0 6px;
+        line-height: 1.85;
       }
       #shade {
-        position: absolute;
+        position: fixed;
         inset: 0;
-        background: #0d251e77;
         display: none;
         align-items: flex-end;
+        justify-content: center;
+        background: #17171555;
         z-index: 4;
       }
       #sheet {
-        background: var(--bg);
-        width: 100%;
-        max-height: 92%;
-        overflow-y: auto;
-        padding: 22px 19px calc(24px + env(safe-area-inset-bottom));
-        border-radius: 29px 29px 0 0;
-        scrollbar-width: none;
+        background: white;
+        width: min(100%, 490px);
+        max-height: 92dvh;
+        overflow: auto;
+        padding: 21px 6% max(25px, env(safe-area-inset-bottom));
+        border-radius: 18px 18px 0 0;
       }
       #sheet h2 {
         font-size: 21px;
       }
-      textarea,
-      input {
-        border-radius: 14px;
-        border: 1px solid #cbd9cd;
-        padding: 12px;
-        background: white;
-        width: 100%;
-        outline-color: #478565;
-        resize: vertical;
+      #sheet .circle {
+        border: 0;
       }
-      textarea {
-        min-height: 106px;
-        margin: 14px 0 5px;
-        line-height: 1.7;
+      #sheet .box {
+        border-bottom: 1px solid var(--rule);
+        padding: 15px 0;
+        margin: 0;
+      }
+      #sheet .box p {
+        margin: 4px 0;
+      }
+      #sheet .actions .btn {
+        min-height: 51px;
       }
       #toast {
-        background: #183c32;
+        background: var(--ink);
         color: white;
-        position: absolute;
-        bottom: 88px;
+        position: fixed;
+        bottom: 99px;
         max-width: 86%;
-        padding: 11px 16px;
+        padding: 10px 18px;
         left: 50%;
         transform: translateX(-50%);
         width: max-content;
         z-index: 8;
-        border-radius: 16px;
-        font-size: 13px;
+        border-radius: 5px;
+        font-size: 14px;
         pointer-events: none;
       }
-      .hidden {
-        display: none;
+      .hidden,
+      [hidden] {
+        display: none !important;
       }
-      .chip {
-        border-radius: 22px;
-        border: 1px solid #d6e2d5;
-        background: white;
-        font-size: 12px;
-        padding: 7px 10px;
-        white-space: nowrap;
+      .voiceNow {
+        flex-direction: column;
+        padding: 18px 0 8px;
+        text-align: center;
+        gap: 23px;
       }
-      .warn {
-        color: #97512c;
-        font-size: 13px;
-        margin-top: 9px;
+      .voiceNow .wave {
+        color: var(--orange);
+        gap: 6px;
+        height: 44px;
       }
-      .playing {
-        background: #ffe5dc;
-        color: #9f332f;
+      .voiceNow .wave i {
+        width: 3px;
+        animation: pulse 0.85s alternate infinite ease-in-out;
+        animation-delay: var(--delay);
       }
-      .timer {
-        font: 650 42px/1 Arial;
-        letter-spacing: -2px;
-        font-variant-numeric: tabular-nums;
+      .voiceNow .cta {
+        min-width: 222px;
+        flex: none;
+        font-size: 18px;
+        padding: 15px 0;
       }
-      .panel {
-        background: var(--ink);
-        color: white;
+      .voiceNow .time {
+        font:
+          30px Georgia,
+          serif;
+        letter-spacing: 2px;
       }
-      .panel .sub {
-        color: #c3d9ce;
+      .square {
+        width: 13px;
+        height: 13px;
+        background: #fff;
+        border-radius: 2px;
       }
-      .panel .pill {
-        margin: 0;
-      }
-      @media (max-width: 860px) {
-        main {
-          padding: 0;
-          min-height: 100dvh;
-          gap: 0;
+      @keyframes pulse {
+        to {
+          transform: scaleY(0.22);
         }
-        aside {
-          display: none;
+      }
+      @media (max-width: 360px), (max-height: 700px) {
+        .landing {
+          gap: 8px;
+          padding: 8px 0 12px;
         }
-        .phone {
-          height: 100dvh;
-          min-height: 0;
-          width: min(100%, 480px);
-          border: none;
-          border-radius: 0;
-          box-shadow: none;
+        .greeting {
+          font-size: min(10.6vw, 35px);
         }
+        .capture {
+          gap: 9px;
+        }
+        .recorder {
+          height: 62px;
+        }
+        .invite {
+          font-size: 13px;
+          margin: 0;
+        }
+        .landscape {
+          width: min(89%, 45dvh);
+        }
+        nav button {
+          font-size: 14px;
+        }
+        nav {
+          padding-bottom: max(5px, env(safe-area-inset-bottom));
+        }
+        .row.section {
+          flex-wrap: wrap;
+        }
+        .chip {
+          padding: 6px 8px;
+        }
+        .chart {
+          gap: 6px;
+        }
+        .bar .meta {
+          font-size: 10px;
+        }
+      }
+      @media (min-width: 520px) {
+        #sheet {
+          padding: 28px 32px 32px;
+          border-radius: 12px;
+        }
+        #shade {
+          align-items: center;
+        }
+        .greeting {
+          margin-left: max(10%, calc(50% - 185px));
+        }
+        nav {
+          width: min(95%, 630px);
+          margin: auto;
+        }
+      }
+      @media (min-width: 820px) {
         header {
-          padding-top: max(18px, env(safe-area-inset-top));
+          padding: 36px 6% 16px;
+        }
+        .logo {
+          font-size: 31px;
+        }
+        .landing {
+          display: grid;
+          width: 93%;
+          margin: auto;
+          grid-template-columns: 1.38fr 1fr;
+          grid-template-rows: auto auto;
+          align-content: center;
+          padding-bottom: 60px;
+          gap: 43px 28px;
+        }
+        .landscape {
+          grid-area: 1/1/3/2;
+          width: 100%;
+        }
+        .greeting {
+          grid-area: 1/2;
+          margin: 0;
+          justify-self: center;
+          font-size: min(4.55vw, 51px);
+          align-self: end;
+        }
+        .capture {
+          grid-area: 2/2;
+          align-self: start;
+          justify-self: center;
+          width: min(96%, 336px);
+        }
+        .invite {
+          font-size: 15px;
+        }
+        .recorder {
+          height: 78px;
+        }
+        nav {
+          padding: 10px 0 24px;
+          width: 68%;
+        }
+        nav button {
+          font-size: 16px;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -588,21 +638,10 @@
   </head>
   <body>
     <main>
-      <aside>
-        <div class="caps">EVOLVE &nbsp; / &nbsp; MOBILE PREVIEW &nbsp; 01</div>
-        <h1>每一次训练，<br />教练都记得。</h1>
-        <p>从一句话开始，核对训练细节，再看看教练如何利用你确认过的记忆调整下一练。</p>
-        <div class="index" id="index"></div>
-        <small>设计评审版 · 本机独立示例库<br />仅用于模拟体验，请勿输入真实健康信息。</small>
-      </aside>
       <div class="phone">
         <header class="spread">
-          <div class="logo">
-            <svg viewBox="0 0 36 32" fill="currentColor">
-              <path d="M1 27 13 5h7L8 27zm10 0L23 5h7L18 27zm10 0 9-16 4 7-5 9z" /></svg
-            >Evolve
-          </div>
-          <span class="tag"><i class="dot"></i>本地 · 模拟数据</span>
+          <div class="logo">Evolve<i>.</i></div>
+          <span class="demo">本地体验 · 模拟数据</span>
         </header>
         <div id="content" class="content">正在读取示例…</div>
         <nav id="nav"></nav>
@@ -641,14 +680,7 @@
           '"/></svg>'
         )
       }
-      const titles = ['今日', '训练', 'AI 教练', '成长', '我的记忆'],
-        notes = [
-          '看状态，一句话记录',
-          '动作、组数和休息计时',
-          '查看依据，确认调整',
-          '回顾训练趋势与历史',
-          '查看、纠正或删除',
-        ]
+      const titles = ['今日', '训练', '教练', '成长', '记忆']
       const labels = {
         workout: '训练',
         effort: '主观感受',
@@ -708,7 +740,7 @@
           '</h2><div class="sub" style="margin-top:6px">' +
           sub +
           '</div></div>' +
-          btn('record', ic(8), 'circle') +
+          btn('record', ic(5), 'circle') +
           '</div>'
         )
       }
@@ -745,101 +777,45 @@
       function tag(t) {
         return '<span class="tag">' + t + '</span>'
       }
-      function quick() {
-        return btn(
-          'record',
-          '<span class="circle">' +
-            ic(5) +
-            '</span><div><b>记一笔</b><small>说句话，或输入文字</small></div><span class="wave">' +
-            [9, 16, 27, 18, 11, 21, 31, 17, 8].map((h) => '<i style="height:' + h + 'px"></i>').join('') +
-            '</span>',
-          'recorder',
+      function wave() {
+        return (
+          '<span class="wave" aria-hidden="true">' +
+          [7, 15, 24, 13, 31, 20, 10, 17, 6]
+            .map((h, i) => '<i style="height:' + h + 'px;--delay:-' + i * 0.28 + 's"></i>')
+            .join('') +
+          '</span>'
         )
       }
-      const art =
-        '<svg class="art" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="#0c372e"/><stop offset="1" stop-color="#437b65"/></linearGradient><linearGradient id="hill" x1="0" x2="1"><stop stop-color="#123a31"/><stop offset="1" stop-color="#8ea981"/></linearGradient></defs><rect width="360" height="200" fill="url(#sky)"/><circle cx="291" cy="63" r="37" fill="#dcf98a"/><g fill="none" stroke="#e1f7c4" opacity=".18">' +
-        [48, 62, 77, 93, 112].map((r) => '<circle cx="291" cy="63" r="' + r + '"/>').join('') +
-        '</g><path fill="url(#hill)" d="M85 200 208 110 225 116 265 71 283 86 309 65 330 80 363 60V202Z"/><path fill="#2b584a" d="M0 180 152 156 197 117 210 125 248 99 262 113 289 98 334 134 361 121V201H0Z"/><path fill="#183f35" d="M0 160 108 190 208 160 271 139 329 99 363 94V201H0Z"/><path d="M147 201Q195 172 252 171T314 147Q265 136 330 121L348 115" fill="none" stroke="#b8d683" stroke-width="2.5" stroke-linecap="round"/><circle cx="329" cy="121" r="5" fill="#dcfa82" stroke="#345945" stroke-width="2"/></svg>'
-      function week() {
-        let d = new Date(state.today + 'T12:00:00Z')
-        d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7))
+      function quick() {
+        return btn('record', ic(5, 30) + '<span>记一笔</span>' + wave(), 'recorder')
+      }
+      function landing() {
+        const sun =
+          '<svg aria-hidden="true" class="sun" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"><path d="M26 18c11-4 19 7 13 16-5 7-17 5-19-2-3-8 3-13 10-14m-3-5-2-9M16 17l-6-6m3 16-9 1m12 10-6 7m18-2-2 9m13-12 6 7m0-17 9 1M42 17l5-7"/></svg>'
+        const pencil =
+          '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4" stroke-linejoin="round"><path d="M4 19l1-5L17 2l5 5L10 19l-6 1zm11-15 5 5M5 14l5 5M3 23h18"/></svg>'
         return (
-          '<div class="week">' +
-          Array.from('一二三四五六日', (s, i) => {
-            let key = d.toISOString().slice(0, 10),
-              n = d.getUTCDate()
-            d.setUTCDate(n + 1)
-            return (
-              '<div class="day ' +
-              (key === state.today ? 'today' : '') +
-              '"><small>' +
-              s +
-              '</small>' +
-              n +
-              '<i class="' +
-              (workouts().some((m) => m.date === key) ? 'hit' : '') +
-              '"></i></div>'
-            )
-          }).join('') +
-          '</div>'
+          '<div class="landing"><h1 class="greeting">今天，' +
+          sun +
+          '<span>练得怎么样？</span></h1>' +
+          '<img class="landscape" fetchpriority="high" src="/lakeside.png" width="1536" height="1024" alt="训练后，坐在湖边的草地上吹吹风">' +
+          '<div class="capture"><p class="invite">练了几组，今天感觉如何，<br>随口说说就好。</p>' +
+          quick() +
+          btn('type', pencil + '打字记录', 'type') +
+          '</div></div>'
         )
       }
       function workouts() {
         return mem.filter((m) => m.topic === 'workout')
       }
       function render() {
-        $('index').innerHTML = titles
-          .map((t, i) =>
-            btn(
-              'go' + i,
-              '<span class="num">0' + (i + 1) + '</span><span>' + t + '</span><small>' + notes[i] + '</small>',
-              page === i ? 'on' : '',
-            ),
-          )
-          .join('')
-        $('nav').innerHTML = titles.map((t, i) => btn('go' + i, ic(i) + t, page === i ? 'on' : '')).join('')
-        const sleep = mem.find((m) => m.topic === 'sleep'),
-          w = workouts(),
+        $('nav').innerHTML = titles.map((t, i) => btn('go' + i, t, page === i ? 'on' : '')).join('')
+        $('nav').children[page].setAttribute('aria-current', 'page')
+        $('content').classList.toggle('home', page === 0)
+        const w = workouts(),
           plan = state.exercises,
           total = plan.reduce((s, x) => s + x.sets, 0)
-        let html = ''
-        if (page === 0) {
-          html =
-            '<div class="spread"><h2>今天，慢慢来。</h2><small>' +
-            state.today.slice(5, 7) +
-            ' 月 ' +
-            state.today.slice(8) +
-            ' 日</small></div>' +
-            week() +
-            '<div class="hero">' +
-            art +
-            '<div class="caps">TODAY &nbsp; / &nbsp; 训练计划</div><h2>' +
-            esc(state.plan) +
-            '</h2><p>' +
-            plan.length +
-            ' 个动作　·　' +
-            total +
-            ' 组</p>' +
-            btn('go1', '进入训练 ' + ic(6, 16), 'pill') +
-            '</div>' +
-            quick() +
-            section('教练手记', btn('go2', '问问教练 ↗', 'link')) +
-            card(
-              '<div class="row"><span class="circle">' +
-                ic(2, 17) +
-                '</span><b>' +
-                (sleep?.fields.state === 'poor' ? '先关注恢复，再考虑加重' : '按今天的状态安排训练') +
-                '</b></div><p>' +
-                (sleep ? '你提到「' + esc(sleep.evidence) + '」。' : '还没有近期睡眠记录。') +
-                '训练前可以补充一下现在的感受。</p>' +
-                btn('go4', ic(4, 14) + ' 查看记忆依据', 'row sub'),
-              'coach',
-            ) +
-            section('最近一次训练', btn('go3', '全部历史', 'link')) +
-            (w.length
-              ? card(line(esc(w[0].fields.exercise), w[0].date, logText(w[0]).split(' · ')[1]))
-              : '暂无记录')
-        }
+        let html = page === 0 ? landing() : ''
         if (page === 1)
           html =
             heading(esc(state.plan), '第 1 天 · ' + total + ' 组 · 模拟计划') +
@@ -862,10 +838,10 @@
               'panel',
             ) +
             quick() +
-            '<small>预览使用整组补记。正式版保留原逐组训练流程。</small>'
+            btn('type', '打字记录', 'type wide')
         if (page === 2)
           html =
-            heading('AI 教练', '本地检索 · 仅使用有效的已确认信息') +
+            heading('教练', '想聊点什么？') +
             '<div class="row section">' +
             btn('last', '上次卧推表现', 'chip') +
             btn('pref', '我的偏好', 'chip') +
@@ -892,17 +868,15 @@
             (state.pending
               ? card('<b>待确认的计划调整</b><p>确认前不会改动计划。</p>' + btn('review', '查看提案', 'cta wide'))
               : '') +
-            (advice?.evidence.length
-              ? section('参考了哪些记忆') +
-                card(advice.evidence.map((x) => line(esc(x.text), x.date, tag(labels[x.topic]))).join(''))
-              : '') +
-            (advice?.history.length
-              ? section('训练依据') +
-                card(
-                  advice.history
-                    .map((x) => line(esc(x.exercise) + ' · ' + x.sets + ' 组 / ' + x.reps + ' 次', x.date))
-                    .join(''),
-                )
+            (advice?.evidence.length || advice?.history.length
+              ? '<details><summary class="spread">教练参考了什么？' +
+                ic(8, 18) +
+                '</summary>' +
+                advice.evidence.map((x) => line(esc(x.text), x.date, tag(labels[x.topic]))).join('') +
+                advice.history
+                  .map((x) => line(esc(x.exercise) + ' · ' + x.sets + ' 组 / ' + x.reps + ' 次', x.date))
+                  .join('') +
+                '</details>'
               : '')
         if (page === 3) {
           let bench = w
@@ -911,7 +885,7 @@
               .reverse(),
             max = Math.max(...bench.map((m) => m.fields.weight_kg))
           html =
-            heading('成长', '根据已确认的模拟记录查看变化') +
+            heading('成长', '回头看看，走了多远。') +
             section('卧推重量 · kg') +
             card(
               bench.length
@@ -941,35 +915,33 @@
         }
         if (page === 4)
           html =
-            heading('我的记忆', '示例账户 · ' + mem.length + ' 条有效记忆') +
-            card(
-              '<b>由你决定，教练记住什么</b><p>临时状态会到期。纠正或删除记录后，教练会重新查找依据。</p>' +
-                btn('export', '导出示例记忆 ↓', 'link'),
-              'coach',
-            ) +
+            heading('我的记忆', '点开一条记录，就能修改或删除。') +
+            '<div class="section"></div>' +
             mem
-              .map((m, i) =>
-                card(
-                  '<div class="spread">' +
-                    tag(labels[m.topic]) +
-                    '<small>' +
-                    m.date +
-                    ' · v' +
-                    m.version +
-                    '</small></div><p>' +
-                    logText(m) +
-                    '</p><div class="spread"><small>' +
-                    (m.valid_until
-                      ? new Date(m.valid_until).toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' }) +
-                        ' 到期'
-                      : '已确认 · 长期保留') +
-                    '</small><div class="row">' +
-                    (m.source === 'proposal' ? '' : btn('edit' + i, '纠正', 'link')) +
-                    btn('delete' + i, '删除', 'link danger') +
-                    '</div></div>',
-                ),
+              .map(
+                (m, i) =>
+                  '<details><summary><div class="spread"><small>' +
+                  (m.fields.verbatim ? '随记' : labels[m.topic]) +
+                  '　' +
+                  m.date +
+                  '</small><span class="expand">' +
+                  ic(8, 15) +
+                  '</span></div><p>' +
+                  logText(m) +
+                  '</p></summary>' +
+                  '<div class="spread line"><small>' +
+                  (m.valid_until
+                    ? new Date(m.valid_until).toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' }) + ' 到期'
+                    : '已确认 · 长期保留') +
+                  '</small><div class="row">' +
+                  (m.source === 'proposal' ? '' : btn('edit' + i, '纠正', 'link')) +
+                  btn('delete' + i, '删除', 'link danger') +
+                  '</div></div></details>',
               )
-              .join('')
+              .join('') +
+            '<div class="actions">' +
+            btn('export', '导出示例记忆 ↓', 'link') +
+            '</div>'
         $('content').innerHTML = '<div class="enter">' + html + '</div>'
         $('content').scrollTop = 0
         tick()
@@ -993,11 +965,14 @@
       }
       function sheet(title, html) {
         $('shade').style.display = 'flex'
+        $('content').inert = true
+        $('nav').inert = true
         $('sheet').innerHTML =
           '<div class="spread"><h2>' + title + '</h2>' + btn('close', ic(7, 20), 'circle') + '</div>' + html
         $('sheet').scrollTop = 0
       }
       async function close() {
+        voiceAttempt++
         if (recording) await stop(true)
         if (draft?.proposal_id)
           try {
@@ -1007,28 +982,35 @@
           }
         draft = null
         $('shade').style.display = 'none'
+        $('sheet').replaceChildren()
+        $('content').inert = false
+        $('nav').inert = false
       }
-      function editor(text = '', old = null) {
+      function editor(text = '', old = null, source = null) {
         editId = old?.memory_id
-        voiceText = null
+        voiceText = source
         sheet(
-          old ? '纠正这条记忆' : '记一笔',
-          '<p class="sub">仅供模拟体验 · 本机转写，不保存录音</p><textarea id="input" aria-label="记录内容" placeholder="说说今天练了什么，或最近的状态">' +
+          old ? '纠正这条记忆' : source ? '听到的是这些，对吗？' : '记一笔',
+          '<p class="sub">模拟体验，请勿输入真实健康信息</p><textarea id="input" aria-label="记录内容" placeholder="想怎么说，就怎么说。">' +
             esc(text) +
-            '</textarea><div class="spread">' +
-            btn('voice', ic(5, 17) + ' 开始录音', 'btn row') +
-            (old ? tag(labels[old.topic]) : btn('example', '填入示例', 'link')) +
-            '</div><div id="events"></div><div class="actions">' +
-            btn('preview', '生成预览', 'cta') +
+            '</textarea>' +
+            '<div class="spread">' +
+            btn('voice', ic(5, 18) + (source ? '再说一句' : '语音输入'), 'btn row') +
+            (old ? tag(old.fields.verbatim ? '随记' : labels[old.topic]) : btn('example', '填入示例', 'link')) +
+            '</div>' +
+            '<div id="events" role="status"></div><div class="actions">' +
+            (!old || old.fields?.verbatim ? btn('note', '只记原话') : '') +
+            btn('preview', '整理一下', 'cta') +
             '</div>',
         )
+        if (old?.fields?.verbatim) document.querySelector('[data-act="preview"]').hidden = true
       }
       async function decision(action) {
         let d = draft
         await api('evolve/preview/' + d.proposal_id + '/decision', { action, expected_version: d.version })
         draft = null
       }
-      async function preview() {
+      async function preview(asNote = false) {
         if (recording) await stop()
         let text = $('input').value.trim()
         if (!text) return toast('请先说话或输入文字')
@@ -1036,19 +1018,22 @@
           text,
           source: voiceText ? (text === voiceText ? 'voice' : 'voice_edited') : 'text',
           replace_id: editId,
+          as_note: asNote,
         })
         if (draft.questions.length) {
           $('events').innerHTML = draft.questions.map((q) => '<div class="warn">' + esc(q) + '</div>').join('')
           return
         }
         sheet(
-          '确认这 ' + draft.events.length + ' 条记录',
-          '<p class="sub">当前仅为预览，15 分钟内有效</p>' +
+          asNote ? '记下这段话？' : '确认这 ' + draft.events.length + ' 条记录',
+          (asNote
+            ? '<p class="sub">只保留原话，不计入训练量，也不会变成长期偏好。</p>'
+            : '<p class="sub">核对一下，确认后才会记住。</p>') +
             draft.events
               .map((m) =>
                 card(
                   '<div class="spread">' +
-                    tag(labels[m.topic]) +
+                    tag(m.fields.verbatim ? '随记' : labels[m.topic]) +
                     '<small>' +
                     m.date +
                     '</small></div><p>' +
@@ -1094,37 +1079,72 @@
         await refresh()
         if (advice.proposal) await review()
       }
-      async function start() {
-        if (!navigator.mediaDevices?.getUserMedia) throw Error('浏览器不支持录音，请使用输入法')
+      let voiceAttempt = 0
+      function openMic() {
+        const attempt = ++voiceAttempt
+        const last = $('input')?.value || ''
+        const old = mem.find((m) => m.memory_id === editId)
+        const sourceText = voiceText
+        sheet(
+          '记一笔',
+          '<div class="voiceNow"><div id="listening" role="status">正在打开麦克风…</div><div id="levels"></div><div class="time" id="elapsed">00:00</div><p class="sub">最多 30 秒 · 本机转写，不保存录音<br>模拟体验，请勿讲述真实健康信息</p>' +
+            btn('finish', '<i class="square"></i>说好了', 'cta') +
+            '</div>',
+        )
+        const done = document.querySelector('[data-act="finish"]')
+        done.disabled = true
+        start(attempt, { last, old, sourceText }, done).catch((err) => {
+          if (attempt !== voiceAttempt) return
+          editor(last, old, sourceText)
+          $('events').textContent =
+            err.name === 'NotAllowedError'
+              ? '麦克风未获授权。可以先打字，或在浏览器里允许录音。'
+              : '暂时用不了麦克风，可以先打字。'
+        })
+      }
+      async function start(attempt, previous, done) {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+        let ctx
         try {
-          if (!$('input')) {
+          if (attempt !== voiceAttempt) {
             stream.getTracks().forEach((t) => t.stop())
             return
           }
-          const ctx = new AudioContext({ sampleRate: 16000 })
+          ctx = new AudioContext({ sampleRate: 16000 })
           await ctx.resume()
+          if (attempt !== voiceAttempt) {
+            stream.getTracks().forEach((t) => t.stop())
+            await ctx.close()
+            return
+          }
           const source = ctx.createMediaStreamSource(stream),
             node = ctx.createScriptProcessor(2048, 1, 1),
             chunks = []
-          node.onaudioprocess = (e) => {
-            chunks.push(e.inputBuffer.getChannelData(0).slice())
-          }
+          node.onaudioprocess = (e) => chunks.push(e.inputBuffer.getChannelData(0).slice())
           source.connect(node)
           node.connect(ctx.destination)
+          const began = performance.now()
           recording = {
             ctx,
             stream,
             node,
             chunks,
-            limit: setTimeout(() => stop().catch((err) => toast(err.message)), 29000),
+            previous,
+            attempt,
+            clock: setInterval(() => {
+              if ($('elapsed'))
+                $('elapsed').textContent =
+                  '00:' + String(Math.floor((performance.now() - began) / 1000)).padStart(2, '0')
+            }, 250),
+            limit: setTimeout(() => dispatch('finish'), 30000),
           }
-          const b = document.querySelector('[data-act="voice"]')
-          b.textContent = '停止并转写'
-          b.classList.add('playing')
-        } catch (e) {
+          $('levels').innerHTML = wave()
+          $('listening').textContent = '我在听，慢慢说。'
+          done.disabled = false
+        } catch (err) {
           stream.getTracks().forEach((t) => t.stop())
-          throw e
+          if (ctx) await ctx.close()
+          throw err
         }
       }
       async function stop(cancel = false) {
@@ -1132,49 +1152,55 @@
         if (!r) return
         recording = null
         clearTimeout(r.limit)
+        clearInterval(r.clock)
         r.stream.getTracks().forEach((t) => t.stop())
         r.node.disconnect()
         await r.ctx.close()
-        if (cancel) return
-        const b = document.querySelector('[data-act="voice"]')
-        b.textContent = '重新录音'
-        b.classList.remove('playing')
-        const n = Math.min(
-            480000,
-            r.chunks.reduce((a, c) => a + c.length, 0),
-          ),
-          buf = new ArrayBuffer(44 + n * 2),
-          view = new DataView(buf)
-        function write(i, t) {
-          for (let k = 0; k < t.length; k++) view.setUint8(i + k, t.charCodeAt(k))
-        }
-        write(0, 'RIFF')
-        write(8, 'WAVEfmt ')
-        write(36, 'data')
-        for (let [i, v] of [
-          [4, 36 + n * 2],
-          [16, 16],
-          [24, 16000],
-          [28, 32000],
-          [40, n * 2],
-        ])
-          view.setUint32(i, v, true)
-        for (let [i, v] of [
-          [20, 1],
-          [22, 1],
-          [32, 2],
-          [34, 16],
-        ])
-          view.setUint16(i, v, true)
-        let j = 0
-        for (let chunk of r.chunks)
-          for (let f of chunk) if (j < n) view.setInt16(44 + 2 * j++, Math.max(-1, Math.min(1, f)) * 32767, true)
-        toast('正在本机转写…')
-        const input = $('input'),
-          v = await api('evolve/transcribe', buf)
-        if (input && input === $('input')) {
-          input.value = voiceText = v.text
-          toast('请核对转写结果')
+        if (cancel || r.attempt !== voiceAttempt) return
+        $('listening').textContent = '正在整理…'
+        $('levels').replaceChildren()
+        document.querySelector('[data-act="finish"]').disabled = true
+        const { last, old, sourceText } = r.previous
+        try {
+          const n = Math.min(
+              480000,
+              r.chunks.reduce((a, c) => a + c.length, 0),
+            ),
+            buf = new ArrayBuffer(44 + n * 2),
+            view = new DataView(buf)
+          function write(i, t) {
+            for (let k = 0; k < t.length; k++) view.setUint8(i + k, t.charCodeAt(k))
+          }
+          write(0, 'RIFF')
+          write(8, 'WAVEfmt ')
+          write(36, 'data')
+          for (let [i, v] of [
+            [4, 36 + n * 2],
+            [16, 16],
+            [24, 16000],
+            [28, 32000],
+            [40, n * 2],
+          ])
+            view.setUint32(i, v, true)
+          for (let [i, v] of [
+            [20, 1],
+            [22, 1],
+            [32, 2],
+            [34, 16],
+          ])
+            view.setUint16(i, v, true)
+          let j = 0
+          for (let chunk of r.chunks)
+            for (let f of chunk) if (j < n) view.setInt16(44 + 2 * j++, Math.max(-1, Math.min(1, f)) * 32767, true)
+          const v = await api('evolve/transcribe', buf)
+          if (r.attempt === voiceAttempt) {
+            const text = last.trim() ? last + '，' + v.text : v.text
+            editor(text, old, last.trim() ? sourceText || v.text : text)
+          }
+        } catch (err) {
+          if (r.attempt !== voiceAttempt) return
+          editor(last, old, sourceText)
+          $('events').textContent = err.message
         }
       }
       async function act(a) {
@@ -1184,10 +1210,22 @@
           page = n
           return refresh()
         }
-        if (a === 'record') return editor()
-        if (a === 'voice') return recording ? stop() : start()
+        if (a === 'record') {
+          editId = null
+          voiceText = null
+          return openMic()
+        }
+        if (a === 'voice') return openMic()
+        if (a === 'finish') return stop()
+        if (a === 'type') {
+          editor()
+          $('input').focus()
+          return
+        }
+        if (a === 'note') return preview(true)
         if (a === 'close') return close()
         if (a === 'example') {
+          voiceText = null
           $('input').value = sample
           return
         }
@@ -1198,15 +1236,16 @@
           return editor(
             t,
             mem.find((x) => x.memory_id === editId),
+            voiceText,
           )
         }
         if (a === 'confirm') {
           const hasWorkout = draft.events.some((x) => x.topic === 'workout')
           await decision('confirm')
           await close()
-          page = hasWorkout ? 3 : 4
+          if (page !== 0) page = hasWorkout ? 3 : 4
           await refresh()
-          toast('已确认，记录和记忆已更新')
+          toast('记好了。')
           return
         }
         if (a.startsWith('edit')) {
@@ -1284,9 +1323,10 @@
       })
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && $('shade').style.display === 'flex') dispatch('close')
-        if (e.key === 'Enter' && e.target.id === 'question') dispatch('ask')
+        if (!e.isComposing && e.key === 'Enter' && e.target.id === 'question') dispatch('ask')
       })
       window.addEventListener('pagehide', () => {
+        voiceAttempt++
         if (recording) stop(true)
       })
       refresh().catch(() => {

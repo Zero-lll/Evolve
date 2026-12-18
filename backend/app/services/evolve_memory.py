@@ -156,6 +156,7 @@ async def preview(db: AsyncSession, uid, body):
         body.text,
         training_today(),
         catalog,
+        as_note=body.as_note,
         default_day=date.fromisoformat(old.value_data["date"]) if old else None,
     )
     if old and (len(events) != 1 or events[0]["topic"] != old.value_data["topic"]):

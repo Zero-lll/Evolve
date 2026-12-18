@@ -31,6 +31,7 @@ DB = Annotated[AsyncSession, Depends(get_db)]
 class Capture(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     text: str = Field(min_length=1, max_length=800)
+    as_note: bool = False
     source: Literal["text", "voice", "voice_edited"] = "text"
     replace_id: str | None = Field(default=None, min_length=1, max_length=80)
 

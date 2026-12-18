@@ -104,6 +104,16 @@ app.include_router(evolve.router, prefix="/api/v1")
 app.include_router(proposals.router, prefix="/api/v1")
 
 
+@app.get("/lakeside.png")
+async def lakeside():
+    return FileResponse(DESIGN.with_name("lakeside.png"))
+
+
+@app.get("/long-cang.ttf")
+async def handwriting():
+    return FileResponse(DESIGN.with_name("long-cang.ttf"), media_type="font/ttf")
+
+
 @app.get("/favicon.ico")
 async def favicon():
     return Response(status_code=204)

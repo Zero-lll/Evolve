@@ -340,3 +340,17 @@ async def test_non_owner_and_stale_question(client, account):
     result = await ask(client, "我喜欢什么时间训练")
     assert "晚上" in result["reply"]
     assert not (await ask(client, "我住在哪座城市"))["evidence"]
+
+
+async def test_verbatim_note_does_not_invent_training_or_preference(client, account, db_session):
+    text = "今天做了几个俯卧撑，太累了，就不想接着做了。"
+    draft = await preview(client, text, source="voice", as_note=True)
+    assert not await items(client)
+    assert (await decide(client, draft)).status_code == 200
+    item, = await items(client)
+    assert item["evidence"] == text and item["fields"] == {"verbatim": True}
+    assert item["topic"] == "feedback" and item["ttl_days"] == 3
+    assert not await db_session.scalar(select(WorkoutSession.id).where(WorkoutSession.user_id == account))
+    assert not (await ask(client, "我的偏好"))["evidence"]
+    assert not (await preview(client, "今天胸痛", as_note=True))["proposal_id"]
+    assert not (await preview(client, "不要记录", as_note=True))["proposal_id"]
