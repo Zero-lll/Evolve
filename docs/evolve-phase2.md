@@ -12,7 +12,21 @@
 4. 教练 → 下一练怎么安排？查看依据和待验证的假设。单独预览调整。确认会生成新的活动计划版本，影响后续训练，保留原计划则记录拒绝。
 5. 在「记忆」中按类型筛选、纠正或删除。关联的补记训练或体重记录会同步变化，已批准的计划不会被自动撤销。
 
-第四稿手机预览有 [鸢尾花](./evolve-mobile-review.png)、[睡莲](./evolve-lilies-review.png) 和 [麦田与柏树](./evolve-wheat-review.png) 三种画面。可查看 [今日计划](./evolve-today-review.png)、[总计划](./evolve-plan-review.png) 和 [页面源码](./evolve-preview.html)。
+[打开第五稿](http://127.0.0.1:18126/?v=5) · [手机首页](./evolve-mobile-review.png) · [画廊](./evolve-gallery-review.png) · [自然声与音乐](./evolve-sound-review.png) · [今日计划](./evolve-today-review.png) · [总计划](./evolve-plan-review.png) · [页面源码](./evolve-preview.html)
+
+## 第五稿 · 音乐和画廊
+
+打开页面会从《晚霞》开始，接着播放《听海》《清泉流水》《风吹麦浪》《夏夜》，默认按此顺序循环。点音符可以换曲、暂停或切换到单曲循环。保留浏览器中上次设置的音量。浏览器如限制自动播放，会在用户首次轻点时重试。若第一步是录音，会先保持安静。切到后台或录音时暂停，回来或结束录音时再继续。手动暂停后不会自行恢复，重新加载后从第一首开始。
+
+[《夏夜》](./evolve-media/summer-night.mp3) 采用 Lisa Redfern 的 Summer night 虫鸣录音，见 [Blanket 音频授权表](https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md)。源文件标记为 Public Domain，已调整音量、处理循环衔接并转为 MP3。
+
+九幅画随机轮换。每次打开或刷新抽取一幅没看过的画，应用内导航保持画面。手动选画会计入本轮。新一轮自动抽取时避开上一轮的末幅。跨次去重依赖当前浏览器允许本地存储。
+
+新增的六幅画从以下 WikiArt 公有领域作品页面取得，均在本机加载。
+
+- 莫奈 [《吉维尼花园》](https://www.wikiart.org/en/claude-monet/the-artists-garden-at-giverny-1900) 和 [《埃特勒塔日落》](https://www.wikiart.org/en/claude-monet/etretat-sunset)。
+- 梵高 [《罗讷河上的星夜》](https://www.wikiart.org/en/vincent-van-gogh/the-starry-night-1888-2) 和 [《盛开的杏树》](https://www.wikiart.org/en/vincent-van-gogh/almond-tree-in-blossom-1888)。
+- 克里姆特 [《白桦林》](https://www.wikiart.org/en/gustav-klimt/farmhouse-with-birch-trees-1903) 和克罗斯 [《暮色风景》](https://www.wikiart.org/en/henri-edmond-cross/landscape-with-sunset)。
 
 ## 决策记录
 
@@ -62,9 +76,9 @@
 
 ### 视觉评审第三稿
 
-第一次打开显示《鸢尾花》。每次重新加载会轮换到下一幅。右上角图片按钮可直接选画，查看作者和年份。浏览器仅用本地存储记录上幅画和音量，禁用存储时重开会回到第一幅。应用内切换页面不会换画。
+第三稿的首幅画为《鸢尾花》，后续按顺序轮换。第五稿改为随机轮换。
 
-点音符可试听两段为预览合成的原创循环音乐《晚霞》和《听海》。点击正在播放的曲目可暂停。刷新后默认静音，切到后台暂停音乐。录音前先暂停，结束或取消后在前台恢复原来的播放状态。媒体都随预览从本机加载。
+《晚霞》和《听海》是为预览合成的原创曲目。第三稿默认静音，第五稿已改为默认播放。
 
 画作来源如下，原作页面均标为公有领域。页面按屏幕比例显示局部。
 
@@ -80,7 +94,6 @@
 
 自然声经过音量处理、首尾交叠和 MP3 转码，单曲循环，沿用原有的录音暂停逻辑。素材来源和授权见 [Blanket 音频清单](https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md) 和 [Noisekun 音频清单](https://github.com/mateusfg7/Noisekun/blob/main/README.md#sounds)。
 
-- [篝火](./evolve-media/campfire.mp3) 使用 ezwa 的 Fireplace（Public Domain）。
 - [风吹麦浪](./evolve-media/meadow.mp3) 混合 felix.blume 的 Wind（Porrumentzio 编辑）与 Stek59 的 Leaves（Mateus Felipe 编辑）。两段素材均为 CC0，麦浪感来自混音。
 - [清泉流水](./evolve-media/spring.mp3) 使用 gluckose 的 Stream（CC0）。
 
