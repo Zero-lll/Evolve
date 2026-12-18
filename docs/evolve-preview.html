@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Evolve · 教练体验</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #e8ede7;
+        color: #17352c;
+        font:
+          14px/1.55 'Segoe UI',
+          'Microsoft YaHei',
+          sans-serif;
+        --ink: #103b30;
+        --accent: #d7fa77;
+        --sub: #687b72;
+        --bg: #f7f8f4;
+        --line: #e4eae3;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        background: none;
+        border: 0;
+        cursor: pointer;
+        padding: 0;
+        transition:
+          transform 0.15s,
+          background 0.2s;
+      }
+      button:active {
+        transform: scale(0.97);
+      }
+      button:disabled {
+        opacity: 0.42;
+        pointer-events: none;
+      }
+      button:focus-visible {
+        outline: 2px solid #75ac3a;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      svg {
+        display: block;
+        flex-shrink: 0;
+      }
+      small,
+      .sub {
+        color: var(--sub);
+        font-size: 12px;
+      }
+      .row,
+      .spread,
+      .logo,
+      nav,
+      .pill,
+      .cta,
+      .btn,
+      .actions,
+      .tag,
+      .day {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .spread {
+        justify-content: space-between;
+      }
+      .row > div {
+        min-width: 0;
+      }
+      .logo {
+        font: italic 850 25px/1 Arial;
+        letter-spacing: -1.4px;
+      }
+      .logo svg {
+        width: 32px;
+        height: 30px;
+      }
+      .caps {
+        font: 650 11px/1.5 Arial;
+        letter-spacing: 1.8px;
+      }
+      main {
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(70px, 10vw, 170px);
+        padding: 24px;
+      }
+      aside {
+        width: 360px;
+      }
+      aside h1 {
+        font-size: 49px;
+        letter-spacing: -2px;
+        line-height: 1.25;
+        margin: 20px 0;
+      }
+      aside p {
+        font-size: 15px;
+        color: #526a5e;
+        line-height: 1.95;
+      }
+      aside .caps {
+        color: #5a7867;
+      }
+      .index {
+        display: grid;
+        gap: 3px;
+        margin: 28px 0 32px;
+      }
+      .index button {
+        text-align: left;
+        border-bottom: 1px solid #d1dad2;
+        padding: 12px 0;
+        display: grid;
+        grid-template-columns: 38px 84px 1fr;
+        align-items: center;
+      }
+      .index button.on {
+        color: #11392f;
+        font-weight: 700;
+      }
+      .index button.on .num {
+        background: var(--ink);
+        color: var(--accent);
+      }
+      .num {
+        font: 600 11px Arial;
+        color: #577367;
+        display: grid;
+        place-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+      }
+      .phone {
+        width: 402px;
+        height: min(880px, calc(100dvh - 48px));
+        min-height: 610px;
+        background: var(--bg);
+        border: 7px solid #18372f;
+        border-radius: 46px;
+        overflow: hidden;
+        box-shadow:
+          0 32px 70px #1b3d2c28,
+          0 5px 12px #253c2b11;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+      header {
+        padding: 22px 21px 10px;
+      }
+      .tag {
+        font-size: 11px;
+        border-radius: 20px;
+        background: #e9efe7;
+        padding: 5px 10px;
+        color: #4b6858;
+        font-weight: 600;
+        gap: 6px;
+      }
+      .dot {
+        height: 6px;
+        width: 6px;
+        border-radius: 50%;
+        background: #72a35f;
+      }
+      .content {
+        overflow-y: auto;
+        padding: 12px 19px 26px;
+        scrollbar-width: none;
+        flex: 1;
+      }
+      .enter {
+        animation: enter 0.22s ease-out;
+      }
+      @keyframes enter {
+        from {
+          opacity: 0.3;
+          transform: translateY(5px);
+        }
+      }
+      h2 {
+        font-size: 26px;
+        line-height: 1.28;
+        letter-spacing: -1px;
+      }
+      h3 {
+        font-size: 16px;
+        letter-spacing: -0.3px;
+      }
+      h4 {
+        font-size: 13px;
+        margin: 0 0 8px;
+      }
+      .section {
+        margin: 21px 1px 11px;
+      }
+      .link {
+        font-size: 13px;
+        color: #3a6854;
+        font-weight: 600;
+      }
+      .circle {
+        height: 38px;
+        width: 38px;
+        border-radius: 50%;
+        background: #e9f0e7;
+        display: grid;
+        place-content: center;
+        flex-shrink: 0;
+      }
+      .week {
+        display: flex;
+        justify-content: space-between;
+        margin: 15px 1px;
+      }
+      .day {
+        gap: 2px;
+        flex-direction: column;
+        justify-content: center;
+        width: 39px;
+        height: 63px;
+        border-radius: 18px;
+        font: 600 16px/1.3 Arial;
+      }
+      .day small {
+        font-size: 11px;
+        font-weight: 400;
+      }
+      .day i {
+        height: 4px;
+        width: 4px;
+        border-radius: 100%;
+        background: transparent;
+      }
+      .day i.hit {
+        background: #6d9772;
+      }
+      .day.today {
+        background: var(--ink);
+        color: white;
+      }
+      .today small {
+        color: var(--accent);
+      }
+      .hero {
+        isolation: isolate;
+        position: relative;
+        background: #113b32;
+        overflow: hidden;
+        border-radius: 25px;
+        color: white;
+        padding: 19px 19px 18px;
+        min-height: 193px;
+      }
+      .hero .art {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+      .hero h2 {
+        margin: 8px 0 5px;
+        font-size: 29px;
+      }
+      .hero .caps {
+        color: #d7fa88;
+      }
+      .hero p {
+        font-size: 13px;
+        color: #e2f2e9;
+      }
+      .pill,
+      .cta,
+      .btn {
+        justify-content: center;
+        font-weight: 650;
+        border-radius: 15px;
+        padding: 13px 16px;
+        gap: 8px;
+      }
+      .pill {
+        background: var(--accent);
+        color: #123b30;
+        font-size: 13px;
+        padding: 10px 16px;
+        margin-top: 26px;
+        border-radius: 30px;
+        width: fit-content;
+      }
+      .cta {
+        background: var(--ink);
+        color: white;
+        flex: 1;
+      }
+      .btn {
+        background: #e9efe8;
+        color: var(--ink);
+      }
+      .danger {
+        color: #ac433d;
+      }
+      .wide {
+        width: 100%;
+      }
+      .box {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 21px;
+        padding: 16px;
+        margin: 10px 0;
+        box-shadow: 0 2px 5px #18382503;
+        overflow-wrap: anywhere;
+      }
+      .box p {
+        line-height: 1.75;
+        color: #40594f;
+        margin: 9px 0;
+      }
+      .coach {
+        background: #eef4e8;
+        border: 1px solid #dfebd9;
+      }
+      .coach .circle {
+        width: 30px;
+        height: 30px;
+        background: #d5f18e;
+      }
+      .coach .sub {
+        font-size: 11px;
+      }
+      .actions {
+        margin-top: 14px;
+      }
+      .metric {
+        font: 700 32px/1.3 Arial;
+        letter-spacing: -1.3px;
+      }
+      .meta {
+        font-size: 11px;
+        color: var(--sub);
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      .recorder {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 13px;
+        border: 1px solid #e3e9dd;
+        border-radius: 20px;
+        background: white;
+        width: 100%;
+        margin: 13px 0;
+        text-align: left;
+      }
+      .recorder .circle {
+        background: var(--ink);
+        color: var(--accent);
+        width: 44px;
+        height: 44px;
+      }
+      .recorder b,
+      .recorder small {
+        display: block;
+      }
+      .wave {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        height: 32px;
+      }
+      .wave i {
+        width: 3px;
+        background: #6c9268;
+        border-radius: 5px;
+      }
+      nav {
+        background: #fff;
+        border-top: 1px solid var(--line);
+        justify-content: space-around;
+        gap: 0;
+        padding: 10px 5px calc(12px + env(safe-area-inset-bottom));
+      }
+      nav button {
+        display: grid;
+        place-items: center;
+        gap: 5px;
+        color: #7b8983;
+        font-size: 11px;
+        width: 20%;
+      }
+      nav button.on {
+        color: #103c30;
+        font-weight: 700;
+      }
+      nav button.on svg {
+        stroke-width: 2.25;
+      }
+      nav button:nth-child(3) svg {
+        background: var(--accent);
+        border-radius: 15px;
+        width: 42px;
+        height: 36px;
+        padding: 7px;
+        color: var(--ink);
+        margin-top: -12px;
+      }
+      .line {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .line:last-child {
+        border-bottom: 0;
+      }
+      .line:first-child {
+        padding-top: 0;
+      }
+      .line b {
+        font-size: 15px;
+      }
+      .level {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .level .box {
+        margin: 0;
+      }
+      .chart {
+        display: flex;
+        gap: 11px;
+        align-items: end;
+        height: 135px;
+        margin-top: 20px;
+      }
+      .bar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 5px;
+        flex: 1;
+        height: 100%;
+        font: 600 11px Arial;
+      }
+      .bar i {
+        width: 100%;
+        border-radius: 6px;
+        background: #b9d4bc;
+      }
+      .bar:last-child i {
+        background: var(--ink);
+      }
+      #shade {
+        position: absolute;
+        inset: 0;
+        background: #0d251e77;
+        display: none;
+        align-items: flex-end;
+        z-index: 4;
+      }
+      #sheet {
+        background: var(--bg);
+        width: 100%;
+        max-height: 92%;
+        overflow-y: auto;
+        padding: 22px 19px calc(24px + env(safe-area-inset-bottom));
+        border-radius: 29px 29px 0 0;
+        scrollbar-width: none;
+      }
+      #sheet h2 {
+        font-size: 21px;
+      }
+      textarea,
+      input {
+        border-radius: 14px;
+        border: 1px solid #cbd9cd;
+        padding: 12px;
+        background: white;
+        width: 100%;
+        outline-color: #478565;
+        resize: vertical;
+      }
+      textarea {
+        min-height: 106px;
+        margin: 14px 0 5px;
+        line-height: 1.7;
+      }
+      #toast {
+        background: #183c32;
+        color: white;
+        position: absolute;
+        bottom: 88px;
+        max-width: 86%;
+        padding: 11px 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        z-index: 8;
+        border-radius: 16px;
+        font-size: 13px;
+        pointer-events: none;
+      }
+      .hidden {
+        display: none;
+      }
+      .chip {
+        border-radius: 22px;
+        border: 1px solid #d6e2d5;
+        background: white;
+        font-size: 12px;
+        padding: 7px 10px;
+        white-space: nowrap;
+      }
+      .warn {
+        color: #97512c;
+        font-size: 13px;
+        margin-top: 9px;
+      }
+      .playing {
+        background: #ffe5dc;
+        color: #9f332f;
+      }
+      .timer {
+        font: 650 42px/1 Arial;
+        letter-spacing: -2px;
+        font-variant-numeric: tabular-nums;
+      }
+      .panel {
+        background: var(--ink);
+        color: white;
+      }
+      .panel .sub {
+        color: #c3d9ce;
+      }
+      .panel .pill {
+        margin: 0;
+      }
+      @media (max-width: 860px) {
+        main {
+          padding: 0;
+          min-height: 100dvh;
+          gap: 0;
+        }
+        aside {
+          display: none;
+        }
+        .phone {
+          height: 100dvh;
+          min-height: 0;
+          width: min(100%, 480px);
+          border: none;
+          border-radius: 0;
+          box-shadow: none;
+        }
+        header {
+          padding-top: max(18px, env(safe-area-inset-top));
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <aside>
+        <div class="caps">EVOLVE &nbsp; / &nbsp; MOBILE PREVIEW &nbsp; 01</div>
+        <h1>每一次训练，<br />教练都记得。</h1>
+        <p>从一句话开始，核对训练细节，再看看教练如何利用你确认过的记忆调整下一练。</p>
+        <div class="index" id="index"></div>
+        <small>设计评审版 · 本机独立示例库<br />仅用于模拟体验，请勿输入真实健康信息。</small>
+      </aside>
+      <div class="phone">
+        <header class="spread">
+          <div class="logo">
+            <svg viewBox="0 0 36 32" fill="currentColor">
+              <path d="M1 27 13 5h7L8 27zm10 0L23 5h7L18 27zm10 0 9-16 4 7-5 9z" /></svg
+            >Evolve
+          </div>
+          <span class="tag"><i class="dot"></i>本地 · 模拟数据</span>
+        </header>
+        <div id="content" class="content">正在读取示例…</div>
+        <nav id="nav"></nav>
+        <div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
+        <div id="toast" class="hidden" role="status"></div>
+      </div>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        esc = (s) =>
+          String(s ?? '').replace(
+            /[&<>"']/g,
+            (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[x],
+          )
+      const paths = [
+        'M3 10 12 3l9 7v10h-6v-7H9v7H3Z',
+        'M6 5v14M3 8v8m15-11v14m3-11v8M6 12h12',
+        'M12 2q1 9 10 10-9 1-10 10Q11 13 2 12q9-1 10-10M19 2v5m-2.5-2.5h5',
+        'M3 20V5m0 15h18M6 15l5-6 4 3 6-8',
+        'm2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',
+        'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0m-7 7v4',
+        'M5 12h14m-6-6 6 6-6 6',
+        'M6 6l12 12M18 6 6 18',
+        'M12 4v16M4 12h16',
+        'M4 13l5 5L20 6',
+        'M19 14A9 9 0 0 1 10 3a9 9 0 1 0 9 11Z',
+      ]
+      function ic(n, size = 22) {
+        return (
+          '<svg width="' +
+          size +
+          '" height="' +
+          size +
+          '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+          paths[n] +
+          '"/></svg>'
+        )
+      }
+      const titles = ['今日', '训练', 'AI 教练', '成长', '我的记忆'],
+        notes = [
+          '看状态，一句话记录',
+          '动作、组数和休息计时',
+          '查看依据，确认调整',
+          '回顾训练趋势与历史',
+          '查看、纠正或删除',
+        ]
+      const labels = {
+        workout: '训练',
+        effort: '主观感受',
+        sleep: '睡眠',
+        weight: '体重观察',
+        goal: '目标',
+        routine: '习惯',
+        preference: '偏好',
+        feedback: '反馈',
+        state: '临时状态',
+        meal_note: '饮食备注',
+      }
+      const sample = '今天卧推60公斤做了四组，每组八个，最后一组特别吃力，昨天也没睡好。'
+      let state,
+        mem = [],
+        page = 0,
+        advice = null,
+        proposal = null,
+        timerEnd = 0,
+        toastTimer,
+        draft,
+        editId,
+        voiceText,
+        recording,
+        question = '下一练卧推怎么调整？'
+      function toast(t) {
+        $('toast').textContent = t
+        $('toast').className = ''
+        clearTimeout(toastTimer)
+        toastTimer = setTimeout(() => ($('toast').className = 'hidden'), 3100)
+      }
+      async function api(path, data, method = data ? 'POST' : 'GET') {
+        const audio = data instanceof ArrayBuffer
+        const r = await fetch('/api/v1/' + path, {
+          method,
+          headers: { 'X-Evolve-Preview': 'local', 'Content-Type': audio ? 'audio/wav' : 'application/json' },
+          body: audio ? data : JSON.stringify(data),
+        })
+        const v = r.status === 204 ? null : await r.json()
+        if (!r.ok) throw Error(typeof v.detail === 'string' ? v.detail : v.message || '未能完成，请检查输入。')
+        return v
+      }
+      const btn = (act, txt, cls = 'btn') =>
+        '<button class="' +
+        cls +
+        '" data-act="' +
+        act +
+        '" ' +
+        ({ ask: 'aria-label="发送问题"', close: 'aria-label="关闭"', record: 'aria-label="记一笔"' }[act] || '') +
+        '>' +
+        txt +
+        '</button>'
+      function heading(title, sub) {
+        return (
+          '<div class="spread"><div><h2>' +
+          title +
+          '</h2><div class="sub" style="margin-top:6px">' +
+          sub +
+          '</div></div>' +
+          btn('record', ic(8), 'circle') +
+          '</div>'
+        )
+      }
+      function section(t, extra = '') {
+        return '<div class="spread section"><h3>' + t + '</h3>' + extra + '</div>'
+      }
+      function card(t, cls = '') {
+        return '<div class="box ' + cls + '">' + t + '</div>'
+      }
+      function line(t, sub, right = '') {
+        return (
+          '<div class="spread line"><div><b>' +
+          t +
+          '</b><div class="sub">' +
+          sub +
+          '</div></div>' +
+          right +
+          '</div>'
+        )
+      }
+      function logText(m) {
+        const f = m.fields
+        return m.topic === 'workout'
+          ? esc(f.exercise) +
+              ' · ' +
+              (f.weight_kg == null ? '自重' : f.weight_kg + ' kg') +
+              ' × ' +
+              f.sets +
+              ' 组 × ' +
+              f.reps +
+              ' 次'
+          : esc(m.evidence)
+      }
+      function tag(t) {
+        return '<span class="tag">' + t + '</span>'
+      }
+      function quick() {
+        return btn(
+          'record',
+          '<span class="circle">' +
+            ic(5) +
+            '</span><div><b>记一笔</b><small>说句话，或输入文字</small></div><span class="wave">' +
+            [9, 16, 27, 18, 11, 21, 31, 17, 8].map((h) => '<i style="height:' + h + 'px"></i>').join('') +
+            '</span>',
+          'recorder',
+        )
+      }
+      const art =
+        '<svg class="art" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="#0c372e"/><stop offset="1" stop-color="#437b65"/></linearGradient><linearGradient id="hill" x1="0" x2="1"><stop stop-color="#123a31"/><stop offset="1" stop-color="#8ea981"/></linearGradient></defs><rect width="360" height="200" fill="url(#sky)"/><circle cx="291" cy="63" r="37" fill="#dcf98a"/><g fill="none" stroke="#e1f7c4" opacity=".18">' +
+        [48, 62, 77, 93, 112].map((r) => '<circle cx="291" cy="63" r="' + r + '"/>').join('') +
+        '</g><path fill="url(#hill)" d="M85 200 208 110 225 116 265 71 283 86 309 65 330 80 363 60V202Z"/><path fill="#2b584a" d="M0 180 152 156 197 117 210 125 248 99 262 113 289 98 334 134 361 121V201H0Z"/><path fill="#183f35" d="M0 160 108 190 208 160 271 139 329 99 363 94V201H0Z"/><path d="M147 201Q195 172 252 171T314 147Q265 136 330 121L348 115" fill="none" stroke="#b8d683" stroke-width="2.5" stroke-linecap="round"/><circle cx="329" cy="121" r="5" fill="#dcfa82" stroke="#345945" stroke-width="2"/></svg>'
+      function week() {
+        let d = new Date(state.today + 'T12:00:00Z')
+        d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7))
+        return (
+          '<div class="week">' +
+          Array.from('一二三四五六日', (s, i) => {
+            let key = d.toISOString().slice(0, 10),
+              n = d.getUTCDate()
+            d.setUTCDate(n + 1)
+            return (
+              '<div class="day ' +
+              (key === state.today ? 'today' : '') +
+              '"><small>' +
+              s +
+              '</small>' +
+              n +
+              '<i class="' +
+              (workouts().some((m) => m.date === key) ? 'hit' : '') +
+              '"></i></div>'
+            )
+          }).join('') +
+          '</div>'
+        )
+      }
+      function workouts() {
+        return mem.filter((m) => m.topic === 'workout')
+      }
+      function render() {
+        $('index').innerHTML = titles
+          .map((t, i) =>
+            btn(
+              'go' + i,
+              '<span class="num">0' + (i + 1) + '</span><span>' + t + '</span><small>' + notes[i] + '</small>',
+              page === i ? 'on' : '',
+            ),
+          )
+          .join('')
+        $('nav').innerHTML = titles.map((t, i) => btn('go' + i, ic(i) + t, page === i ? 'on' : '')).join('')
+        const sleep = mem.find((m) => m.topic === 'sleep'),
+          w = workouts(),
+          plan = state.exercises,
+          total = plan.reduce((s, x) => s + x.sets, 0)
+        let html = ''
+        if (page === 0) {
+          html =
+            '<div class="spread"><h2>今天，慢慢来。</h2><small>' +
+            state.today.slice(5, 7) +
+            ' 月 ' +
+            state.today.slice(8) +
+            ' 日</small></div>' +
+            week() +
+            '<div class="hero">' +
+            art +
+            '<div class="caps">TODAY &nbsp; / &nbsp; 训练计划</div><h2>' +
+            esc(state.plan) +
+            '</h2><p>' +
+            plan.length +
+            ' 个动作　·　' +
+            total +
+            ' 组</p>' +
+            btn('go1', '进入训练 ' + ic(6, 16), 'pill') +
+            '</div>' +
+            quick() +
+            section('教练手记', btn('go2', '问问教练 ↗', 'link')) +
+            card(
+              '<div class="row"><span class="circle">' +
+                ic(2, 17) +
+                '</span><b>' +
+                (sleep?.fields.state === 'poor' ? '先关注恢复，再考虑加重' : '按今天的状态安排训练') +
+                '</b></div><p>' +
+                (sleep ? '你提到「' + esc(sleep.evidence) + '」。' : '还没有近期睡眠记录。') +
+                '训练前可以补充一下现在的感受。</p>' +
+                btn('go4', ic(4, 14) + ' 查看记忆依据', 'row sub'),
+              'coach',
+            ) +
+            section('最近一次训练', btn('go3', '全部历史', 'link')) +
+            (w.length
+              ? card(line(esc(w[0].fields.exercise), w[0].date, logText(w[0]).split(' · ')[1]))
+              : '暂无记录')
+        }
+        if (page === 1)
+          html =
+            heading(esc(state.plan), '第 1 天 · ' + total + ' 组 · 模拟计划') +
+            section('动作清单') +
+            card(
+              plan
+                .map((x, i) =>
+                  line(
+                    '0' + (i + 1) + '　' + esc(x.name),
+                    x.sets + ' 组 × ' + esc(x.reps) + ' 次',
+                    btn('log' + i, '记录', 'chip'),
+                  ),
+                )
+                .join(''),
+            ) +
+            card(
+              '<div class="spread"><div><div class="sub">组间休息</div><div class="timer" id="timer">01:30</div></div>' +
+                btn('timer', timerEnd ? '重置' : '开始计时', 'pill') +
+                '</div>',
+              'panel',
+            ) +
+            quick() +
+            '<small>预览使用整组补记。正式版保留原逐组训练流程。</small>'
+        if (page === 2)
+          html =
+            heading('AI 教练', '本地检索 · 仅使用有效的已确认信息') +
+            '<div class="row section">' +
+            btn('last', '上次卧推表现', 'chip') +
+            btn('pref', '我的偏好', 'chip') +
+            btn('next', '下一练', 'chip') +
+            '</div><div class="row"><input aria-label="向教练提问" id="question" value="' +
+            esc(question) +
+            '">' +
+            btn('ask', ic(6, 20), 'circle') +
+            '</div>' +
+            (advice
+              ? card(
+                  '<div class="row">' +
+                    ic(2) +
+                    '<h3>教练建议</h3></div><p>' +
+                    esc(advice.reply) +
+                    '</p>' +
+                    (advice.reflection ? '<small>待验证 · ' + esc(advice.reflection.text) + '</small>' : '') +
+                    (advice.action === 'suggest' && !state.pending
+                      ? '<div class="actions">' + btn('propose', '预览计划调整', 'cta') + '</div>'
+                      : ''),
+                  'coach',
+                )
+              : '') +
+            (state.pending
+              ? card('<b>待确认的计划调整</b><p>确认前不会改动计划。</p>' + btn('review', '查看提案', 'cta wide'))
+              : '') +
+            (advice?.evidence.length
+              ? section('参考了哪些记忆') +
+                card(advice.evidence.map((x) => line(esc(x.text), x.date, tag(labels[x.topic]))).join(''))
+              : '') +
+            (advice?.history.length
+              ? section('训练依据') +
+                card(
+                  advice.history
+                    .map((x) => line(esc(x.exercise) + ' · ' + x.sets + ' 组 / ' + x.reps + ' 次', x.date))
+                    .join(''),
+                )
+              : '')
+        if (page === 3) {
+          let bench = w
+              .filter((x) => x.fields.exercise === '卧推' && x.fields.weight_kg)
+              .slice(0, 7)
+              .reverse(),
+            max = Math.max(...bench.map((m) => m.fields.weight_kg))
+          html =
+            heading('成长', '根据已确认的模拟记录查看变化') +
+            section('卧推重量 · kg') +
+            card(
+              bench.length
+                ? '<span class="metric">' +
+                    bench.at(-1).fields.weight_kg +
+                    '</span> <small>kg · 最近一次</small><div class="chart">' +
+                    bench
+                      .map(
+                        (m) =>
+                          '<div class="bar">' +
+                          m.fields.weight_kg +
+                          '<i style="height:' +
+                          (m.fields.weight_kg / max) * 70 +
+                          '%"></i><span class="meta">' +
+                          m.date.slice(5).replace('-', '/') +
+                          '</span></div>',
+                      )
+                      .join('') +
+                    '</div>'
+                : '暂无卧推记录',
+            ) +
+            section('训练时间线') +
+            card(
+              w.map((m) => line(logText(m), m.date, btn('edit' + mem.indexOf(m), '纠正', 'link'))).join('') ||
+                '暂无记录',
+            )
+        }
+        if (page === 4)
+          html =
+            heading('我的记忆', '示例账户 · ' + mem.length + ' 条有效记忆') +
+            card(
+              '<b>由你决定，教练记住什么</b><p>临时状态会到期。纠正或删除记录后，教练会重新查找依据。</p>' +
+                btn('export', '导出示例记忆 ↓', 'link'),
+              'coach',
+            ) +
+            mem
+              .map((m, i) =>
+                card(
+                  '<div class="spread">' +
+                    tag(labels[m.topic]) +
+                    '<small>' +
+                    m.date +
+                    ' · v' +
+                    m.version +
+                    '</small></div><p>' +
+                    logText(m) +
+                    '</p><div class="spread"><small>' +
+                    (m.valid_until
+                      ? new Date(m.valid_until).toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' }) +
+                        ' 到期'
+                      : '已确认 · 长期保留') +
+                    '</small><div class="row">' +
+                    (m.source === 'proposal' ? '' : btn('edit' + i, '纠正', 'link')) +
+                    btn('delete' + i, '删除', 'link danger') +
+                    '</div></div>',
+                ),
+              )
+              .join('')
+        $('content').innerHTML = '<div class="enter">' + html + '</div>'
+        $('content').scrollTop = 0
+        tick()
+      }
+      function tick() {
+        if (timerEnd && Date.now() >= timerEnd) {
+          timerEnd = 0
+          toast('休息结束')
+          if (page === 1) render()
+        }
+        let seconds = timerEnd ? Math.ceil((timerEnd - Date.now()) / 1000) : 90
+        if ($('timer'))
+          $('timer').textContent = [Math.floor(seconds / 60), seconds % 60]
+            .map((x) => ('0' + x).slice(-2))
+            .join(':')
+      }
+      setInterval(tick, 500)
+      async function refresh() {
+        ;[state, mem] = await Promise.all([api('demo'), api('evolve/memories?limit=200')])
+        render()
+      }
+      function sheet(title, html) {
+        $('shade').style.display = 'flex'
+        $('sheet').innerHTML =
+          '<div class="spread"><h2>' + title + '</h2>' + btn('close', ic(7, 20), 'circle') + '</div>' + html
+        $('sheet').scrollTop = 0
+      }
+      async function close() {
+        if (recording) await stop(true)
+        if (draft?.proposal_id)
+          try {
+            await decision('reject')
+          } catch (e) {
+            toast(e.message)
+          }
+        draft = null
+        $('shade').style.display = 'none'
+      }
+      function editor(text = '', old = null) {
+        editId = old?.memory_id
+        voiceText = null
+        sheet(
+          old ? '纠正这条记忆' : '记一笔',
+          '<p class="sub">仅供模拟体验 · 本机转写，不保存录音</p><textarea id="input" aria-label="记录内容" placeholder="说说今天练了什么，或最近的状态">' +
+            esc(text) +
+            '</textarea><div class="spread">' +
+            btn('voice', ic(5, 17) + ' 开始录音', 'btn row') +
+            (old ? tag(labels[old.topic]) : btn('example', '填入示例', 'link')) +
+            '</div><div id="events"></div><div class="actions">' +
+            btn('preview', '生成预览', 'cta') +
+            '</div>',
+        )
+      }
+      async function decision(action) {
+        let d = draft
+        await api('evolve/preview/' + d.proposal_id + '/decision', { action, expected_version: d.version })
+        draft = null
+      }
+      async function preview() {
+        if (recording) await stop()
+        let text = $('input').value.trim()
+        if (!text) return toast('请先说话或输入文字')
+        draft = await api('evolve/preview', {
+          text,
+          source: voiceText ? (text === voiceText ? 'voice' : 'voice_edited') : 'text',
+          replace_id: editId,
+        })
+        if (draft.questions.length) {
+          $('events').innerHTML = draft.questions.map((q) => '<div class="warn">' + esc(q) + '</div>').join('')
+          return
+        }
+        sheet(
+          '确认这 ' + draft.events.length + ' 条记录',
+          '<p class="sub">当前仅为预览，15 分钟内有效</p>' +
+            draft.events
+              .map((m) =>
+                card(
+                  '<div class="spread">' +
+                    tag(labels[m.topic]) +
+                    '<small>' +
+                    m.date +
+                    '</small></div><p>' +
+                    logText(m) +
+                    '</p><small>' +
+                    (m.ttl_days ? '发生日起 ' + m.ttl_days + ' 天内有效' : '长期保留') +
+                    (m.replaces ? ' · 将替换「' + esc(m.previous_text) + '」' : '') +
+                    (m.topic === 'weight' ? ' · 不改个人档案' : '') +
+                    '</small>',
+                ),
+              )
+              .join('') +
+            '<div class="actions">' +
+            btn('revise', '返回编辑') +
+            btn('confirm', '确认记录', 'cta') +
+            '</div>',
+        )
+        draft.text = text
+      }
+      async function review() {
+        let p = await api('proposals/' + state.pending)
+        proposal = p
+        let rows = p.payload.after.exercises
+          .map((x, i) =>
+            x.sets === p.payload.before.exercises[i]?.sets
+              ? ''
+              : line(esc(x.exercise_name), p.payload.before.exercises[i].sets + ' 组 → ' + x.sets + ' 组', ''),
+          )
+          .join('')
+        sheet(
+          '确认调整计划',
+          card(rows + '<p>这将更新后续计划。不会改动已完成的训练记录。</p>') +
+            '<div class="actions">' +
+            btn('rejectPlan', '保留原计划') +
+            btn('confirmPlan', '确认调整', 'cta') +
+            '</div>',
+        )
+      }
+      async function ask(q, propose = false) {
+        question = q
+        advice = await api('evolve/coach', { question, propose })
+        page = 2
+        await refresh()
+        if (advice.proposal) await review()
+      }
+      async function start() {
+        if (!navigator.mediaDevices?.getUserMedia) throw Error('浏览器不支持录音，请使用输入法')
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+        try {
+          if (!$('input')) {
+            stream.getTracks().forEach((t) => t.stop())
+            return
+          }
+          const ctx = new AudioContext({ sampleRate: 16000 })
+          await ctx.resume()
+          const source = ctx.createMediaStreamSource(stream),
+            node = ctx.createScriptProcessor(2048, 1, 1),
+            chunks = []
+          node.onaudioprocess = (e) => {
+            chunks.push(e.inputBuffer.getChannelData(0).slice())
+          }
+          source.connect(node)
+          node.connect(ctx.destination)
+          recording = {
+            ctx,
+            stream,
+            node,
+            chunks,
+            limit: setTimeout(() => stop().catch((err) => toast(err.message)), 29000),
+          }
+          const b = document.querySelector('[data-act="voice"]')
+          b.textContent = '停止并转写'
+          b.classList.add('playing')
+        } catch (e) {
+          stream.getTracks().forEach((t) => t.stop())
+          throw e
+        }
+      }
+      async function stop(cancel = false) {
+        const r = recording
+        if (!r) return
+        recording = null
+        clearTimeout(r.limit)
+        r.stream.getTracks().forEach((t) => t.stop())
+        r.node.disconnect()
+        await r.ctx.close()
+        if (cancel) return
+        const b = document.querySelector('[data-act="voice"]')
+        b.textContent = '重新录音'
+        b.classList.remove('playing')
+        const n = Math.min(
+            480000,
+            r.chunks.reduce((a, c) => a + c.length, 0),
+          ),
+          buf = new ArrayBuffer(44 + n * 2),
+          view = new DataView(buf)
+        function write(i, t) {
+          for (let k = 0; k < t.length; k++) view.setUint8(i + k, t.charCodeAt(k))
+        }
+        write(0, 'RIFF')
+        write(8, 'WAVEfmt ')
+        write(36, 'data')
+        for (let [i, v] of [
+          [4, 36 + n * 2],
+          [16, 16],
+          [24, 16000],
+          [28, 32000],
+          [40, n * 2],
+        ])
+          view.setUint32(i, v, true)
+        for (let [i, v] of [
+          [20, 1],
+          [22, 1],
+          [32, 2],
+          [34, 16],
+        ])
+          view.setUint16(i, v, true)
+        let j = 0
+        for (let chunk of r.chunks)
+          for (let f of chunk) if (j < n) view.setInt16(44 + 2 * j++, Math.max(-1, Math.min(1, f)) * 32767, true)
+        toast('正在本机转写…')
+        const input = $('input'),
+          v = await api('evolve/transcribe', buf)
+        if (input && input === $('input')) {
+          input.value = voiceText = v.text
+          toast('请核对转写结果')
+        }
+      }
+      async function act(a) {
+        if (a.startsWith('go')) {
+          let n = +a.slice(2)
+          if (n === 2) return ask(question)
+          page = n
+          return refresh()
+        }
+        if (a === 'record') return editor()
+        if (a === 'voice') return recording ? stop() : start()
+        if (a === 'close') return close()
+        if (a === 'example') {
+          $('input').value = sample
+          return
+        }
+        if (a === 'preview') return preview()
+        if (a === 'revise') {
+          let t = draft.text
+          await decision('reject')
+          return editor(
+            t,
+            mem.find((x) => x.memory_id === editId),
+          )
+        }
+        if (a === 'confirm') {
+          const hasWorkout = draft.events.some((x) => x.topic === 'workout')
+          await decision('confirm')
+          await close()
+          page = hasWorkout ? 3 : 4
+          await refresh()
+          toast('已确认，记录和记忆已更新')
+          return
+        }
+        if (a.startsWith('edit')) {
+          const m = mem[+a.slice(4)]
+          return editor(m.evidence, m)
+        }
+        if (a.startsWith('delete')) {
+          const i = +a.slice(6)
+          return sheet(
+            '删除这条记忆？',
+            card(logText(mem[i]) + '<p>相关训练或体重记录也会删除，未确认的教练调整将失效。</p>') +
+              '<div class="actions">' +
+              btn('close', '取消') +
+              btn('erase' + i, '确认删除', 'btn danger') +
+              '</div>',
+          )
+        }
+        if (a.startsWith('erase')) {
+          let m = mem[+a.slice(5)]
+          await api('evolve/memories/' + m.memory_id + '?version=' + m.version, undefined, 'DELETE')
+          await close()
+          await refresh()
+          return toast('已删除')
+        }
+        if (a === 'timer') {
+          timerEnd = timerEnd ? 0 : Date.now() + 90000
+          return render()
+        }
+        if (a.startsWith('log')) {
+          const x = state.exercises[+a.slice(3)]
+          return editor('今天' + x.name + '__公斤做了' + x.sets + '组，每组' + x.reps + '次')
+        }
+        if (a === 'ask') return ask($('question').value)
+        if (a === 'last') return ask('上次卧推表现怎么样？')
+        if (a === 'pref') return ask('我喜欢什么时候训练？')
+        if (a === 'next') return ask('下一练卧推怎么调整？')
+        if (a === 'propose') return ask(question, true)
+        if (a === 'review') return review()
+        if (a === 'confirmPlan' || a === 'rejectPlan') {
+          const yes = a === 'confirmPlan'
+          await api('proposals/' + proposal.id + '/' + (yes ? 'confirm' : 'reject'), {
+            expected_version: proposal.version,
+            client_request_id: crypto.randomUUID(),
+          })
+          await close()
+          page = 1
+          await refresh()
+          toast(yes ? '计划已更新' : '已保留原计划')
+          return
+        }
+        if (a === 'export') {
+          let link = document.createElement('a')
+          link.href = URL.createObjectURL(new Blob([JSON.stringify(mem, null, 2)], { type: 'application/json' }))
+          link.download = 'evolve-demo.json'
+          link.click()
+          URL.revokeObjectURL(link.href)
+        }
+      }
+      let busy = false
+      async function dispatch(a) {
+        if (busy) return
+        busy = true
+        try {
+          await act(a)
+        } catch (e) {
+          toast(e.name === 'NotAllowedError' ? '无法使用麦克风，请改用文字' : e.message)
+        } finally {
+          busy = false
+        }
+      }
+      document.addEventListener('click', (e) => {
+        let b = e.target.closest('button')
+        if (b) dispatch(b.dataset.act)
+        if (e.target === $('shade')) dispatch('close')
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && $('shade').style.display === 'flex') dispatch('close')
+        if (e.key === 'Enter' && e.target.id === 'question') dispatch('ask')
+      })
+      window.addEventListener('pagehide', () => {
+        if (recording) stop(true)
+      })
+      refresh().catch(() => {
+        $('content').textContent = '请通过本机预览服务打开此页。'
+      })
+    </script>
+  </body>
+</html>

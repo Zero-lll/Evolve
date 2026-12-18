@@ -1,0 +1,54 @@
+# Evolve · 本地开发与设计评审
+
+2026-12-18 · 基线 [RepLoop 7d2315c](https://github.com/ZeHleven/RepLoop/tree/7d2315ca6f3ee61b0ab7204d1c37d697abafc372)。原项目版权归 ZeHleven，MIT 及第三方声明随仓库保留。用户提出长期记忆型教练产品方向，确认本地优先、延后部署。Codex 在原有训练模型、权限、Agent 和提案执行器上增量实现本阶段功能。视觉方案待用户确认。
+
+## 从示例开始
+
+本机在仓库根目录运行 `.venv\Scripts\python.exe scripts\preview_local.py`，打开 [本机交互预览](http://127.0.0.1:18126/)。启动器只适配已配置的这台 Windows 电脑，读取本机专用目录 EvolveLocal16，关闭电脑后可再运行。页面重载会保留已确认的模拟数据。仅本机回环可用，所有浏览器共用同一模拟账号，请勿填写真实健康信息。设计页与正式小程序独立。
+
+1. 今日 → 记一笔 → 填入示例，或授权录音后说出训练经历。转写后可手动编辑。
+2. 生成预览，核对卧推 60 kg × 4 组 × 8 次、末组吃力和前一晚睡眠，核对将替换的内容。关闭即取消。
+3. 确认后查看成长和记忆。增长图来自模拟卧推记录，训练量按每组重量乘次数求和，示例为 1920 kg。
+4. AI 教练 → 下一练，查看依据和待验证的假设。单独预览调整。确认会生成新的活动计划版本，影响后续训练，保留原计划则记录拒绝。
+5. 在我的记忆中纠正或删除，关联的补记训练或体重记录会同步变化，已批准的计划不会被自动撤销。
+
+[桌面预览截图](./evolve-mobile-review.png) · [页面源码](./evolve-preview.html)
+
+## 决策记录
+
+| 范围 | 本次做法 | 待确认或待验证 |
+|---|---|---|
+| 架构 | 用户已确认保留 FastAPI、SQLAlchemy、PostgreSQL、pgvector、Taro。Windows 本机原生 PG16.15，独立 dev / test / demo 库。 | 暂不部署或修改 CloudBase。Redis、容器冷启动及队列恢复另验。 |
+| 输入 | 本地 Paraformer 转写，规则拆分、日期和单位校验。预览保存在 AgentProposal，15 分钟有效，新预览使旧预览失效，拒绝、应用、失效时清除草稿正文。 | 暂不支持任意自由表述。遇到缺单位、模糊日期、不同重量混写等情况需要澄清。饮食为备注，体重写入历史且不改档案。 |
+| 记忆 | 复用 AgentMemory，按用户、确认、状态、有效期过滤。结构化查每类最近 6 条，独立 512 维 BGE 向量余弦检索最多 8 条，按相关性、时间和可信度筛选。旧内容和向量清空，保留版本关系。 | 工作记忆沿用会话。反思按证据即时生成，不作为事实保存。临时意愿当日有效，睡眠与疲劳含发生日共 3 个自然日，按 UTC+8 计。候选阈值未通过正式评测校准。 |
+| Agent | 原 Agent 中以 `/教练 ` 前缀进入本地只读问答，私有轮次不进入外部模型历史。专用教练接口还支持生成 V2 提案。确认时再次检查所有权、版本、健康条件及记忆依据。 | 保守的本地策略支持历史对比、偏好、目标和近期恢复状态，当前可生成减少一组的提案。未授权外部 LLM，未进行 M0–M4 实验。原有普通聊天路径仍沿用上游配置。 |
+| 视觉 | Codex 建议深绿、青柠色与山径主图。今日为自然滚动首页，训练与成长分开，教练展示依据，个人记忆支持纠错。 | 仅设计评审。正式小程序已增加接口封装，原 UI 保留。微信录音权限、真机和真实账号均未联调。 |
+
+## 接口与复现
+
+正式 API 使用原 Bearer 登录。预览单独启动，脚本只允许连接 127.0.0.1 的 evolve_demo，替换认证为模拟身份，不可公网使用。录音只在内存处理，限制为单声道 16 kHz 16 位 PCM WAV、30 秒、每账号每分钟 6 次，限流为单进程。示例库保留确认后的内容及反馈。页面仅导出当前列表内的示例记忆，不提供完整账户导出。
+
+| 接口（相对 /api/v1） | 行为 |
+|---|---|
+| POST /evolve/transcribe | audio/wav 原始请求体，返回可编辑文本 |
+| POST /evolve/preview | text、source、可选 replace_id。只产生待确认草稿或澄清 |
+| POST /evolve/preview/{id}/decision | action 取 confirm 或 reject，传 expected_version。同一决策可安全重试 |
+| GET /evolve/memories | 支持 include_expired、limit 和 offset |
+| DELETE /evolve/memories/{id}?version=1 | 按用户和版本删除，并清除对应历史与索引内容 |
+| POST /evolve/coach | question，propose 默认为 false。true 仅创建待确认提案 |
+| POST /proposals/{id}/confirm 或 /reject | 沿用 RepLoop 计划版本、健康校验及决策幂等 |
+
+其他机器需自行准备独立本地 PG16 与 vector 扩展。安装 backend/requirements.txt 和 backend/requirements-evolve.txt。仓库根目录执行 `python scripts/fetch_evolve_models.py` 校验并安装模型到 .venv/models，设置 EVOLVE_MODELS 为该目录绝对路径。未配置模型时结构化检索仍可用。模型未提交到 Git，来源为 [BGE-small-zh-v1.5 ONNX](https://huggingface.co/Xenova/bge-small-zh-v1.5) 和 [sherpa-onnx Paraformer 中文包](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models)，发布前需复核模型和样例授权。
+
+仅在服务端设置 DATABASE_URL、SECRET_KEY 等，调整提案需显式启用 EVOLVE_PLAN_PROPOSALS。后端目录执行 `python -m alembic upgrade head`、`python scripts/seed_exercises.py`、`python scripts/seed_foods.py`。0034 采用向前迁移，回退应用保留新列。测试须单独指定可清空的 TEST_DATABASE_URL，原 conftest 会清空表。切勿指向开发库、演示库或云端。在 backend 运行 `python -m pytest -q tests/test_evolve.py`。
+
+## 本地实验记录
+
+- 全部为合成示例及自动测试，无真实用户效果数据。第一轮 9/17，错误包括末组吃力被当成独立训练、返回字段重名。修复后 17/17。
+- 第二轮增加跨会话、事务回滚、明确日期、重复减量、跨用户向量召回与纠错测试。修复日期连字符被当作重量区间、同日纠正拆散训练和缺少指定动作时误引其他动作的问题。
+- 重启独立 PostgreSQL，重启前后的验收账号共 16 条有效模拟记忆、15 个向量，决策反馈只走结构化通道。未测试云容器重启。
+- 本机中文合成语音 8.83 秒，转写后正确拆成 3 条待确认事件，随后取消。另用模型自带样例验证接口。未计算真实语音成功率。
+- Chrome 390 × 844 走查补记、确认、成长、建议、预览调整与确认。计划卧推由 4 组变为 3 组。体验入口已切换到未执行该调整的模拟账号。
+- 本阶段没有付费模型、ASR、云服务调用和公开发布，新增采购 0 元。
+- 最终后端定向回归 115/115，通过 26 个 Evolve 用例和 89 个上游用例。另有 python-jose 的 utcnow 弃用警告。前端 358/358，TypeScript 和微信构建通过。此数字不代表完整后端测试覆盖率，也不属于 M0–M4 人工标注评测。
+- 实验执行时间约 28 分钟（按本机 22:33–23:01 估算，含环境准备与工具等待）。本阶段未修改正式小程序视觉与导航。

@@ -5,6 +5,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
+    # No remote embedding / ASR fallback. Enable with a local model directory.
+    EVOLVE_MODELS: str = ""
+    EVOLVE_PLAN_PROPOSALS: bool = False
     DATABASE_URL: str
     REDIS_URL: str = "redis://redis:6379"
     SECRET_KEY: str

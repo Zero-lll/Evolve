@@ -1,0 +1,4 @@
+# Optional, local-only Mandarin ASR and BGE-small-zh-v1.5
+onnxruntime==1.32.0
+tokenizers==0.22.2
+sherpa-onnx==2.0.4

@@ -19,6 +19,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
+from pgvector.sqlalchemy import Vector
 from app.database import Base
 
 
@@ -485,6 +486,7 @@ class AgentProposal(Base):
     run_id: Mapped[str | None] = mapped_column(
         String, ForeignKey("agent_runs.id", ondelete="SET NULL"), nullable=True
     )
+    coach_basis: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True), nullable=True)
     proposal_type: Mapped[str] = mapped_column(String(60), index=True)
     origin: Mapped[str] = mapped_column(
         String(20), default="agent_chat", server_default="agent_chat"
@@ -555,6 +557,14 @@ class AgentMemory(Base):
 
     id: Mapped[str] = mapped_column(String, primary_key=True, default=_uuid)
     user_id: Mapped[str] = mapped_column(String, ForeignKey("users.id"), index=True)
+    kind: Mapped[str | None] = mapped_column(String(20))
+    occurred_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    valid_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    source_event_id: Mapped[str | None] = mapped_column(String)
+    replaces_id: Mapped[str | None] = mapped_column(String)
+    version: Mapped[int] = mapped_column(Integer, server_default="1", default=1)
+    embedding: Mapped[list[float] | None] = mapped_column(Vector(512), deferred=True)
     memory_key: Mapped[str] = mapped_column(String(120))
     value_data: Mapped[dict] = mapped_column(JSONB)
     source_message_id: Mapped[str | None] = mapped_column(

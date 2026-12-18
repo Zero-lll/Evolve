@@ -682,6 +682,7 @@ async def create_manual_plan_adjustment_proposal(
     origin: Literal["agent_chat", "manual_editor", "workout_completion"] = "manual_editor",
     conversation_id: str | None = None,
     run_id: str | None = None,
+    coach_basis: dict | None = None,
 ) -> PlanProposalReference:
     if not enabled:
         raise PlanProposalError(
@@ -729,7 +730,8 @@ async def create_manual_plan_adjustment_proposal(
         before=before,
         after=after,
         changes=changes,
-        rationale=["本提案完全根据你在计划编辑器中保存的草稿生成。"],
+        rationale=(["根据已确认的近期状态，建议减少目标组数。该变更适用于后续计划。"]
+                   if coach_basis else ["本提案完全根据你在计划编辑器中保存的草稿生成。"]),
         safety_notes=["确认时会重新检查活动计划版本、动作可用性和最新健康资料。"],
     )
     moment = now or datetime.now(timezone.utc)
@@ -741,6 +743,7 @@ async def create_manual_plan_adjustment_proposal(
         run_id=run_id,
         proposal_type="plan_adjustment_v2",
         origin=origin,
+        coach_basis=coach_basis,
         creation_client_request_id=request.client_request_id,
         target_kind="workout_plan",
         target_id=plan.id,
@@ -1123,6 +1126,9 @@ async def decide_manual_plan_proposal(
         proposal.decision_client_request_id = request.client_request_id
         proposal.rejected_at = moment
         proposal.last_error_code = None
+        if proposal.coach_basis:
+            from app.services.evolve_coach import remember_decision
+            await remember_decision(db, proposal, moment)
         await db.commit()
         await db.refresh(proposal)
         return _decision_response(proposal)
@@ -1130,6 +1136,9 @@ async def decide_manual_plan_proposal(
     try:
         payload = _parse_manual_payload(proposal)
         async with db.begin_nested():
+            if proposal.coach_basis:
+                from app.services.evolve_coach import verify_basis
+                await verify_basis(db, proposal, moment)
             if isinstance(payload, PlanAdjustmentPayloadV2):
                 plan_id, plan_fingerprint = await _apply_adjustment_v2(
                     db,
@@ -1149,6 +1158,9 @@ async def decide_manual_plan_proposal(
             proposal.decision_client_request_id = request.client_request_id
             proposal.confirmed_at = moment
             proposal.applied_at = moment
+            if proposal.coach_basis:
+                from app.services.evolve_coach import remember_decision
+                await remember_decision(db, proposal, moment)
             proposal.last_error_code = None
             await db.flush()
         await db.commit()

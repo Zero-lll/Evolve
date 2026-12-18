@@ -23,6 +23,7 @@ type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE'
 interface RequestOptions {
   method?: HttpMethod
   data?: unknown
+  contentType?: 'application/json' | 'audio/wav'
   query?: Record<string, string | number | boolean | undefined>
   authenticated?: boolean
   timeout?: number
@@ -198,7 +199,7 @@ async function requestWithAuth<T>(
     options.method || 'GET',
     options.data,
     {
-      'Content-Type': 'application/json',
+      'Content-Type': options.contentType || 'application/json',
       ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {})
     },
     options.timeout

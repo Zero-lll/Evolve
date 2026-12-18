@@ -21,6 +21,7 @@ from app.schemas.workout import (
     WorkoutRestRecord,
 )
 from app.services.training_lifecycle import lock_training_user, training_today, training_week
+from app.services.workout_logging import stage_manual_session, validate_owned_exercises
 from app.services.training_day_continuity import load_training_day_continuity
 from app.services.custom_exercises import visible_exercise
 from app.services.exercise_energy import classification_snapshot, update_session_categories
@@ -49,22 +50,6 @@ from app.services.workout_queries import (
 router = APIRouter(prefix="/workouts", tags=["workouts"])
 
 
-async def _validate_owned_exercises(db, user_id, exercise_ids):
-    if not exercise_ids:
-        return {}
-    rows = (await db.execute(select(Exercise).where(
-        Exercise.id.in_(exercise_ids), Exercise.is_active.is_(True), visible_exercise(user_id),
-    ))).scalars().all()
-    if len(rows) != len(exercise_ids):
-        raise HTTPException(422, '动作不存在、已停用或不属于当前用户')
-    profile = await db.scalar(select(UserProfile).where(UserProfile.user_id == user_id))
-    if profile is not None:
-        from app.services.personalized_planner import is_exercise_compatible
-        if any(not is_exercise_compatible(profile, row) for row in rows):
-            raise HTTPException(409, '动作与当前健康或训练条件存在冲突，请先复核')
-    return {row.id: row for row in rows}
-
-
 # ── Plans ─────────────────────────────────────────────────────────────────────
 
 @router.post("/plans", response_model=WorkoutPlanDetail, status_code=201)
@@ -74,7 +59,7 @@ async def create_plan(
     db: AsyncSession = Depends(get_db),
 ):
     await lock_training_user(db, current_user.id)
-    await _validate_owned_exercises(db, current_user.id, {item.exercise_id for item in body.exercises})
+    await validate_owned_exercises(db, current_user.id, {item.exercise_id for item in body.exercises})
     existing_active = await db.scalar(select(WorkoutPlan.id).where(
         WorkoutPlan.user_id == current_user.id,
         WorkoutPlan.is_active.is_(True),
@@ -467,7 +452,7 @@ async def start_session(
         raise HTTPException(status_code=400, detail="该训练日没有动作安排")
 
     now = datetime.now(timezone.utc)
-    catalog = await _validate_owned_exercises(db, current_user.id, {item.exercise_id for item in planned})
+    catalog = await validate_owned_exercises(db, current_user.id, {item.exercise_id for item in planned})
     session = WorkoutSession(
         user_id=current_user.id,
         plan_id=plan.id,
@@ -528,44 +513,7 @@ async def log_session(
     current_user: User = Depends(get_billed_user),
     db: AsyncSession = Depends(get_db),
 ):
-    await lock_training_user(db, current_user.id)
-    catalog = await _validate_owned_exercises(db, current_user.id, {item.exercise_id for item in body.exercises})
-    plan_name = None
-    if body.plan_id:
-        plan = await db.scalar(
-            select(WorkoutPlan).where(
-                WorkoutPlan.id == body.plan_id,
-                WorkoutPlan.user_id == current_user.id,
-            )
-        )
-        if not plan:
-            raise HTTPException(status_code=404, detail="训练计划不存在")
-        plan_name = plan.name
-    now = datetime.now(timezone.utc)
-    session = WorkoutSession(
-        user_id=current_user.id,
-        plan_id=body.plan_id,
-        plan_name=plan_name,
-        status="completed",
-        trained_at=body.trained_at,
-        duration_min=body.duration_min,
-        notes=body.notes,
-        started_at=now,
-        completed_at=now,
-    )
-    db.add(session)
-    await db.flush()
-
-    for ex in body.exercises:
-        db.add(SessionExercise(
-            session_id=session.id,
-            exercise_id=ex.exercise_id,
-            exercise_name=catalog[ex.exercise_id].name_zh,
-            **classification_snapshot(catalog[ex.exercise_id]),
-            target_sets=len(ex.sets_data),
-            sets_data=[s.model_dump() for s in ex.sets_data],
-        ))
-
+    session = await stage_manual_session(db, current_user.id, body)
     await db.commit()
     return await build_session_detail(db, session)
 

@@ -1429,6 +1429,9 @@ async def _load_history(
     rows.reverse()
     history = []
     for item, run_id, primary, query, kind, effect, risk, status, clarify, allowlist, success in rows:
+        # Local private turns never become history for external providers.
+        if primary == "evolve_private":
+            continue
         entry = {"role": item.role, "content": item.content}
         if (item.role == "assistant" and status == "completed" and not clarify and success
                 and kind in {"query", "assessment"} and effect == "read" and risk == "low"
@@ -1588,6 +1591,27 @@ async def _execute_agent_run(
                 proposal=proposal_reference,
                 artifact=artifact_reference_value,
             )
+
+        if user_message.startswith("/教练 ") and not (artifact_action or clarification_action):
+            from app.services.evolve_coach import coach
+            from app.services.training_lifecycle import lock_training_user
+            await lock_training_user(db, run.user_id)
+            await _lock_run_ownership(db, run_id=run.id, expected_attempt_count=expected_attempt_count)
+            private = await coach(db, run.user_id, user_message[4:404])
+            run.primary_intent = "evolve_private"
+            run.model_name = "local-evolve"
+            run.status = "completed"
+            run.completed_at = datetime.now(timezone.utc)
+            run.lease_expires_at = None
+            run.duration_ms = round((time.perf_counter() - started) * 1000)
+            run.execution_mode = {"safe_stop": "safe_stop", "clarify": "clarify"}.get(
+                private["action"], "direct")
+            if run.execution_mode == "safe_stop":
+                run.risk_level = "high"
+            db.add(AgentMessage(conversation_id=conversation.id, run_id=run.id, role="assistant",
+                content=private["reply"], content_data={"evolve_private": True}))
+            await db.commit()
+            return AgentRuntimeResult(reply=private["reply"], run_id=run.id)
 
         shadow_session = create_registry_shadow_session(
             run_id=run.id,
