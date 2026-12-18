@@ -15,8 +15,10 @@ from app.models.profile import UserProfile
 from app.models.user import User
 from app.models.workout import PlannedExercise, WorkoutPlan
 from app.routers import evolve, proposals
+from app.services.evolve_coach import GOALS
 from app.services.evolve_memory import CAPTURE, decide, now, preview
 from app.services.training_lifecycle import training_today
+from app.services.workout_queries import build_plan_detail
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -136,16 +138,12 @@ async def design():
 @app.get("/api/v1/demo")
 async def state(user: Annotated[User, Depends(demo_user)], db: evolve.DB):
     plan = await db.scalar(
-        select(WorkoutPlan).where(WorkoutPlan.user_id == user.id, WorkoutPlan.is_active)
-    )
-    exercises = (
-        await db.execute(
-            select(PlannedExercise, Exercise)
-            .join(Exercise)
-            .where(PlannedExercise.plan_id == plan.id)
-            .order_by(PlannedExercise.order_index)
+        select(WorkoutPlan).where(
+            WorkoutPlan.user_id == user.id, WorkoutPlan.is_active, WorkoutPlan.hidden_at.is_(None)
         )
-    ).all()
+    )
+    today = training_today()
+    detail = await build_plan_detail(db, plan) if plan else None
     pending = await db.scalar(
         select(AgentProposal).where(
             AgentProposal.user_id == user.id,
@@ -155,10 +153,23 @@ async def state(user: Annotated[User, Depends(demo_user)], db: evolve.DB):
         )
     )
     return {
-        "plan": plan.name,
-        "exercises": [{"name": e.name_zh, "sets": p.sets, "reps": p.reps} for p, e in exercises],
+        "plan": (detail.display_name or detail.name) if detail else None,
+        "goal": GOALS.get(detail.goal, detail.goal) if detail else None,
+        "duration_weeks": detail.duration_weeks if detail else 0,
+        "days_per_week": detail.days_per_week if detail else 0,
+        "weekday": today.isoweekday(),
+        "exercises": [
+            {
+                "name": item.exercise_name,
+                "day": item.day_of_week,
+                "sets": item.sets,
+                "reps": item.reps,
+                "rest": item.rest_seconds,
+            }
+            for item in (detail.exercises if detail else [])
+        ],
         "pending": pending.id if pending else None,
-        "today": training_today(),
+        "today": today,
     }
 
 

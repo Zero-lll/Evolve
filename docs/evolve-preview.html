@@ -102,10 +102,6 @@
       .spread > div {
         min-width: 0;
       }
-      main {
-        max-width: 1120px;
-        margin: auto;
-      }
       .phone {
         height: 100vh;
         height: 100dvh;
@@ -113,23 +109,12 @@
         flex-direction: column;
         position: relative;
       }
-      header {
-        padding: max(20px, env(safe-area-inset-top)) 7% 10px;
-      }
       .logo {
         font:
           italic bold 26px/1.25 Georgia,
           serif;
         letter-spacing: -1.4px;
         transform: rotate(-3deg);
-      }
-      .logo i {
-        color: #ec6c2c;
-      }
-      .demo {
-        color: #848482;
-        font-size: 12px;
-        letter-spacing: 0.7px;
       }
       .content {
         flex: 1;
@@ -150,22 +135,10 @@
         }
       }
       .recorder {
-        background: #232321;
-        color: white;
-        height: 74px;
         width: 100%;
         justify-content: center;
-        gap: 14px;
-        border-radius: 6px;
-        position: relative;
-        font-size: 23px;
         font-weight: 500;
         letter-spacing: 3px;
-      }
-      .recorder .wave {
-        position: absolute;
-        right: 7%;
-        gap: 3px;
       }
       .wave i {
         width: 2px;
@@ -195,13 +168,6 @@
         min-height: 52px;
         white-space: nowrap;
       }
-      nav button.on {
-        color: #191917;
-        font-weight: 600;
-      }
-      .section {
-        margin: 34px 0 5px;
-      }
       .line {
         padding: 19px 0;
         border-bottom: 1px solid var(--rule);
@@ -219,13 +185,6 @@
         line-height: 2;
         color: #373735;
         white-space: pre-wrap;
-      }
-      .coach {
-        margin: 29px 0 20px;
-        padding: 0;
-      }
-      .coach p {
-        line-height: 2.15;
       }
       .tag,
       .link {
@@ -254,28 +213,6 @@
       .btn,
       .cta,
       .pill,
-      .chip {
-        justify-content: center;
-        padding: 11px 19px;
-        border: 1px solid #bdbdbb;
-        border-radius: 4px;
-        white-space: nowrap;
-      }
-      .cta {
-        background: #232321;
-        color: white;
-        flex: 1;
-        min-height: 51px;
-        border-color: var(--ink);
-      }
-      .wide {
-        width: 100%;
-      }
-      .chip {
-        padding: 7px 11px;
-        font-size: 13px;
-        border-color: #dededb;
-      }
       .circle {
         width: 44px;
         height: 44px;
@@ -283,10 +220,6 @@
         justify-content: center;
         border-radius: 50%;
         flex-shrink: 0;
-      }
-      .panel {
-        padding: 18px 0;
-        margin-bottom: 36px;
       }
       .timer,
       .metric {
@@ -300,7 +233,7 @@
       }
       .chart {
         display: flex;
-        gap: 15px;
+        gap: 7px;
         align-items: end;
         height: 145px;
         margin: 14px 0;
@@ -314,14 +247,6 @@
         flex: 1;
         height: 100%;
         font: 13px Arial;
-      }
-      .bar i {
-        width: 52%;
-        border-radius: 3px 3px 0 0;
-        background: #a4bfdb;
-      }
-      .bar:last-child i {
-        background: #326dab;
       }
       .bar .meta {
         font-size: 11px;
@@ -461,26 +386,6 @@
           transform: scaleY(0.22);
         }
       }
-      @media (max-width: 360px), (max-height: 700px) {
-        nav button {
-          font-size: 14px;
-        }
-        nav {
-          padding-bottom: max(5px, env(safe-area-inset-bottom));
-        }
-        .row.section {
-          flex-wrap: wrap;
-        }
-        .chip {
-          padding: 6px 8px;
-        }
-        .chart {
-          gap: 6px;
-        }
-        .bar .meta {
-          font-size: 10px;
-        }
-      }
       @media (min-width: 520px) {
         #sheet {
           padding: 28px 32px 32px;
@@ -489,29 +394,9 @@
         #shade {
           align-items: center;
         }
-        nav {
-          width: min(95%, 630px);
-          margin: auto;
-        }
-      }
-      @media (min-width: 820px) {
-        header {
-          padding: 36px 6% 16px;
-        }
-        .logo {
-          font-size: 31px;
-        }
-        nav {
-          padding: 10px 0 24px;
-          width: 68%;
-        }
-        nav button {
-          font-size: 16px;
-        }
       }
       /* The painting stays still while recording, reviewing, or visiting another tab. */
       .gallery {
-        max-width: none;
         color: #fffefa;
         background: #293e35;
       }
@@ -523,13 +408,11 @@
         width: 100%;
         height: 100%;
       }
-      #painting,
       .gallery .demo,
-      .gallery [data-act="go0"],
       main:not(.gallery) [data-act="art"] {
         display: none;
       }
-      .gallery #painting {
+      #painting {
         display: block;
         pointer-events: none;
         overflow: hidden;
@@ -598,18 +481,21 @@
         animation: pulse .74s ease-in-out alternate infinite;
         animation-delay: var(--delay);
       }
-      .gallery :is(header, nav, .content) button:focus-visible {
+      header button:focus-visible,
+      .gallery :is(nav, .content) button:focus-visible {
         outline-color: white;
       }
       .content.home .enter {
         display: grid;
         width: 100%;
         min-height: 100%;
-        padding: 12px 0;
+        grid-template-rows: 1fr auto;
+        padding: 10px 0 clamp(12px, 3dvh, 32px);
         place-items: center;
         animation: none;
       }
       .capture {
+        margin-block: 5dvh 2dvh;
         display: grid;
         gap: 14px;
         justify-items: center;
@@ -750,6 +636,292 @@
           background: #142619a8;
         }
       }
+      /* Keep the voice button at the visual center, with plans just above navigation. */
+      .planPair {
+        width: min(91%, 510px);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(12px, 4vw, 22px);
+      }
+      .planGlass {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 3px;
+        border-radius: 14px;
+        text-align: left;
+        padding: 10px 30px 10px clamp(14px, 4.3vw, 23px);
+        min-height: clamp(72px, 10dvh, 86px);
+        -webkit-backdrop-filter: blur(16px) saturate(115%);
+        backdrop-filter: blur(16px) saturate(115%);
+        background: linear-gradient(116deg, #ffffff13, transparent), #12231861;
+        box-shadow: inset 0 0 0 1px #ffffff29;
+        text-shadow: 0 1px 6px #0d210e40;
+      }
+      .planGlass span {
+        font-size: clamp(18px, 5.3vw, 21px);
+        letter-spacing: .055em;
+        line-height: 1.45;
+        font-weight: 550;
+      }
+      .planGlass small {
+        color: #ffe09e;
+        font-size: clamp(12px, 3.5vw, 14px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .planGlass svg {
+        position: absolute;
+        top: calc(50% - 8px);
+        right: 11px;
+        opacity: .8;
+      }
+      @media (max-height: 680px) {
+        .capture { margin: 8px 0; gap: 5px; }
+        .gallery header { padding-top: max(10px, env(safe-area-inset-top)); }
+        .gallery nav { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+      }
+      @media (max-height: 480px) and (min-width: 520px) {
+        .content.home .enter {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: auto;
+          padding: 0;
+          max-width: 680px;
+        }
+        .planPair { grid-template-columns: 1fr; width: min(85%, 235px); }
+        .planGlass { min-height: 64px; }
+        .capture { margin: 0; }
+      }
+
+      /* The upper edge of each page is a crop of the current artwork. */
+      main:not(.gallery) {
+        --band: calc(clamp(124px, 18dvh, 165px) + env(safe-area-inset-top));
+        --green: #2e543f;
+        --column: min(88%, 580px);
+      }
+      main:not(.gallery) #painting {
+        display: block;
+        height: var(--band);
+      }
+      main:not(.gallery) #painting::after {
+        background: linear-gradient(174deg, #14241e73, #08161299);
+      }
+      main:not(.gallery) #painting img {
+        object-position: 50% 40% !important;
+      }
+      main:not(.gallery) header {
+        color: white;
+        position: relative;
+        display: grid;
+        width: var(--column);
+        height: var(--band);
+        flex: none;
+        margin: 0 auto;
+        padding: calc(8px + env(safe-area-inset-top)) 0 17px;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto 1fr;
+      }
+      main:not(.gallery) .logo, .gallery .inside, .gallery #sectionTitle {
+        display: none;
+      }
+      #back { margin-left: -10px; }
+      #back svg { transform: rotate(180deg); }
+      main:not(.gallery) .utilities {
+        justify-self: end;
+        gap: 6px;
+        margin-right: -8px;
+      }
+      .demo {
+        font-size: 11px;
+        color: #ffffffe0;
+        padding-right: 6px;
+      }
+      #sectionTitle {
+        grid-column: 1/-1;
+        align-self: end;
+      }
+      h1 {
+        font-size: 27px;
+        line-height: 1.25;
+        font-weight: 550;
+        letter-spacing: 2px;
+      }
+      .textAction {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        min-height: 42px;
+        color: var(--green);
+        white-space: nowrap;
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+      #sectionTitle .textAction { color: white; font-size: 15px; }
+      main:not(.gallery) nav {
+        padding: 7px 0 max(8px, env(safe-area-inset-bottom));
+        width: min(100%, 620px);
+        margin: 0 auto;
+      }
+      main:not(.gallery) nav button {
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        gap: 4px;
+        font-size: 12px;
+        color: #717571;
+      }
+      main:not(.gallery) nav .on {
+        color: var(--green);
+        font-weight: 600;
+      }
+      main:not(.gallery) .enter {
+        width: var(--column);
+        padding: clamp(20px, 3.4dvh, 32px) 0 34px;
+      }
+      h2 { font-size: 23px; }
+      h2 + .sub { margin-top: 2px; }
+      .section { margin: 24px 0 6px; }
+      .moon { color: #64836b; margin-right: 5px; }
+      .dayList { margin: 10px 0 20px; }
+      .exercise {
+        padding: 15px 0;
+        min-height: 68px;
+        gap: 16px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .exercise > div { flex: 1; }
+      .exercise small { white-space: nowrap; }
+      .exercise b { font-size: 16px; }
+      .number { font: italic 18px Georgia, serif; color: #77907e; }
+      .timerRow { margin-bottom: 21px; }
+      .timer { font-size: 23px; }
+      .chip, .btn, .cta {
+        border-radius: 12px;
+        min-height: 44px;
+      }
+      .chip {
+        font-size: 14px;
+        padding: 7px 14px;
+        border: 1px solid #dce5dd;
+        color: var(--green);
+      }
+      .cta, .recorder, .askBox .circle {
+        background: #2e543f;
+        border-color: transparent;
+        color: white;
+      }
+      .recorder {
+        border-radius: 16px;
+        height: 56px;
+        font-size: 18px;
+        gap: 9px;
+      }
+      .recordRow { display: flex; align-items: center; gap: 18px; }
+      .recordRow .type { flex: none; margin-right: 5px; gap: 6px; }
+      .metrics, .week, .filters {
+        display: flex;
+        align-items: center;
+      }
+      .metrics { padding: 16px 0 22px; border-bottom: 1px solid var(--rule); }
+      .metrics > div { flex: 1; font-size: 14px; }
+      .metrics span { font: 32px/1.5 Georgia, serif; }
+      .week { gap: 4px; margin: 12px 0 24px; }
+      .week button {
+        flex: 1;
+        display: grid;
+        align-content: space-between;
+        justify-items: center;
+        height: 74px;
+        padding: 9px 0 11px;
+        border-radius: 16px;
+        font-size: 14px;
+      }
+      .week span { color: #7c827c; font-size: 12px; }
+      .week svg { color: var(--green); }
+      .week [aria-pressed="true"] { color: white; background: var(--green); }
+      .week [aria-pressed="true"] > * { color: inherit; }
+      .empty { padding: 30px 0; color: var(--muted); font-size: 15px; }
+      .pending { color: var(--green); padding: 15px 0; width: 100%; font-size: 15px; }
+      #actual {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 24px;
+        font-size: 13px;
+      }
+      #actual input {
+        border-radius: 10px;
+        margin-top: 8px;
+        padding: 10px;
+      }
+      .askBox {
+        margin: 20px 0;
+        border: 1px solid #d9dedb;
+        padding: 5px;
+        border-radius: 19px;
+      }
+      .askBox input { padding: 9px; min-width: 0; border: 0; }
+      .askBox input:focus { outline: none; }
+      .askBox:focus-within { border-color: #50755e; }
+      .suggestions button {
+        min-height: 62px;
+        width: 100%;
+        border-bottom: 1px solid var(--rule);
+      }
+      .suggestions svg { color: var(--muted); }
+      .coach { margin: 18px 0 12px; }
+      .coach p { font-size: 16px; line-height: 2; }
+      .bar { max-width: 70px; }
+      .bar i { width: 52%; background: #b4c9b8; max-width: 23px; border-radius: 6px; }
+      .bar:last-child i { background: #326048; }
+      select {
+        background: white;
+        font-family: inherit;
+        font-weight: 550;
+        font-size: 20px;
+        color: var(--ink);
+        max-width: 62%;
+        border: 0;
+        padding: 6px 8px 6px 0;
+      }
+      .filters { justify-content: space-between; margin: -7px 0 12px; }
+      .filters button {
+        padding: 6px 10px;
+        font-size: 15px;
+        min-height: 44px;
+        color: var(--muted);
+        border-bottom: 2px solid transparent;
+      }
+      .filters [aria-pressed="true"] {
+        color: var(--green);
+        border-color: var(--green);
+        font-weight: 600;
+      }
+      .memory summary p, .exercise b, .spread h3, .line b { overflow-wrap: anywhere; }
+      .memory summary p { font-size: 16px; }
+      .memory .expand { flex: none; }
+      .memory .line { flex-wrap: wrap; }
+      .track { min-height: 64px; gap: 16px; }
+      .track i { display: grid; place-items: center; width: 32px; }
+      .track[aria-pressed="true"] { color: #2e543f; font-weight: 550; }
+      .track small { font-weight: 400; }
+      .track span { line-height: 1.6; }
+      @media (max-width: 360px) {
+        .timerRow .row { gap: 6px; font-size: 14px; }
+        .timer { font-size: 20px; }
+        .chip { padding: 5px 10px; }
+        .actions { gap: 8px; }
+        .actions button { padding-inline: 11px; }
+        .filters button { font-size: 14px; padding: 4px 8px; }
+        .bar { font-size: 11px; }
+        .bar .meta { font-size: 9px; }
+        .chart { gap: 3px; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         * {
           animation: none !important;
@@ -763,12 +935,15 @@
       <div class="phone">
         <div id="painting"></div>
         <header id="header" class="spread">
+          <button id="back" data-act="go0" aria-label="返回首页" class="inside glassIcon"></button>
           <div class="logo">Evolve<i>.</i></div>
           <div class="utilities">
             <span class="demo">模拟数据</span>
+            <button data-act="record" aria-label="记一笔" class="inside glassIcon" id="insideMic"></button>
             <button data-act="art" class="glassIcon" id="artIcon" aria-label="换一幅画" title="换一幅画"></button>
             <button data-act="music" class="glassIcon" id="musicIcon" aria-label="背景音乐"></button>
           </div>
+          <div id="sectionTitle" class="spread"></div>
         </header>
         <div id="content" class="content"></div>
         <nav id="nav" aria-label="主要功能"></nav>
@@ -801,6 +976,8 @@
         'M7 5v14M17 5v14',
         'M3 9v6h4l6 5V4L7 9ZM17 8a6 6 0 0 1 0 8M20 5a10 10 0 0 1 0 14',
         'M4 19l1-5L17 2l5 5L10 19l-6 1zm11-15 5 5M5 14l5 5M3 23h18',
+        'M9 5l7 7-7 7',
+        'M20 14a8 8 0 1 0-16 0 8 8 0 1 0 16 0ZM9 2h6m-3 0v4m6 2 2-2m-8 4v4l3 2',
       ]
       function ic(n, size = 22) {
         return (
@@ -813,7 +990,7 @@
           '"/></svg>'
         )
       }
-      const titles = ['今日', '训练', '教练', '成长', '记忆']
+      const titles = ['首页', '计划', '教练', '成长', '记忆']
       const labels = {
         workout: '训练',
         effort: '主观感受',
@@ -838,7 +1015,7 @@
         editId,
         voiceText,
         recording,
-        question = '下一练卧推怎么调整？'
+        question = ''
       function toast(t) {
         $('toast').textContent = t
         $('toast').className = ''
@@ -866,17 +1043,6 @@
         '>' +
         txt +
         '</button>'
-      function heading(title, sub) {
-        return (
-          '<div class="spread"><div><h2>' +
-          title +
-          '</h2><div class="sub" style="margin-top:6px">' +
-          sub +
-          '</div></div>' +
-          btn('record', ic(5), 'circle') +
-          '</div>'
-        )
-      }
       function section(t, extra = '') {
         return '<div class="spread section"><h3>' + t + '</h3>' + extra + '</div>'
       }
@@ -920,7 +1086,7 @@
         )
       }
       function quick() {
-        return btn('record', ic(5, 30) + '<span>记一笔</span>' + wave(), 'recorder')
+        return btn('record', ic(5, 22) + '<span>记一笔</span>', 'recorder')
       }
       const paintings = [
         { file: 'iris', title: '鸢尾花', author: '梵高', year: 1889, focus: '35% 16%' },
@@ -928,6 +1094,9 @@
         { file: 'wheat', title: '麦田与柏树', author: '梵高', year: 1889, focus: '90% 47%' },
       ]
       const tracks = [
+        { file: 'campfire', title: '篝火', sound: '木柴噼啪作响' },
+        { file: 'meadow', title: '风吹麦浪', sound: '微风拂过，叶片沙沙' },
+        { file: 'spring', title: '清泉流水', sound: '浅溪流过石间' },
         { file: 'afterglow', title: '晚霞', sound: '轻柔琴声' },
         { file: 'tide', title: '听海', sound: '拨弦与潮声' },
       ]
@@ -1006,7 +1175,7 @@
       music.addEventListener('pause', musicStatus)
       function musicMenu() {
         sheet(
-          '背景音乐',
+          '自然声与音乐',
           tracks.map((t, i) =>
             btn('track-' + i, '<i></i><span>' + t.title + '<small>' + t.sound + '</small></span>', 'track'),
           ).join('') +
@@ -1053,160 +1222,215 @@
           '<button class="journal" data-act="record" aria-label="记一笔" title="轻点说话">' +
           mic + '记一笔<span>' + date + '</span></button>' +
           btn('type', ic(16, 18) + '打字记录', 'type') +
-          '</div>'
+          '</div>' + planLinks()
         )
       }
       function workouts() {
         return mem.filter((m) => m.topic === 'workout')
       }
-      function render() {
-        $('app').classList.toggle('gallery', page === 0)
-        $('nav').innerHTML = titles.map((t, i) =>
-          btn('go' + i, (page === 0 ? ic(i, 27) : '') + t, page === i ? 'on' : ''),
-        ).join('')
-        $('nav').children[page].setAttribute('aria-current', 'page')
-        $('content').classList.toggle('home', page === 0)
-        const w = workouts(),
-          plan = state.exercises,
-          total = plan.reduce((s, x) => s + x.sets, 0)
-        let html = page === 0 ? landing() : ''
-        if (page === 1)
-          html =
-            heading(esc(state.plan), '第 1 天 · ' + total + ' 组 · 模拟计划') +
-            section('动作清单') +
-            card(
-              plan
-                .map((x, i) =>
-                  line(
-                    '0' + (i + 1) + '　' + esc(x.name),
-                    x.sets + ' 组 × ' + esc(x.reps) + ' 次',
-                    btn('log' + i, '记录', 'chip'),
-                  ),
-                )
-                .join(''),
-            ) +
-            card(
-              '<div class="spread"><div><div class="sub">组间休息</div><div class="timer" id="timer">01:30</div></div>' +
-                btn('timer', timerEnd ? '重置' : '开始计时', 'pill') +
-                '</div>',
-              'panel',
-            ) +
-            quick() +
-            btn('type', '打字记录', 'type wide')
-        if (page === 2)
-          html =
-            heading('教练', '想聊点什么？') +
-            '<div class="row section">' +
-            btn('last', '上次卧推表现', 'chip') +
-            btn('pref', '我的偏好', 'chip') +
-            btn('next', '下一练', 'chip') +
-            '</div><div class="row"><input aria-label="向教练提问" id="question" value="' +
-            esc(question) +
-            '">' +
-            btn('ask', ic(6, 20), 'circle') +
-            '</div>' +
-            (advice
-              ? card(
-                  '<div class="row">' +
-                    ic(2) +
-                    '<h3>教练建议</h3></div><p>' +
-                    esc(advice.reply) +
-                    '</p>' +
-                    (advice.reflection ? '<small>待验证 · ' + esc(advice.reflection.text) + '</small>' : '') +
-                    (advice.action === 'suggest' && !state.pending
-                      ? '<div class="actions">' + btn('propose', '预览计划调整', 'cta') + '</div>'
-                      : ''),
-                  'coach',
-                )
-              : '') +
-            (state.pending
-              ? card('<b>待确认的计划调整</b><p>确认前不会改动计划。</p>' + btn('review', '查看提案', 'cta wide'))
-              : '') +
-            (advice?.evidence.length || advice?.history.length
-              ? '<details><summary class="spread">教练参考了什么？' +
-                ic(8, 18) +
-                '</summary>' +
-                advice.evidence.map((x) => line(esc(x.text), x.date, tag(labels[x.topic]))).join('') +
-                advice.history
-                  .map((x) => line(esc(x.exercise) + ' · ' + x.sets + ' 组 / ' + x.reps + ' 次', x.date))
-                  .join('') +
-                '</details>'
-              : '')
-        if (page === 3) {
-          let bench = w
-              .filter((x) => x.fields.exercise === '卧推' && x.fields.weight_kg)
-              .slice(0, 7)
-              .reverse(),
-            max = Math.max(...bench.map((m) => m.fields.weight_kg))
-          html =
-            heading('成长', '回头看看，走了多远。') +
-            section('卧推重量 · kg') +
-            card(
-              bench.length
-                ? '<span class="metric">' +
-                    bench.at(-1).fields.weight_kg +
-                    '</span> <small>kg · 最近一次</small><div class="chart">' +
-                    bench
-                      .map(
-                        (m) =>
-                          '<div class="bar">' +
-                          m.fields.weight_kg +
-                          '<i style="height:' +
-                          (m.fields.weight_kg / max) * 70 +
-                          '%"></i><span class="meta">' +
-                          m.date.slice(5).replace('-', '/') +
-                          '</span></div>',
-                      )
-                      .join('') +
-                    '</div>'
-                : '暂无卧推记录',
-            ) +
-            section('训练时间线') +
-            card(
-              w.map((m) => line(logText(m), m.date, btn('edit' + mem.indexOf(m), '纠正', 'link'))).join('') ||
-                '暂无记录',
-            )
+      const weekdays = ['', '周一', '周二', '周三', '周四', '周五', '周六', '周日']
+      function dayPlan(day) {
+        return state.exercises.filter((x) => x.day === day)
+      }
+      function nextDay() {
+        for (let offset = 0; offset < 7; ++offset) {
+          const d = (state.weekday - 1 + offset) % 7 + 1
+          if (dayPlan(d).length) return d
         }
-        if (page === 4)
-          html =
-            heading('我的记忆', '点开一条记录，就能修改或删除。') +
-            '<div class="section"></div>' +
-            mem
-              .map(
-                (m, i) =>
-                  '<details><summary><div class="spread"><small>' +
-                  (m.fields.verbatim ? '随记' : labels[m.topic]) +
-                  '　' +
-                  m.date +
-                  '</small><span class="expand">' +
-                  ic(8, 15) +
-                  '</span></div><p>' +
-                  logText(m) +
-                  '</p></summary>' +
-                  '<div class="spread line"><small>' +
-                  (m.valid_until
-                    ? new Date(m.valid_until).toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' }) + ' 到期'
-                    : '已确认 · 长期保留') +
-                  '</small><div class="row">' +
-                  (m.source === 'proposal' ? '' : btn('edit' + i, '纠正', 'link')) +
-                  btn('delete' + i, '删除', 'link danger') +
-                  '</div></div></details>',
-              )
-              .join('') +
-            '<div class="actions">' +
-            btn('export', '导出示例记忆 ↓', 'link') +
-            '</div>'
-        $('content').innerHTML = '<div class="enter">' + html + '</div>'
+        return null
+      }
+      function totalSets(plan) {
+        return plan.reduce((sum, x) => sum + x.sets, 0)
+      }
+      function planButton(action, label, value) {
+        return '<button class="planGlass" data-act="' + action + '" aria-label="' + label + '">' +
+          '<span>' + label + '</span><small>' + esc(value) + '</small>' + ic(17, 17) + '</button>'
+      }
+      function planLinks() {
+        const list = dayPlan(state.weekday)
+        const today = trainingDay ? '临时训练' : !state.plan ? '自由安排' : !list.length ? '休息日' : state.plan
+        const full = !state.plan ? '暂无计划' : state.duration_weeks + ' 周 · 每周 ' + state.days_per_week + ' 练'
+        return '<div class="planPair">' +
+          planButton('today', '今日计划', today) + planButton('overview', '总计划', full) + '</div>'
+      }
+      let planMode = 'today'
+      let selectedDay = null
+      let trainingDay = null
+      let timerSeconds = 90
+      function dayList(day, loggable) {
+        const list = dayPlan(day)
+        const logs = loggable ? workouts().filter((m) => m.date === state.today) : []
+        return '<div class="dayList">' + list.map((x, i) => {
+          const done = logs.filter((m) => m.fields.exercise === x.name).reduce((n, m) => n + m.fields.sets, 0)
+          return '<div class="row exercise"><span class="number">' + String(i + 1).padStart(2, '0') +
+          '</span><div><b>' + esc(x.name || '未命名动作') + '</b><p class="sub">' +
+          x.sets + ' 组 × ' + esc(x.reps) + ' 次' + (done ? ' · 已记 ' + done + ' 组' : '') + '</p></div>' +
+          (loggable && x.name ? btn('log' + state.exercises.indexOf(x), done ? '补记' : '记录', 'chip') :
+            '<small>休息 ' + x.rest + ' 秒</small>') + '</div>'
+        }).join('') + '</div>'
+      }
+      function planSummary(list) {
+        return list.length + ' 个动作 · 共 ' + totalSets(list) + ' 组'
+      }
+      function overview() {
+        if (!state.plan || !nextDay()) return empty('还没有训练安排。') + btn('today', '看今天', 'pill')
+        const day = selectedDay || nextDay()
+        const list = dayPlan(day)
+        const days = weekdays.slice(1).map((name, i) => {
+          const active = i + 1 === day
+          const scheduled = dayPlan(i + 1).length > 0
+          return '<button data-act="weekday-' + (i + 1) + '" aria-pressed="' + active + '" ' +
+            'aria-label="' + name + (scheduled ? '训练' : '休息') + '">' +
+            name.slice(1) + (scheduled ? ic(1, 20) : '<span>休</span>') + '</button>'
+        }).join('')
+        return '<div class="spread"><h2>' + esc(state.plan) + '</h2>' +
+          tag(esc(state.goal || '')) + '</div><div class="metrics">' +
+          [[state.duration_weeks, '周', '计划周期'], [state.days_per_week, '次', '每周训练'],
+            [totalSets(state.exercises), '组', '每周总组数']].map(([n, unit, label]) =>
+              '<div><span>' + n + '</span> ' + unit + '<p class="sub">' + label + '</p></div>',
+          ).join('') + '</div>' +
+          section('每周安排') + '<div class="week" role="group" aria-label="选择星期">' + days + '</div>' +
+          (list.length
+            ? '<div class="spread dayCaption"><b>' + weekdays[day] + ' · ' + list.length + ' 个动作</b>' +
+              btn('practice', (day === state.weekday ? '查看今日计划' : '今天练这套') + ic(17, 15), 'textAction') +
+              '</div>' + dayList(day, false)
+            : empty(weekdays[day] + '休息，没安排训练。'))
+      }
+      function empty(text) {
+        return '<p class="empty">' + text + '</p>'
+      }
+      function daily() {
+        const today = state.weekday
+        const date = +state.today.slice(5, 7) + ' 月 ' + +state.today.slice(8) + ' 日 · ' + weekdays[today]
+        const day = trainingDay || nextDay()
+        const list = dayPlan(day)
+        const off = !trainingDay && day !== today
+        if (!list.length) return '<h2>今天自由安排</h2>' + empty(date) + quick() + btn('type', '打字记录', 'type wide')
+        if (!timerEnd) timerSeconds = list[0].rest
+        let intro = ''
+        if (off)
+          intro = '<div class="spread"><div><h2>今天休息</h2><p class="sub">' + date + '</p></div>' +
+            '<span class="moon">' + ic(10, 31) + '</span></div>' +
+            section('下一练 · ' + weekdays[day], btn('practice', '今天练这套' + ic(17, 15), 'textAction')) +
+            '<p class="sub">' + esc(state.plan) + ' · ' + planSummary(list) + '</p>'
+        else
+          intro = '<div class="spread"><h2>' + esc(state.plan) + '</h2>' +
+            (trainingDay ? btn('resetDay', '回到原安排', 'textAction') : tag(date)) +
+            '</div><p class="sub">' + (trainingDay ? '临时练' + weekdays[day] + '的动作 · ' : '') +
+            planSummary(list) + '</p>'
+        const tools = '<div class="spread timerRow"><div class="row">' + ic(18, 20) +
+          '<span>组间休息</span><span class="timer" id="timer"></span></div>' +
+          btn('timer', timerEnd ? '重置' : '开始计时', 'chip') + '</div>'
+        return intro + dayList(day, !off) + (!off || timerEnd ? tools : '') +
+          '<div class="recordRow">' + quick() + btn('type', ic(16, 18) + '打字记录', 'type') + '</div>'
+      }
+
+      function coachPanel() {
+        const shortcuts = '<div class="suggestions">' +
+          btn('last', '上次卧推练得怎么样？' + ic(17, 17), 'spread') +
+          btn('next', '下一练怎么安排？' + ic(17, 17), 'spread') +
+          btn('pref', '还记得我的习惯吗？' + ic(17, 17), 'spread') + '</div>'
+        const prompt = '<div class="row askBox"><input id="question" aria-label="向教练提问" maxlength="300" ' +
+          'placeholder="问问训练、休息或最近的状态">' + btn('ask', ic(6, 20), 'circle') + '</div>'
+        const pending = state.pending
+          ? btn('review', '<span>有一份计划调整，等你确认</span>' + ic(17, 18), 'spread pending')
+          : ''
+        if (!advice) return '<h2>想聊点什么？</h2>' + prompt + pending + shortcuts
+        const evidence = advice.evidence.length || advice.history.length
+          ? '<details><summary class="spread">教练参考了什么？<span class="expand">' + ic(8, 18) +
+            '</span></summary>' + advice.evidence.map((x) =>
+              line(esc(x.text), x.date, tag(labels[x.topic] || '记录'))).join('') +
+            advice.history.map((x) => line(esc(x.exercise) + ' · ' + x.sets + ' 组 / ' + x.reps + ' 次', x.date)).join('') +
+            '</details>'
+          : ''
+        return '<div class="spread"><h3>' + esc(question) + '</h3>' +
+          btn('resetCoach', '换个话题', 'textAction') + '</div>' +
+          card('<p>' + esc(advice.reply).replace(/。(考虑到|暂时没有|你已经确认|你上次拒绝|与\s*\d{4})/g, '。</p><p>$1') + '</p>' +
+            (advice.reflection ? '<small>待验证 · ' + esc(advice.reflection.text) + '</small>' : '') +
+            (advice.action === 'suggest' && !state.pending
+              ? '<div class="actions">' + btn('propose', '预览计划调整', 'cta') + '</div>' : ''), 'coach') +
+          pending + evidence + prompt
+      }
+      let activity = ''
+      function growth() {
+        const rows = workouts()
+        if (!rows.length) return empty('还没有训练记录，想记的时候再来。') + quick()
+        const options = [...new Set(rows.map((m) => m.fields.exercise))]
+        if (!options.includes(activity)) activity = options[0]
+        const series = rows.filter((x) => x.fields.exercise === activity)
+        const latest = series[0].fields
+        const field = latest.weight_kg == null ? 'reps' : 'weight_kg'
+        const points = series.filter((x) => field === 'weight_kg' ? x.fields.weight_kg != null : x.fields.weight_kg == null)
+          .slice(0, 7).reverse()
+        const max = Math.max(1, ...points.map((m) => m.fields[field]))
+        const pick = options.length === 1 ? '<h2>' + esc(activity) + '</h2>' :
+          '<select aria-label="选择动作" id="activity">' +
+          options.map((name) => '<option' + (name === activity ? ' selected' : '') + '>' + esc(name) + '</option>').join('') +
+          '</select>'
+        const stat = field === 'weight_kg' ? '公斤' : '次 / 组'
+        return '<div class="spread">' + pick + tag('最近一次 · ' + series[0].date.slice(5).replace('-', '/')) +
+          '</div><p><span class="metric">' + latest[field] + '</span> ' + stat +
+          '</p><div class="chart">' + points.map((m) =>
+            '<div class="bar">' + m.fields[field] + '<i style="height:' + (m.fields[field] / max) * 65 +
+            '%"></i><span class="meta">' + m.date.slice(5).replace('-', '/') + '</span></div>',
+          ).join('') + '</div>' + section('训练记录') +
+          series.slice(0, 4).map(historyLine).join('') +
+          (series.length > 4 ? '<details><summary class="spread">更早的记录<span class="expand">' + ic(8, 16) +
+            '</span></summary>' + series.slice(4).map(historyLine).join('') + '</details>' : '')
+      }
+      function historyLine(m) {
+        return line(logText(m), m.date, btn('edit' + mem.indexOf(m), '纠正', 'link'))
+      }
+      let memoryFilter = 0
+      function journal() {
+        const categories = ['全部', '训练', '日常', '关于我']
+        const filter = '<div class="filters" role="group" aria-label="记忆分类">' +
+          categories.map((label, i) => '<button data-act="filter-' + i + '" aria-pressed="' +
+            (memoryFilter === i) + '">' + label + '</button>').join('') + '</div>'
+        const items = mem.map((m, i) => {
+          const category = m.topic === 'workout' ? 1 : ['goal', 'preference', 'routine'].includes(m.topic) ? 3 : 2
+          if (memoryFilter && memoryFilter !== category) return ''
+          const label = m.fields.verbatim ? '随记' : labels[m.topic] || '记录'
+          return '<details class="memory"><summary class="spread"><div><small>' + label + '　' +
+            m.date + '</small><p>' + logText(m) + '</p></div><span class="expand">' +
+            ic(8, 16) + '</span></summary><div class="spread line"><small>' +
+            (m.valid_until ? new Date(m.valid_until).toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' }) +
+              ' 到期' : '已确认 · 长期保留') + '</small><div class="row">' +
+            (m.source === 'proposal' ? '' : btn('edit' + i, '纠正', 'link')) +
+            btn('delete' + i, '删除', 'link danger') + '</div></div></details>'
+        }).join('')
+        return filter + (items || empty('这里还没有记录。')) +
+          '<div class="actions">' + btn('export', '导出示例记忆 ↓', 'link') + '</div>'
+      }
+      function render() {
+        const home = page === 0
+        const all = planMode === 'overview'
+        $('app').classList.toggle('gallery', home)
+        $('content').classList.toggle('home', home)
+        $('nav').innerHTML = titles.map((t, i) => home && i < 2 ? '' :
+          btn('go' + i, ic(i, home ? 27 : 21) + t, page === i ? 'on' : ''),
+        ).join('')
+        if (!home) $('nav').children[page].setAttribute('aria-current', 'page')
+        const label = page === 1 ? (all ? '总计划' : '今日计划') : titles[page]
+        $('sectionTitle').innerHTML = home ? '' : '<h1>' + label + '</h1>' +
+          (page === 1 ? btn(all ? 'today' : 'overview', (all ? '今日计划' : '总计划') + ic(17, 15), 'textAction') : '')
+        const views = [landing, all ? overview : daily, coachPanel, growth, journal]
+        $('content').innerHTML = '<div class="enter">' + views[page]() + '</div>'
         $('content').scrollTop = 0
+        if ($('activity')) $('activity').onchange = (event) => {
+          activity = event.target.value
+          render()
+        }
         tick()
       }
+
       function tick() {
         if (timerEnd && Date.now() >= timerEnd) {
           timerEnd = 0
           toast('休息结束')
           if (page === 1) render()
         }
-        let seconds = timerEnd ? Math.ceil((timerEnd - Date.now()) / 1000) : 90
+        let seconds = timerEnd ? Math.ceil((timerEnd - Date.now()) / 1000) : timerSeconds
         if ($('timer'))
           $('timer').textContent = [Math.floor(seconds / 60), seconds % 60]
             .map((x) => ('0' + x).slice(-2))
@@ -1214,7 +1438,14 @@
       }
       setInterval(tick, 500)
       async function refresh() {
-        ;[state, mem] = await Promise.all([api('demo'), api('evolve/memories?limit=200')])
+        const [latest, memories] = await Promise.all([api('demo'), api('evolve/memories?limit=200')])
+        if (state?.today !== latest.today) {
+          selectedDay = null
+          trainingDay = null
+        }
+        state = latest
+        mem = memories
+        if (trainingDay && !dayPlan(trainingDay).length) trainingDay = null
         render()
       }
       let returnFocus
@@ -1271,9 +1502,32 @@
         await api('evolve/preview/' + d.proposal_id + '/decision', { action, expected_version: d.version })
         draft = null
       }
-      async function preview(asNote = false) {
+      function logExercise(index) {
+        const exercise = state.exercises[index]
+        voiceText = null
+        editId = null
+        const input = (id, label, value, max) =>
+          '<label>' + label + '<input id="' + id + '" value="' + esc(value) +
+          '" required type="number" max="' + max + '" ' +
+          (id === 'kg' ? 'inputmode="decimal" min="0.01" step="0.01" placeholder="公斤"'
+            : 'inputmode="numeric" min="1" step="1"') + '></label>'
+        sheet('记录' + esc(exercise.name),
+          '<p class="sub">按实际完成的情况填写 · 模拟体验</p>' +
+          '<form id="actual">' + input('kg', '重量（kg）', '', 1000) +
+          input('sets', '组数', exercise.sets, 30) +
+          input('reps', '每组次数', /^\d+$/.test(exercise.reps) ? exercise.reps : '', 1000) +
+          '</form><div id="events" role="status"></div><div class="actions">' +
+          btn('voice', ic(5, 18) + '直接说', 'btn') + btn('check-' + index, '核对记录', 'cta') + '</div>',
+        )
+        $('actual').onsubmit = (event) => {
+          event.preventDefault()
+          dispatch('check-' + index)
+        }
+        $('kg').focus()
+      }
+      async function preview(asNote = false, inputText = null) {
         if (recording) await stop()
-        let text = $('input').value.trim()
+        const text = inputText ?? $('input').value.trim()
         if (!text) return toast('请先说话或输入文字')
         draft = await api('evolve/preview', {
           text,
@@ -1334,8 +1588,9 @@
         )
       }
       async function ask(q, propose = false) {
-        question = q
-        advice = await api('evolve/coach', { question, propose })
+        if (!q?.trim()) return toast('想聊什么？写一句就好。')
+        advice = await api('evolve/coach', { question: q.trim(), propose })
+        question = q.trim()
         page = 2
         await refresh()
         if (advice.proposal) await review()
@@ -1475,11 +1730,38 @@
         }
         if (a === 'music') return musicMenu()
         if (a.startsWith('track-')) return toggleTrack(Number(a.slice(6)))
-        if (a.startsWith('go')) {
-          let n = +a.slice(2)
-          if (n === 2) return ask(question)
-          page = n
+        if (a === 'overview' || a === 'today') {
+          page = 1
+          planMode = a
+          if (a === 'overview') selectedDay = null
           return refresh()
+        }
+        if (a.startsWith('weekday-')) {
+          selectedDay = Number(a.slice(8))
+          const top = $('content').scrollTop
+          render()
+          $('content').scrollTop = top
+          document.querySelector('.week [aria-pressed="true"]').focus({preventScroll: true})
+          return
+        }
+        if (a === 'practice' || a === 'resetDay') {
+          const chosen = planMode === 'overview' ? selectedDay || nextDay() : nextDay()
+          trainingDay = a === 'resetDay' || chosen === state.weekday ? null : chosen
+          planMode = 'today'
+          return render()
+        }
+        if (a.startsWith('go')) {
+          page = Number(a.slice(2))
+          if (page === 1) planMode = 'today'
+          return refresh()
+        }
+        if (a.startsWith('filter-')) {
+          memoryFilter = Number(a.slice(7))
+          return render()
+        }
+        if (a === 'resetCoach') {
+          advice = null
+          return render()
         }
         if (a === 'record') {
           editId = null
@@ -1514,7 +1796,9 @@
           const hasWorkout = draft.events.some((x) => x.topic === 'workout')
           await decision('confirm')
           await close()
-          if (page !== 0) page = hasWorkout ? 3 : 4
+          advice = null
+          memoryFilter = 0
+          if (page !== 0 && page !== 1 && page !== 4) page = hasWorkout ? 3 : 4
           await refresh()
           toast('记好了。')
           return
@@ -1536,23 +1820,29 @@
         }
         if (a.startsWith('erase')) {
           let m = mem[+a.slice(5)]
+          advice = null
           await api('evolve/memories/' + m.memory_id + '?version=' + m.version, undefined, 'DELETE')
           await close()
           await refresh()
           return toast('已删除')
         }
         if (a === 'timer') {
-          timerEnd = timerEnd ? 0 : Date.now() + 90000
-          return render()
+          timerEnd = timerEnd ? 0 : Date.now() + timerSeconds * 1000
+          document.querySelector('[data-act="timer"]').textContent = timerEnd ? '重置' : '开始计时'
+          return tick()
         }
-        if (a.startsWith('log')) {
-          const x = state.exercises[+a.slice(3)]
-          return editor('今天' + x.name + '__公斤做了' + x.sets + '组，每组' + x.reps + '次')
+        if (a.startsWith('log')) return logExercise(Number(a.slice(3)))
+        if (a.startsWith('check-')) {
+          const exercise = state.exercises[Number(a.slice(6))]
+          if (!$('actual').reportValidity()) return
+          const kg = $('kg').value
+          const text = '今天' + exercise.name + kg + '公斤做了' + $('sets').value + '组，每组' + $('reps').value + '次'
+          return preview(false, text)
         }
         if (a === 'ask') return ask($('question').value)
-        if (a === 'last') return ask('上次卧推表现怎么样？')
-        if (a === 'pref') return ask('我喜欢什么时候训练？')
-        if (a === 'next') return ask('下一练卧推怎么调整？')
+        if (a === 'last') return ask('上次卧推练得怎么样？')
+        if (a === 'pref') return ask('还记得我的习惯吗？')
+        if (a === 'next') return ask('下一练怎么安排？')
         if (a === 'propose') return ask(question, true)
         if (a === 'review') return review()
         if (a === 'confirmPlan' || a === 'rejectPlan') {
@@ -1562,7 +1852,10 @@
             client_request_id: crypto.randomUUID(),
           })
           await close()
+          advice = null
           page = 1
+          planMode = 'overview'
+          selectedDay = null
           await refresh()
           toast(yes ? '计划已更新' : '已保留原计划')
           return
@@ -1608,6 +1901,8 @@
         voiceAttempt++
         if (recording) stop(true)
       })
+      $('back').innerHTML = ic(17, 23)
+      $('insideMic').innerHTML = ic(5, 22)
       $('artIcon').innerHTML = ic(12, 22)
       musicStatus()
       openGallery()
