@@ -19,6 +19,7 @@ from app.services.evolve_memory import CAPTURE, decide, now, preview
 from app.services.training_lifecycle import training_today
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse, Response
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select
 from sqlalchemy.engine import make_url
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -88,6 +89,7 @@ async def lifespan(app):
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
+app.mount("/media", StaticFiles(directory=DESIGN.with_name("evolve-media")), name="evolve-media")
 
 
 async def demo_user(request: evolve.Request, db: evolve.DB):

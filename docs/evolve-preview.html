@@ -5,11 +5,6 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Evolve · 教练体验</title>
     <style>
-      @font-face {
-        font-family: LongCang;
-        src: url('/long-cang.ttf') format('truetype');
-        font-display: swap;
-      }
       * {
         box-sizing: border-box;
       }
@@ -19,7 +14,6 @@
         --muted: #757574;
         --rule: #ececea;
         --orange: #f0743b;
-        --hand: LongCang, KaiTi, serif;
       }
       body {
         margin: 0;
@@ -154,64 +148,6 @@
         from {
           opacity: 0.4;
         }
-      }
-      .content.home .enter {
-        display: flex;
-        width: 100%;
-        min-height: 100%;
-        padding: 0;
-      }
-      .landing {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-evenly;
-        gap: 12px;
-        padding: 16px 0 26px;
-      }
-      .greeting {
-        align-self: flex-start;
-        margin-left: 10%;
-        transform: rotate(-4deg);
-        position: relative;
-        letter-spacing: 2px;
-        font: 400 min(10.8vw, 5.6dvh, 49px)/1.03 var(--hand);
-      }
-      .greeting span {
-        display: block;
-        margin-left: 1em;
-          white-space: nowrap;
-        margin-top: 6px;
-      }
-      .sun {
-        color: var(--orange);
-        position: absolute;
-        left: 3.1em;
-        top: -0.06em;
-        width: 1.02em;
-        height: 1.02em;
-        transform: rotate(9deg);
-      }
-      .landscape {
-        display: block;
-        width: min(95%, 54dvh, 465px);
-        height: auto;
-        filter: brightness(1.025);
-      }
-      .capture {
-        width: min(83%, 344px);
-        text-align: center;
-        display: grid;
-        gap: 14px;
-        justify-items: center;
-      }
-      .invite {
-        font-size: 14px;
-        letter-spacing: 1.1px;
-        color: #656460;
-        line-height: 1.9;
-        margin-bottom: 7px;
       }
       .recorder {
         background: #232321;
@@ -442,6 +378,7 @@
         z-index: 4;
       }
       #sheet {
+        outline: none;
         background: white;
         width: min(100%, 490px);
         max-height: 92dvh;
@@ -525,26 +462,6 @@
         }
       }
       @media (max-width: 360px), (max-height: 700px) {
-        .landing {
-          gap: 8px;
-          padding: 8px 0 12px;
-        }
-        .greeting {
-          font-size: min(10.6vw, 35px);
-        }
-        .capture {
-          gap: 9px;
-        }
-        .recorder {
-          height: 62px;
-        }
-        .invite {
-          font-size: 13px;
-          margin: 0;
-        }
-        .landscape {
-          width: min(89%, 45dvh);
-        }
         nav button {
           font-size: 14px;
         }
@@ -572,9 +489,6 @@
         #shade {
           align-items: center;
         }
-        .greeting {
-          margin-left: max(10%, calc(50% - 185px));
-        }
         nav {
           width: min(95%, 630px);
           margin: auto;
@@ -587,45 +501,253 @@
         .logo {
           font-size: 31px;
         }
-        .landing {
-          display: grid;
-          width: 93%;
-          margin: auto;
-          grid-template-columns: 1.38fr 1fr;
-          grid-template-rows: auto auto;
-          align-content: center;
-          padding-bottom: 60px;
-          gap: 43px 28px;
-        }
-        .landscape {
-          grid-area: 1/1/3/2;
-          width: 100%;
-        }
-        .greeting {
-          grid-area: 1/2;
-          margin: 0;
-          justify-self: center;
-          font-size: min(4.55vw, 51px);
-          align-self: end;
-        }
-        .capture {
-          grid-area: 2/2;
-          align-self: start;
-          justify-self: center;
-          width: min(96%, 336px);
-        }
-        .invite {
-          font-size: 15px;
-        }
-        .recorder {
-          height: 78px;
-        }
         nav {
           padding: 10px 0 24px;
           width: 68%;
         }
         nav button {
           font-size: 16px;
+        }
+      }
+      /* The painting stays still while recording, reviewing, or visiting another tab. */
+      .gallery {
+        max-width: none;
+        color: #fffefa;
+        background: #293e35;
+      }
+      #painting,
+      #painting::after,
+      #painting img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #painting,
+      .gallery .demo,
+      .gallery [data-act="go0"],
+      main:not(.gallery) [data-act="art"] {
+        display: none;
+      }
+      .gallery #painting {
+        display: block;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      #painting img {
+        object-fit: cover;
+        /* Keep the unpainted outer edges of scans outside the viewport. */
+        transform: scale(1.05);
+      }
+      #painting::after {
+        content: '';
+        background: linear-gradient(180deg, #0c191291, #0b180e3b 21%, #101c153d 55%, #0d150f44 75%, #06130cbb);
+      }
+      .gallery header,
+      .gallery nav,
+      .gallery .content {
+        position: relative;
+        z-index: 1;
+      }
+      .gallery header {
+        padding: max(23px, env(safe-area-inset-top)) clamp(21px, 6vw, 64px) 0;
+      }
+      .gallery .logo {
+        letter-spacing: -1.2px;
+        font-size: clamp(27px, 3.2vw, 35px);
+        text-shadow: 0 1px 12px #09230b4a;
+      }
+      .gallery .logo i {
+        color: #ffcf74;
+      }
+      .utilities,
+      .glassIcon,
+      .track,
+      .picture {
+        display: flex;
+        align-items: center;
+      }
+      .utilities {
+        gap: 9px;
+      }
+      .glassIcon {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        justify-content: center;
+        position: relative;
+      }
+      .gallery .glassIcon {
+        background-color: #10191236;
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+      #musicIcon.playing {
+        background: #fffefa;
+        color: #243422;
+      }
+      main:not(.gallery) #musicIcon.playing {
+        background: #203528;
+        color: white;
+      }
+      .playing .wave {
+        gap: 2px;
+        height: 22px;
+      }
+      .playing .wave i {
+        animation: pulse .74s ease-in-out alternate infinite;
+        animation-delay: var(--delay);
+      }
+      .gallery :is(header, nav, .content) button:focus-visible {
+        outline-color: white;
+      }
+      .content.home .enter {
+        display: grid;
+        width: 100%;
+        min-height: 100%;
+        padding: 12px 0;
+        place-items: center;
+        animation: none;
+      }
+      .capture {
+        display: grid;
+        gap: 14px;
+        justify-items: center;
+      }
+      .journal {
+        width: clamp(142px, min(44vw, 24dvh), 188px);
+        aspect-ratio: 1;
+        border-radius: 25%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: .5em;
+        background: linear-gradient(145deg, #ffffff1c, #ffffff05), #13201656;
+        box-shadow: inset 0 0 0 1px #ffffff37, 0 8px 32px #06110610;
+        -webkit-backdrop-filter: blur(13px) saturate(110%);
+        backdrop-filter: blur(13px) saturate(110%);
+        text-shadow: 0 1px 8px #03120530;
+        font-size: clamp(21px, 3.1dvh, 25px);
+        letter-spacing: .12em;
+        line-height: 1.4;
+        font-weight: 500;
+      }
+      #app[data-art="wheat"] .journal,
+      #app[data-art="lilies"] .journal {
+        background-color: #11231c7a;
+      }
+      .journal svg {
+        width: 2.2em;
+        height: 1.7em;
+        margin-bottom: .16em;
+      }
+      .journal span {
+        font-size: 14px;
+        font-weight: 400;
+        letter-spacing: .075em;
+        opacity: .94;
+      }
+      .journal:active {
+        transform: scale(.955);
+      }
+      .capture .type {
+        color: inherit;
+        letter-spacing: 1.1px;
+        height: 46px;
+        padding: 0 16px;
+        font-size: 15px;
+        gap: 7px;
+        text-shadow: 0 1px 5px #061706c9, 0 1px 14px #061706;
+      }
+      .capture .type svg,
+      .gallery nav svg {
+        filter: drop-shadow(0 1px 4px #11221280);
+      }
+      .gallery nav {
+        width: min(95%, 520px);
+        margin: 0 auto;
+        padding: 0 0 max(24px, env(safe-area-inset-bottom));
+        border: none;
+        background: transparent;
+      }
+      .gallery nav button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        color: #fffefa;
+        font-size: 13px;
+        letter-spacing: .1em;
+        text-shadow: 0 1px 5px #112212b0;
+        min-height: 66px;
+      }
+      .gallery nav svg {
+        stroke-width: 1.55;
+      }
+      .gallery #sheet {
+        color: var(--ink);
+      }
+      .track,
+      .picture {
+        width: 100%;
+        min-height: 74px;
+        border-bottom: 1px solid var(--rule);
+        text-align: left;
+        gap: 15px;
+      }
+      .track span,
+      .picture span {
+        flex: 1;
+        font-size: 16px;
+      }
+      .track small,
+      .picture small {
+        display: block;
+      }
+      .picture {
+        padding: 12px 0;
+      }
+      .picture img {
+        width: 60px;
+        height: 68px;
+        border-radius: 7px;
+        object-fit: cover;
+      }
+      .volume {
+        margin: 15px 0 6px;
+      }
+      .volume input {
+        accent-color: #304b3c;
+        padding: 0;
+        height: 40px;
+      }
+      .caption {
+        margin-top: 15px;
+      }
+      @media (max-height: 500px) {
+        .gallery header {
+          padding-top: 6px;
+        }
+        .capture {
+          gap: 4px;
+        }
+        .journal {
+          width: 128px;
+          font-size: 18px;
+        }
+        .gallery nav {
+          padding-bottom: max(4px, env(safe-area-inset-bottom));
+        }
+        .gallery nav button {
+          flex-direction: row;
+          min-height: 44px;
+        }
+      }
+      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        #app[data-art] .journal {
+          background: #142619a8;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -637,15 +759,20 @@
     </style>
   </head>
   <body>
-    <main>
+    <main id="app" class="gallery">
       <div class="phone">
-        <header class="spread">
+        <div id="painting"></div>
+        <header id="header" class="spread">
           <div class="logo">Evolve<i>.</i></div>
-          <span class="demo">本地体验 · 模拟数据</span>
+          <div class="utilities">
+            <span class="demo">模拟数据</span>
+            <button data-act="art" class="glassIcon" id="artIcon" aria-label="换一幅画" title="换一幅画"></button>
+            <button data-act="music" class="glassIcon" id="musicIcon" aria-label="背景音乐"></button>
+          </div>
         </header>
-        <div id="content" class="content">正在读取示例…</div>
-        <nav id="nav"></nav>
-        <div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
+        <div id="content" class="content"></div>
+        <nav id="nav" aria-label="主要功能"></nav>
+        <div id="shade"><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" tabindex="-1"></div></div>
         <div id="toast" class="hidden" role="status"></div>
       </div>
     </main>
@@ -658,20 +785,26 @@
           )
       const paths = [
         'M3 10 12 3l9 7v10h-6v-7H9v7H3Z',
-        'M6 5v14M3 8v8m15-11v14m3-11v8M6 12h12',
-        'M12 2q1 9 10 10-9 1-10 10Q11 13 2 12q9-1 10-10M19 2v5m-2.5-2.5h5',
-        'M3 20V5m0 15h18M6 15l5-6 4 3 6-8',
-        'm2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',
+        'M7 6v12a2 2 0 0 1-4 0V6a2 2 0 0 1 4 0ZM17 6v12a2 2 0 0 0 4 0V6a2 2 0 0 0-4 0ZM7 12h10M1 10v4m22-4v4',
+        'M20.6 16a9.8 9.8 0 1 0-16.9 1.5L3 22l4.8-1.6a10 10 0 0 0 12.8-4.4ZM8 11v1m4-4v7m4-5v3',
+        'M12 21v-6C12 8 16 4 22 4c0 6-3 11-10 11ZM12 18C6 18 2 15 2 9c6 0 10 3 10 9Z',
+        'M6 3h13a1 1 0 0 1 1 1v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 18q0-2 2-2h14M9 3v8l2.5-2 2.5 2V3',
         'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0m-7 7v4',
         'M5 12h14m-6-6 6 6-6 6',
         'M6 6l12 12M18 6 6 18',
         'M12 4v16M4 12h16',
         'M4 13l5 5L20 6',
         'M19 14A9 9 0 0 1 10 3a9 9 0 1 0 9 11Z',
+        'M9 17V5l11-2v12M9 8l11-2M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0ZM20 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0Z',
+        'M6 3H18Q21 3 21 6V18Q21 21 18 21H6Q3 21 3 18V6Q3 3 6 3ZM3 17l5-5 4 4 5-6 4 5M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z',
+        'M6 4v16l13-8Z',
+        'M7 5v14M17 5v14',
+        'M3 9v6h4l6 5V4L7 9ZM17 8a6 6 0 0 1 0 8M20 5a10 10 0 0 1 0 14',
+        'M4 19l1-5L17 2l5 5L10 19l-6 1zm11-15 5 5M5 14l5 5M3 23h18',
       ]
       function ic(n, size = 22) {
         return (
-          '<svg width="' +
+          '<svg aria-hidden="true" width="' +
           size +
           '" height="' +
           size +
@@ -777,10 +910,10 @@
       function tag(t) {
         return '<span class="tag">' + t + '</span>'
       }
-      function wave() {
+      function wave(bars = [7, 15, 24, 13, 31, 20, 10, 17, 6]) {
         return (
           '<span class="wave" aria-hidden="true">' +
-          [7, 15, 24, 13, 31, 20, 10, 17, 6]
+          bars
             .map((h, i) => '<i style="height:' + h + 'px;--delay:-' + i * 0.28 + 's"></i>')
             .join('') +
           '</span>'
@@ -789,27 +922,148 @@
       function quick() {
         return btn('record', ic(5, 30) + '<span>记一笔</span>' + wave(), 'recorder')
       }
+      const paintings = [
+        { file: 'iris', title: '鸢尾花', author: '梵高', year: 1889, focus: '35% 16%' },
+        { file: 'lilies', title: '睡莲', author: '莫奈', year: 1906, focus: '59% 45%' },
+        { file: 'wheat', title: '麦田与柏树', author: '梵高', year: 1889, focus: '90% 47%' },
+      ]
+      const tracks = [
+        { file: 'afterglow', title: '晚霞', sound: '轻柔琴声' },
+        { file: 'tide', title: '听海', sound: '拨弦与潮声' },
+      ]
+      function saved(key, fallback) {
+        try {
+          return localStorage.getItem('evolve.' + key) ?? fallback
+        } catch {
+          return fallback
+        }
+      }
+      function save(key, value) {
+        try {
+          localStorage.setItem('evolve.' + key, value)
+        } catch {
+          // The gallery still works for this visit if site storage is disabled.
+        }
+      }
+      let painting = -1
+      function showPainting(index) {
+        const art = paintings[index]
+        const img = new Image()
+        img.alt = art.author + '《' + art.title + '》'
+        img.style.objectPosition = art.focus
+        img.fetchPriority = 'high'
+        img.onload = () => {
+          $('app').dataset.art = art.file
+          $('painting').replaceChildren(img)
+          painting = index
+          save('painting', art.file)
+        }
+        img.onerror = () => {
+          if (painting === -1 && index !== 1) showPainting(1)
+          else toast('这幅画暂时未能加载')
+        }
+        img.src = '/media/' + art.file + '.jpg'
+      }
+      function openGallery() {
+        const last = saved('painting', '')
+        showPainting((paintings.findIndex((p) => p.file === last) + 1) % paintings.length)
+      }
+      function artMenu() {
+        sheet(
+          '换一幅画',
+          paintings.map((art, i) =>
+            btn(
+              'art-' + i,
+              '<img alt="" src="/media/' + art.file + '.jpg"><span>' + art.title +
+                '<small>' + art.author + ' · ' + art.year + '</small></span>' +
+                (i === painting ? ic(9, 21) + '<small>当前</small>' : ''),
+              'picture',
+            ),
+          ).join('') + '<p class="caption sub">每次重新打开，都会换一幅画。</p>',
+        )
+      }
+      const music = new Audio()
+      music.loop = true
+      music.volume = Math.min(1, Math.max(0, Number(saved('volume', .35)) || 0))
+      let track = -1
+      let musicHeld = false
+      function musicStatus() {
+        const playing = !music.paused
+        const control = $('musicIcon')
+        control.classList.toggle('playing', playing)
+        const title = playing ? '背景音乐，正在播放' + tracks[track].title : '背景音乐'
+        control.setAttribute('aria-label', title)
+        control.title = title
+        control.innerHTML = playing ? wave([9, 17, 22, 15, 10]) : ic(11, 23)
+        document.querySelectorAll('.track').forEach((row, i) => {
+          const current = playing && track === i
+          row.setAttribute('aria-pressed', String(current))
+          row.setAttribute('aria-label', (current ? '暂停' : '播放') + tracks[i].title)
+          row.firstElementChild.innerHTML = ic(current ? 14 : 13)
+        })
+      }
+      music.addEventListener('play', musicStatus)
+      music.addEventListener('pause', musicStatus)
+      function musicMenu() {
+        sheet(
+          '背景音乐',
+          tracks.map((t, i) =>
+            btn('track-' + i, '<i></i><span>' + t.title + '<small>' + t.sound + '</small></span>', 'track'),
+          ).join('') +
+            '<label class="row volume">' + ic(15, 20) +
+            '<input type="range" min="0" max="100" id="volume" aria-label="音乐音量" value="' +
+            Math.round(music.volume * 100) + '"></label><p class="sub">录音时，音乐会自动暂停。</p>',
+        )
+        musicStatus()
+        $('volume').oninput = (e) => {
+          music.volume = e.target.valueAsNumber / 100
+          save('volume', music.volume)
+        }
+      }
+      async function toggleTrack(index) {
+        if (track === index && !music.paused) return music.pause()
+        if (track !== index) {
+          track = index
+          music.src = '/media/' + tracks[index].file + '.mp3'
+        }
+        try {
+          await music.play()
+        } catch {
+          toast('暂时无法播放音乐，请再试一次。')
+        }
+        musicStatus()
+      }
+      function holdMusic() {
+        musicHeld = !music.paused
+        music.pause()
+      }
+      function releaseMusic() {
+        if (!musicHeld) return
+        musicHeld = false
+        if (!document.hidden) music.play().catch(() => toast('可点音符继续播放。'))
+      }
       function landing() {
-        const sun =
-          '<svg aria-hidden="true" class="sun" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"><path d="M26 18c11-4 19 7 13 16-5 7-17 5-19-2-3-8 3-13 10-14m-3-5-2-9M16 17l-6-6m3 16-9 1m12 10-6 7m18-2-2 9m13-12 6 7m0-17 9 1M42 17l5-7"/></svg>'
-        const pencil =
-          '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4" stroke-linejoin="round"><path d="M4 19l1-5L17 2l5 5L10 19l-6 1zm11-15 5 5M5 14l5 5M3 23h18"/></svg>'
+        const mic =
+          '<svg aria-hidden="true" viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round">' +
+          '<rect x="21" y="3" width="14" height="24" rx="7"/><path d="M15 20a13 13 0 0 0 26 0M28 33v7m-6 0h12M9 14v12M3 18v4m44-8v12m6-8v4"/></svg>'
+        const today = new Date(state.today + 'T12:00:00')
+        const date = state.today.slice(5).replace('-', '/') + ' · 周' + '日一二三四五六'[today.getDay()]
         return (
-          '<div class="landing"><h1 class="greeting">今天，' +
-          sun +
-          '<span>练得怎么样？</span></h1>' +
-          '<img class="landscape" fetchpriority="high" src="/lakeside.png" width="1536" height="1024" alt="训练后，坐在湖边的草地上吹吹风">' +
-          '<div class="capture"><p class="invite">练了几组，今天感觉如何，<br>随口说说就好。</p>' +
-          quick() +
-          btn('type', pencil + '打字记录', 'type') +
-          '</div></div>'
+          '<div class="capture">' +
+          '<button class="journal" data-act="record" aria-label="记一笔" title="轻点说话">' +
+          mic + '记一笔<span>' + date + '</span></button>' +
+          btn('type', ic(16, 18) + '打字记录', 'type') +
+          '</div>'
         )
       }
       function workouts() {
         return mem.filter((m) => m.topic === 'workout')
       }
       function render() {
-        $('nav').innerHTML = titles.map((t, i) => btn('go' + i, t, page === i ? 'on' : '')).join('')
+        $('app').classList.toggle('gallery', page === 0)
+        $('nav').innerHTML = titles.map((t, i) =>
+          btn('go' + i, (page === 0 ? ic(i, 27) : '') + t, page === i ? 'on' : ''),
+        ).join('')
         $('nav').children[page].setAttribute('aria-current', 'page')
         $('content').classList.toggle('home', page === 0)
         const w = workouts(),
@@ -963,13 +1217,17 @@
         ;[state, mem] = await Promise.all([api('demo'), api('evolve/memories?limit=200')])
         render()
       }
+      let returnFocus
       function sheet(title, html) {
+        if ($('shade').style.display !== 'flex') returnFocus = document.activeElement
         $('shade').style.display = 'flex'
+        $('header').inert = true
         $('content').inert = true
         $('nav').inert = true
         $('sheet').innerHTML =
-          '<div class="spread"><h2>' + title + '</h2>' + btn('close', ic(7, 20), 'circle') + '</div>' + html
+          '<div class="spread"><h2 id="dialogTitle">' + title + '</h2>' + btn('close', ic(7, 20), 'circle') + '</div>' + html
         $('sheet').scrollTop = 0
+        $('sheet').focus({ preventScroll: true })
       }
       async function close() {
         voiceAttempt++
@@ -983,8 +1241,11 @@
         draft = null
         $('shade').style.display = 'none'
         $('sheet').replaceChildren()
+        releaseMusic()
+        $('header').inert = false
         $('content').inert = false
         $('nav').inert = false
+        if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true })
       }
       function editor(text = '', old = null, source = null) {
         editId = old?.memory_id
@@ -1081,6 +1342,7 @@
       }
       let voiceAttempt = 0
       function openMic() {
+        holdMusic()
         const attempt = ++voiceAttempt
         const last = $('input')?.value || ''
         const old = mem.find((m) => m.memory_id === editId)
@@ -1095,6 +1357,7 @@
         done.disabled = true
         start(attempt, { last, old, sourceText }, done).catch((err) => {
           if (attempt !== voiceAttempt) return
+          releaseMusic()
           editor(last, old, sourceText)
           $('events').textContent =
             err.name === 'NotAllowedError'
@@ -1155,6 +1418,7 @@
         clearInterval(r.clock)
         r.stream.getTracks().forEach((t) => t.stop())
         r.node.disconnect()
+        releaseMusic()
         await r.ctx.close()
         if (cancel || r.attempt !== voiceAttempt) return
         $('listening').textContent = '正在整理…'
@@ -1204,6 +1468,13 @@
         }
       }
       async function act(a) {
+        if (a === 'art') return artMenu()
+        if (a.startsWith('art-')) {
+          showPainting(Number(a.slice(4)))
+          return close()
+        }
+        if (a === 'music') return musicMenu()
+        if (a.startsWith('track-')) return toggleTrack(Number(a.slice(6)))
         if (a.startsWith('go')) {
           let n = +a.slice(2)
           if (n === 2) return ask(question)
@@ -1325,12 +1596,23 @@
         if (e.key === 'Escape' && $('shade').style.display === 'flex') dispatch('close')
         if (!e.isComposing && e.key === 'Enter' && e.target.id === 'question') dispatch('ask')
       })
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          musicHeld = false
+          music.pause()
+        }
+      })
       window.addEventListener('pagehide', () => {
+        musicHeld = false
+        music.pause()
         voiceAttempt++
         if (recording) stop(true)
       })
+      $('artIcon').innerHTML = ic(12, 22)
+      musicStatus()
+      openGallery()
       refresh().catch(() => {
-        $('content').textContent = '请通过本机预览服务打开此页。'
+        $('content').innerHTML = '<div class="enter">暂时无法读取示例，请刷新再试。</div>'
       })
     </script>
   </body>
