@@ -1,0 +1,4 @@
+# Install backend requirements and requirements-evolve first.
+psutil==7.2.2
+langgraph==1.2.25
+llama-cpp-python==0.3.38

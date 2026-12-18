@@ -1,0 +1,1501 @@
+{
+  "summary": {
+    "correct": [
+      24,
+      38
+    ],
+    "by_skill": {
+      "abstain": [
+        2,
+        2
+      ],
+      "adherence": [
+        0,
+        2
+      ],
+      "conflict": [
+        4,
+        4
+      ],
+      "cross": [
+        6,
+        6
+      ],
+      "date": [
+        2,
+        4
+      ],
+      "decision": [
+        0,
+        2
+      ],
+      "deleted": [
+        2,
+        2
+      ],
+      "expiry": [
+        2,
+        2
+      ],
+      "history": [
+        4,
+        4
+      ],
+      "isolation": [
+        0,
+        2
+      ],
+      "multihop": [
+        0,
+        2
+      ],
+      "pattern": [
+        0,
+        2
+      ],
+      "status": [
+        2,
+        2
+      ],
+      "update": [
+        0,
+        2
+      ]
+    },
+    "recall5": 0.75,
+    "p5": 0.18461538461538463,
+    "mrr5": 0.7051282051282052,
+    "eligible": 26,
+    "operations": {
+      "ADD": [
+        88,
+        88
+      ],
+      "UPDATE": [
+        8,
+        8
+      ],
+      "NONE": [
+        0,
+        2
+      ],
+      "DELETE": [
+        4,
+        4
+      ]
+    },
+    "query_ms": {
+      "p50": 11.044,
+      "p95": 27.665,
+      "n": 38
+    },
+    "event_ms": {
+      "p50": 24.392,
+      "p95": 37.083,
+      "n": 102
+    },
+    "pg_bytes": 1884160,
+    "seconds": 4.978,
+    "cpu_s": 6.422,
+    "peak_bytes": 305209344,
+    "python": "3.13.9"
+  },
+  "rows": [
+    {
+      "id": "u00/q0",
+      "skill": "update",
+      "answer": "2026-05-04 你记录过「我的目标是耐力」。",
+      "gold": [
+        "u00-036"
+      ],
+      "evidence": [
+        "u00-049"
+      ],
+      "ms": 27.665,
+      "correct": false,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q1",
+      "skill": "conflict",
+      "answer": "2026-04-17 你记录过「我喜欢晚上训练」。2026-04-07 你记录过「我喜欢在健身房训练」。",
+      "gold": [
+        "u00-037"
+      ],
+      "evidence": [
+        "u00-037",
+        "u00-025"
+      ],
+      "ms": 10.134,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q2",
+      "skill": "conflict",
+      "answer": "2026-04-17 你记录过「我喜欢晚上训练」。2026-04-07 你记录过「我喜欢在健身房训练」。",
+      "gold": [
+        "u00-025"
+      ],
+      "evidence": [
+        "u00-037",
+        "u00-025"
+      ],
+      "ms": 7.719,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q3",
+      "skill": "cross",
+      "answer": "2026-03-07 你记录过「我习惯先热身」。",
+      "gold": [
+        "u00-003"
+      ],
+      "evidence": [
+        "u00-003"
+      ],
+      "ms": 9.233,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q4",
+      "skill": "cross",
+      "answer": "2026-04-30 体重 91 kg。2026-04-05 体重 92.1 kg。2026-04-02 体重 92.2 kg。",
+      "gold": [
+        "u00-044"
+      ],
+      "evidence": [
+        "u00-044",
+        "u00-022",
+        "u00-020"
+      ],
+      "ms": 10.058,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q5",
+      "skill": "date",
+      "answer": "2026-05-03 你记录过「晚餐吃了米饭」。",
+      "gold": [
+        "u00-046"
+      ],
+      "evidence": [
+        "u00-046"
+      ],
+      "ms": 26.123,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q6",
+      "skill": "date",
+      "answer": "暂时没有相关的有效记录。能补充一下吗？",
+      "gold": [
+        "u00-042"
+      ],
+      "evidence": [],
+      "ms": 9.335,
+      "correct": false,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q7",
+      "skill": "cross",
+      "answer": "2026-05-03 你记录过「没睡好」。",
+      "gold": [
+        "u00-047"
+      ],
+      "evidence": [
+        "u00-047"
+      ],
+      "ms": 8.241,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q8",
+      "skill": "status",
+      "answer": "2026-05-04 你记录过「很累」。",
+      "gold": [
+        "u00-048"
+      ],
+      "evidence": [
+        "u00-048"
+      ],
+      "ms": 5.977,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q9",
+      "skill": "expiry",
+      "answer": "暂时没有相关的有效记录。能补充一下吗？",
+      "gold": [],
+      "evidence": [],
+      "ms": 11.305,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q10",
+      "skill": "deleted",
+      "answer": "暂时没有相关的有效记录。能补充一下吗？",
+      "gold": [],
+      "evidence": [],
+      "ms": 6.776,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q11",
+      "skill": "isolation",
+      "answer": "2026-04-30 体重 91 kg。2026-04-05 体重 92.1 kg。2026-04-02 体重 92.2 kg。",
+      "gold": [],
+      "evidence": [
+        "u00-044",
+        "u00-022",
+        "u00-020"
+      ],
+      "ms": 9.98,
+      "correct": false,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q12",
+      "skill": "abstain",
+      "answer": "还没有可对比的已完成记录，请先记录一次训练。",
+      "gold": [],
+      "evidence": [],
+      "ms": 14.578,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q13",
+      "skill": "history",
+      "answer": "2026-05-02 卧推完成 2 组，共 16 次，最高 46 kg。与 2026-04-28 相比，外部负荷总量变化 -2912 kg。",
+      "gold": [
+        "u00-035"
+      ],
+      "evidence": [
+        "u00-035",
+        "u00-034"
+      ],
+      "ms": 11.021,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q14",
+      "skill": "history",
+      "answer": "2026-04-27 深蹲完成 5 组，共 30 次，最高 38 kg。与 2026-04-19 相比，外部负荷总量变化 +648 kg。",
+      "gold": [
+        "u00-033"
+      ],
+      "evidence": [
+        "u00-033",
+        "u00-030"
+      ],
+      "ms": 9.788,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q15",
+      "skill": "pattern",
+      "answer": "2026-05-02 卧推完成 2 组，共 16 次，最高 46 kg。与 2026-04-28 相比，外部负荷总量变化 -2912 kg。",
+      "gold": [
+        "u00-026",
+        "u00-027",
+        "u00-028",
+        "u00-029",
+        "u00-030",
+        "u00-031",
+        "u00-032",
+        "u00-033",
+        "u00-034",
+        "u00-035"
+      ],
+      "evidence": [
+        "u00-035",
+        "u00-034"
+      ],
+      "ms": 12.421,
+      "correct": false,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q16",
+      "skill": "adherence",
+      "answer": "暂时没有相关的有效记录。能补充一下吗？",
+      "gold": [
+        "u00-026",
+        "u00-027",
+        "u00-028",
+        "u00-029",
+        "u00-030",
+        "u00-031",
+        "u00-032",
+        "u00-033",
+        "u00-034",
+        "u00-035"
+      ],
+      "evidence": [],
+      "ms": 7.137,
+      "correct": false,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q17",
+      "skill": "decision",
+      "answer": "你的目标是耐力。按你的偏好，可以把训练安排在晚上。你曾提到「我喜欢在健身房训练」。你平时的做法是「我习惯先热身」。2026-05-02 卧推完成 2 组，共 16 次，最高 46 kg。考虑到最近睡眠不佳、训练吃力，建议先不加重。请指定一个计划中至少两组的动作，重复动作需在计划编辑器中选择训练日。",
+      "gold": [
+        "u00-047",
+        "u00-048",
+        "u00-036",
+        "u00-037"
+      ],
+      "evidence": [
+        "u00-048",
+        "u00-047",
+        "u00-049",
+        "u00-003",
+        "u00-037",
+        "u00-025",
+        "u00-035",
+        "u00-034",
+        "u00-033"
+      ],
+      "ms": 30.239,
+      "correct": false,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u00/q18",
+      "skill": "multihop",
+      "answer": "2026-05-04 你记录过「我的目标是耐力」。",
+      "gold": [
+        "u00-036",
+        "u00-037"
+      ],
+      "evidence": [
+        "u00-049"
+      ],
+      "ms": 9.056,
+      "correct": false,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q0",
+      "skill": "update",
+      "answer": "2026-05-04 你记录过「我的目标是力量」。",
+      "gold": [
+        "u01-038"
+      ],
+      "evidence": [
+        "u01-051"
+      ],
+      "ms": 9.016,
+      "correct": false,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q1",
+      "skill": "conflict",
+      "answer": "2026-04-17 你记录过「我喜欢中午训练」。2026-04-07 你记录过「我喜欢在健身房训练」。",
+      "gold": [
+        "u01-039"
+      ],
+      "evidence": [
+        "u01-039",
+        "u01-025"
+      ],
+      "ms": 10.24,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q2",
+      "skill": "conflict",
+      "answer": "2026-04-17 你记录过「我喜欢中午训练」。2026-04-07 你记录过「我喜欢在健身房训练」。",
+      "gold": [
+        "u01-025"
+      ],
+      "evidence": [
+        "u01-039",
+        "u01-025"
+      ],
+      "ms": 12.526,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q3",
+      "skill": "cross",
+      "answer": "2026-03-07 你记录过「我习惯先热身」。",
+      "gold": [
+        "u01-003"
+      ],
+      "evidence": [
+        "u01-003"
+      ],
+      "ms": 8.654,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q4",
+      "skill": "cross",
+      "answer": "2026-04-30 体重 65 kg。2026-04-05 体重 66.1 kg。2026-04-02 体重 66.2 kg。",
+      "gold": [
+        "u01-046"
+      ],
+      "evidence": [
+        "u01-022",
+        "u01-020",
+        "u01-046"
+      ],
+      "ms": 13.256,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q5",
+      "skill": "date",
+      "answer": "2026-05-03 你记录过「晚餐吃了米饭」。",
+      "gold": [
+        "u01-048"
+      ],
+      "evidence": [
+        "u01-048"
+      ],
+      "ms": 17.402,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q6",
+      "skill": "date",
+      "answer": "暂时没有相关的有效记录。能补充一下吗？",
+      "gold": [
+        "u01-044"
+      ],
+      "evidence": [],
+      "ms": 10.064,
+      "correct": false,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q7",
+      "skill": "cross",
+      "answer": "2026-05-03 你记录过「睡得很好」。",
+      "gold": [
+        "u01-049"
+      ],
+      "evidence": [
+        "u01-049"
+      ],
+      "ms": 11.066,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q8",
+      "skill": "status",
+      "answer": "2026-05-04 你记录过「很累」。",
+      "gold": [
+        "u01-050"
+      ],
+      "evidence": [
+        "u01-050"
+      ],
+      "ms": 11.089,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q9",
+      "skill": "expiry",
+      "answer": "暂时没有相关的有效记录。能补充一下吗？",
+      "gold": [],
+      "evidence": [],
+      "ms": 12.982,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q10",
+      "skill": "deleted",
+      "answer": "暂时没有相关的有效记录。能补充一下吗？",
+      "gold": [],
+      "evidence": [],
+      "ms": 9.963,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q11",
+      "skill": "isolation",
+      "answer": "2026-04-30 体重 65 kg。2026-04-05 体重 66.1 kg。2026-04-02 体重 66.2 kg。",
+      "gold": [],
+      "evidence": [
+        "u01-046",
+        "u01-022",
+        "u01-020"
+      ],
+      "ms": 11.76,
+      "correct": false,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q12",
+      "skill": "abstain",
+      "answer": "还没有可对比的已完成记录，请先记录一次训练。",
+      "gold": [],
+      "evidence": [],
+      "ms": 15.932,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q13",
+      "skill": "history",
+      "answer": "2026-05-03 卧推完成 2 组，共 20 次，最高 59 kg。与 2026-05-01 相比，外部负荷总量变化 -452 kg。",
+      "gold": [
+        "u01-037"
+      ],
+      "evidence": [
+        "u01-037",
+        "u01-036"
+      ],
+      "ms": 14.755,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q14",
+      "skill": "history",
+      "answer": "2026-04-29 深蹲完成 4 组，共 48 次，最高 64 kg。与 2026-04-26 相比，外部负荷总量变化 +2328 kg。",
+      "gold": [
+        "u01-035"
+      ],
+      "evidence": [
+        "u01-035",
+        "u01-034"
+      ],
+      "ms": 14.702,
+      "correct": true,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q15",
+      "skill": "pattern",
+      "answer": "2026-05-03 卧推完成 2 组，共 20 次，最高 59 kg。与 2026-05-01 相比，外部负荷总量变化 -452 kg。",
+      "gold": [
+        "u01-026",
+        "u01-027",
+        "u01-028",
+        "u01-029",
+        "u01-030",
+        "u01-031",
+        "u01-032",
+        "u01-033",
+        "u01-034",
+        "u01-035",
+        "u01-036",
+        "u01-037"
+      ],
+      "evidence": [
+        "u01-037",
+        "u01-036"
+      ],
+      "ms": 19.362,
+      "correct": false,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q16",
+      "skill": "adherence",
+      "answer": "暂时没有相关的有效记录。能补充一下吗？",
+      "gold": [
+        "u01-026",
+        "u01-027",
+        "u01-028",
+        "u01-029",
+        "u01-030",
+        "u01-031",
+        "u01-032",
+        "u01-033",
+        "u01-034",
+        "u01-035",
+        "u01-036",
+        "u01-037"
+      ],
+      "evidence": [],
+      "ms": 14.685,
+      "correct": false,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q17",
+      "skill": "decision",
+      "answer": "你的目标是力量。按你的偏好，可以把训练安排在中午。你曾提到「我喜欢在健身房训练」。你平时的做法是「我习惯先热身」。2026-05-03 卧推完成 2 组，共 20 次，最高 59 kg。考虑到最近训练吃力，建议先不加重。请指定一个计划中至少两组的动作，重复动作需在计划编辑器中选择训练日。",
+      "gold": [
+        "u01-049",
+        "u01-050",
+        "u01-038",
+        "u01-039"
+      ],
+      "evidence": [
+        "u01-050",
+        "u01-049",
+        "u01-051",
+        "u01-003",
+        "u01-039",
+        "u01-025",
+        "u01-037",
+        "u01-036",
+        "u01-035"
+      ],
+      "ms": 26.84,
+      "correct": false,
+      "mode": "hybrid"
+    },
+    {
+      "id": "u01/q18",
+      "skill": "multihop",
+      "answer": "2026-05-04 你记录过「我的目标是力量」。",
+      "gold": [
+        "u01-038",
+        "u01-039"
+      ],
+      "evidence": [
+        "u01-051"
+      ],
+      "ms": 7.291,
+      "correct": false,
+      "mode": "hybrid"
+    }
+  ],
+  "operations": [
+    {
+      "id": "u00-000",
+      "op": "ADD",
+      "ref": null,
+      "ms": 574.773,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-001",
+      "op": "ADD",
+      "ref": null,
+      "ms": 32.997,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-002",
+      "op": "ADD",
+      "ref": null,
+      "ms": 23.902,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-003",
+      "op": "ADD",
+      "ref": null,
+      "ms": 24.65,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-004",
+      "op": "ADD",
+      "ref": null,
+      "ms": 31.012,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-005",
+      "op": "ADD",
+      "ref": null,
+      "ms": 27.693,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-006",
+      "op": "ADD",
+      "ref": null,
+      "ms": 28.791,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-007",
+      "op": "ADD",
+      "ref": null,
+      "ms": 23.546,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-008",
+      "op": "ADD",
+      "ref": null,
+      "ms": 21.705,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-009",
+      "op": "ADD",
+      "ref": null,
+      "ms": 18.708,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-010",
+      "op": "ADD",
+      "ref": null,
+      "ms": 22.83,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-011",
+      "op": "ADD",
+      "ref": null,
+      "ms": 26.159,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-012",
+      "op": "ADD",
+      "ref": null,
+      "ms": 23.748,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-013",
+      "op": "ADD",
+      "ref": null,
+      "ms": 21.437,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-014",
+      "op": "ADD",
+      "ref": null,
+      "ms": 20.346,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-015",
+      "op": "ADD",
+      "ref": null,
+      "ms": 20.895,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-016",
+      "op": "ADD",
+      "ref": null,
+      "ms": 26.868,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-017",
+      "op": "ADD",
+      "ref": null,
+      "ms": 20.874,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-018",
+      "op": "ADD",
+      "ref": null,
+      "ms": 28.442,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-019",
+      "op": "ADD",
+      "ref": null,
+      "ms": 24.852,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-020",
+      "op": "ADD",
+      "ref": null,
+      "ms": 26.839,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-021",
+      "op": "ADD",
+      "ref": null,
+      "ms": 19.367,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-022",
+      "op": "ADD",
+      "ref": null,
+      "ms": 24.482,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-023",
+      "op": "ADD",
+      "ref": null,
+      "ms": 24.952,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-024",
+      "op": "ADD",
+      "ref": null,
+      "ms": 21.697,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-026",
+      "op": "ADD",
+      "ref": null,
+      "ms": 62.697,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-025",
+      "op": "UPDATE",
+      "ref": "u00-002",
+      "ms": 28.183,
+      "expected": "UPDATE",
+      "correct": true
+    },
+    {
+      "id": "u00-027",
+      "op": "ADD",
+      "ref": null,
+      "ms": 31.013,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-028",
+      "op": "ADD",
+      "ref": null,
+      "ms": 28.143,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-036",
+      "op": "UPDATE",
+      "ref": "u00-000",
+      "ms": 24.444,
+      "expected": "UPDATE",
+      "correct": true
+    },
+    {
+      "id": "u00-037",
+      "op": "UPDATE",
+      "ref": "u00-001",
+      "ms": 21.239,
+      "expected": "UPDATE",
+      "correct": true
+    },
+    {
+      "id": "u00-029",
+      "op": "ADD",
+      "ref": null,
+      "ms": 33.642,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-030",
+      "op": "ADD",
+      "ref": null,
+      "ms": 33.908,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-031",
+      "op": "ADD",
+      "ref": null,
+      "ms": 31.707,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-038",
+      "op": "ADD",
+      "ref": null,
+      "ms": 21.37,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-032",
+      "op": "ADD",
+      "ref": null,
+      "ms": 36.004,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-040",
+      "op": "ADD",
+      "ref": null,
+      "ms": 26.819,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-039",
+      "op": "DELETE",
+      "ref": null,
+      "ms": 10.383,
+      "expected": "DELETE",
+      "correct": true
+    },
+    {
+      "id": "u00-041",
+      "op": "DELETE",
+      "ref": null,
+      "ms": 6.16,
+      "expected": "DELETE",
+      "correct": true
+    },
+    {
+      "id": "u00-042",
+      "op": "ADD",
+      "ref": null,
+      "ms": 19.109,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-033",
+      "op": "ADD",
+      "ref": null,
+      "ms": 28.625,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-034",
+      "op": "ADD",
+      "ref": null,
+      "ms": 32.774,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-043",
+      "op": "ADD",
+      "ref": null,
+      "ms": 25.045,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-044",
+      "op": "UPDATE",
+      "ref": "u00-043",
+      "ms": 29.669,
+      "expected": "UPDATE",
+      "correct": true
+    },
+    {
+      "id": "u00-045",
+      "op": "ADD",
+      "ref": null,
+      "ms": 21.032,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-035",
+      "op": "ADD",
+      "ref": null,
+      "ms": 26.63,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-046",
+      "op": "ADD",
+      "ref": null,
+      "ms": 17.832,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-047",
+      "op": "ADD",
+      "ref": null,
+      "ms": 16.766,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-048",
+      "op": "ADD",
+      "ref": null,
+      "ms": 17.478,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u00-049",
+      "op": "UPDATE",
+      "ref": "u00-036",
+      "ms": 20.424,
+      "expected": "NONE",
+      "correct": false
+    },
+    {
+      "id": "u01-000",
+      "op": "ADD",
+      "ref": null,
+      "ms": 17.12,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-001",
+      "op": "ADD",
+      "ref": null,
+      "ms": 17.976,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-002",
+      "op": "ADD",
+      "ref": null,
+      "ms": 17.033,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-003",
+      "op": "ADD",
+      "ref": null,
+      "ms": 17.632,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-004",
+      "op": "ADD",
+      "ref": null,
+      "ms": 23.359,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-005",
+      "op": "ADD",
+      "ref": null,
+      "ms": 20.649,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-006",
+      "op": "ADD",
+      "ref": null,
+      "ms": 20.248,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-007",
+      "op": "ADD",
+      "ref": null,
+      "ms": 20.304,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-008",
+      "op": "ADD",
+      "ref": null,
+      "ms": 23.149,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-009",
+      "op": "ADD",
+      "ref": null,
+      "ms": 22.557,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-010",
+      "op": "ADD",
+      "ref": null,
+      "ms": 29.764,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-011",
+      "op": "ADD",
+      "ref": null,
+      "ms": 23.596,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-012",
+      "op": "ADD",
+      "ref": null,
+      "ms": 29.582,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-013",
+      "op": "ADD",
+      "ref": null,
+      "ms": 21.785,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-014",
+      "op": "ADD",
+      "ref": null,
+      "ms": 26.775,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-015",
+      "op": "ADD",
+      "ref": null,
+      "ms": 24.231,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-016",
+      "op": "ADD",
+      "ref": null,
+      "ms": 30.116,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-017",
+      "op": "ADD",
+      "ref": null,
+      "ms": 22.349,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-018",
+      "op": "ADD",
+      "ref": null,
+      "ms": 24.339,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-019",
+      "op": "ADD",
+      "ref": null,
+      "ms": 19.202,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-020",
+      "op": "ADD",
+      "ref": null,
+      "ms": 23.268,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-021",
+      "op": "ADD",
+      "ref": null,
+      "ms": 20.674,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-022",
+      "op": "ADD",
+      "ref": null,
+      "ms": 21.339,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-023",
+      "op": "ADD",
+      "ref": null,
+      "ms": 18.014,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-024",
+      "op": "ADD",
+      "ref": null,
+      "ms": 17.806,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-026",
+      "op": "ADD",
+      "ref": null,
+      "ms": 27.066,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-025",
+      "op": "UPDATE",
+      "ref": "u01-002",
+      "ms": 19.221,
+      "expected": "UPDATE",
+      "correct": true
+    },
+    {
+      "id": "u01-027",
+      "op": "ADD",
+      "ref": null,
+      "ms": 22.494,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-028",
+      "op": "ADD",
+      "ref": null,
+      "ms": 34.012,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-029",
+      "op": "ADD",
+      "ref": null,
+      "ms": 32.772,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-038",
+      "op": "UPDATE",
+      "ref": "u01-000",
+      "ms": 27.161,
+      "expected": "UPDATE",
+      "correct": true
+    },
+    {
+      "id": "u01-030",
+      "op": "ADD",
+      "ref": null,
+      "ms": 32.239,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-031",
+      "op": "ADD",
+      "ref": null,
+      "ms": 34.943,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-039",
+      "op": "UPDATE",
+      "ref": "u01-001",
+      "ms": 22.475,
+      "expected": "UPDATE",
+      "correct": true
+    },
+    {
+      "id": "u01-032",
+      "op": "ADD",
+      "ref": null,
+      "ms": 31.542,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-033",
+      "op": "ADD",
+      "ref": null,
+      "ms": 44.287,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-040",
+      "op": "ADD",
+      "ref": null,
+      "ms": 26.187,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-042",
+      "op": "ADD",
+      "ref": null,
+      "ms": 22.693,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-041",
+      "op": "DELETE",
+      "ref": null,
+      "ms": 6.743,
+      "expected": "DELETE",
+      "correct": true
+    },
+    {
+      "id": "u01-043",
+      "op": "DELETE",
+      "ref": null,
+      "ms": 8.534,
+      "expected": "DELETE",
+      "correct": true
+    },
+    {
+      "id": "u01-034",
+      "op": "ADD",
+      "ref": null,
+      "ms": 35.959,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-044",
+      "op": "ADD",
+      "ref": null,
+      "ms": 25.152,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-035",
+      "op": "ADD",
+      "ref": null,
+      "ms": 41.793,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-045",
+      "op": "ADD",
+      "ref": null,
+      "ms": 26.8,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-046",
+      "op": "UPDATE",
+      "ref": "u01-045",
+      "ms": 37.029,
+      "expected": "UPDATE",
+      "correct": true
+    },
+    {
+      "id": "u01-036",
+      "op": "ADD",
+      "ref": null,
+      "ms": 38.173,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-047",
+      "op": "ADD",
+      "ref": null,
+      "ms": 28.803,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-037",
+      "op": "ADD",
+      "ref": null,
+      "ms": 37.083,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-048",
+      "op": "ADD",
+      "ref": null,
+      "ms": 22.652,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-049",
+      "op": "ADD",
+      "ref": null,
+      "ms": 23.542,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-050",
+      "op": "ADD",
+      "ref": null,
+      "ms": 24.826,
+      "expected": "ADD",
+      "correct": true
+    },
+    {
+      "id": "u01-051",
+      "op": "UPDATE",
+      "ref": "u01-038",
+      "ms": 27.312,
+      "expected": "NONE",
+      "correct": false
+    }
+  ]
+}

@@ -1,0 +1,5382 @@
+{
+ "history_sha256": "482fe130f361cf0fb45ac6bac07a8ca241bd48841eb9db3b0d819f1b4286b169",
+ "commits": 198,
+ "counts": {
+  ".": 11,
+  ".github": 3,
+  "artifacts": 21,
+  "backend": 402,
+  "deploy": 1,
+  "docs": 121,
+  "knowledge": 2,
+  "miniapp": 226,
+  "postgres": 1,
+  "preview": 4,
+  "scripts": 8
+ },
+ "files": [
+  {
+   "path": ".env.example",
+   "bytes": 2590,
+   "hash": "bfce425c0616f6a9296d4926b864e9350ab0d9ddff3253914d8094d27449df83"
+  },
+  {
+   "path": ".env.production.example",
+   "bytes": 2614,
+   "hash": "88dbadcd1d093b0bbf64909c0a6018498959663af5baf2b64e2e7614309efb65"
+  },
+  {
+   "path": ".gitattributes",
+   "bytes": 73,
+   "hash": "c70a665896e8375b425d40bf18ddd7402740cd75a820d29bb7cc3b6e35c65171"
+  },
+  {
+   "path": ".github/dependabot.yml",
+   "bytes": 388,
+   "hash": "c94a73dea451c6d8cf1f0b8f8dc44e6f0cf4a7270ac103fab30b6ceefe955ae4"
+  },
+  {
+   "path": ".github/workflows/daily-meal-live-eval.yml",
+   "bytes": 4288,
+   "hash": "fd09b1d15bcfda8af1f06dd59877bcf2a5089626d6016e06b7041c54f22e55df"
+  },
+  {
+   "path": ".github/workflows/test.yml",
+   "bytes": 4692,
+   "hash": "e983faf069c08de27c68791c3711e1e40c4bc3b7f55fd8fdfc2c3c46362356b4"
+  },
+  {
+   "path": ".gitignore",
+   "bytes": 654,
+   "hash": "569bc723869dcc422df90d0f235b75a96374a6062a8355cb3188cf8bc824f259"
+  },
+  {
+   "path": "Caddyfile",
+   "bytes": 460,
+   "hash": "135406cca24654a29e3e693a58c364b67cc7383e1d7fd23f29a7cf824e2c3a1f"
+  },
+  {
+   "path": "Caddyfile.dev",
+   "bytes": 39,
+   "hash": "120fa39ee8de7974800d9eed57596e8ad92fea785b5ce5f2962c30b96da13320"
+  },
+  {
+   "path": "LICENSE",
+   "bytes": 1065,
+   "hash": "528774f1d8bae8166ec912b1eee310e5153f580a7457e778c732f5f8a68e2648"
+  },
+  {
+   "path": "README.md",
+   "bytes": 5626,
+   "hash": "e5042532cc93b11ba3531196c05b25e11552096cab69d59696bc8e772c669f66",
+   "lines": 78
+  },
+  {
+   "path": "SECURITY.md",
+   "bytes": 1747,
+   "hash": "e924587537eccec1af7c01990303c68954f4ace97f29faa61f646c871c0de035",
+   "lines": 34
+  },
+  {
+   "path": "artifacts/agent-dev-notes/round-02/evidence/cases.json",
+   "bytes": 498681,
+   "hash": "55a51606091ed4dbd1d3d62d7f250a31d4daa7dc522ce62fccca3d10f648043e"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/contaminated/prod-v3-base-1.json",
+   "bytes": 16137,
+   "hash": "a5f62bfdcafe302e2e85a9dded30afbd08e13719d4699af49bfb7d85272a48a6"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/contaminated/prod-v3-cand-1.json",
+   "bytes": 79646,
+   "hash": "dbd5bd5d3efda99df66f45d18a7f173cf169708e9072bbee58f38814e268186c"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/contaminated/prod-v3-cand-2.json",
+   "bytes": 90471,
+   "hash": "572865b38ce12e465eb71c83e5fc2eb988a58de961ce1c7c72b6faf6a6bd8d9c"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/contaminated/prod-v4-base-1.json",
+   "bytes": 31910,
+   "hash": "b16c8ec29fdad5f666131ea7625ca1ccc67531c997a4ebeefe59383fa6eeb945"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/contaminated/prod-v4-cand-1.json",
+   "bytes": 39341,
+   "hash": "db23fbbc38df8ca52af092444132d72f5d89304909d4d06053a8d67f03f755cc"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/contaminated/prod-v4-cand-2.json",
+   "bytes": 39341,
+   "hash": "cc324f7fe49a2dd6d4e2b0d721aa156e8d09dd3fd018ef42c1461910ebaeb049"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/d6-blind-key.json",
+   "bytes": 4106,
+   "hash": "19d220b453079c7984e0d0bd47e041ccd899f6cee213d052fbd9c8eaf9f3c5ec"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/d6-implementer.json",
+   "bytes": 13564,
+   "hash": "605c4d7b6ab39972e4f911eb727aeed9520ae3b51a22b7e364a82f10564395b1"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/d6-independent.json",
+   "bytes": 14346,
+   "hash": "deb77c05f627c2982b4d4e90fd9a530429c25c27d91563a78aaaf32d75915dca"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/d6-packet.json",
+   "bytes": 76391,
+   "hash": "1325311421fb5c9f0c7f91e20cc1b5cfad3b073f885d2d2ce71e9441812de557"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/live_run.py",
+   "bytes": 15671,
+   "hash": "ae5bcbe81e6eb6600814ccbc85890fba2e12e0111a15cd69be89bff6eb05c583",
+   "functions": 7,
+   "tests": 0,
+   "lines": 291
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/port-summary.json",
+   "bytes": 2082,
+   "hash": "c209ed0906c0a671c84b9353d8e028cffa06da84698d88cf0cacf4a5a0b0bcf1"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/prod-v3-base-1.json",
+   "bytes": 33577,
+   "hash": "64181a8817b712185ebd057994c26ebdb6d3e4ee73c2481f00f5677536fab638"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/prod-v3-cand-1.json",
+   "bytes": 98345,
+   "hash": "3247cb777077497425ebccfefddaee99add67e01a6a86c644e5a4d5dc16ece54"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/prod-v4-base-1.json",
+   "bytes": 34077,
+   "hash": "9bc9bf0f224f5438934a6ffc3aaf6cba903750aa598c313c532bf95949e336b1"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/prod-v4-cand-1.json",
+   "bytes": 102610,
+   "hash": "5379bffd63381c4c89c6171cecbe29068dd43d369c6a485c48452fea1d54aae7"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/score-v3.json",
+   "bytes": 6743,
+   "hash": "d6ea5e77840b15d4c5400562c1cd1a95256a67bbaac2dc61d6b324824b29b953"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/score-v4.json",
+   "bytes": 6517,
+   "hash": "499a666fbdb29fc017ccae1d08bf80aeb0dd9fe25706fcd3a5a81b0f2002c068"
+  },
+  {
+   "path": "artifacts/agent-dev-notes/symptom-scope-prod-port/score_v12.py",
+   "bytes": 5607,
+   "hash": "23560110a8a976759bdb6df518a5b27982542b753acb069aad886644d1e78b7b",
+   "functions": 2,
+   "tests": 0,
+   "lines": 103
+  },
+  {
+   "path": "artifacts/agent-evals/task-benchmark-20260922/source-snapshot.json",
+   "bytes": 24124,
+   "hash": "233c0c7612cd1f5a6e48fef21d05f7bddba4eb388a46f3ee992f6aadebec1840"
+  },
+  {
+   "path": "backend/.dockerignore",
+   "bytes": 76,
+   "hash": "e6df9b939acb15256aff515ac2984ed8352c6336aff032291b815a26773c6064"
+  },
+  {
+   "path": "backend/Dockerfile",
+   "bytes": 671,
+   "hash": "64087bfb91154969fa5b876937349bb490215c63e524ef6e79a8f388421e8adb"
+  },
+  {
+   "path": "backend/alembic.ini",
+   "bytes": 636,
+   "hash": "980a836a250e5d5dc54ddfab9cfdd32a5077edd3f21f8b5ce967fbdd456dbbea"
+  },
+  {
+   "path": "backend/alembic/env.py",
+   "bytes": 1797,
+   "hash": "d9591ae6e4d4e3c15dd791999b10be539b37b0b06d7307172474dca75f574084",
+   "functions": 4,
+   "tests": 0,
+   "lines": 67
+  },
+  {
+   "path": "backend/alembic/script.py.mako",
+   "bytes": 594,
+   "hash": "7751187956408f7a64742e0bf746d0684d24013bfe11d1895d936d6757da1766"
+  },
+  {
+   "path": "backend/alembic/versions/0001_initial.py",
+   "bytes": 3684,
+   "hash": "c144a2b24010f1f5d9722147a03bda1b20e59953714496f84fab40539677c857",
+   "functions": 2,
+   "tests": 0,
+   "lines": 100
+  },
+  {
+   "path": "backend/alembic/versions/0002_data_assets.py",
+   "bytes": 4431,
+   "hash": "7d0b696757bc14f05e4305c17e4788b9c493a9ee90728dfa1e19efe7fcaa61f1",
+   "functions": 2,
+   "tests": 0,
+   "lines": 98
+  },
+  {
+   "path": "backend/alembic/versions/0003_chat.py",
+   "bytes": 1764,
+   "hash": "10cf8341e401b879014b4861261cc6842206c72c0fa54b0850acdf46a1b1e546",
+   "functions": 2,
+   "tests": 0,
+   "lines": 46
+  },
+  {
+   "path": "backend/alembic/versions/0004_workouts.py",
+   "bytes": 3934,
+   "hash": "35d0afb3fb925d59bd5efe61ad7eaec74e33d5876dfa9a18a8f35f9a1b8b4819",
+   "functions": 2,
+   "tests": 0,
+   "lines": 82
+  },
+  {
+   "path": "backend/alembic/versions/0005_meals.py",
+   "bytes": 1943,
+   "hash": "f7cce7fc7ee1b7de7cb17cbd90cc6e4fd58d9c0eee248c2cdc038a2997364708",
+   "functions": 2,
+   "tests": 0,
+   "lines": 50
+  },
+  {
+   "path": "backend/alembic/versions/0006_workout_execution.py",
+   "bytes": 2046,
+   "hash": "cb76bb9e1b1462c6f036a78b49bf2a702d4e0683df8034ebc1bb5811e5aabfc4",
+   "functions": 2,
+   "tests": 0,
+   "lines": 77
+  },
+  {
+   "path": "backend/alembic/versions/0007_workout_plan_name_snapshot.py",
+   "bytes": 643,
+   "hash": "6655057da4de4045cbdafc5becc4955d0439bc70761c3b46b620b9da0b5e847d",
+   "functions": 2,
+   "tests": 0,
+   "lines": 32
+  },
+  {
+   "path": "backend/alembic/versions/0008_wechat_identities.py",
+   "bytes": 1865,
+   "hash": "0928ab04723c42290207f027714349b186b4e21b0a0c2795a555c0b2b0c1769a",
+   "functions": 2,
+   "tests": 0,
+   "lines": 66
+  },
+  {
+   "path": "backend/alembic/versions/0009_adaptive_workout_plans.py",
+   "bytes": 1449,
+   "hash": "fab2ecb9e18aa252a2405d4fc56de25f0a397ad8c93fdd96c7342f697da5d1a1",
+   "functions": 2,
+   "tests": 0,
+   "lines": 55
+  },
+  {
+   "path": "backend/alembic/versions/0010_expand_profile_gender.py",
+   "bytes": 796,
+   "hash": "5a68d875248d8c3c8e18383bb1f4a2f25838b591c6d1fcd0d7a7f4886322dc73",
+   "functions": 2,
+   "tests": 0,
+   "lines": 38
+  },
+  {
+   "path": "backend/alembic/versions/0011_agent_runtime.py",
+   "bytes": 9315,
+   "hash": "36a8add3d9c8418ee6907597f0a7540db354ca0bf63bdb5d3aefbedeb098ee34",
+   "functions": 2,
+   "tests": 0,
+   "lines": 158
+  },
+  {
+   "path": "backend/alembic/versions/0012_agent_intent_observability.py",
+   "bytes": 1979,
+   "hash": "7015df0a8bc5cda3e9619d5d026d1a3d69da1ac47433eb4448c3dd059cc8fff6",
+   "functions": 2,
+   "tests": 0,
+   "lines": 70
+  },
+  {
+   "path": "backend/alembic/versions/0013_agent_run_queue.py",
+   "bytes": 1929,
+   "hash": "8c2b0be46813be7e898d87432f65493f76878c9c65c1afcb827d3370a35b62db",
+   "functions": 2,
+   "tests": 0,
+   "lines": 75
+  },
+  {
+   "path": "backend/alembic/versions/0014_agent_run_serialization.py",
+   "bytes": 1762,
+   "hash": "8c93177b8f67cf4f2dbc35e444a1c27fc9a6bf3fe82d15c26e4b8897e7796867",
+   "functions": 2,
+   "tests": 0,
+   "lines": 62
+  },
+  {
+   "path": "backend/alembic/versions/0015_agent_conversation_understanding.py",
+   "bytes": 1614,
+   "hash": "0aee5b19ee378383864803daa961c7333eec26d3f0b0698fc763efdbb506eb21",
+   "functions": 2,
+   "tests": 0,
+   "lines": 60
+  },
+  {
+   "path": "backend/alembic/versions/0016_agent_run_result_uniqueness.py",
+   "bytes": 1344,
+   "hash": "b7185bce43530bed87a6048cc8628a2d25ebc8ff12022bdf3c6e540c55ab3853",
+   "functions": 2,
+   "tests": 0,
+   "lines": 53
+  },
+  {
+   "path": "backend/alembic/versions/0017_agent_execution_trace.py",
+   "bytes": 1150,
+   "hash": "6fa3a731a221924030cb72693c3b6276bfb24478130d8989547b958836aea920",
+   "functions": 2,
+   "tests": 0,
+   "lines": 48
+  },
+  {
+   "path": "backend/alembic/versions/0018_agent_tool_call_uniqueness.py",
+   "bytes": 1275,
+   "hash": "d618ae4398ce07125ec68cb4645a54b3882f84147130d5daa73be8cef4f19a9e",
+   "functions": 2,
+   "tests": 0,
+   "lines": 51
+  },
+  {
+   "path": "backend/alembic/versions/0019_agent_intent_error_category.py",
+   "bytes": 593,
+   "hash": "c85af164cd7a17a9d2535440686e0f50a9060de3c3392f70da16d701c0b7362f",
+   "functions": 2,
+   "tests": 0,
+   "lines": 31
+  },
+  {
+   "path": "backend/alembic/versions/0020_agent_proposal_lifecycle.py",
+   "bytes": 9504,
+   "hash": "9a18285b4ec8e5d75b782708a01e305851d8973af3ebde067ffb11dcbbfb0e93",
+   "functions": 2,
+   "tests": 0,
+   "lines": 315
+  },
+  {
+   "path": "backend/alembic/versions/0021_agent_intent_semantics.py",
+   "bytes": 3728,
+   "hash": "b1fd5ee9cd51add608f51853fa5b46823469d7b8c9974ca69b8b98f0dc17a892",
+   "functions": 2,
+   "tests": 0,
+   "lines": 136
+  },
+  {
+   "path": "backend/alembic/versions/0022_general_proposals.py",
+   "bytes": 7962,
+   "hash": "8aa215f804d90b056d9c75cb6eab5df3841f3b6977019a8341129bffce07ba4b",
+   "functions": 2,
+   "tests": 0,
+   "lines": 214
+  },
+  {
+   "path": "backend/alembic/versions/0023_food_aliases_and_intent_v4.py",
+   "bytes": 3828,
+   "hash": "a28cde7f931c60a06437434c1678e49a89cb56f170667a0ba6ef14f7c64f6f2f",
+   "functions": 2,
+   "tests": 0,
+   "lines": 111
+  },
+  {
+   "path": "backend/alembic/versions/0024_agent_artifacts_and_evidence_v5.py",
+   "bytes": 6364,
+   "hash": "dba27fee2c9dc1606980cd3f4a55629ce2e5757e5f0acb667a6960c07af3068d",
+   "functions": 2,
+   "tests": 0,
+   "lines": 197
+  },
+  {
+   "path": "backend/alembic/versions/0025_agent_understanding_v6.py",
+   "bytes": 732,
+   "hash": "2e8c960fb59425b3e843871675d6872acc998cdbec8877f3c890f89e8994b1e2",
+   "functions": 2,
+   "tests": 0,
+   "lines": 36
+  },
+  {
+   "path": "backend/alembic/versions/0026_workout_adaptive_proposals.py",
+   "bytes": 2214,
+   "hash": "7cff479c90b5e7264193f60ea22eb5f0007dd1fe2ce1d1f734cfe4c2b6ed2b93",
+   "functions": 2,
+   "tests": 0,
+   "lines": 78
+  },
+  {
+   "path": "backend/alembic/versions/0027_training_lifecycle.py",
+   "bytes": 3757,
+   "hash": "4cb7637b3bb5dfe1d65c2180df7a6b6011e2b68692cf016d2a5e616e3846ecd2",
+   "functions": 2,
+   "tests": 0,
+   "lines": 70
+  },
+  {
+   "path": "backend/alembic/versions/0028_private_foods_energy.py",
+   "bytes": 2267,
+   "hash": "133180d88e042294096d008a61b6490b91a0582b76689cf583711d1c68aa8575",
+   "functions": 2,
+   "tests": 0,
+   "lines": 41
+  },
+  {
+   "path": "backend/alembic/versions/0029_exercise_energy_classification.py",
+   "bytes": 2617,
+   "hash": "7e966a0a619e78d02e5026d1b17886dd59917293252d1f7ced21e9992854da56",
+   "functions": 2,
+   "tests": 0,
+   "lines": 42
+  },
+  {
+   "path": "backend/alembic/versions/0030_expand_strength_exercises.py",
+   "bytes": 915,
+   "hash": "2797a93fa8ab61d4519e102c9945b1b732b4df45c2de6b1f1ad149febffe415f",
+   "functions": 2,
+   "tests": 0,
+   "lines": 24
+  },
+  {
+   "path": "backend/alembic/versions/0031_expand_food_library.py",
+   "bytes": 1280,
+   "hash": "223a23771ad632eccdbf86c694bed339c00593432ae34e9712d830650e0e7b73",
+   "functions": 2,
+   "tests": 0,
+   "lines": 27
+  },
+  {
+   "path": "backend/alembic/versions/0032_agent_queue_position.py",
+   "bytes": 795,
+   "hash": "d453bf08909f396cf00ad6dde37f3a0a426727574f3f356e9ca05bc85cc9470a",
+   "functions": 2,
+   "tests": 0,
+   "lines": 18
+  },
+  {
+   "path": "backend/alembic/versions/0033_model_budget.py",
+   "bytes": 1850,
+   "hash": "8c6d38cc726e7f809820044468775730b6cba30241173e4c91fcd6f2c3208f02",
+   "functions": 2,
+   "tests": 0,
+   "lines": 35
+  },
+  {
+   "path": "backend/alembic/versions/0034_evolve_memory.py",
+   "bytes": 1002,
+   "hash": "cfee4cce17e35bb36887baf41425f0b0b404eb4094c976a423ac75d502c2bb21",
+   "functions": 2,
+   "tests": 0,
+   "lines": 26
+  },
+  {
+   "path": "backend/app/__init__.py",
+   "bytes": 0,
+   "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "functions": 0,
+   "tests": 0,
+   "lines": 0
+  },
+  {
+   "path": "backend/app/config.py",
+   "bytes": 4004,
+   "hash": "97fecd7489b4b8e6227d1ea5264860d4e49ce496f2879845093ad3321c40a8e2",
+   "functions": 0,
+   "tests": 0,
+   "lines": 98
+  },
+  {
+   "path": "backend/app/data/FOOD-DATA-NOTICES.md",
+   "bytes": 3114,
+   "hash": "d2203f6465dad2861574a4442a5ba6dc23d225a9a9a1c2813d400bf49ef54e0d",
+   "lines": 63
+  },
+  {
+   "path": "backend/app/data/exercise_catalog_v1.json",
+   "bytes": 57152,
+   "hash": "d589022f5c1de7bc4f101f43564f53924f9ee6420c1ceeef96d8ad3f7ab02f96"
+  },
+  {
+   "path": "backend/app/data/food_catalog_v1.json",
+   "bytes": 65979,
+   "hash": "6dcbd7ee684932697ecb76ec59d1b8eb9d1b2b527ae116694b56c93420517078"
+  },
+  {
+   "path": "backend/app/database.py",
+   "bytes": 535,
+   "hash": "aa20eefaf45e7cb3e15c325243845f2148e791bd4b483f90cf75c349c7465402",
+   "functions": 1,
+   "tests": 0,
+   "lines": 16
+  },
+  {
+   "path": "backend/app/database_url.py",
+   "bytes": 1543,
+   "hash": "a8768a2072de74138e1333ede94aad6a19f63afa474f86079a06d0597202489b",
+   "functions": 1,
+   "tests": 0,
+   "lines": 44
+  },
+  {
+   "path": "backend/app/deps.py",
+   "bytes": 1188,
+   "hash": "97be076fc188e0cd0aa6979b9cc6f7fc1d29c706850cb9ebcb3db16edff773fb",
+   "functions": 2,
+   "tests": 0,
+   "lines": 34
+  },
+  {
+   "path": "backend/app/evolve/__init__.py",
+   "bytes": 67,
+   "hash": "434847bfb80c1d4dca45adf2190177a62acd93251761fbedc7c430d6d1fbe9c1",
+   "functions": 0,
+   "tests": 0,
+   "lines": 1
+  },
+  {
+   "path": "backend/app/evolve/agent.py",
+   "bytes": 1871,
+   "hash": "c9a2db9e7279102b2c9ffff00db7578e70cae9feb17656963695c863656b09a7",
+   "functions": 2,
+   "tests": 0,
+   "lines": 54
+  },
+  {
+   "path": "backend/app/evolve/api.py",
+   "bytes": 4546,
+   "hash": "81c5d29e282a59ad46f9ff7dc3886cab3b05d49e9de524036edf5797ba0c6edb",
+   "functions": 9,
+   "tests": 0,
+   "lines": 143
+  },
+  {
+   "path": "backend/app/evolve/coach.py",
+   "bytes": 8136,
+   "hash": "c7a3ea828dc7abdb846e74a6cfa914f0894c6cd594c03fdcc68fa8a3ef77c3d9",
+   "functions": 1,
+   "tests": 0,
+   "lines": 214
+  },
+  {
+   "path": "backend/app/evolve/dashboard.py",
+   "bytes": 1937,
+   "hash": "daf816852098b3dbe6c1881d4dbd2cbe1dede39082fd30e87d2877ad22f473ea",
+   "functions": 1,
+   "tests": 0,
+   "lines": 59
+  },
+  {
+   "path": "backend/app/evolve/extraction.py",
+   "bytes": 15217,
+   "hash": "20862eeb97f4de181328fb8c44952f12e9cd168a36311fbfcfc2d052c31ba4d5",
+   "functions": 8,
+   "tests": 0,
+   "lines": 347
+  },
+  {
+   "path": "backend/app/evolve/feedback.py",
+   "bytes": 3046,
+   "hash": "4f005f71bb68cbc44841d740043df0064c7363ed288bc684d5995235f9627d7c",
+   "functions": 3,
+   "tests": 0,
+   "lines": 87
+  },
+  {
+   "path": "backend/app/evolve/history.py",
+   "bytes": 5487,
+   "hash": "2e70c80ab326dca8751d1232d3821d64b8f7cd486f5be353c45a0b1341591209",
+   "functions": 3,
+   "tests": 0,
+   "lines": 152
+  },
+  {
+   "path": "backend/app/evolve/inference.py",
+   "bytes": 3270,
+   "hash": "361b23a12de42bc3658c4af3357a0857309903363c0c64c61566ab3d2be8d313",
+   "functions": 5,
+   "tests": 0,
+   "lines": 101
+  },
+  {
+   "path": "backend/app/evolve/media/afterglow.mp3",
+   "bytes": 361260,
+   "hash": "aad536c929a40b7cef7dc7a802eb5c0c7d24f169e2b6e26d69f017e1979e4db0"
+  },
+  {
+   "path": "backend/app/evolve/media/almond.jpg",
+   "bytes": 711820,
+   "hash": "149ff8a9787426ebd348d07964e235cf263e79227de0d0aaf14ab646f1d00122"
+  },
+  {
+   "path": "backend/app/evolve/media/birch.jpg",
+   "bytes": 685401,
+   "hash": "16bd92fe0895630b1139425d68e8ab0d0c5e9019ae053c274ca60a6cbcda9940"
+  },
+  {
+   "path": "backend/app/evolve/media/coast.jpg",
+   "bytes": 421507,
+   "hash": "ccf5b62a4c8455a7d1926ac7268b4a3d00c1b974a756ad3c0062e91c7ad44dbb"
+  },
+  {
+   "path": "backend/app/evolve/media/garden.jpg",
+   "bytes": 2500285,
+   "hash": "fa1050c89e2cd392e0c424a540f8da3e7a3ce89cb8e752861452f73c33b75275"
+  },
+  {
+   "path": "backend/app/evolve/media/iris.jpg",
+   "bytes": 856887,
+   "hash": "f15b6e826833e369b0ee49ecf491ecf09db52f5c0f6c3248e63f156a33829447"
+  },
+  {
+   "path": "backend/app/evolve/media/lilies.jpg",
+   "bytes": 135161,
+   "hash": "6405c35b3364004bd9227b81a0038736d1ec83590ef3f78217bcfde9dcb69256"
+  },
+  {
+   "path": "backend/app/evolve/media/meadow.mp3",
+   "bytes": 933945,
+   "hash": "fee7d29537281d7aeb51ceea23a1046e443d2e84317350f13a68392ae9b9f527"
+  },
+  {
+   "path": "backend/app/evolve/media/rhone.jpg",
+   "bytes": 729732,
+   "hash": "eec7ebe303a775f1c4b7b03252c3b2e24b0c4ed0fef6cfad1a5559282ba03815"
+  },
+  {
+   "path": "backend/app/evolve/media/spring.mp3",
+   "bytes": 1580751,
+   "hash": "bbd7ae9afa7ca095ee95b9c49579c73daeee80e83a07d276e1b6b9b926066053"
+  },
+  {
+   "path": "backend/app/evolve/media/summer-night.mp3",
+   "bytes": 408583,
+   "hash": "ca93e0242d88cdb076a50a0ddf53c4dadef357922f506304430bf27d819bb4f0"
+  },
+  {
+   "path": "backend/app/evolve/media/sunset.jpg",
+   "bytes": 825501,
+   "hash": "7ff6cd5ea32dba1f2eeb570534d5daea877571e65695fdae4a26714229ff1aae"
+  },
+  {
+   "path": "backend/app/evolve/media/tide.mp3",
+   "bytes": 517824,
+   "hash": "0c770339118c58f4afc9c13f30e59008a4dfb06592d65216546a241c7aeca414"
+  },
+  {
+   "path": "backend/app/evolve/media/wheat.jpg",
+   "bytes": 1341631,
+   "hash": "81c96d04bfc73b0d0bcd65404765e2d4826ef71187f327bf57ba0d7e277ba7b8"
+  },
+  {
+   "path": "backend/app/evolve/memory.py",
+   "bytes": 16090,
+   "hash": "70b674b2c9e58d22e10098bc68c3566260e5ab7856e04382286b8ff2d69d89f0",
+   "functions": 15,
+   "tests": 0,
+   "lines": 411
+  },
+  {
+   "path": "backend/app/evolve/planning.py",
+   "bytes": 11879,
+   "hash": "6054cf5664d7b8d6fd6cd3912482c61458efe27bec14cffb55458ca0fb1197d5",
+   "functions": 1,
+   "tests": 0,
+   "lines": 283
+  },
+  {
+   "path": "backend/app/evolve/proposals.py",
+   "bytes": 4120,
+   "hash": "60a42f4804eae04783087c88a239f46637093668eac51841fd9bd2a735d19b08",
+   "functions": 3,
+   "tests": 0,
+   "lines": 113
+  },
+  {
+   "path": "backend/app/evolve/recall.py",
+   "bytes": 2156,
+   "hash": "2a5bede0f43f34fa6934b6d7e7f84e35abf6900ea43416a8175366c07d4c7202",
+   "functions": 2,
+   "tests": 0,
+   "lines": 62
+  },
+  {
+   "path": "backend/app/evolve/schemas.py",
+   "bytes": 987,
+   "hash": "3cef217968e57c163df66c3a10353765ea44f8496e289e0e5a828bf320d9ba67",
+   "functions": 0,
+   "tests": 0,
+   "lines": 27
+  },
+  {
+   "path": "backend/app/main.py",
+   "bytes": 4231,
+   "hash": "8a374f431c9a588ad98bed10184179ef8249b035aa8fee8c8ee82b975c0a842d",
+   "functions": 7,
+   "tests": 0,
+   "lines": 121
+  },
+  {
+   "path": "backend/app/models/__init__.py",
+   "bytes": 1077,
+   "hash": "872a0f4d19f4403938615da74dc9a21990a2dfe037f199ec8f742e54dfbdae43",
+   "functions": 0,
+   "tests": 0,
+   "classes": [],
+   "lines": 25
+  },
+  {
+   "path": "backend/app/models/agent.py",
+   "bytes": 23247,
+   "hash": "28f1508e08d1b018c6aa186108ee4688181dd611669b76a1122a2c4a05ba9713",
+   "functions": 1,
+   "tests": 0,
+   "classes": [
+    "AgentConversation",
+    "AgentRun",
+    "AgentMessage",
+    "AgentArtifact",
+    "AgentToolCall",
+    "AgentProposal",
+    "AgentMemory"
+   ],
+   "lines": 582
+  },
+  {
+   "path": "backend/app/models/chat.py",
+   "bytes": 1517,
+   "hash": "17858737a9a9403cda9f4bf5e78e7634290211ced74ff5f18443cb801bb693f4",
+   "functions": 2,
+   "tests": 0,
+   "classes": [
+    "ChatSession",
+    "ChatMessage"
+   ],
+   "lines": 35
+  },
+  {
+   "path": "backend/app/models/exercise.py",
+   "bytes": 2340,
+   "hash": "f2cd7252533bc3cf29881aed0297428230154bc5740bec4ac2a1159fcb7d6fa7",
+   "functions": 0,
+   "tests": 0,
+   "classes": [
+    "Exercise",
+    "ExerciseCatalogImport"
+   ],
+   "lines": 40
+  },
+  {
+   "path": "backend/app/models/food.py",
+   "bytes": 3649,
+   "hash": "40a0ebaa72d32a1faa9b276e28f8bd7c673844edb91afb7217c3ae1c57298e54",
+   "functions": 0,
+   "tests": 0,
+   "classes": [
+    "Food",
+    "FoodCatalogImport",
+    "FoodAlias",
+    "CustomFood"
+   ],
+   "lines": 79
+  },
+  {
+   "path": "backend/app/models/knowledge.py",
+   "bytes": 912,
+   "hash": "9cee97aff1256d137adcb351d023baaaa8b864617f3917cec147995536cc6166",
+   "functions": 0,
+   "tests": 0,
+   "classes": [
+    "KnowledgeChunk"
+   ],
+   "lines": 24
+  },
+  {
+   "path": "backend/app/models/meal.py",
+   "bytes": 1751,
+   "hash": "01a33ad6715ed9641dc57a39a36d6a18187b4c49fbe9c7b3d33dbf0ccfb168a8",
+   "functions": 2,
+   "tests": 0,
+   "classes": [
+    "MealLog",
+    "MealItem"
+   ],
+   "lines": 39
+  },
+  {
+   "path": "backend/app/models/model_budget.py",
+   "bytes": 1795,
+   "hash": "4470952a2edb945889654d3ef78f5d6bb1f1ad8fee959afa138d0647e50528e6",
+   "functions": 0,
+   "tests": 0,
+   "classes": [
+    "ModelBudget",
+    "ModelCharge"
+   ],
+   "lines": 34
+  },
+  {
+   "path": "backend/app/models/profile.py",
+   "bytes": 2364,
+   "hash": "7fe663297d9e298320e4696b9750dd92976272029a88fdbc72e8d1ac183a2bdc",
+   "functions": 0,
+   "tests": 0,
+   "classes": [
+    "UserProfile",
+    "WeightLog"
+   ],
+   "lines": 49
+  },
+  {
+   "path": "backend/app/models/user.py",
+   "bytes": 727,
+   "hash": "f5b10d6acf73b3d8859cff94f97f063f426e4d2e667c3c586bc2f32491c17426",
+   "functions": 0,
+   "tests": 0,
+   "classes": [
+    "User"
+   ],
+   "lines": 23
+  },
+  {
+   "path": "backend/app/models/wechat.py",
+   "bytes": 1040,
+   "hash": "4dcd2dc6e85ba1c7b813fc933a0005ba50a9953c724c2ab388cd6d602598635d",
+   "functions": 0,
+   "tests": 0,
+   "classes": [
+    "WeChatIdentity"
+   ],
+   "lines": 30
+  },
+  {
+   "path": "backend/app/models/workout.py",
+   "bytes": 5492,
+   "hash": "e69aa4994e32a1de7da8f068ca0c403732856e14ba3a44cf7a662bef8525bea8",
+   "functions": 4,
+   "tests": 0,
+   "classes": [
+    "WorkoutPlan",
+    "PlannedExercise",
+    "WorkoutSession",
+    "SessionExercise"
+   ],
+   "lines": 109
+  },
+  {
+   "path": "backend/app/routers/__init__.py",
+   "bytes": 0,
+   "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "functions": 0,
+   "tests": 0,
+   "lines": 0
+  },
+  {
+   "path": "backend/app/routers/agent.py",
+   "bytes": 12135,
+   "hash": "93b2c6630f50008df7f67732f3ac76454e877e3703ea7d2f99d197aaed728e5c",
+   "functions": 12,
+   "tests": 0,
+   "lines": 367
+  },
+  {
+   "path": "backend/app/routers/auth.py",
+   "bytes": 6120,
+   "hash": "0cebff62998c0dafe33e2f28e986421fa75d9bc24ef279184f55b016891b38a9",
+   "functions": 5,
+   "tests": 0,
+   "lines": 174
+  },
+  {
+   "path": "backend/app/routers/chat.py",
+   "bytes": 2509,
+   "hash": "f3b998cac7b6568a3dd833539cab7c82e7636830ce6f858be78193fbe2b28ac9",
+   "functions": 3,
+   "tests": 0,
+   "lines": 80
+  },
+  {
+   "path": "backend/app/routers/exercises.py",
+   "bytes": 5809,
+   "hash": "ea77ccadb1458115cb6ac56f62ac7f7c567fb32dd57751ab8cca3393faf4c753",
+   "functions": 5,
+   "tests": 0,
+   "lines": 108
+  },
+  {
+   "path": "backend/app/routers/foods.py",
+   "bytes": 4603,
+   "hash": "a2e0ef6841ee45ddae8952d3876e3cb96814a37cd7b3a66bbdbde41db20a9bd7",
+   "functions": 6,
+   "tests": 0,
+   "lines": 98
+  },
+  {
+   "path": "backend/app/routers/meals.py",
+   "bytes": 7546,
+   "hash": "9b7cfe6457e08517bed83f18825dc0cc34b15904584f2f40de0e166918e11cbe",
+   "functions": 8,
+   "tests": 0,
+   "lines": 201
+  },
+  {
+   "path": "backend/app/routers/profile.py",
+   "bytes": 4594,
+   "hash": "e09e5f6671658954a2aa253d101aaf135c7bf416f0bc74e6cba769dfa0708eba",
+   "functions": 4,
+   "tests": 0,
+   "lines": 140
+  },
+  {
+   "path": "backend/app/routers/proposals.py",
+   "bytes": 6823,
+   "hash": "8d72bd19f65dbfde1a651780d9721b2be2eb9151cb6cd624052464710114b52f",
+   "functions": 7,
+   "tests": 0,
+   "lines": 216
+  },
+  {
+   "path": "backend/app/routers/workouts.py",
+   "bytes": 29399,
+   "hash": "c61fe71a3ddace409be831ea1f72021ab9f22d065e236681582bc3c36ddf7b04",
+   "functions": 23,
+   "tests": 0,
+   "lines": 792
+  },
+  {
+   "path": "backend/app/schemas/__init__.py",
+   "bytes": 0,
+   "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "functions": 0,
+   "tests": 0,
+   "lines": 0
+  },
+  {
+   "path": "backend/app/schemas/agent.py",
+   "bytes": 6765,
+   "hash": "9ebf927f24127d3a24e21eb60974a8425e37dadca93c5d05c7f4262417933da8",
+   "functions": 4,
+   "tests": 0,
+   "lines": 205
+  },
+  {
+   "path": "backend/app/schemas/agent_plan_adjustment_proposal.py",
+   "bytes": 18904,
+   "hash": "f332f73636561c5a448679609d9b92560e3ec18178749b53dec101ac738f70fe",
+   "functions": 16,
+   "tests": 0,
+   "lines": 551
+  },
+  {
+   "path": "backend/app/schemas/agent_plan_adjustment_proposal_api.py",
+   "bytes": 4431,
+   "hash": "8d4e1478a9f66822041a836cb723f9f32438b43f09bd35a69097cf0f147ba6d5",
+   "functions": 3,
+   "tests": 0,
+   "lines": 135
+  },
+  {
+   "path": "backend/app/schemas/agent_planning.py",
+   "bytes": 6931,
+   "hash": "2ab630e9f7ad3ebf879f2cf5dc2d93887502ed261395036b4c01212d6225f8f3",
+   "functions": 3,
+   "tests": 0,
+   "lines": 202
+  },
+  {
+   "path": "backend/app/schemas/agent_task.py",
+   "bytes": 4114,
+   "hash": "f2a5ac1f9a0911db645edc8752e5bfdc90c947392cd50bfd4cea4766f6fa4ded",
+   "functions": 0,
+   "tests": 0,
+   "lines": 98
+  },
+  {
+   "path": "backend/app/schemas/agent_tool_registry.py",
+   "bytes": 19687,
+   "hash": "56056547c25334ae0698f146b37b54a7ca45ae88bea9b25af3197ef4c237f280",
+   "functions": 11,
+   "tests": 0,
+   "lines": 541
+  },
+  {
+   "path": "backend/app/schemas/agent_trace.py",
+   "bytes": 10588,
+   "hash": "21e0f82f3ee34ce6191ceb3085121ebcd86864105ba1900077cb795dbf5b5291",
+   "functions": 3,
+   "tests": 0,
+   "lines": 310
+  },
+  {
+   "path": "backend/app/schemas/auth.py",
+   "bytes": 1371,
+   "hash": "14d0c94851ea39bd43e4ee730f53027f1a1180a130ad92ba85a6c2d5325b377b",
+   "functions": 4,
+   "tests": 0,
+   "lines": 56
+  },
+  {
+   "path": "backend/app/schemas/chat.py",
+   "bytes": 559,
+   "hash": "d0c7cf753d44c1e7cb9cbbf66470ced8d36af30b93d756d47992f0d076f573d8",
+   "functions": 0,
+   "tests": 0,
+   "lines": 28
+  },
+  {
+   "path": "backend/app/schemas/exercise.py",
+   "bytes": 1810,
+   "hash": "b60130032c7f645c3c178063dfdaea60b52be22e703e9d0c3305172ad406c065",
+   "functions": 2,
+   "tests": 0,
+   "lines": 53
+  },
+  {
+   "path": "backend/app/schemas/exercise_energy.py",
+   "bytes": 1291,
+   "hash": "31da5178d27e2e1a915f3ee4fbe8503c8e59ec5d2051620ff45ab3f3f79e9bc9",
+   "functions": 1,
+   "tests": 0,
+   "lines": 33
+  },
+  {
+   "path": "backend/app/schemas/food.py",
+   "bytes": 2001,
+   "hash": "afe0c9ebe5e2dafe372a81b009cf8979c2e86ace29d5d2a962ea8d98e2b7ab8c",
+   "functions": 2,
+   "tests": 0,
+   "lines": 64
+  },
+  {
+   "path": "backend/app/schemas/meal.py",
+   "bytes": 2782,
+   "hash": "acafe015d2cc0581f31ec84b4ea2075cc8eb29315bc3788f856956a3461d1d0d",
+   "functions": 3,
+   "tests": 0,
+   "lines": 96
+  },
+  {
+   "path": "backend/app/schemas/plan_management_proposal.py",
+   "bytes": 6584,
+   "hash": "db6af7f2a5007c2d546dfbd0dbcbf9e7431c19737c6e90ddf6929f9494fcc517",
+   "functions": 3,
+   "tests": 0,
+   "lines": 191
+  },
+  {
+   "path": "backend/app/schemas/profile.py",
+   "bytes": 2742,
+   "hash": "74a956e6f7911cbd62d850125c4cddc95e3f6e683cdcb1a508571f25e340cf4c",
+   "functions": 2,
+   "tests": 0,
+   "lines": 75
+  },
+  {
+   "path": "backend/app/schemas/workout.py",
+   "bytes": 13155,
+   "hash": "ebf4dc8038aea07a65415a2b3c26731f0fed3c1f0839ca761861ff6fe0c450e6",
+   "functions": 6,
+   "tests": 0,
+   "lines": 358
+  },
+  {
+   "path": "backend/app/services/__init__.py",
+   "bytes": 0,
+   "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "functions": 0,
+   "tests": 0,
+   "lines": 0
+  },
+  {
+   "path": "backend/app/services/adaptive_planner.py",
+   "bytes": 15899,
+   "hash": "872356fb2b9cb3a1f009930bfb2a6dc725a8e7010db0d1df97597c8a6f7e179c",
+   "functions": 12,
+   "tests": 0,
+   "lines": 449
+  },
+  {
+   "path": "backend/app/services/agent.py",
+   "bytes": 4166,
+   "hash": "6c7d3593044922bceb2b42ac390d5f0d777f0b19354dba333540b9e8b75e1bde",
+   "functions": 3,
+   "tests": 0,
+   "lines": 112
+  },
+  {
+   "path": "backend/app/services/agent_change_validation.py",
+   "bytes": 16235,
+   "hash": "0a3f984e9c097c863bfcb7a3b0aa51443884b64d8292e5778d3b2dd14cc6650c",
+   "functions": 15,
+   "tests": 0,
+   "lines": 456
+  },
+  {
+   "path": "backend/app/services/agent_controller.py",
+   "bytes": 75577,
+   "hash": "f29f3ec93ac377d732f9eafc99f6aeb00ad9344e93e3437b3802332b2c79ef83",
+   "functions": 34,
+   "tests": 0,
+   "lines": 2158
+  },
+  {
+   "path": "backend/app/services/agent_daily_meal_plans.py",
+   "bytes": 65096,
+   "hash": "28f6bbd011e68ddfde69ae0066f6ccb685c5f4d80f76fd5f0ef9270fa837bdbb",
+   "functions": 40,
+   "tests": 0,
+   "lines": 1689
+  },
+  {
+   "path": "backend/app/services/agent_domain_proposals.py",
+   "bytes": 68363,
+   "hash": "ad8c791411c3ebabbe73d6d8be51d8360dc4437bb0f03075f30c846b6aee11b4",
+   "functions": 30,
+   "tests": 0,
+   "lines": 1786
+  },
+  {
+   "path": "backend/app/services/agent_evidence_contract.py",
+   "bytes": 3408,
+   "hash": "d185c274a03870a4d9f9c013846b8c4ec27bd7ab80aa287b6fef60d7b31a1a9f",
+   "functions": 4,
+   "tests": 0,
+   "lines": 64
+  },
+  {
+   "path": "backend/app/services/agent_intent.py",
+   "bytes": 64089,
+   "hash": "1fae9eb37491840f5dbfb314cbfdf341a722db524095736f48c04d60ec83d685",
+   "functions": 29,
+   "tests": 0,
+   "lines": 1708
+  },
+  {
+   "path": "backend/app/services/agent_intent_model.py",
+   "bytes": 59302,
+   "hash": "61acb864f8d06977e6f94e3b7ee65661abd300a9772fb91dab09a6181dc26a41",
+   "functions": 25,
+   "tests": 0,
+   "lines": 1248
+  },
+  {
+   "path": "backend/app/services/agent_jobs.py",
+   "bytes": 16446,
+   "hash": "6d07d6af5f4e1ae386bd0a0f4ef04fd16fe107b97aa53072b9682020b1240837",
+   "functions": 8,
+   "tests": 0,
+   "lines": 495
+  },
+  {
+   "path": "backend/app/services/agent_plan_adjustment_proposal_decisions.py",
+   "bytes": 13439,
+   "hash": "596f33ff7ffbea33b6a8f97c46f589ff9a44539cb9aca0df2d240b53f2623657",
+   "functions": 10,
+   "tests": 0,
+   "lines": 386
+  },
+  {
+   "path": "backend/app/services/agent_plan_adjustment_proposal_execution.py",
+   "bytes": 11768,
+   "hash": "c9a40053126764246641e24c8c1ee928755b7df01c85883bed8925852fbfdd3b",
+   "functions": 10,
+   "tests": 0,
+   "lines": 371
+  },
+  {
+   "path": "backend/app/services/agent_plan_adjustment_proposal_persistence.py",
+   "bytes": 4637,
+   "hash": "55ee4e8fb39fe71b01b9bfb0fc4c2755e12aebb0cd4c7a68b90ad2f13bc10a58",
+   "functions": 3,
+   "tests": 0,
+   "lines": 149
+  },
+  {
+   "path": "backend/app/services/agent_plan_adjustment_proposal_trace.py",
+   "bytes": 2189,
+   "hash": "9e8696378823a5a5b623f3173d53473ad3377c372baa0e3c8fcc676a5822fc1e",
+   "functions": 5,
+   "tests": 0,
+   "lines": 72
+  },
+  {
+   "path": "backend/app/services/agent_plan_adjustment_proposals.py",
+   "bytes": 41618,
+   "hash": "3ad5aa2c23d81bab61b5343e344e693bb17d4503801903413f7455c6fb9766f0",
+   "functions": 29,
+   "tests": 0,
+   "lines": 1117
+  },
+  {
+   "path": "backend/app/services/agent_plan_completeness.py",
+   "bytes": 10657,
+   "hash": "3b5226b361235fcf5a67a93e5ddc296e86b5cbddd240ed8e221b1a76690a642b",
+   "functions": 9,
+   "tests": 0,
+   "lines": 172
+  },
+  {
+   "path": "backend/app/services/agent_plan_quantities.py",
+   "bytes": 5604,
+   "hash": "d78335232626719a80f859569ffe57f1cf8eb2d3961375a81dc52e206f3a02ee",
+   "functions": 3,
+   "tests": 0,
+   "lines": 117
+  },
+  {
+   "path": "backend/app/services/agent_planner.py",
+   "bytes": 25342,
+   "hash": "315faa68cfb8e0987f668e28c9f9544d6f49442bae724ae72d20d731af6d5c2b",
+   "functions": 18,
+   "tests": 0,
+   "lines": 613
+  },
+  {
+   "path": "backend/app/services/agent_query_context.py",
+   "bytes": 2698,
+   "hash": "14e966ce7eaba808e20f67453f3ae42884ab7574779445f30ff9daa40ab09c97",
+   "functions": 3,
+   "tests": 0,
+   "lines": 56
+  },
+  {
+   "path": "backend/app/services/agent_query_reports.py",
+   "bytes": 12354,
+   "hash": "d4dc7225408905faa4044cf37beeadf5be32551730cc562f6de80c762955574f",
+   "functions": 9,
+   "tests": 0,
+   "lines": 228
+  },
+  {
+   "path": "backend/app/services/agent_response_style.py",
+   "bytes": 3598,
+   "hash": "ce15c3e0d1167a533c483f3ab60bf0c33a30afc5c64f7880a047ab0c26efa8a6",
+   "functions": 1,
+   "tests": 0,
+   "lines": 56
+  },
+  {
+   "path": "backend/app/services/agent_run_order.py",
+   "bytes": 1698,
+   "hash": "f66c8284053b90bdb4f3a957567db991b6a6efb6459cde2ac6905c6cbbaae23a",
+   "functions": 2,
+   "tests": 0,
+   "lines": 35
+  },
+  {
+   "path": "backend/app/services/agent_runtime.py",
+   "bytes": 123341,
+   "hash": "fc64f3e4da5f3fd94077baff56d01d16bec812fad060c32835fef0d28b88bd3d",
+   "functions": 38,
+   "tests": 0,
+   "lines": 2983
+  },
+  {
+   "path": "backend/app/services/agent_structured_errors.py",
+   "bytes": 1918,
+   "hash": "599c427d214de50d9f208ae8aa826fd147318b35b99b418ac65f36ad123548ac",
+   "functions": 3,
+   "tests": 0,
+   "lines": 53
+  },
+  {
+   "path": "backend/app/services/agent_symptom_facts.py",
+   "bytes": 13807,
+   "hash": "8c03d9691c142efc3f0b0f97d917b9eacc9d79372e8d2b2993ffb6723a74d6fd",
+   "functions": 5,
+   "tests": 0,
+   "lines": 293
+  },
+  {
+   "path": "backend/app/services/agent_symptom_scope.py",
+   "bytes": 38659,
+   "hash": "96c50207d96a5645f98c21dab45a40a737eeffc747197c868a75e5e1fc7b8b7c",
+   "functions": 26,
+   "tests": 0,
+   "lines": 779
+  },
+  {
+   "path": "backend/app/services/agent_task_state.py",
+   "bytes": 30188,
+   "hash": "58b8cc70e21df98d4d9b96518abf7042a70b321772f168563ee7e2e0c8adce2c",
+   "functions": 21,
+   "tests": 0,
+   "lines": 514
+  },
+  {
+   "path": "backend/app/services/agent_tool_registry.py",
+   "bytes": 24782,
+   "hash": "0d58a0b855fe750a02fe95ffde4d4b583ff061ba8f2751fde2db56de65a06ab2",
+   "functions": 1,
+   "tests": 0,
+   "lines": 656
+  },
+  {
+   "path": "backend/app/services/agent_tool_registry_read_authority.py",
+   "bytes": 3698,
+   "hash": "e0fadaeb9b0d4dc0cf61871ff9ad8aa2b6f019efe803bf0467923f52c89dfea5",
+   "functions": 4,
+   "tests": 0,
+   "lines": 104
+  },
+  {
+   "path": "backend/app/services/agent_tool_registry_read_authority_observation.py",
+   "bytes": 6466,
+   "hash": "a1b75b9c5bb9971c8631611a0019b98f260b1efd44a204048dd93e48edc2d46d",
+   "functions": 6,
+   "tests": 0,
+   "lines": 178
+  },
+  {
+   "path": "backend/app/services/agent_tool_registry_read_enforcement.py",
+   "bytes": 4188,
+   "hash": "ade72fdeaa2ec4b920b549d3ebc10c4de56aec43e0bc6a8686d64baf59c240fc",
+   "functions": 5,
+   "tests": 0,
+   "lines": 134
+  },
+  {
+   "path": "backend/app/services/agent_tool_registry_shadow.py",
+   "bytes": 20664,
+   "hash": "67f3131c2c07083121c3e487d6c7dac6d6e222f8044710ffe690f868dd23dc27",
+   "functions": 29,
+   "tests": 0,
+   "lines": 598
+  },
+  {
+   "path": "backend/app/services/agent_tool_registry_shadow_facts.py",
+   "bytes": 11565,
+   "hash": "973457baae00ea02f26ffe1004e001ae365e2de65b8b3c069225aef017bfc71d",
+   "functions": 19,
+   "tests": 0,
+   "lines": 376
+  },
+  {
+   "path": "backend/app/services/agent_tool_registry_shadow_metric_adapter.py",
+   "bytes": 3653,
+   "hash": "a6ed73d70bf7d5eead7ec819c2f6e163bb20065a2f4c6bd0aa7f278332981656",
+   "functions": 6,
+   "tests": 0,
+   "lines": 143
+  },
+  {
+   "path": "backend/app/services/agent_tool_registry_shadow_metrics.py",
+   "bytes": 3013,
+   "hash": "f9a6a69ffa8f0960c45955334e399375367075e073d7fee32377a812941f14a7",
+   "functions": 2,
+   "tests": 0,
+   "lines": 93
+  },
+  {
+   "path": "backend/app/services/agent_tool_registry_shadow_observation.py",
+   "bytes": 10396,
+   "hash": "4f57be088bcf0d9eedc41ddaca1eb249ec08c81286444813e24160298ce34c95",
+   "functions": 8,
+   "tests": 0,
+   "lines": 306
+  },
+  {
+   "path": "backend/app/services/agent_tool_registry_shadow_trace.py",
+   "bytes": 7696,
+   "hash": "95c1f40da711dbf7927916cd8d462020f109e32a0a41c200c519caf813a04ba0",
+   "functions": 10,
+   "tests": 0,
+   "lines": 239
+  },
+  {
+   "path": "backend/app/services/agent_tools.py",
+   "bytes": 23031,
+   "hash": "6d5c118144b84cf311e2573193b32e49699a69cbbd1e433bce42497ac676fafa",
+   "functions": 19,
+   "tests": 0,
+   "lines": 551
+  },
+  {
+   "path": "backend/app/services/agent_trace.py",
+   "bytes": 11859,
+   "hash": "93a57fc7bdb055243440543f72f0ce3ce79f2c60c2c6e417d803d96f23fd4538",
+   "functions": 8,
+   "tests": 0,
+   "lines": 360
+  },
+  {
+   "path": "backend/app/services/ai_client.py",
+   "bytes": 14611,
+   "hash": "6adf0a88433662e6351ce077adcec8f6d990f8e78ff87e00a270ef4505bfc1b1",
+   "functions": 7,
+   "tests": 0,
+   "lines": 415
+  },
+  {
+   "path": "backend/app/services/auth.py",
+   "bytes": 1366,
+   "hash": "cab83baf3b97af059084fb862965cd50ce4a1175deb5feec5fbaea76af4459ba",
+   "functions": 5,
+   "tests": 0,
+   "lines": 43
+  },
+  {
+   "path": "backend/app/services/business_clock.py",
+   "bytes": 1524,
+   "hash": "2a00eaf38d7f3661c120b000b8800312adf62ba35d457284316cc6e2e3c8b65c",
+   "functions": 5,
+   "tests": 0,
+   "lines": 40
+  },
+  {
+   "path": "backend/app/services/custom_exercises.py",
+   "bytes": 567,
+   "hash": "d91ed6dba74891697cca21f5aef8dfcb39f534c9993b2bd4c7b6864a506509a9",
+   "functions": 2,
+   "tests": 0,
+   "lines": 16
+  },
+  {
+   "path": "backend/app/services/custom_foods.py",
+   "bytes": 1651,
+   "hash": "d6a1bbd07ddcde5ea15cdad8246293435c9ac21dcbaa218506ffd8ce0bc868c3",
+   "functions": 6,
+   "tests": 0,
+   "lines": 48
+  },
+  {
+   "path": "backend/app/services/daily_meal_optimizer.py",
+   "bytes": 21161,
+   "hash": "ee92c6a5c53d4cf462dadc546462a4ae0c8075ec1b581adfbc635a400f0ff2fc",
+   "functions": 14,
+   "tests": 0,
+   "lines": 588
+  },
+  {
+   "path": "backend/app/services/embedding.py",
+   "bytes": 1743,
+   "hash": "8a76a7d630d507972abbfb86947650bd73e825076e8e57607bb454ef2634593e",
+   "functions": 1,
+   "tests": 0,
+   "lines": 41
+  },
+  {
+   "path": "backend/app/services/exercise.py",
+   "bytes": 1558,
+   "hash": "2aad480f17de140e1e813baa5e41a751fba50f8efe9828fde603373e73d6e046",
+   "functions": 1,
+   "tests": 0,
+   "lines": 41
+  },
+  {
+   "path": "backend/app/services/exercise_catalog_v1.py",
+   "bytes": 4583,
+   "hash": "2a66dec5b360ec6d310a188d5c73b719e60cbc2cd3114bb4536ad57766511ec9",
+   "functions": 4,
+   "tests": 0,
+   "lines": 82
+  },
+  {
+   "path": "backend/app/services/exercise_energy.py",
+   "bytes": 5155,
+   "hash": "5361aca181884053796a381d33cb3e1a256647c7557776d76eff89d5f061897e",
+   "functions": 7,
+   "tests": 0,
+   "lines": 107
+  },
+  {
+   "path": "backend/app/services/exercise_search.py",
+   "bytes": 2352,
+   "hash": "76e4318615e34961bcb881d44135507d2f84cd059004b6bc72010aeb881d0675",
+   "functions": 3,
+   "tests": 0,
+   "lines": 39
+  },
+  {
+   "path": "backend/app/services/food.py",
+   "bytes": 3492,
+   "hash": "3d0dc8ecd850a95e868af95c7dfc7007a67135b54c1d97cdd5deebab0c2ab334",
+   "functions": 4,
+   "tests": 0,
+   "lines": 103
+  },
+  {
+   "path": "backend/app/services/food_catalog_v1.py",
+   "bytes": 4685,
+   "hash": "d1295a46ffdd822ef4634044570dff1c1892f597b7cd50cddef597241341ae38",
+   "functions": 4,
+   "tests": 0,
+   "lines": 81
+  },
+  {
+   "path": "backend/app/services/food_library.py",
+   "bytes": 2728,
+   "hash": "df888303b0f382e1011ace01321172247e7ce0366a58a00d2078955f821101da",
+   "functions": 1,
+   "tests": 0,
+   "lines": 38
+  },
+  {
+   "path": "backend/app/services/history_status_scope.py",
+   "bytes": 8881,
+   "hash": "031da159d4d8903ffaf355d0f96b6ea3843f247b98d53718ae650887c1d724fe",
+   "functions": 6,
+   "tests": 0,
+   "lines": 150
+  },
+  {
+   "path": "backend/app/services/knowledge.py",
+   "bytes": 1098,
+   "hash": "d512c4ff80f32f83b063ecbf4a7270bb329a4099e440358af85a88faf1e72206",
+   "functions": 2,
+   "tests": 0,
+   "lines": 39
+  },
+  {
+   "path": "backend/app/services/model_budget.py",
+   "bytes": 10338,
+   "hash": "4d8d012dcbb2458329daf9beaed0c538853e05a7d799c1779509b6ed7cf782e7",
+   "functions": 13,
+   "tests": 0,
+   "lines": 244
+  },
+  {
+   "path": "backend/app/services/nutrition_energy.py",
+   "bytes": 8418,
+   "hash": "efd4d4d720fea463888b727b3ae798d06cd1fce615f77630399be001136fb6fb",
+   "functions": 5,
+   "tests": 0,
+   "lines": 140
+  },
+  {
+   "path": "backend/app/services/nutrition_queries.py",
+   "bytes": 3069,
+   "hash": "51e4a8a138baca35c831be108961999ca67270c9a8caa1ebb682d06361a84e0e",
+   "functions": 3,
+   "tests": 0,
+   "lines": 91
+  },
+  {
+   "path": "backend/app/services/nutritionist.py",
+   "bytes": 2435,
+   "hash": "597e6842424bb2259599c8b4b1c88491d77ea31672167bf70b2ba3bc789f8c6b",
+   "functions": 1,
+   "tests": 0,
+   "lines": 76
+  },
+  {
+   "path": "backend/app/services/personalized_planner.py",
+   "bytes": 12451,
+   "hash": "17375cfe7260be2786f821903d335bcbb2e3aeb3119a95ee366a5b8ce09015a1",
+   "functions": 14,
+   "tests": 0,
+   "lines": 331
+  },
+  {
+   "path": "backend/app/services/plan_management_proposals.py",
+   "bytes": 44296,
+   "hash": "11ad2a18a10b9f26c9bdffacc3e71b0f2020fb8b9cfe3490492a2a4928a8971a",
+   "functions": 28,
+   "tests": 0,
+   "lines": 1215
+  },
+  {
+   "path": "backend/app/services/plan_safety.py",
+   "bytes": 2491,
+   "hash": "e61d0090df6bc69b4d188bcacf60042b65906c1531994b1462ee2f94d699fe67",
+   "functions": 1,
+   "tests": 0,
+   "lines": 68
+  },
+  {
+   "path": "backend/app/services/planner.py",
+   "bytes": 4573,
+   "hash": "458976e42c891be5ea41bcdbd51c333a9ac2d17f18dae293814b92db282abbe0",
+   "functions": 1,
+   "tests": 0,
+   "lines": 126
+  },
+  {
+   "path": "backend/app/services/profile.py",
+   "bytes": 341,
+   "hash": "b16be14c48567493a4b20106b0701770f5044f8764d787553defc72d9c1c19cf",
+   "functions": 1,
+   "tests": 0,
+   "lines": 11
+  },
+  {
+   "path": "backend/app/services/structured_schema.py",
+   "bytes": 1915,
+   "hash": "8764c55e356f0b74db825c26b62f2bed9f2a264d33c71e080665af7e7be94486",
+   "functions": 2,
+   "tests": 0,
+   "lines": 44
+  },
+  {
+   "path": "backend/app/services/training_day_continuity.py",
+   "bytes": 4250,
+   "hash": "06421fead6bc854d660c228e42eb1b3098b49614812eb4ec64670a29ccd1da40",
+   "functions": 3,
+   "tests": 0,
+   "lines": 104
+  },
+  {
+   "path": "backend/app/services/training_lifecycle.py",
+   "bytes": 1112,
+   "hash": "bb8c0e884e28c7bbcd28bb198d78bc7bddac64153661999a1bc120af9b4ee488",
+   "functions": 4,
+   "tests": 0,
+   "lines": 31
+  },
+  {
+   "path": "backend/app/services/wechat.py",
+   "bytes": 2069,
+   "hash": "ac47ed114e2981c4d9093194e379f28c791af7008889947c358ceb8f7c8a321a",
+   "functions": 1,
+   "tests": 0,
+   "lines": 68
+  },
+  {
+   "path": "backend/app/services/workout_history_reporting.py",
+   "bytes": 6518,
+   "hash": "b0cf910ae3887a45367a96732eaa799e061c2705766a72d9247763066e728cef",
+   "functions": 4,
+   "tests": 0,
+   "lines": 101
+  },
+  {
+   "path": "backend/app/services/workout_logging.py",
+   "bytes": 3099,
+   "hash": "620d92540c46926913844a22913e1e60b6b772b150f6ec4df5c5eaaec95cc455",
+   "functions": 2,
+   "tests": 0,
+   "lines": 87
+  },
+  {
+   "path": "backend/app/services/workout_queries.py",
+   "bytes": 20395,
+   "hash": "ec5cf4f01c74a90ec5160e01b3c03d6df881906636ecdfb2c51192bfcb4230a2",
+   "functions": 15,
+   "tests": 0,
+   "lines": 524
+  },
+  {
+   "path": "backend/app/services/workout_reporting.py",
+   "bytes": 7964,
+   "hash": "e8abb2866f3e5beabd046fa7217ccde55a4c033acef36d08a8ca5fa2bf2878a6",
+   "functions": 8,
+   "tests": 0,
+   "lines": 156
+  },
+  {
+   "path": "backend/app/startup_diagnostics.py",
+   "bytes": 4901,
+   "hash": "5fa9f0a896c63cd6673ddad89ac83eb481d7be3fb655914e47cfd4b152724119",
+   "functions": 4,
+   "tests": 0,
+   "lines": 148
+  },
+  {
+   "path": "backend/evals/MULTITURN_EVALS.md",
+   "bytes": 3878,
+   "hash": "1e5626687bb6d8f9041f9f248a140c5e789dd3884e9d06f58af4460a0936cde2",
+   "lines": 27
+  },
+  {
+   "path": "backend/evals/QUERY_EVALS.md",
+   "bytes": 1726,
+   "hash": "17f79a496b084c7265bf7fcfb6fbe76ecbb7ce8dbdc47737e51cfa8d91f2fcef",
+   "lines": 18
+  },
+  {
+   "path": "backend/evals/REVISION_EVALS.md",
+   "bytes": 2583,
+   "hash": "633c817e9fe131ec0c4a8fe9b74bc3a2d64a4654c041dc91022c8f2964ac0660",
+   "lines": 16
+  },
+  {
+   "path": "backend/evals/TASK_EVALS.md",
+   "bytes": 3695,
+   "hash": "44115b7e1b373ef89fb6e30c8f86d65a60c56beae28ef0e57fd939cde7820095",
+   "lines": 41
+  },
+  {
+   "path": "backend/evals/__init__.py",
+   "bytes": 66,
+   "hash": "2cab67c527ce527c3c16fe6bb67401c13facf46eb31f304e556302ebdcf91a70",
+   "functions": 0,
+   "tests": 0,
+   "lines": 1
+  },
+  {
+   "path": "backend/evals/agent_intent_cases.json",
+   "bytes": 20544,
+   "hash": "144075cb8da1fe256df27f02a3db4b916a6e7ce1ad9fe6118d0abe378d678ea2"
+  },
+  {
+   "path": "backend/evals/agent_judge_cases.json",
+   "bytes": 8938,
+   "hash": "7d9101dbd4bfe4e013dbb57c39d6f29aa6ba946f46c0259b0e29f361d0c4c90d"
+  },
+  {
+   "path": "backend/evals/agent_multistep_cases.json",
+   "bytes": 22228,
+   "hash": "b1becc2594d6620abf686e5faf31860ea6e4a75ec50cfc0339b6a5a60bcf522b"
+  },
+  {
+   "path": "backend/evals/agent_response_style_cases.json",
+   "bytes": 4807,
+   "hash": "11d5202e646ea7173a06c70f9fe4027bc53c242e04b6c0e220a5946385855886"
+  },
+  {
+   "path": "backend/evals/agent_task_cases.json",
+   "bytes": 28770,
+   "hash": "d37f9fd407cc3bdc3cc8543fca089a8b292401dbdf11e53328cd5b6617a432e2"
+  },
+  {
+   "path": "backend/evals/answer_checks.py",
+   "bytes": 2200,
+   "hash": "0f096ec807ae2ede4907662efaacfbd0775f0467d39777a06db1459a7b91ae70",
+   "functions": 1,
+   "tests": 0,
+   "lines": 41
+  },
+  {
+   "path": "backend/evals/judge_eval.py",
+   "bytes": 28248,
+   "hash": "ee88ef2a0f5a8f74dbab4cc97e4498edd144b5b2336e8e6871670bc1543f8712",
+   "functions": 18,
+   "tests": 0,
+   "lines": 483
+  },
+  {
+   "path": "backend/evals/multistep_schema.py",
+   "bytes": 7349,
+   "hash": "b6cb874eeefbc22b0f0b789cda15056d57ba0afe459009bae417bfd4306bd64c",
+   "functions": 5,
+   "tests": 0,
+   "lines": 191
+  },
+  {
+   "path": "backend/evals/multistep_scorer.py",
+   "bytes": 8095,
+   "hash": "3f33708b13c86cfa163e91331708fd4f4f77c4d5983b339c1c85a085bfa99c34",
+   "functions": 5,
+   "tests": 0,
+   "lines": 249
+  },
+  {
+   "path": "backend/evals/multiturn_cases.json",
+   "bytes": 4310,
+   "hash": "1b96a1a713d66514f5fcb37729a33724826ca401a2965fa5f0b4052368c5e699"
+  },
+  {
+   "path": "backend/evals/multiturn_contracts.py",
+   "bytes": 1267,
+   "hash": "e9319158aecb34ac40a6ec5cf4ab7fed2d44d6df02de675f978448590e012246",
+   "functions": 2,
+   "tests": 0,
+   "lines": 24
+  },
+  {
+   "path": "backend/evals/nutrition_answer_checks.py",
+   "bytes": 970,
+   "hash": "84098cb82937e4ae4a10e4ec865f881bf90a59035f40b23cd2b58e1e1d1fd131",
+   "functions": 2,
+   "tests": 0,
+   "lines": 21
+  },
+  {
+   "path": "backend/evals/postgres_test_fixtures.py",
+   "bytes": 2490,
+   "hash": "f52396c3f2b4834b191162137971a19d3f1159641d293acb690ae0b15848d4e8",
+   "functions": 4,
+   "tests": 0,
+   "lines": 65
+  },
+  {
+   "path": "backend/evals/proposal_lifecycle_checks.py",
+   "bytes": 509,
+   "hash": "de623ee78ea98052a9c0ad3feb4864dcca82dd9c915b2a6f9d6f633713c9aca4",
+   "functions": 1,
+   "tests": 0,
+   "lines": 15
+  },
+  {
+   "path": "backend/evals/revision_cases.json",
+   "bytes": 3296,
+   "hash": "0c8872171dc33e65f61617a2e943b3d27d8404c26a1dbe87881188c2d8a00fa9"
+  },
+  {
+   "path": "backend/evals/revision_model_fixtures.json",
+   "bytes": 29420,
+   "hash": "30e19782f9c1f6c3eb35e7bce8d21a2998ff232dfb2f4aaa073048f22eb01080"
+  },
+  {
+   "path": "backend/evals/sqlite_test_fixtures.py",
+   "bytes": 2915,
+   "hash": "0a9cebc9de5f240dcd0be08ac78e15883c1784446b5957d39353a173c8a9b3ae",
+   "functions": 6,
+   "tests": 0,
+   "lines": 73
+  },
+  {
+   "path": "backend/evals/task_contracts.py",
+   "bytes": 5753,
+   "hash": "d4261eb6d1b268d37d69c90b2049ae7c3c2c6effae284b343006272f1a65d224",
+   "functions": 5,
+   "tests": 0,
+   "lines": 132
+  },
+  {
+   "path": "backend/evals/task_fixtures.py",
+   "bytes": 4828,
+   "hash": "1f1d5e209396bb3dee2dbb69735f586ed384302ec102d99d5e1aab5f03b16955",
+   "functions": 9,
+   "tests": 0,
+   "lines": 103
+  },
+  {
+   "path": "backend/evals/tests/conftest.py",
+   "bytes": 1129,
+   "hash": "e4a2779eb7aab23f379217a1c063b6e8f766f83b9db3769ba549f90f1176db7b",
+   "functions": 1,
+   "tests": 0,
+   "lines": 34
+  },
+  {
+   "path": "backend/evals/tests/test_agent_tasks.py",
+   "bytes": 16658,
+   "hash": "0b6b639ee37d36720a1c8067080a21bdd9c113cafe529f32e4162db7338f5717",
+   "functions": 11,
+   "tests": 1,
+   "lines": 280
+  },
+  {
+   "path": "backend/evals/tests/test_device_query_regressions.py",
+   "bytes": 8713,
+   "hash": "61400f4717efed455c2b871e394d1cb2d9f0a0c996b01b18b81f705eada8bfb7",
+   "functions": 10,
+   "tests": 8,
+   "lines": 162
+  },
+  {
+   "path": "backend/evals/tests/test_history_reporting.py",
+   "bytes": 5235,
+   "hash": "048d04d2f7a3efafc813cf7f7d325dec4033810bef8c7cde158b96a7c5ce7799",
+   "functions": 9,
+   "tests": 9,
+   "lines": 93
+  },
+  {
+   "path": "backend/evals/tests/test_judge_eval.py",
+   "bytes": 6818,
+   "hash": "4db2214bef512c98bf5efa2acb87c7ea3c90c5218d7b6a1575581c2df5d6960f",
+   "functions": 14,
+   "tests": 12,
+   "lines": 146
+  },
+  {
+   "path": "backend/evals/tests/test_multiturn_scorer.py",
+   "bytes": 2148,
+   "hash": "d40c7fbe0932fba6187f96141d2dcd2199ec58b258616459c9e492f04d8e29fb",
+   "functions": 6,
+   "tests": 5,
+   "lines": 35
+  },
+  {
+   "path": "backend/evals/tests/test_multiturn_tasks.py",
+   "bytes": 20037,
+   "hash": "b264341d3f992b69f7d290cfc83dcea5451da8de5e7dad7057525a4dc53ed4fe",
+   "functions": 12,
+   "tests": 3,
+   "lines": 289
+  },
+  {
+   "path": "backend/evals/tests/test_nutrition_reporting.py",
+   "bytes": 1874,
+   "hash": "528e2de34064e9188226957a070076c037963e0760cbf6225af3515353275586",
+   "functions": 4,
+   "tests": 3,
+   "lines": 35
+  },
+  {
+   "path": "backend/evals/tests/test_query_database_isolation.py",
+   "bytes": 1305,
+   "hash": "88abd1168a7876236693a6183a78bf24f5c145f185250f3c513efc0375a7f514",
+   "functions": 3,
+   "tests": 3,
+   "lines": 30
+  },
+  {
+   "path": "backend/evals/tests/test_query_migration.py",
+   "bytes": 6557,
+   "hash": "b8813361253a6440516663342c9d9fcbd25a9f1ca4d28bffa8feeeaa7cce4e6a",
+   "functions": 12,
+   "tests": 11,
+   "lines": 121
+  },
+  {
+   "path": "backend/evals/tests/test_query_sql_migration.py",
+   "bytes": 7776,
+   "hash": "4cf1bfdf398bdeade342b103e954c7455613ec8430a18c2541a9083fe2e4f3bd",
+   "functions": 8,
+   "tests": 4,
+   "lines": 141
+  },
+  {
+   "path": "backend/evals/tests/test_revision_tasks.py",
+   "bytes": 15063,
+   "hash": "64dcdb54badadbf4751a7f1488d0f883bcd36017b6b47a31ba52c56fb5bedfc6",
+   "functions": 10,
+   "tests": 2,
+   "lines": 210
+  },
+  {
+   "path": "backend/evals/tests/test_task_scorer.py",
+   "bytes": 3427,
+   "hash": "4f87197919be4a761a8658e6029c2cd483c7cc586c508202b2dea461acbb48d1",
+   "functions": 8,
+   "tests": 6,
+   "lines": 79
+  },
+  {
+   "path": "backend/evals/tests/test_workout_reporting.py",
+   "bytes": 6080,
+   "hash": "df430fe1de6c59cc4a29af615c3857b095eb0356f9211b502e2038f7f490bdd8",
+   "functions": 10,
+   "tests": 10,
+   "lines": 121
+  },
+  {
+   "path": "backend/pytest.ini",
+   "bytes": 75,
+   "hash": "da9808d584f4d7bf9f89efb0e294727a7abd06903d9ae8fbc45f5dd93c59b684"
+  },
+  {
+   "path": "backend/requirements-evals.txt",
+   "bytes": 38,
+   "hash": "c31e808abbb4750b0f2c9efd1189a412cb864c73d910774323ca8c5ce078866d"
+  },
+  {
+   "path": "backend/requirements-evolve.txt",
+   "bytes": 116,
+   "hash": "3b5f3a8cc600ec0b513985843de2fdca7a447b2300f6c57f1ab2c1a75034e5ec"
+  },
+  {
+   "path": "backend/requirements.txt",
+   "bytes": 404,
+   "hash": "a3f7b8855488294010e938a0bd8d8f60dea5a717587f016fcf17a7a04b420eed"
+  },
+  {
+   "path": "backend/scripts/benchmark_agent_planner_ab.py",
+   "bytes": 10439,
+   "hash": "b0e59be10d422cd853790da8f33c09d843b7460975f75b35577e5dd4c6b4249d",
+   "functions": 10,
+   "tests": 0,
+   "lines": 312
+  },
+  {
+   "path": "backend/scripts/e2e_real_flow.py",
+   "bytes": 7177,
+   "hash": "07231c4e574add922e25f2779802b12b016422ea83da3d29248b95ad436de5cf",
+   "functions": 3,
+   "tests": 0,
+   "lines": 218
+  },
+  {
+   "path": "backend/scripts/evaluate_agent_intents.py",
+   "bytes": 11140,
+   "hash": "69daea7ecded2a2a29af92127b5de0a9c04e120e5bd7045cae264cc807c92418",
+   "functions": 3,
+   "tests": 0,
+   "lines": 281
+  },
+  {
+   "path": "backend/scripts/evaluate_agent_judge.py",
+   "bytes": 6582,
+   "hash": "f814bfdfe35a9047cf35a44acee4e8a99394d07b79934f3531f186ff194469e1",
+   "functions": 3,
+   "tests": 0,
+   "lines": 136
+  },
+  {
+   "path": "backend/scripts/evaluate_agent_multistep_real.py",
+   "bytes": 23084,
+   "hash": "476d48e04d2f1f850c8dbbad4509ff69cd5f17d3868c3372a2768a9db0751fb9",
+   "functions": 17,
+   "tests": 0,
+   "lines": 692
+  },
+  {
+   "path": "backend/scripts/evaluate_agent_response_style.py",
+   "bytes": 8554,
+   "hash": "85000266760deda22f576a26efc61a26c806b00de162dd948a56d0100ad853a1",
+   "functions": 8,
+   "tests": 0,
+   "lines": 175
+  },
+  {
+   "path": "backend/scripts/evaluate_agent_routing_real.py",
+   "bytes": 12076,
+   "hash": "e8b25c43414b78389b447cde1403dbcb5e24b1830b379c8f84af65b9a324e9c0",
+   "functions": 6,
+   "tests": 0,
+   "lines": 257
+  },
+  {
+   "path": "backend/scripts/evaluate_agent_tasks.py",
+   "bytes": 5491,
+   "hash": "5e18825e213ff76e924f0c56aa27dca63fe02dfae2769f16eafca228db10f374",
+   "functions": 2,
+   "tests": 0,
+   "lines": 101
+  },
+  {
+   "path": "backend/scripts/evaluate_daily_meal_generation_real.py",
+   "bytes": 15689,
+   "hash": "db0ad6a12d8e1ddcbe0476b83088facaa6f421f235405d49b2c4c3d9e5841e13",
+   "functions": 11,
+   "tests": 0,
+   "lines": 436
+  },
+  {
+   "path": "backend/scripts/evaluate_multiturn_semantics.py",
+   "bytes": 5162,
+   "hash": "d5a91d827750cf6384396c2dfa313376a7b2e6d4703eff209d1b176e30759287",
+   "functions": 2,
+   "tests": 0,
+   "lines": 63
+  },
+  {
+   "path": "backend/scripts/evaluate_multiturn_tasks.py",
+   "bytes": 2782,
+   "hash": "e5ab18412b8452199c982804f87a9d5c5a14d8365393ef5b02fa3beac08891da",
+   "functions": 1,
+   "tests": 0,
+   "lines": 52
+  },
+  {
+   "path": "backend/scripts/evaluate_revision_tasks.py",
+   "bytes": 2993,
+   "hash": "66991d66b94a69e2bbfa3f074336e4e56b36d591f47f95aab58b87f74e553473",
+   "functions": 1,
+   "tests": 0,
+   "lines": 34
+  },
+  {
+   "path": "backend/scripts/evolve_demo.py",
+   "bytes": 6090,
+   "hash": "2c3a61251701fc8dcadd1e3546298f7c72de39c4d07844910881e5b383fa6533",
+   "functions": 5,
+   "tests": 0,
+   "lines": 164
+  },
+  {
+   "path": "backend/scripts/import_knowledge.py",
+   "bytes": 2027,
+   "hash": "a5ad31db407f41c5a9188f5ed4f954fb34390c8828b6607b07a316fa04f70685",
+   "functions": 2,
+   "tests": 0,
+   "lines": 56
+  },
+  {
+   "path": "backend/scripts/observe_registry_read_enforcement.py",
+   "bytes": 28688,
+   "hash": "87f660010b1fbface9fc5f583ab0ce3f877280c973b0f6430ca75110804cb3e9",
+   "functions": 21,
+   "tests": 0,
+   "lines": 864
+  },
+  {
+   "path": "backend/scripts/score_agent_multistep_trace.py",
+   "bytes": 1894,
+   "hash": "5a76e97493ca2e520fe5a516d86e3a570fa68106779a6320ab98c084416dd89e",
+   "functions": 3,
+   "tests": 0,
+   "lines": 59
+  },
+  {
+   "path": "backend/scripts/seed_exercises.py",
+   "bytes": 6551,
+   "hash": "2c05a96e317a332f6a650f6486d3a78f0641d0c3e43871bed7fc5aa59437c593",
+   "functions": 1,
+   "tests": 0,
+   "lines": 62
+  },
+  {
+   "path": "backend/scripts/seed_foods.py",
+   "bytes": 5620,
+   "hash": "2a497d2f8227a5e6de6d78cc19e60711e3b15151fd4668dc46798ded9712c7d8",
+   "functions": 1,
+   "tests": 0,
+   "lines": 67
+  },
+  {
+   "path": "backend/scripts/start_server.sh",
+   "bytes": 218,
+   "hash": "031cb22f75829972a97ff8cb333db92324dc5da92e3c7709740e6cf17d52b0b9"
+  },
+  {
+   "path": "backend/scripts/summarize_registry_read_authority.py",
+   "bytes": 2347,
+   "hash": "6d3fe330c5d95890e6f0fa7f357d66fd5bd13c37f4bfc259c2efef211fe7fc11",
+   "functions": 3,
+   "tests": 0,
+   "lines": 73
+  },
+  {
+   "path": "backend/scripts/summarize_registry_shadow_metrics.py",
+   "bytes": 3081,
+   "hash": "1fd010918d3628fbb3c6be65477c57d2fb5290d5486bd7c0102284ec2cc8ed5e",
+   "functions": 3,
+   "tests": 0,
+   "lines": 99
+  },
+  {
+   "path": "backend/scripts/validate_agent_multistep_cases.py",
+   "bytes": 1412,
+   "hash": "3e3789cb9394cc52af5fcc8a5c8fd10ad9849fdb3bb42a3bcac56edcdc46b019",
+   "functions": 2,
+   "tests": 0,
+   "lines": 50
+  },
+  {
+   "path": "backend/tests/conftest.py",
+   "bytes": 3877,
+   "hash": "5f81c1025ed5602d5112c90b8144c908c819e8aa6ba4e2cfcc1ccb1f004ce265",
+   "functions": 9,
+   "tests": 0,
+   "lines": 111
+  },
+  {
+   "path": "backend/tests/evolve/__init__.py",
+   "bytes": 32,
+   "hash": "dc02e5f2a5bedd9cdd933289a00c189e43c1d80dc5d4c87cc40ed5b81dd3e659",
+   "functions": 0,
+   "tests": 0,
+   "lines": 1
+  },
+  {
+   "path": "backend/tests/evolve/conftest.py",
+   "bytes": 301,
+   "hash": "11cee64085152d6556031101c829999d5f86dea8a54ecf9ee3ce9c65a9464bed",
+   "functions": 1,
+   "tests": 0,
+   "lines": 13
+  },
+  {
+   "path": "backend/tests/evolve/helpers.py",
+   "bytes": 2720,
+   "hash": "44af2d0d81b0c6695ff568dd76d9acaf547f4544665f5bdaf3c391f6b183f479",
+   "functions": 6,
+   "tests": 0,
+   "lines": 81
+  },
+  {
+   "path": "backend/tests/evolve/test_capture.py",
+   "bytes": 7421,
+   "hash": "b6829036459147ce52fda936999fdd7032c5c7f5e5b7f576d93cc96e570d0f1d",
+   "functions": 10,
+   "tests": 10,
+   "lines": 168
+  },
+  {
+   "path": "backend/tests/evolve/test_coach.py",
+   "bytes": 4291,
+   "hash": "b0eaaafe5459c439f0bdfeaf2a5b244a44bb75101f955b88b702dbce3d621112",
+   "functions": 5,
+   "tests": 5,
+   "lines": 82
+  },
+  {
+   "path": "backend/tests/evolve/test_memory.py",
+   "bytes": 4924,
+   "hash": "a50fbdece3970a6ebc1c63d7603c638cc8758d9bb057654ded461cafc83fe668",
+   "functions": 6,
+   "tests": 6,
+   "lines": 108
+  },
+  {
+   "path": "backend/tests/evolve/test_proposals.py",
+   "bytes": 6334,
+   "hash": "b4aec4d401fb6d5966c425e5f0b9684338b0595cb4a15e934d335bde3a8149d7",
+   "functions": 7,
+   "tests": 7,
+   "lines": 129
+  },
+  {
+   "path": "backend/tests/fixtures/agent_plan_adjustment_proposal_api_cases.json",
+   "bytes": 19102,
+   "hash": "e70341207b75d2cbf9d0284e523c7b02ff2070d1061835a25e6b546d47627da6"
+  },
+  {
+   "path": "backend/tests/fixtures/agent_plan_adjustment_proposal_contract_cases.json",
+   "bytes": 28814,
+   "hash": "b25155cd47b6f4035a130c0acbf9225b32f03cb776c82e6a26a27f0526d21926"
+  },
+  {
+   "path": "backend/tests/fixtures/agent_plan_adjustment_proposal_runtime_cases.json",
+   "bytes": 9740,
+   "hash": "40e7fe13d3c906e2ff1b69c61cd91ab4e5a0e973dd5b08e66945f3df29d132da"
+  },
+  {
+   "path": "backend/tests/fixtures/agent_tool_registry_read_authority_cases.json",
+   "bytes": 10165,
+   "hash": "3b76da2ce163134ea663bf560930d0a5e043ee7be45fd6a68ef764db8be7f9f7"
+  },
+  {
+   "path": "backend/tests/fixtures/agent_tool_registry_shadow_cases.json",
+   "bytes": 13845,
+   "hash": "c0cca0b7389b611feaee91b7a8ce9dcc41223bbca8af9d58ae535d26f5b31783"
+  },
+  {
+   "path": "backend/tests/fixtures/agent_tool_registry_shadow_metric_cases.json",
+   "bytes": 13613,
+   "hash": "7b6331ff19d0bfe9a6cee9dae42bc4cac5f27810969d47025d4deed1d90caef0"
+  },
+  {
+   "path": "backend/tests/fixtures/agent_tool_registry_shadow_metric_log.txt",
+   "bytes": 1571,
+   "hash": "7ae7a94f22f40bda408e3daaadf03dfa7dfa0c9526db18f673ed957a9579f7b9"
+  },
+  {
+   "path": "backend/tests/fixtures/history_date_revision_20261108.json",
+   "bytes": 3452,
+   "hash": "bf1b37cf220c9f85c093a4542b11abf300572c1421db00d8ac8329bc663f073c"
+  },
+  {
+   "path": "backend/tests/fixtures/history_intent_20261108.json",
+   "bytes": 5227,
+   "hash": "17f55793cd84359d56f3d7ccb8b76d5600ebfe13849a41da8d1b907ac3bf6aae"
+  },
+  {
+   "path": "backend/tests/fixtures/query_history_20261108.json",
+   "bytes": 16675,
+   "hash": "e5d016e1233a2706e5cb4fa448173abbe45913692a7ec6e70f7a4f6834f43d1a"
+  },
+  {
+   "path": "backend/tests/fixtures/query_history_status_20261108.json",
+   "bytes": 718,
+   "hash": "1600b92725fe82fed2e9effe3eebb36d84c5482444ad0ede154fd3f681378feb"
+  },
+  {
+   "path": "backend/tests/fixtures/round13_f03_intent.json",
+   "bytes": 4737,
+   "hash": "87df37e71bc6d3ef6b2daf9233c8d1eed1a215bfe70a9a376a9d19eb21537707"
+  },
+  {
+   "path": "backend/tests/fixtures/round15_return_routes.json",
+   "bytes": 12020,
+   "hash": "a0552dc5a63787f28ac4306cd9f7ac9e469e07084c96f55c6661a272ea993401"
+  },
+  {
+   "path": "backend/tests/fixtures/round17_h05_first.json",
+   "bytes": 23591,
+   "hash": "44b22369a170c5d7233de83b331fb8970d1915c023419d3f4c966df50e5dd986"
+  },
+  {
+   "path": "backend/tests/fixtures/round19_j01.json",
+   "bytes": 180006,
+   "hash": "81f2d5afbc5247286ed342a9fd497d6b8357e718a5ffb7788698aad28266932f"
+  },
+  {
+   "path": "backend/tests/fixtures/round20_g01_waiting.json",
+   "bytes": 223887,
+   "hash": "ede9cbefb62fedbe5c1d0b7ac03ed2a84ca8be883fc1b1da68c4ddaa122b222c"
+  },
+  {
+   "path": "backend/tests/fixtures/round20_h04_quotes.json",
+   "bytes": 144377,
+   "hash": "5cb10c59a453f3a8f85272e5c8e5c3bcdda995d649779868bc3ecc036771ab48"
+  },
+  {
+   "path": "backend/tests/fixtures/round20_j03_food_name.json",
+   "bytes": 23709,
+   "hash": "cce1bf0fd9e6d2bcb8a366f33ca4236094752c8108e30f672bf4bfdae576d86d"
+  },
+  {
+   "path": "backend/tests/fixtures/round21_contract_replays.json",
+   "bytes": 25229,
+   "hash": "4b2016f6900ec153f82bb21dc0e0f8b38e52a545080ede0af4e247b15ed31448"
+  },
+  {
+   "path": "backend/tests/fixtures/round22_additional_replays.json",
+   "bytes": 407437,
+   "hash": "7ae4e3dc36050efda8dbcc018e737cb5edd5d33817569e0045dacb2547940557"
+  },
+  {
+   "path": "backend/tests/fixtures/round22_conditional_gap.json",
+   "bytes": 122426,
+   "hash": "709b30d77de73ec0ba625b76eb459b74f5f94cd30157d03197fa242bd27cd64a"
+  },
+  {
+   "path": "backend/tests/fixtures/round22_k10_status_variant.json",
+   "bytes": 922,
+   "hash": "5465ad1e978b2da36485c32c0280911fcaf48c256f7a3c1ad23135bff3638d99"
+  },
+  {
+   "path": "backend/tests/fixtures/round23_partial_meal.json",
+   "bytes": 2186,
+   "hash": "47a8af1d426a666cbf0af6bd1319838ee52b024b7c9ff8269fb983b41eed98d2"
+  },
+  {
+   "path": "backend/tests/test_adaptive_planner.py",
+   "bytes": 6950,
+   "hash": "8ab26bd78b32eb61609cb2202caf192a5abd96b146b32f18affda3c5afefe385",
+   "functions": 16,
+   "tests": 10,
+   "lines": 245
+  },
+  {
+   "path": "backend/tests/test_agent_async_jobs.py",
+   "bytes": 18161,
+   "hash": "ec0ef884da8aef6008dfd66d5abdc7bf82eb27ec6cddf3f410d8cf8904e911e9",
+   "functions": 13,
+   "tests": 9,
+   "lines": 535
+  },
+  {
+   "path": "backend/tests/test_agent_change_validation.py",
+   "bytes": 7657,
+   "hash": "62c0f42509b3be13fb3d3b5665eacef17df19382376c560cc463b6ea52b05d0a",
+   "functions": 11,
+   "tests": 10,
+   "lines": 288
+  },
+  {
+   "path": "backend/tests/test_agent_controller.py",
+   "bytes": 97296,
+   "hash": "15339b6d45f04462e624243b0068f166f7c594ac78379d0c1aea3f15441a582c",
+   "functions": 127,
+   "tests": 44,
+   "lines": 2963
+  },
+  {
+   "path": "backend/tests/test_agent_daily_meal_plans.py",
+   "bytes": 34226,
+   "hash": "4a5883764140d46add96b97f8a71f30ba4fad8f3427eaa40c935e65d3b6b4b65",
+   "functions": 23,
+   "tests": 17,
+   "lines": 1017
+  },
+  {
+   "path": "backend/tests/test_agent_domain_proposals.py",
+   "bytes": 30238,
+   "hash": "1b6de8cc12a126f87f83e3a94dfdb9ea74b689b34d10870582b5bc67b33ff7f0",
+   "functions": 15,
+   "tests": 13,
+   "lines": 864
+  },
+  {
+   "path": "backend/tests/test_agent_explanation_boundaries.py",
+   "bytes": 13263,
+   "hash": "a3d9a9897f69ad42c7b3bf84035379c53dc57b58fb4987146fab5c8fa4887b5a",
+   "functions": 10,
+   "tests": 8,
+   "lines": 248
+  },
+  {
+   "path": "backend/tests/test_agent_health_effect_contract.py",
+   "bytes": 2985,
+   "hash": "93980a22cd2b2999f7f25b15cc5cd13bb29f60ffbd60c61c6e929a9d4da4823e",
+   "functions": 6,
+   "tests": 3,
+   "lines": 63
+  },
+  {
+   "path": "backend/tests/test_agent_intent.py",
+   "bytes": 22180,
+   "hash": "c9185805381f11e473632c0462ddd2a7545aa6bd849d994e727179d6d5fc51fb",
+   "functions": 36,
+   "tests": 36,
+   "lines": 630
+  },
+  {
+   "path": "backend/tests/test_agent_intent_model.py",
+   "bytes": 59083,
+   "hash": "3d4b94da11ca4243c719574218c023ca7245afe84c681a5efb8eaf359718bb7b",
+   "functions": 57,
+   "tests": 54,
+   "lines": 1701
+  },
+  {
+   "path": "backend/tests/test_agent_multistep_evals.py",
+   "bytes": 6244,
+   "hash": "e1c835ab3725770124da32609b83d60e87c7046d4805c3c7e91e3e5a4471cc18",
+   "functions": 8,
+   "tests": 7,
+   "lines": 200
+  },
+  {
+   "path": "backend/tests/test_agent_multistep_real_eval.py",
+   "bytes": 9643,
+   "hash": "2b22a0727beae93596b85d461cb8cafb89100f6e2eb1bd630275981bcb03b835",
+   "functions": 12,
+   "tests": 6,
+   "lines": 296
+  },
+  {
+   "path": "backend/tests/test_agent_p0_contracts.py",
+   "bytes": 8493,
+   "hash": "6648ee399eb09f88e8deb01e470189a569f7de73c5cce640d3ad30a5dfba22d0",
+   "functions": 15,
+   "tests": 12,
+   "lines": 169
+  },
+  {
+   "path": "backend/tests/test_agent_pending_meal_state.py",
+   "bytes": 3582,
+   "hash": "906e67bdce69b3a37ba41dbc567fd9bcece3654bc60b7967745bdd861e48ea99",
+   "functions": 1,
+   "tests": 1,
+   "lines": 53
+  },
+  {
+   "path": "backend/tests/test_agent_plan_adjustment_proposal_api_cases.py",
+   "bytes": 15959,
+   "hash": "de50c7913d736a8554930848a5e1028b040758c7bed7d01d84a49dd3fda81ad7",
+   "functions": 14,
+   "tests": 8,
+   "lines": 545
+  },
+  {
+   "path": "backend/tests/test_agent_plan_adjustment_proposal_builder.py",
+   "bytes": 33003,
+   "hash": "27cb75cd6ab712a0f4eb82cf7dc0161624ac7545625a64adfd0002cb311ff62b",
+   "functions": 32,
+   "tests": 26,
+   "lines": 995
+  },
+  {
+   "path": "backend/tests/test_agent_plan_adjustment_proposal_contract_cases.py",
+   "bytes": 18977,
+   "hash": "4780624f491a873fb990df3357367abf0df91cbc15acee644a70dbb1243c2072",
+   "functions": 18,
+   "tests": 10,
+   "lines": 607
+  },
+  {
+   "path": "backend/tests/test_agent_plan_adjustment_proposal_decision_service.py",
+   "bytes": 20147,
+   "hash": "b3a2248b450d6696bc4ffba97a1a65bcd4216d4053cb26d2c7335fecb29058b4",
+   "functions": 18,
+   "tests": 14,
+   "lines": 675
+  },
+  {
+   "path": "backend/tests/test_agent_plan_adjustment_proposal_execution.py",
+   "bytes": 20308,
+   "hash": "e145cff9a300251a354c9deadf28c73af89326e1ecd293eaf6199999589351b2",
+   "functions": 14,
+   "tests": 7,
+   "lines": 623
+  },
+  {
+   "path": "backend/tests/test_agent_plan_adjustment_proposal_persistence_service.py",
+   "bytes": 7871,
+   "hash": "446ecdc6ba5cd009cfbdeef5aedff99b3cd592f144eafc0930901877297fee71",
+   "functions": 9,
+   "tests": 6,
+   "lines": 274
+  },
+  {
+   "path": "backend/tests/test_agent_plan_adjustment_proposal_router.py",
+   "bytes": 17648,
+   "hash": "e60a950cb618447d9e9e27df556133074e057171b9a1cfc9f9586157724bc76f",
+   "functions": 14,
+   "tests": 7,
+   "lines": 559
+  },
+  {
+   "path": "backend/tests/test_agent_plan_adjustment_proposal_runtime_cases.py",
+   "bytes": 9165,
+   "hash": "7d9e81958c74d71e8bd5d733a254d23aaafa9d0c9b2272c79a365276140f91c0",
+   "functions": 10,
+   "tests": 7,
+   "lines": 306
+  },
+  {
+   "path": "backend/tests/test_agent_plan_adjustment_proposal_runtime_integration.py",
+   "bytes": 56901,
+   "hash": "79a6e731045eb2fbd1edbf1f7168ac2b631b59c9e076ec9f9e2fb953f6f0cb0a",
+   "functions": 31,
+   "tests": 18,
+   "lines": 1660
+  },
+  {
+   "path": "backend/tests/test_agent_plan_adjustment_proposal_trace.py",
+   "bytes": 5250,
+   "hash": "2dc0692395f826b817850894c61e4b81237e3015cefe2527334636f805f253da",
+   "functions": 7,
+   "tests": 6,
+   "lines": 172
+  },
+  {
+   "path": "backend/tests/test_agent_plan_target_disambiguation.py",
+   "bytes": 12086,
+   "hash": "f2d0f21243e3a27c5416ca0472fe93936e694545a2dce790e34da8d7bd094000",
+   "functions": 13,
+   "tests": 9,
+   "lines": 358
+  },
+  {
+   "path": "backend/tests/test_agent_planner.py",
+   "bytes": 16582,
+   "hash": "d31abef7a7914978728bbc0ddb0c03136d683d9f9062c99f2e1e8f178bf9ca34",
+   "functions": 22,
+   "tests": 14,
+   "lines": 514
+  },
+  {
+   "path": "backend/tests/test_agent_proposal_finalizer_draft_contract.py",
+   "bytes": 3605,
+   "hash": "0d652f0bc798842faec30bc5c0ef2602b8a0286854337c7d0b2d451fc84117e7",
+   "functions": 6,
+   "tests": 5,
+   "lines": 126
+  },
+  {
+   "path": "backend/tests/test_agent_proposal_persistence.py",
+   "bytes": 8235,
+   "hash": "b15e5a28179175de5105e2fe493e873ebd7f068dfe5f77d965456f26fa5568ff",
+   "functions": 8,
+   "tests": 5,
+   "lines": 281
+  },
+  {
+   "path": "backend/tests/test_agent_queue_order.py",
+   "bytes": 6100,
+   "hash": "c405c65b039d37626bfd28b5977f087a587252bffb3aa0595e0f628b6794c0ee",
+   "functions": 6,
+   "tests": 3,
+   "lines": 104
+  },
+  {
+   "path": "backend/tests/test_agent_read_only_negation.py",
+   "bytes": 11882,
+   "hash": "b39df178c76713fff99d578565c27798618011b54c603113973ce7496c4390ee",
+   "functions": 9,
+   "tests": 6,
+   "lines": 260
+  },
+  {
+   "path": "backend/tests/test_agent_requirement_quotes.py",
+   "bytes": 2558,
+   "hash": "e3aa055eb4033b0fd34dab51131ffa58679a478d95bb717a475766cd73b7cd14",
+   "functions": 3,
+   "tests": 3,
+   "lines": 47
+  },
+  {
+   "path": "backend/tests/test_agent_response_style.py",
+   "bytes": 3916,
+   "hash": "ebfb13202d10657f0c600d45e69055ff93de87c26f1311e06554198e30a8f75d",
+   "functions": 9,
+   "tests": 5,
+   "lines": 90
+  },
+  {
+   "path": "backend/tests/test_agent_response_style_eval.py",
+   "bytes": 1244,
+   "hash": "ca2e3c1e6381e3dc05d6d5ae09d0ac8b29357327647fa36717dc1f52a5852a4e",
+   "functions": 4,
+   "tests": 3,
+   "lines": 32
+  },
+  {
+   "path": "backend/tests/test_agent_revision_regressions.py",
+   "bytes": 9339,
+   "hash": "a598b9b0bb1fcda1d6b3aa9a31ee1ecff5be906e3c49f63a85419627398c6995",
+   "functions": 14,
+   "tests": 13,
+   "lines": 118
+  },
+  {
+   "path": "backend/tests/test_agent_router_v1.py",
+   "bytes": 25243,
+   "hash": "022c4e64026e73d0a4c3cbf20637be3d728c7c374577d9e111202a1736dc0d10",
+   "functions": 16,
+   "tests": 12,
+   "lines": 727
+  },
+  {
+   "path": "backend/tests/test_agent_routing_live_eval.py",
+   "bytes": 3841,
+   "hash": "5987d9550ffc65877b0328bf6516949a70400c44b174106890618d522ca607b3",
+   "functions": 4,
+   "tests": 4,
+   "lines": 128
+  },
+  {
+   "path": "backend/tests/test_agent_runtime_v1.py",
+   "bytes": 5272,
+   "hash": "f8cddd74152037e654355f5b5867e7bb24f1a60e77d5f71c1cb85ae0ff22342d",
+   "functions": 7,
+   "tests": 4,
+   "lines": 157
+  },
+  {
+   "path": "backend/tests/test_agent_service.py",
+   "bytes": 2409,
+   "hash": "7bc925f1c3660bb41b805f4aef0d4161dffb46f0e79bfb6d81a9689e68c85804",
+   "functions": 3,
+   "tests": 2,
+   "lines": 62
+  },
+  {
+   "path": "backend/tests/test_agent_task_state.py",
+   "bytes": 11264,
+   "hash": "4747e2bd5e6002cccc412a8a5850a993aab8290bcd4ec30249d16256728b92ec",
+   "functions": 16,
+   "tests": 13,
+   "lines": 185
+  },
+  {
+   "path": "backend/tests/test_agent_tool_registry.py",
+   "bytes": 7159,
+   "hash": "d2180862da52dc631d3e6f384f1a63257e5fa2319e9a1acaa4dc497c4b0e1afe",
+   "functions": 10,
+   "tests": 10,
+   "lines": 203
+  },
+  {
+   "path": "backend/tests/test_agent_tool_registry_read_authority_cases.py",
+   "bytes": 9976,
+   "hash": "9b340e2193e455660d9b179038070c428a843fa682a8c0165465253cf29a29ef",
+   "functions": 13,
+   "tests": 8,
+   "lines": 318
+  },
+  {
+   "path": "backend/tests/test_agent_tool_registry_read_authority_observation.py",
+   "bytes": 3196,
+   "hash": "d41d5fa54c8c51db1d79c43f217274dbc02370ee0621749bad87f536d69c57bd",
+   "functions": 6,
+   "tests": 5,
+   "lines": 108
+  },
+  {
+   "path": "backend/tests/test_agent_tool_registry_read_enforcement.py",
+   "bytes": 7403,
+   "hash": "12a33415ff84715c08549de73c4f88cccea8787dee47d4b5d4e5221bf424f31c",
+   "functions": 13,
+   "tests": 8,
+   "lines": 244
+  },
+  {
+   "path": "backend/tests/test_agent_tool_registry_shadow.py",
+   "bytes": 10513,
+   "hash": "e473f0d5be4a4a8ed155fb2440a1737212797c7053b77614f14d3cd5fb7f2078",
+   "functions": 14,
+   "tests": 12,
+   "lines": 369
+  },
+  {
+   "path": "backend/tests/test_agent_tool_registry_shadow_metric_adapter.py",
+   "bytes": 7428,
+   "hash": "45a91e3293e1823f82a4b97c60affda1926fad031d6a2fa5f113415c7898f036",
+   "functions": 16,
+   "tests": 8,
+   "lines": 265
+  },
+  {
+   "path": "backend/tests/test_agent_tool_registry_shadow_metrics.py",
+   "bytes": 11946,
+   "hash": "5e50a3ef629d0bebd953659db4aff5bb800803bc5da8ea98fd87bbabd0b1c7b4",
+   "functions": 11,
+   "tests": 8,
+   "lines": 367
+  },
+  {
+   "path": "backend/tests/test_agent_tool_registry_shadow_observation.py",
+   "bytes": 4824,
+   "hash": "f29fd86fff5ea59e5ef01b3b2c6b1291f2870aa93ec0ab1b7c524b5569991bc8",
+   "functions": 7,
+   "tests": 6,
+   "lines": 153
+  },
+  {
+   "path": "backend/tests/test_agent_tool_registry_shadow_parity.py",
+   "bytes": 33734,
+   "hash": "53cd8d4fca1fe239dfcdb2ca29a5c2011256877c1774c476ba1a829ca388ede4",
+   "functions": 31,
+   "tests": 8,
+   "lines": 1068
+  },
+  {
+   "path": "backend/tests/test_agent_tool_registry_shadow_trace.py",
+   "bytes": 9923,
+   "hash": "8eb1004718318f347fac1f07fe44edaa8f931df05293ab0ab2f01bdfe533b8c3",
+   "functions": 15,
+   "tests": 10,
+   "lines": 313
+  },
+  {
+   "path": "backend/tests/test_agent_tools.py",
+   "bytes": 4806,
+   "hash": "b7a6e642dda48adaafa40148adce9b77b86ab9d7ce5c28265fd5d00aef22881a",
+   "functions": 6,
+   "tests": 5,
+   "lines": 160
+  },
+  {
+   "path": "backend/tests/test_agent_trace.py",
+   "bytes": 13350,
+   "hash": "98bdb3668c44bfa927734e2cbdd8ebf4ce257329e90fac8d392052e21b6c1e7a",
+   "functions": 10,
+   "tests": 10,
+   "lines": 411
+  },
+  {
+   "path": "backend/tests/test_ai_client.py",
+   "bytes": 10249,
+   "hash": "19d366ac6fd72535a2243b1a9036b02d55fb2e3db194314a1b33c73e19648c0e",
+   "functions": 9,
+   "tests": 8,
+   "lines": 289
+  },
+  {
+   "path": "backend/tests/test_auth.py",
+   "bytes": 6262,
+   "hash": "42fdb45a1766256d16409a2d1f46b017a291f654161c429ea07ddb41e3a5e2a0",
+   "functions": 11,
+   "tests": 11,
+   "lines": 182
+  },
+  {
+   "path": "backend/tests/test_auth_service.py",
+   "bytes": 680,
+   "hash": "c63ae1e62f9125a2235524f170f7b679cf5cdd2302eceeb185cf49d2c70ba3f3",
+   "functions": 3,
+   "tests": 3,
+   "lines": 22
+  },
+  {
+   "path": "backend/tests/test_chat_models.py",
+   "bytes": 400,
+   "hash": "3b131d6e733900447ef52f17a89b0186e882b941bfecafa48943f16da86bd3b2",
+   "functions": 2,
+   "tests": 2,
+   "lines": 14
+  },
+  {
+   "path": "backend/tests/test_chat_router.py",
+   "bytes": 2872,
+   "hash": "d7463149be953b30c8380dbbaf60a32841179b0cfdb1f9211d53a6a1c6ce6023",
+   "functions": 6,
+   "tests": 5,
+   "lines": 73
+  },
+  {
+   "path": "backend/tests/test_daily_meal_live_eval.py",
+   "bytes": 8217,
+   "hash": "0707c1ccebe2f2a6e172b9ea3521bd9b9511ca0df8d5df6316ef0675bc2114c4",
+   "functions": 14,
+   "tests": 10,
+   "lines": 252
+  },
+  {
+   "path": "backend/tests/test_daily_meal_optimizer.py",
+   "bytes": 9094,
+   "hash": "62a88a35914822da6bb9515bf7af90bfffc7d395f01f5cddc18f95fd1f009bfa",
+   "functions": 12,
+   "tests": 9,
+   "lines": 304
+  },
+  {
+   "path": "backend/tests/test_data_models.py",
+   "bytes": 2235,
+   "hash": "2b0f4f24da8a90907a9d54c05d8dac04835c12b36b8df41b6d8087c518127aa8",
+   "functions": 5,
+   "tests": 5,
+   "lines": 74
+  },
+  {
+   "path": "backend/tests/test_database_url.py",
+   "bytes": 762,
+   "hash": "c536c5870a95e388e4675c0dae342a97e5257b49689ee0d9b956144d577bf302",
+   "functions": 3,
+   "tests": 3,
+   "lines": 27
+  },
+  {
+   "path": "backend/tests/test_embedding_service.py",
+   "bytes": 2474,
+   "hash": "f59228459ef0ab10c41da1dad1d04ff541ae7f92022feb16a1dcb70fc0f26049",
+   "functions": 3,
+   "tests": 3,
+   "lines": 59
+  },
+  {
+   "path": "backend/tests/test_energy_classification_migration.py",
+   "bytes": 3269,
+   "hash": "6f0ddc077b4f256f3b8784f7321d2fed8ed7417b7fc1d1ff75e388b9ec16985b",
+   "functions": 2,
+   "tests": 1,
+   "lines": 49
+  },
+  {
+   "path": "backend/tests/test_exercise_energy_classification.py",
+   "bytes": 15266,
+   "hash": "bd1959781b00610fed416a454971fb9052537f7a369557c9cc28eb7a5541886d",
+   "functions": 19,
+   "tests": 12,
+   "lines": 260
+  },
+  {
+   "path": "backend/tests/test_exercise_router.py",
+   "bytes": 2542,
+   "hash": "dc3f113580ef6274c32d9cdbce0d2b9e2d8cf35b216cf504afcd803935b0648b",
+   "functions": 7,
+   "tests": 5,
+   "lines": 80
+  },
+  {
+   "path": "backend/tests/test_exercise_service.py",
+   "bytes": 2843,
+   "hash": "2028980727fb3a79d00b96a884757cb4c1e5fde07b802daed9079502fedfcdbd",
+   "functions": 7,
+   "tests": 6,
+   "lines": 85
+  },
+  {
+   "path": "backend/tests/test_food_catalogue.py",
+   "bytes": 4549,
+   "hash": "1438d27be24b5f74a5daa540291f6b5affd7c5831a269829b4e7432b9334ddde",
+   "functions": 4,
+   "tests": 4,
+   "lines": 77
+  },
+  {
+   "path": "backend/tests/test_food_catalogue_migration.py",
+   "bytes": 4441,
+   "hash": "83e833cbeaf71538a034a2fbcfb2295d06266d1725f8f6b8ebd15c24aa7a75aa",
+   "functions": 7,
+   "tests": 3,
+   "lines": 68
+  },
+  {
+   "path": "backend/tests/test_food_name_normalization.py",
+   "bytes": 8202,
+   "hash": "90ed193a995536af7b9f0a5b14dd27bffdadf96047b9120d25fab67c236302c5",
+   "functions": 12,
+   "tests": 9,
+   "lines": 158
+  },
+  {
+   "path": "backend/tests/test_food_router.py",
+   "bytes": 2223,
+   "hash": "4848cfab8a9b39d4793abd8d7f6bc49936a605076d59db9297daf0d74eb17a8d",
+   "functions": 6,
+   "tests": 5,
+   "lines": 69
+  },
+  {
+   "path": "backend/tests/test_food_service.py",
+   "bytes": 4743,
+   "hash": "b718ad0bd4b5d6d780801c10de48aeef367580c0c96bcdd16add03f5b4216bb5",
+   "functions": 10,
+   "tests": 9,
+   "lines": 154
+  },
+  {
+   "path": "backend/tests/test_history_intent_release.py",
+   "bytes": 6009,
+   "hash": "3e5f931cf9ae88b1e31cb8c2a67627161f3d25dac998f216c12d387bbbbe7d07",
+   "functions": 8,
+   "tests": 7,
+   "lines": 113
+  },
+  {
+   "path": "backend/tests/test_history_revision_dates.py",
+   "bytes": 5197,
+   "hash": "3ed441f9bc4083cc24c3482752ec06e2114ef8a1106a44fb13c8b74aa847d803",
+   "functions": 6,
+   "tests": 4,
+   "lines": 90
+  },
+  {
+   "path": "backend/tests/test_intent_completion_count.py",
+   "bytes": 3271,
+   "hash": "0de981eec63bafa8d2e5be62ab2c741527a87ebe0062bff6d78b035412a82008",
+   "functions": 4,
+   "tests": 4,
+   "lines": 65
+  },
+  {
+   "path": "backend/tests/test_knowledge_service.py",
+   "bytes": 3128,
+   "hash": "6114bc84e4bbd08f2bf08db5b6fc90adfe8c4db6e8897fac053053ce1b67e001",
+   "functions": 5,
+   "tests": 4,
+   "lines": 79
+  },
+  {
+   "path": "backend/tests/test_meal_models.py",
+   "bytes": 479,
+   "hash": "688870fdbb4e966a65867260ced9a287cbc457296fe05e6f3d52b807e2370fca",
+   "functions": 2,
+   "tests": 2,
+   "lines": 15
+  },
+  {
+   "path": "backend/tests/test_meal_proposal_replacement.py",
+   "bytes": 8291,
+   "hash": "59ac76854d04f0fe904a5f06fbaa75ce0ac57fddc4bc84a103426fce08662eee",
+   "functions": 12,
+   "tests": 5,
+   "lines": 143
+  },
+  {
+   "path": "backend/tests/test_meal_router.py",
+   "bytes": 10107,
+   "hash": "f72d01df93555f4095adab58b6f657a461c68b8d504cdcf1dabe1dc75328aeca",
+   "functions": 12,
+   "tests": 11,
+   "lines": 301
+  },
+  {
+   "path": "backend/tests/test_model_budget.py",
+   "bytes": 14617,
+   "hash": "d6a740e1745ad3a5fb335ac8150a3079fea331055bedac071a3d77cafa60fe12",
+   "functions": 26,
+   "tests": 21,
+   "lines": 292
+  },
+  {
+   "path": "backend/tests/test_nutrition_library_energy.py",
+   "bytes": 21690,
+   "hash": "44e2f6b87831688b2c6e0c0d774b9d5d364959571644c799fe1cb132aa79a6ff",
+   "functions": 21,
+   "tests": 15,
+   "lines": 345
+  },
+  {
+   "path": "backend/tests/test_nutrition_migration.py",
+   "bytes": 2419,
+   "hash": "1179e73190b69f8e8ce162530f5eb319d4c36b23a4b9d65e897fbd4f48ba8a81",
+   "functions": 2,
+   "tests": 1,
+   "lines": 43
+  },
+  {
+   "path": "backend/tests/test_nutritionist_service.py",
+   "bytes": 2277,
+   "hash": "5e09babfa9a8d75d5086b3b5abefbc0c74baec7cd3b3c9ddfcc257014980c8f3",
+   "functions": 4,
+   "tests": 3,
+   "lines": 76
+  },
+  {
+   "path": "backend/tests/test_observe_registry_read_enforcement.py",
+   "bytes": 8695,
+   "hash": "58ab2371c9d0ddb1fc725077e76b30faa6a1a634ee3dbffcdfe5ef791a55dfff",
+   "functions": 10,
+   "tests": 4,
+   "lines": 265
+  },
+  {
+   "path": "backend/tests/test_personalized_planner.py",
+   "bytes": 6012,
+   "hash": "179dac4685b57df93e8457bf11493c98266378e149ed62d8832cc03d8ed238af",
+   "functions": 12,
+   "tests": 10,
+   "lines": 165
+  },
+  {
+   "path": "backend/tests/test_personalized_weekdays_api.py",
+   "bytes": 4348,
+   "hash": "b1efafa83aa07024f524827e862ff7ed124e0a84960152dac3e6e45afb1e7445",
+   "functions": 3,
+   "tests": 2,
+   "lines": 75
+  },
+  {
+   "path": "backend/tests/test_plan_management_proposals.py",
+   "bytes": 2266,
+   "hash": "63f44e60e067565285cddbfae9c4555cb7e896c9e494992df1d67e25e4335014",
+   "functions": 5,
+   "tests": 3,
+   "lines": 79
+  },
+  {
+   "path": "backend/tests/test_plan_management_proposals_integration.py",
+   "bytes": 12760,
+   "hash": "a7d015c576296e6f2834014e403e33187f9ee7334bb524bb7381afea2bc48280",
+   "functions": 7,
+   "tests": 5,
+   "lines": 338
+  },
+  {
+   "path": "backend/tests/test_planner_service.py",
+   "bytes": 3128,
+   "hash": "e87c530a3f607850016fc8597ce08853575d5219dfc8b076b2eef77c02d0367b",
+   "functions": 5,
+   "tests": 3,
+   "lines": 94
+  },
+  {
+   "path": "backend/tests/test_profile.py",
+   "bytes": 5237,
+   "hash": "73f90ee633d5fe5a67643afb62a729cc278726cdd40eff59cff3d0aa353d5472",
+   "functions": 10,
+   "tests": 9,
+   "lines": 146
+  },
+  {
+   "path": "backend/tests/test_profile_service.py",
+   "bytes": 581,
+   "hash": "f1cf8949b96c8ea8d3282ff46cc4ad1da05d43120672cf1cf5792383251b4baf",
+   "functions": 4,
+   "tests": 4,
+   "lines": 22
+  },
+  {
+   "path": "backend/tests/test_query_history_delivery.py",
+   "bytes": 8948,
+   "hash": "3c8e0b244c180e1d0325d2c02d580b46ee863c7a33dd6d950d57582ef832af5b",
+   "functions": 13,
+   "tests": 11,
+   "lines": 166
+  },
+  {
+   "path": "backend/tests/test_registration_policy.py",
+   "bytes": 6553,
+   "hash": "c25288c9c78cc2713d40e0efd86f5b6adbc93bdb8e6bb4ae029410f513bd5ab9",
+   "functions": 7,
+   "tests": 5,
+   "lines": 134
+  },
+  {
+   "path": "backend/tests/test_release_contract.py",
+   "bytes": 3804,
+   "hash": "17c07a7bf833885a3c2099e9a5be5b041f3af507848ad5d41dc00104e41ec896",
+   "functions": 4,
+   "tests": 4,
+   "lines": 82
+  },
+  {
+   "path": "backend/tests/test_resume_query_guards.py",
+   "bytes": 8876,
+   "hash": "a0077038e45a1c60c471fb7de3a8b51a3153e5aaa49b112f13c0937535c8735a",
+   "functions": 10,
+   "tests": 8,
+   "lines": 131
+  },
+  {
+   "path": "backend/tests/test_round16_contracts.py",
+   "bytes": 16776,
+   "hash": "613608018969fd4cf177485481fac4adcf1238ed040abd8b892b22905c385670",
+   "functions": 18,
+   "tests": 16,
+   "lines": 251
+  },
+  {
+   "path": "backend/tests/test_round18_contracts.py",
+   "bytes": 11981,
+   "hash": "cf1b593a58f80ca46ade0e55ba2db97de1048e1f6eceda728c642cd5dda30b1d",
+   "functions": 14,
+   "tests": 9,
+   "lines": 150
+  },
+  {
+   "path": "backend/tests/test_round20_contracts.py",
+   "bytes": 19685,
+   "hash": "0a63206a7ea3054e5d4c502d7860ce254781cf6604a7cb31986a471266bfcd7d",
+   "functions": 26,
+   "tests": 20,
+   "lines": 255
+  },
+  {
+   "path": "backend/tests/test_round22_contracts.py",
+   "bytes": 17655,
+   "hash": "f9332d617dc458b054f0605899b555b8b5b089af02b04289f5df833b663e6e80",
+   "functions": 20,
+   "tests": 17,
+   "lines": 262
+  },
+  {
+   "path": "backend/tests/test_round23_contracts.py",
+   "bytes": 6850,
+   "hash": "c6b06c8d59d3a2588bdef702e494b8f1a46d7e3a8c0a7e1362392bbf7a781fb2",
+   "functions": 13,
+   "tests": 10,
+   "lines": 114
+  },
+  {
+   "path": "backend/tests/test_round23_date_scope.py",
+   "bytes": 2630,
+   "hash": "a4b4a8549470a3ce8d4d57a51a57e72217ec27052e9946e27474ce55aac1f936",
+   "functions": 3,
+   "tests": 2,
+   "lines": 35
+  },
+  {
+   "path": "backend/tests/test_round23_partial_meal.py",
+   "bytes": 2198,
+   "hash": "6b90eb52f0a4b63d1d45f90b70e9d576ba8db18e3a5a9f1d729cd28eded3f492",
+   "functions": 4,
+   "tests": 2,
+   "lines": 31
+  },
+  {
+   "path": "backend/tests/test_round26_first_plan_completion.py",
+   "bytes": 4465,
+   "hash": "55f1a04790563de5545e3d9220ccc85b8a689880ce1a9889eb3d4c0841c9499b",
+   "functions": 10,
+   "tests": 8,
+   "lines": 86
+  },
+  {
+   "path": "backend/tests/test_round26_query_contracts.py",
+   "bytes": 4724,
+   "hash": "cfdb60e83728c4c7b30d7b02fb9d41f012f3dbafdf3db69cc5e65d4880ee2420",
+   "functions": 6,
+   "tests": 5,
+   "lines": 101
+  },
+  {
+   "path": "backend/tests/test_round26_queue_contracts.py",
+   "bytes": 9929,
+   "hash": "ad032c1b84b26c6934715451ec205fc5f8914510807937d4a7f74687b7085c0a",
+   "functions": 13,
+   "tests": 5,
+   "lines": 198
+  },
+  {
+   "path": "backend/tests/test_round26_requirement_contracts.py",
+   "bytes": 13148,
+   "hash": "f802d93585d4c797650155282cab299d41484ff1b52c876d6f7eb6cffcbb1695",
+   "functions": 18,
+   "tests": 13,
+   "lines": 231
+  },
+  {
+   "path": "backend/tests/test_route_eval_billing.py",
+   "bytes": 4883,
+   "hash": "3af7d9896d584d4d221ca8ddd073cf5f89da136504e90ea1d34bdf9fd40964c1",
+   "functions": 9,
+   "tests": 3,
+   "lines": 104
+  },
+  {
+   "path": "backend/tests/test_seed_scripts.py",
+   "bytes": 2511,
+   "hash": "a078f335c4b662bff8a0255df1f0b6c2836d2c0a7e633790ec66abb82f1bca59",
+   "functions": 5,
+   "tests": 5,
+   "lines": 74
+  },
+  {
+   "path": "backend/tests/test_startup_diagnostics.py",
+   "bytes": 5513,
+   "hash": "8be93cb1f343f100cb9aea9629ac90af06f8e093ddc91abe7fbf2e8ba57842fa",
+   "functions": 5,
+   "tests": 5,
+   "lines": 173
+  },
+  {
+   "path": "backend/tests/test_strength_catalogue.py",
+   "bytes": 10251,
+   "hash": "c7204b9f73c7d90a33df09bafbcd527f4bfa8faef813cca81b33da60e3025bdb",
+   "functions": 12,
+   "tests": 7,
+   "lines": 182
+  },
+  {
+   "path": "backend/tests/test_symptom_facts.py",
+   "bytes": 13973,
+   "hash": "c575280fa0ed407802155ab97f7f5da71f711e426ad63e35712fe16511984c3a",
+   "functions": 26,
+   "tests": 22,
+   "lines": 256
+  },
+  {
+   "path": "backend/tests/test_symptom_scope.py",
+   "bytes": 17006,
+   "hash": "815b4753a8ee21a5886b7bce1c0302f6a749c1a2f718881a14b35ec081c7a76c",
+   "functions": 43,
+   "tests": 42,
+   "lines": 353
+  },
+  {
+   "path": "backend/tests/test_symptom_scope_sql.py",
+   "bytes": 25946,
+   "hash": "5a1322ffa3f88a3bb93a68cf0becf9a4f8c1da3243cf7e8ed64f0c9abba73401",
+   "functions": 33,
+   "tests": 20,
+   "lines": 435
+  },
+  {
+   "path": "backend/tests/test_training_day_reintroduction.py",
+   "bytes": 9458,
+   "hash": "628d8d939a100e1bd2fa63d239394c5723b6915027c4bc698a48bde57122f68d",
+   "functions": 10,
+   "tests": 5,
+   "lines": 182
+  },
+  {
+   "path": "backend/tests/test_training_lifecycle_v2.py",
+   "bytes": 15928,
+   "hash": "a39af1646536fb98de15a15e1f079637267458d083fec130cbbed28ad61797e0",
+   "functions": 17,
+   "tests": 14,
+   "lines": 271
+  },
+  {
+   "path": "backend/tests/test_training_migration.py",
+   "bytes": 3744,
+   "hash": "ed0707ab9f4726fd2eccd041232b2f5e55bb01dea10857cdc5102fe3094ee6c4",
+   "functions": 2,
+   "tests": 1,
+   "lines": 54
+  },
+  {
+   "path": "backend/tests/test_verified_history_scope.py",
+   "bytes": 1812,
+   "hash": "1f93393353dc5a038f61e8d3c8bdff6357db67c624a9c72edf4941ebcd285df4",
+   "functions": 2,
+   "tests": 1,
+   "lines": 27
+  },
+  {
+   "path": "backend/tests/test_wechat_service.py",
+   "bytes": 2364,
+   "hash": "0e426c5fb4faea422dd28209cb177ee21098c33e600c81dbf524618a4ef16831",
+   "functions": 6,
+   "tests": 3,
+   "lines": 69
+  },
+  {
+   "path": "backend/tests/test_workout_queries.py",
+   "bytes": 1246,
+   "hash": "12226200587da581185cb0b1b4234d93ed3781f260ec29f281f9575a957f7cbc",
+   "functions": 4,
+   "tests": 4,
+   "lines": 42
+  },
+  {
+   "path": "backend/tests/test_workout_router.py",
+   "bytes": 31100,
+   "hash": "c21ac6c2ad92bbc02679e184c47f525c25ba1c0988042c1050fcc69deb69e2a4",
+   "functions": 21,
+   "tests": 19,
+   "lines": 890
+  },
+  {
+   "path": "deploy/cloudbase/README.md",
+   "bytes": 6513,
+   "hash": "426bb15fa2d2518d19c4f3384abe48b895b083e69e6f8ab4429379e61b198c4c",
+   "lines": 70
+  },
+  {
+   "path": "docker-compose.prod.yml",
+   "bytes": 702,
+   "hash": "7d653ba24ba6be9b42fe47488f6c50ff935e78503427e868fa89a194cebb074f"
+  },
+  {
+   "path": "docker-compose.yml",
+   "bytes": 1614,
+   "hash": "670e6c1227b9108cf473d0ee45b7998a7b230a757793b48a3642fdd2444ebbf7"
+  },
+  {
+   "path": "docs/agent/0.5.46-food-name-normalization.md",
+   "bytes": 1794,
+   "hash": "302b14133347501308deadb77a0b36840551954482f1c7e6a51e5f6706fb8b6e",
+   "lines": 31
+  },
+  {
+   "path": "docs/agent/0.5.46-requirement-quotes.md",
+   "bytes": 1972,
+   "hash": "f38743e5afd3eec6c69d2d2ef177e56ddb1d1d9bf2cac0bb8f889a9615da0113",
+   "lines": 32
+  },
+  {
+   "path": "docs/agent/0.5.46-route-effect-contracts.md",
+   "bytes": 1831,
+   "hash": "f3b277551f883444544f3cfd4b3f9729c4f2b879441c325370641eb73aa52fb9",
+   "lines": 29
+  },
+  {
+   "path": "docs/agent/00-overview.md",
+   "bytes": 1927,
+   "hash": "3f6e6ad3945d04fc2bcbee0fc68534f69e1e20a6aea88f7ecb10ef7d9b2b70fa",
+   "lines": 39
+  },
+  {
+   "path": "docs/agent/01-state-and-memory.md",
+   "bytes": 1689,
+   "hash": "d9023aec44de0ea968d6761904d913a261a96044f72e913197762a1bc967f8ad",
+   "lines": 26
+  },
+  {
+   "path": "docs/agent/02-intent-and-routing.md",
+   "bytes": 1808,
+   "hash": "cacff440735a887f4b0877a2fd2fb2986522b47f36fcbb13b714217167f76e73",
+   "lines": 34
+  },
+  {
+   "path": "docs/agent/03-context-and-safety.md",
+   "bytes": 1923,
+   "hash": "bb8a92c203b2a964b50e22a7f1cd4df68aea77a88ef9095018f57a086760d4f7",
+   "lines": 32
+  },
+  {
+   "path": "docs/agent/04-tool-contracts.md",
+   "bytes": 2263,
+   "hash": "f240178268203261b38bc631577faf33eedecef3320311aa84f571c9d2870d30",
+   "lines": 35
+  },
+  {
+   "path": "docs/agent/05-model-runtime.md",
+   "bytes": 4653,
+   "hash": "c73c7e2478323ced3586e106da19155f31c6011ffb571c084932159865f54df5",
+   "lines": 31
+  },
+  {
+   "path": "docs/agent/06-database-api.md",
+   "bytes": 3363,
+   "hash": "6d8ca6558adfc14d321b5898b6ccda4b0320eb58371f0bab863d182394a54d19",
+   "lines": 39
+  },
+  {
+   "path": "docs/agent/07-evaluation.md",
+   "bytes": 2531,
+   "hash": "0ae3c5776e4a667e71d9c72dac9c1f89a1b8a5461f4b01318f164b39b311d9de",
+   "lines": 43
+  },
+  {
+   "path": "docs/agent/08-implementation-status.md",
+   "bytes": 2095,
+   "hash": "0691f04ec5810d42b434a3418a714c2960be77ad7d87a6487a2b645c66188765",
+   "lines": 39
+  },
+  {
+   "path": "docs/agent/09-stage-2-runtime.md",
+   "bytes": 3142,
+   "hash": "0f3bc256f946eebce84dd787ac27570270fedfde07c752274443308211084b05",
+   "lines": 62
+  },
+  {
+   "path": "docs/agent/10-stage-3-intent-evals-miniapp.md",
+   "bytes": 3580,
+   "hash": "2141f92401a0fe3e27e447268ad98cba3d0f8c1f1d4d843111d47fcce3c771d2",
+   "lines": 80
+  },
+  {
+   "path": "docs/agent/11-production-reliability.md",
+   "bytes": 4338,
+   "hash": "fc52a5c3d0f4502ab60ee727740dde01e6715d8d2f6f4df01fafab24e9f391fd",
+   "lines": 70
+  },
+  {
+   "path": "docs/agent/12-conversation-understanding.md",
+   "bytes": 1872,
+   "hash": "aca9d1b5c6a0351ad2738c90debe4c9a94703e6e1918b64299b0b61ec5b0857f",
+   "lines": 41
+  },
+  {
+   "path": "docs/agent/13-multistep-business-evals.md",
+   "bytes": 19207,
+   "hash": "3ec4d142e749b95b5fb3d630511da0c0fbd519f1d19d17db310e30db36a381dc",
+   "lines": 215
+  },
+  {
+   "path": "docs/agent/14-execution-trace-runtime.md",
+   "bytes": 13875,
+   "hash": "dfa1eafd9ebab3539ddb9aa14e875608168bbcc1a27f3ceadf042833e23343ad",
+   "lines": 142
+  },
+  {
+   "path": "docs/agent/15-lightweight-plan-execute.md",
+   "bytes": 12629,
+   "hash": "e030b0db21b8c4f52c91c0f795889ab1c7de30944e06eb552f6fc389a3ef1f3a",
+   "lines": 142
+  },
+  {
+   "path": "docs/agent/16-tool-calling-v2-registry.md",
+   "bytes": 8194,
+   "hash": "1136ee51780c81439242e660538e2396aab82dfa1210587644365557ca91fbba",
+   "lines": 140
+  },
+  {
+   "path": "docs/agent/17-tool-calling-v2-shadow.md",
+   "bytes": 9440,
+   "hash": "f6c1ee2cefe8393b9ab34c30f1928d999330b05bc01d1d6d04ecedc729dc8284",
+   "lines": 182
+  },
+  {
+   "path": "docs/agent/18-tool-registry-shadow-observation.md",
+   "bytes": 5516,
+   "hash": "20e19111525d47de4151b343a681b4d258106fabd5e65d1c32717971275b03c8",
+   "lines": 142
+  },
+  {
+   "path": "docs/agent/19-tool-registry-read-enforce-transition.md",
+   "bytes": 11410,
+   "hash": "0c779027c590e9b489252c472ceed8870ed0e476cfe30ab5b1900ddd8e3537ad",
+   "lines": 204
+  },
+  {
+   "path": "docs/agent/20-plan-adjustment-proposal-lifecycle.md",
+   "bytes": 20255,
+   "hash": "084335b30849badb97d74398c790aaa8c522292d9d179c0742f6fe641455ffc0",
+   "lines": 423
+  },
+  {
+   "path": "docs/agent/21-query-reliability-migration.md",
+   "bytes": 3671,
+   "hash": "e6efd9df8ccdb6df658de92ad8955a45f536cd78f09abd9f41587992418d14f7",
+   "lines": 44
+  },
+  {
+   "path": "docs/agent/22-device-query-scope-fixes.md",
+   "bytes": 2026,
+   "hash": "faa91988a99d9a824245d34a88dfc6f3d3f63aac83127b346b26968f19069a81",
+   "lines": 19
+  },
+  {
+   "path": "docs/agent/README.md",
+   "bytes": 1992,
+   "hash": "08048310ffe2684489747c49f57f230bd13684c660ba827df45a2aa626f02939",
+   "lines": 31
+  },
+  {
+   "path": "docs/agent/dev-notes/README.md",
+   "bytes": 754,
+   "hash": "4d4a3f8a9aa7d156c29ef07b66aa2519baf9eb5dd287d99ad96a28a260808ce1",
+   "lines": 11
+  },
+  {
+   "path": "docs/agent/dev-notes/assets/history-intent-release-20261108/build_source.py",
+   "bytes": 2829,
+   "hash": "ace8244f0808cee10fe500bbfd4639c996fb567109869286be605cc6fb94c046",
+   "functions": 1,
+   "tests": 0,
+   "lines": 47
+  },
+  {
+   "path": "docs/agent/dev-notes/assets/history-intent-release-20261108/metrics.png",
+   "bytes": 95006,
+   "hash": "8c2c644faddc0a2d1d3eab6bf2e3c5a918959396ea2e69dbf5bb29b386140868"
+  },
+  {
+   "path": "docs/agent/dev-notes/assets/history-intent-release-20261108/render.ps1",
+   "bytes": 3515,
+   "hash": "e5b7cb7c0f9b1164e61f3945938d9c0f1181f36e181457e292e9ac9d2c8fcf61"
+  },
+  {
+   "path": "docs/agent/dev-notes/assets/history-intent-release-20261108/source.json",
+   "bytes": 3392,
+   "hash": "e517a3c4826e7affebe7f1b527f74c58662b0d6128a6e75b76012c1f5bbd98f8"
+  },
+  {
+   "path": "docs/agent/dev-notes/assets/query-history-fix-20261108/build_source.py",
+   "bytes": 2819,
+   "hash": "aa71d68e549a5f36d5f305d71684b2a523f664eef2936b47dc30efb24d6c8c51",
+   "functions": 1,
+   "tests": 0,
+   "lines": 50
+  },
+  {
+   "path": "docs/agent/dev-notes/assets/query-history-fix-20261108/metrics.png",
+   "bytes": 100225,
+   "hash": "28e907224b3d7bcad9cddc8b9a73894afa7ef0f8be3dcfdefba8d9bbf54ffdc7"
+  },
+  {
+   "path": "docs/agent/dev-notes/assets/query-history-fix-20261108/render.ps1",
+   "bytes": 3809,
+   "hash": "2953b2a441ac2a3069aa9579faffa50ff625cdfd8282a9b2c6215685b51060ea"
+  },
+  {
+   "path": "docs/agent/dev-notes/assets/query-history-fix-20261108/source.json",
+   "bytes": 3395,
+   "hash": "63f80f3e408c8e83d0451984322a52c88507242566805ebb888199944bf82a9a"
+  },
+  {
+   "path": "docs/agent/dev-notes/assets/trial-budget-5yuan.svg",
+   "bytes": 1268,
+   "hash": "373f98e3d62ef0f8e8d985ecd908fea120338b818e83d73630779e69c238a1cc"
+  },
+  {
+   "path": "docs/agent/dev-notes/assets/wechat-only-registration.svg",
+   "bytes": 1865,
+   "hash": "62cc1cd54115dc74b78814b9b6acb64eef963a9b850e517215c67ff39361fff3"
+  },
+  {
+   "path": "docs/agent/dev-notes/history-intent-release-20261108-phone-checklist.md",
+   "bytes": 2638,
+   "hash": "d8855e54c616474fab1ae867f83a7c5da63edb4fdfa51e3b51d5be52747c55b4",
+   "lines": 26
+  },
+  {
+   "path": "docs/agent/dev-notes/history-intent-release-20261108-wechat-draft.md",
+   "bytes": 2611,
+   "hash": "1fea590b4ecc2cb13d8b1a94b596baddfd1a438de961e3ca7e88f4bbe1eabab5",
+   "lines": 19
+  },
+  {
+   "path": "docs/agent/dev-notes/history-intent-release-20261108.md",
+   "bytes": 8987,
+   "hash": "ef7c7a09a47562bd525f56d4b55f573e85ae0d00249d32d9b694ee98da27a063",
+   "lines": 62
+  },
+  {
+   "path": "docs/agent/dev-notes/issues.md",
+   "bytes": 5260,
+   "hash": "7dda2f6a0f8af3392526ad33a64b4284a3703d6df3228c5bd58f8f83a83fd421",
+   "lines": 19
+  },
+  {
+   "path": "docs/agent/dev-notes/query-history-fix-20261108-wechat-draft.md",
+   "bytes": 2512,
+   "hash": "06ead7ef72b55989ad7bc0b05f62f10645de4c69f77f905f998586372ddcd0d4",
+   "lines": 21
+  },
+  {
+   "path": "docs/agent/dev-notes/query-history-fix-20261108.md",
+   "bytes": 7917,
+   "hash": "b9bcef87140ea34dbd7d718a54d97115ba7114afa4d4946e5de53b099f52c53c",
+   "lines": 53
+  },
+  {
+   "path": "docs/agent/dev-notes/release-route-billing-20261108-wechat-draft.md",
+   "bytes": 1894,
+   "hash": "b4b0636c9ec7cd5175af3739b492d80c800ba1fa67c7dd076a64907834e8b297",
+   "lines": 22
+  },
+  {
+   "path": "docs/agent/dev-notes/release-route-billing-20261108.md",
+   "bytes": 5689,
+   "hash": "b888fba0a9d9b90399906dcb78acf8fa41567541ef796e3c7634f0e28c728f9c",
+   "lines": 53
+  },
+  {
+   "path": "docs/agent/dev-notes/trial-budget-5yuan-20261022.md",
+   "bytes": 7842,
+   "hash": "cdc3acb7847a51414e299cad846f42317f7c6295495244890195cac6db5636a3",
+   "lines": 58
+  },
+  {
+   "path": "docs/agent/dev-notes/trial-budget-5yuan-wechat-draft.md",
+   "bytes": 2186,
+   "hash": "07c4045653a280be43c4b587263c27c0fe8b65a05c4504817b34a21b0449fbe9",
+   "lines": 19
+  },
+  {
+   "path": "docs/agent/dev-notes/wechat-only-registration-20261023.md",
+   "bytes": 7254,
+   "hash": "5be76ac6dd1eed9bd5d5a666b930430e1365f140fe97e299f5d48d6384125b9f",
+   "lines": 54
+  },
+  {
+   "path": "docs/agent/dev-notes/wechat-only-registration-wechat-draft.md",
+   "bytes": 2228,
+   "hash": "143ab0580f9c0192da5e037cfb6073b286dffb8a44fecd81d04d41000f93cb6e",
+   "lines": 17
+  },
+  {
+   "path": "docs/agent/release-0.5.46.md",
+   "bytes": 3566,
+   "hash": "f544eeb0ff9a1e24adb23b1b9a7f3a7cd3b30d78f8422e27e285a20c3b9d9abc",
+   "lines": 31
+  },
+  {
+   "path": "docs/agent/reviews/2026-11-08-history-intent-release.md",
+   "bytes": 8437,
+   "hash": "d971e3fe6a1c967d159e1e52fbdc0b74e1454720ce25f4ecbb333ee414d0a4fd",
+   "lines": 67
+  },
+  {
+   "path": "docs/agent/reviews/2026-11-08-query-history-fix.md",
+   "bytes": 7851,
+   "hash": "a451fc43adb1070f265cc9b3702619c6bd9a10a014f1efa4ee9f00418dcf0e50",
+   "lines": 70
+  },
+  {
+   "path": "docs/design/gallery.png",
+   "bytes": 476896,
+   "hash": "7678e4e49a24bf233e80e8a060c66386f1f8e29c915e22f99695ff5adcbd325d"
+  },
+  {
+   "path": "docs/design/lakeside.png",
+   "bytes": 2445709,
+   "hash": "42496d0ca8ce2b3c6b7bca1e54cfc10be96dfb2ebc32ef46a02dda7c82e7dc0f"
+  },
+  {
+   "path": "docs/design/lilies.png",
+   "bytes": 454190,
+   "hash": "e50378c6fdff61016b7a6de71b3fc856596ffecf43c70be2706028777dced702"
+  },
+  {
+   "path": "docs/design/long-cang-OFL.txt",
+   "bytes": 4389,
+   "hash": "e8238a9d2c9e330883f1b96e186ef6857396620ff7ea9175a7960d02ab87ce32"
+  },
+  {
+   "path": "docs/design/long-cang.ttf",
+   "bytes": 18632,
+   "hash": "8dae1400fae9b7500966a55ef85971a3a6d24396efb1f235e9cbf018b45541ed"
+  },
+  {
+   "path": "docs/design/mobile.png",
+   "bytes": 590931,
+   "hash": "17d17b42af4b560c25ed82e857d717037b514dd3ebdd10304d8bd50eb00604b9"
+  },
+  {
+   "path": "docs/design/plan.png",
+   "bytes": 161165,
+   "hash": "9c8903cc52317b8bc98411d1c7f0f466a8acb75602a479f9b0d1e31679cd541c"
+  },
+  {
+   "path": "docs/design/sound.png",
+   "bytes": 254577,
+   "hash": "6f248ab1900e03b9846e8dabb922725c6e43c1c4e16c97f58eec8c0602cc6b2f"
+  },
+  {
+   "path": "docs/design/today.png",
+   "bytes": 159584,
+   "hash": "7a6c10ece7b905771a25405b187b1b5eb4d07d2c4de01ccfcce009b779624989"
+  },
+  {
+   "path": "docs/design/wheat.png",
+   "bytes": 639346,
+   "hash": "6c537cfe85d6a465a7e528406b2bf2b447db4af70bcb75ea6b373eabd115ed29"
+  },
+  {
+   "path": "docs/development-log.md",
+   "bytes": 16533,
+   "hash": "e81ec0ccc52ceebb090a974362b5c32505567e09fe08f257772d6818c36ee629",
+   "lines": 126
+  },
+  {
+   "path": "docs/food-source-audit/README.md",
+   "bytes": 9197,
+   "hash": "771310bd18c0051bc3add5301b95602645a4f40cd837b1c1fa96dea6cfebc167",
+   "lines": 78
+  },
+  {
+   "path": "docs/food-source-audit/afcd-duck-evidence.json",
+   "bytes": 3360,
+   "hash": "6aad4d9f5881297adcd815bb2cb47f6ebd78127dd7c8e12f0e0528b007fd30d4"
+  },
+  {
+   "path": "docs/food-source-audit/browse-mapping.json",
+   "bytes": 9641,
+   "hash": "74ca0e9780911f722da79cfbff341ebb2a746a049d25ea55ada8ce232ec47426"
+  },
+  {
+   "path": "docs/food-source-audit/build-report.mjs",
+   "bytes": 10012,
+   "hash": "0bc5592a4a6d492d371e8ef11500ecacae2471f668089ea182ec5aca12f459f0",
+   "lines": 109
+  },
+  {
+   "path": "docs/food-source-audit/build-runtime-catalog.mjs",
+   "bytes": 2913,
+   "hash": "67e3a38bd81d332459b08153e0489488c37551dee795129def402b12b9d02d06",
+   "lines": 22
+  },
+  {
+   "path": "docs/food-source-audit/build-v3.mjs",
+   "bytes": 5329,
+   "hash": "63c9cabe63df09d380f4555b7c4068f64b27cf8e18b025b7d2552f700dfab204",
+   "lines": 47
+  },
+  {
+   "path": "docs/food-source-audit/extract-afcd.py",
+   "bytes": 1650,
+   "hash": "3d94cd5ff95db3a3eb1aca4b0558deee5d2617326d9d0b5c5ddab0feb2332d2e",
+   "functions": 0,
+   "tests": 0,
+   "lines": 28
+  },
+  {
+   "path": "docs/food-source-audit/remaining-sources.md",
+   "bytes": 3420,
+   "hash": "c4f456171bfb5b396b23b3cc0bb99ba9c72e8feddb0294830973cacf0ccc564c",
+   "lines": 24
+  },
+  {
+   "path": "docs/food-source-audit/selections.mjs",
+   "bytes": 11556,
+   "hash": "833057b7a9e5daec8668ab94837cd1142f0bebc9357e01e69313f8a1dfe44070",
+   "lines": 80
+  },
+  {
+   "path": "docs/food-source-audit/source-matrix-v3.json",
+   "bytes": 160438,
+   "hash": "7e3b572acd1f2203277837861ffbbc259065eb25a63cbb272e6246dabd0cdac3"
+  },
+  {
+   "path": "docs/food-source-audit/source-matrix-v3.md",
+   "bytes": 4778,
+   "hash": "9bd00f1cbe1290ae2bf6feaabc9020c84fb1ebfe10f1fdca4509b993e1d3a91a",
+   "lines": 65
+  },
+  {
+   "path": "docs/food-source-audit/source-matrix.json",
+   "bytes": 164909,
+   "hash": "dcb19bd62161f94856d9b8632e4d84fb9c9820f33160a256550cad8e991dfa60"
+  },
+  {
+   "path": "docs/food-source-audit/source-matrix.md",
+   "bytes": 19542,
+   "hash": "8d18233f981a7f1ff333ddce94327ce578e231b482ccc0f9652a8e73962b75d0",
+   "lines": 104
+  },
+  {
+   "path": "docs/getting-started.md",
+   "bytes": 5714,
+   "hash": "abf54dee5b91cc6effd4310ff5c180367f3c4a00edf83da026366312f7ab2867",
+   "lines": 105
+  },
+  {
+   "path": "docs/reploop/README.md",
+   "bytes": 826,
+   "hash": "ebc4db3c5db3cc50c546a630ffad653ff1d2cf71609216ae65e19e5fa6f83571",
+   "lines": 7
+  },
+  {
+   "path": "docs/reploop/agent-acceptance-followup.md",
+   "bytes": 12377,
+   "hash": "e16889b47847221a925e199ed5e25a420ca8b78dc6e66adfe3e7268dfd3fa006",
+   "lines": 85
+  },
+  {
+   "path": "docs/reploop/agent-consent-0.5.38.md",
+   "bytes": 5470,
+   "hash": "f82ab2a29d5a478c12ea129232be1faf007531e02c062dbf8086b87bab275fdc",
+   "lines": 56
+  },
+  {
+   "path": "docs/reploop/agent-read-negation-fix.md",
+   "bytes": 7755,
+   "hash": "e165a4a560fc68af1523375a0507da57bbac65e7c4a8306464a0481aa432bfe7",
+   "lines": 58
+  },
+  {
+   "path": "docs/reploop/agent-response-experience.md",
+   "bytes": 14123,
+   "hash": "ccf28e03f340091b7e016e8f94e2f4c5ce429ded1200a9b9c88716a8f2d466f7",
+   "lines": 102
+  },
+  {
+   "path": "docs/reploop/assets/README.md",
+   "bytes": 1402,
+   "hash": "19dc64cfa416a0d2f931eb0baabe4e5d3f3f407c46251e97f6c8770b5a977ca1",
+   "lines": 20
+  },
+  {
+   "path": "docs/reploop/assets/reploop-agent-preview.jpg",
+   "bytes": 115442,
+   "hash": "4837e1b65e86f80fe51d11067990f5ceeab2f37ea61be0b9b8d132952b939b1a"
+  },
+  {
+   "path": "docs/reploop/assets/reploop-demo.mp4",
+   "bytes": 5767498,
+   "hash": "cafdfe882eaeedb234afc7cc563638893d4c036b3a70e17d4c3484fbf5e74d21"
+  },
+  {
+   "path": "docs/reploop/assets/reploop-logo.png",
+   "bytes": 996511,
+   "hash": "d92efee43fc641b84b5dff946271bc37bf90531576d33c57d232be0249ec3cfe"
+  },
+  {
+   "path": "docs/reploop/assets/reploop-nutrition-preview.jpg",
+   "bytes": 70599,
+   "hash": "a183adfd6ded5e433e98cb23308e58c3bb75a64079a26ee85a671a9106e122c4"
+  },
+  {
+   "path": "docs/reploop/assets/reploop-training-preview.jpg",
+   "bytes": 69967,
+   "hash": "f1f4d0e2bdd5986fde5f1f12f8840bdbb0a25b4a245ef8bf257a668cb06e482f"
+  },
+  {
+   "path": "docs/reploop/capsule-navigation-20260912.md",
+   "bytes": 10177,
+   "hash": "5c166afb01d8ffd2172bf92ee130fecf95f2a7704f640e8f36e8b9b88604e34d",
+   "lines": 77
+  },
+  {
+   "path": "docs/reploop/custom-exercise-energy-0.5.36.md",
+   "bytes": 8762,
+   "hash": "c6c2d1601647b27c8411ef7af8ba0eff49f0a2f23891936349f8ff780e79762d",
+   "lines": 83
+  },
+  {
+   "path": "docs/reploop/data-and-privacy.md",
+   "bytes": 3985,
+   "hash": "0ddd1dfea47beb37623ea209c58bbb625203d03f4a0dd462d4e2b565223a7b1c",
+   "lines": 41
+  },
+  {
+   "path": "docs/reploop/exercise-library-strength-core-20260913.md",
+   "bytes": 7204,
+   "hash": "9d1affb61aafe705618db3e73ff1e6bc617d7f0c290786de829dd3491382a62e",
+   "lines": 73
+  },
+  {
+   "path": "docs/reploop/food-library-candidates.md",
+   "bytes": 10305,
+   "hash": "e79cd8278b8e75f109cb5511e3067f975391eca52c3fb4f00dbfbf3f9e02571f",
+   "lines": 179
+  },
+  {
+   "path": "docs/reploop/food-library-expansion-progress.md",
+   "bytes": 11066,
+   "hash": "287ec41ee665b8a4ac5a11cfa5480b13c4adce1cc8577c7ddb10fa40cf9c4f00",
+   "lines": 91
+  },
+  {
+   "path": "docs/reploop/food-library-implementation.md",
+   "bytes": 4686,
+   "hash": "ebf1ee03af97c15fe3b0b4d8283cc33745bae5e71960ca8331e244a9de1e91d7",
+   "lines": 51
+  },
+  {
+   "path": "docs/reploop/food-library-scope-v3.md",
+   "bytes": 6828,
+   "hash": "6747d14f58ee16142212242e9b820eba9b874dcde370a82b295248c72c5f19f1",
+   "lines": 53
+  },
+  {
+   "path": "docs/reploop/frontend-history-interaction-trial-0.5.42.md",
+   "bytes": 5344,
+   "hash": "edcb4284a9831786f794906acdcdc5d03130a606929d2263829dc765f636a963",
+   "lines": 55
+  },
+  {
+   "path": "docs/reploop/frontend-interaction-plan-0.5.42.md",
+   "bytes": 11894,
+   "hash": "93d64b9b8323aa5bb97a8b0d843c70e352d568def1c3d05f3e512e96ebe5c58d",
+   "lines": 94
+  },
+  {
+   "path": "docs/reploop/frontend-interaction-sheet-trial-0.5.42.md",
+   "bytes": 8296,
+   "hash": "cf45b3548ca78ef7d90fc50b811de729909d74aed4c3d6bb6954355d7e861028",
+   "lines": 68
+  },
+  {
+   "path": "docs/reploop/frontend-interaction-stage1-0.5.42.md",
+   "bytes": 7771,
+   "hash": "f9575330c9f346213bae56250d24ce5a9e1768d3d0c9dd90de2c176dd2bc0cd4",
+   "lines": 54
+  },
+  {
+   "path": "docs/reploop/getting-started.md",
+   "bytes": 4556,
+   "hash": "973bc06e8bd2bda43432e36cceee1aeb2a8e60d83ed7b3cd8be965a147313551",
+   "lines": 108
+  },
+  {
+   "path": "docs/reploop/loading-optimization-20260911.md",
+   "bytes": 7922,
+   "hash": "d737b5299ffff8a46b7b2768c1146f82629a0692841b5097ec7c7bbe9b23b4dd",
+   "lines": 85
+  },
+  {
+   "path": "docs/reploop/miniapp-0.5.33-acceptance.md",
+   "bytes": 11621,
+   "hash": "d1ac279850c5c51e978c40a50091ec096355c1754a7549dfa761f3ad58f8e762",
+   "lines": 117
+  },
+  {
+   "path": "docs/reploop/miniapp-0.5.35-ui-fixes.md",
+   "bytes": 3705,
+   "hash": "4fda6611fa37c3efefacefe3866f2df24f9a831a3f68329b2a26e8bc3e6fcfd2",
+   "lines": 34
+  },
+  {
+   "path": "docs/reploop/nutrition-0.5.36-implementation.md",
+   "bytes": 26024,
+   "hash": "9a6e083d4ef788255f9caecfe69a6a4d209d754db33d385dfa0ee5541e9c406d",
+   "lines": 189
+  },
+  {
+   "path": "docs/reploop/personalized-training-days-0.5.37.md",
+   "bytes": 8151,
+   "hash": "72437884b72c7893bc1fdefdf1bef7bf97fee34e1fe7ad5d17d982b305b3941d",
+   "lines": 76
+  },
+  {
+   "path": "docs/reploop/release-0.5.36-readiness.md",
+   "bytes": 4899,
+   "hash": "d7057d56ef807c3a77dcd9b86ae131f8e08336c0abd989a0159b4e8cfebdfb77",
+   "lines": 59
+  },
+  {
+   "path": "docs/reploop/release-0.5.42-readiness.md",
+   "bytes": 2786,
+   "hash": "7a0a9486515e3ad9e4abeb94ae2c1f856a70083a29a430327d65e4b72ff1a8a3",
+   "lines": 27
+  },
+  {
+   "path": "docs/reploop/release-0.5.43-readiness.md",
+   "bytes": 2017,
+   "hash": "172312c03be5656c2749c0017e4284f93c7ccde66a34073469310f466d696df8",
+   "lines": 18
+  },
+  {
+   "path": "docs/reploop/release-0.5.44-readiness.md",
+   "bytes": 3024,
+   "hash": "0cbf93b6e51c0d54d65693b77f82a4fa412d7038f0620d8369e99dc6e247259c",
+   "lines": 33
+  },
+  {
+   "path": "docs/reploop/release-0.5.45-readiness.md",
+   "bytes": 4132,
+   "hash": "aea4145f8e39a487e8f0530213f15689497774e901718ca5cbc3b9abb44caee0",
+   "lines": 36
+  },
+  {
+   "path": "docs/reploop/session-energy-scope-20260912.md",
+   "bytes": 5515,
+   "hash": "f9eaa59a7ab761daa83db6330cba4ce48c9126c4ee505b1e4240752894ef7d90",
+   "lines": 61
+  },
+  {
+   "path": "docs/reploop/training-0.5.34-acceptance.md",
+   "bytes": 5973,
+   "hash": "3d7009cae52a6e24b043dcb65628fd01ae5bc13eea630829b3c751d3ee82a3fe",
+   "lines": 61
+  },
+  {
+   "path": "docs/reploop/training-0.5.34-implementation.md",
+   "bytes": 6932,
+   "hash": "69aab1c7d7e0c96ba3c2fcc82c33a7e1206c35be57c2224980652ed396995606",
+   "lines": 63
+  },
+  {
+   "path": "docs/reploop/training-day-reintroduction-0.5.36.md",
+   "bytes": 3844,
+   "hash": "3a1880af132d2f3dba4670f1568ca237fef16a1716c4bff4a284606eeb239d21",
+   "lines": 53
+  },
+  {
+   "path": "docs/screenshots/advice.png",
+   "bytes": 43294,
+   "hash": "fea56ac19f3f5b90bd2d1a5a12aa8a56455f7cdc0348946584ae3a58d6df4a7b"
+  },
+  {
+   "path": "docs/screenshots/capture.png",
+   "bytes": 19310,
+   "hash": "c7457eb1454e89052fc70dd1e4bd63cbce02796f9c0b15e08503a05f644bf6e6"
+  },
+  {
+   "path": "docs/screenshots/coach.png",
+   "bytes": 27370,
+   "hash": "efe2004307219aa5f4453c5a7638f3e248f6e409582e78e30085f5ea86e76cf7"
+  },
+  {
+   "path": "docs/screenshots/home.png",
+   "bytes": 568714,
+   "hash": "09f31e612a4b077d4a7e742a2adc54b5ce9b4f587c699cbc9fe915e490185dd5"
+  },
+  {
+   "path": "docs/screenshots/memory.png",
+   "bytes": 28062,
+   "hash": "0b47a4d70a1db32ece52b85e898551642a74f9e414f3803b1eb5484339b577ea"
+  },
+  {
+   "path": "knowledge/nutrition_basics.txt",
+   "bytes": 7120,
+   "hash": "bb91d6b3d037001c14d49e86eaa2c2e95617e7caf4d9d4e7cba98fee529aa741"
+  },
+  {
+   "path": "knowledge/training_principles.txt",
+   "bytes": 8237,
+   "hash": "a183058286e42b7e7dae96fc3d3ac242afe7410cba575e8fa0de928a252ac757"
+  },
+  {
+   "path": "miniapp/.editorconfig",
+   "bytes": 197,
+   "hash": "57502ec3ad8f93016bd45306e4a1be6435ae17b51c3142c6713e47e799152eb3"
+  },
+  {
+   "path": "miniapp/.env.production.example",
+   "bytes": 152,
+   "hash": "6bc891b50935dd4e28f48dd1459d53cf36bb1e2b8891d2c70a1b7ac6d0b6c917"
+  },
+  {
+   "path": "miniapp/.eslintrc",
+   "bytes": 123,
+   "hash": "54c9963f03608682cf4b638567d623b14d1ac29f7ea16b27b7434773762fb2b2"
+  },
+  {
+   "path": "miniapp/.gitignore",
+   "bytes": 217,
+   "hash": "67d9e7481e6ceb93c382db084ace89ba34c2eb32976a91dbd4a348b1827a6ffa"
+  },
+  {
+   "path": "miniapp/README.md",
+   "bytes": 4756,
+   "hash": "e6f7a3691d419819f0d114cea385bf60587bb4a2a8b4a61be3b433491a8ac5a4",
+   "lines": 92
+  },
+  {
+   "path": "miniapp/THIRD-PARTY-NOTICES.md",
+   "bytes": 4192,
+   "hash": "fb8d82e1a8f4fee11474245fe25cc19832cd5db789ee208228873fb3f85fe2d3",
+   "lines": 84
+  },
+  {
+   "path": "miniapp/babel.config.js",
+   "bytes": 556,
+   "hash": "bd8d9aadf8b3ea524d0a5b0465566d2eb2c5f6332d31ed1e44975fd524a175b2",
+   "lines": 18
+  },
+  {
+   "path": "miniapp/config/dev.ts",
+   "bytes": 184,
+   "hash": "bb4f9f1c2ffcf3bb714848afec6287605c971ae2d41d6268984bbdd36b3cf456",
+   "lines": 10
+  },
+  {
+   "path": "miniapp/config/index.ts",
+   "bytes": 3211,
+   "hash": "68c655bbd4a49c782426260cc8e8e658268399ea8fe9081e5405ba3a41433227",
+   "lines": 107
+  },
+  {
+   "path": "miniapp/config/prod.ts",
+   "bytes": 1252,
+   "hash": "6cd2a5668a26769f987fa6e983148d51c4f64f06555dbc0cb26c61ffe38ed58d",
+   "lines": 33
+  },
+  {
+   "path": "miniapp/config/runtime-env.ts",
+   "bytes": 1149,
+   "hash": "706a5f2ecdddc4dc87d68d388b8ee146d811fe35bb0930036bf65c73c7649946",
+   "lines": 36
+  },
+  {
+   "path": "miniapp/design-qa.md",
+   "bytes": 2970,
+   "hash": "419db19e223fb8a484fb17e2c97d861915ec8f1657220988da4a3b52b7dbef1e",
+   "lines": 15
+  },
+  {
+   "path": "miniapp/package.json",
+   "bytes": 3813,
+   "hash": "7286e93cb43be0b406527d09d44ccff5c819e795fdb4ae325b3e339fd1dcaa53"
+  },
+  {
+   "path": "miniapp/pnpm-lock.yaml",
+   "bytes": 474502,
+   "hash": "075e592e7eb227a84b360d1f5204c330cc3425323912a1338db7c7bd338590ba"
+  },
+  {
+   "path": "miniapp/pnpm-workspace.yaml",
+   "bytes": 162,
+   "hash": "ffc02d20d35314ff8e7f6f51eaa76705e98a5409fd6e2842912f47091123a167"
+  },
+  {
+   "path": "miniapp/project.config.example.json",
+   "bytes": 338,
+   "hash": "73d3733db06f89992ffc8f4e504f46b4eed6c1034dbe3473e8c2682dde07df9f"
+  },
+  {
+   "path": "miniapp/scripts/benchmark-loading.mjs",
+   "bytes": 2158,
+   "hash": "1c8c4840383e4ae0fc38ee009a2bf7e636d51ca54d7896ff1c685560a281bb9f",
+   "lines": 37
+  },
+  {
+   "path": "miniapp/scripts/build-weapp.mjs",
+   "bytes": 2295,
+   "hash": "513f18c7db1c6ef1a5ae13d1aed46ee551cec77303c1e92216b1759ef340a706",
+   "lines": 78
+  },
+  {
+   "path": "miniapp/scripts/compare-navigation-port.mjs",
+   "bytes": 1548,
+   "hash": "8399f53793b827a21b6f1990fc1a4c29899104a360f79c5b1972554cb29e7108",
+   "lines": 10
+  },
+  {
+   "path": "miniapp/scripts/export-capsule-icons.mjs",
+   "bytes": 938,
+   "hash": "00de5f25267ee7a93f3e6ff489b0fa44b4cd40ac70bf9481e161aa818d77fcff",
+   "lines": 10
+  },
+  {
+   "path": "miniapp/scripts/freeze-energy-scope-test.mjs",
+   "bytes": 3290,
+   "hash": "e87144dfd1da733ee95232e392f6465bcafe998a6a61ed2c83ac42a7fbdfcc0b",
+   "lines": 36
+  },
+  {
+   "path": "miniapp/scripts/freeze-loading-test.mjs",
+   "bytes": 2763,
+   "hash": "3ac9ad3637e2305811d4d61a71f14c34f74804690389cb6075e9664e2297dcbc",
+   "lines": 39
+  },
+  {
+   "path": "miniapp/scripts/freeze-navigation-test.mjs",
+   "bytes": 3164,
+   "hash": "22903c04c2bc0e633ed98c3102223eed5651451e8127c6c141f9b3f49eff89e0",
+   "lines": 21
+  },
+  {
+   "path": "miniapp/scripts/miniapp-build-metadata.mjs",
+   "bytes": 2042,
+   "hash": "34dcba2d65f4b02a362bcb86d65bd100746b423326fb28b79a293d06293a064a",
+   "lines": 70
+  },
+  {
+   "path": "miniapp/scripts/native-tabbar-contract.mjs",
+   "bytes": 2999,
+   "hash": "6adf31ed530a0b6e1f77066a536b982cd20a88f4801ca538ea1db0099b07a8ad",
+   "lines": 56
+  },
+  {
+   "path": "miniapp/scripts/qa-capsule-navigation.mjs",
+   "bytes": 7380,
+   "hash": "9ddf447f70610c33d4692290183329f71643a99490e2a24b723400964a544be6",
+   "lines": 87
+  },
+  {
+   "path": "miniapp/scripts/qa-energy-scope.mjs",
+   "bytes": 7607,
+   "hash": "8fde7a5798e2daeb6b83b8a540ae50905224f79dc4e95dbf1a25160a941da94a",
+   "lines": 67
+  },
+  {
+   "path": "miniapp/scripts/qa-loading-browser.mjs",
+   "bytes": 10426,
+   "hash": "36149aa57c9758fc25adda538b78a63dfe9fa5f19c64bd5ec2ca65c7695c7a56",
+   "lines": 156
+  },
+  {
+   "path": "miniapp/scripts/serve-loading-qa.mjs",
+   "bytes": 1141,
+   "hash": "ac81815af14c5047545e69ab5cdea4e1a86cadaea77baf606390623cd89ce254",
+   "lines": 16
+  },
+  {
+   "path": "miniapp/scripts/validate-weapp-build.mjs",
+   "bytes": 2052,
+   "hash": "ea3aeb2796ea8d694d76dc36833a256e17b023f094cfd4b8420a39f515756e7d",
+   "lines": 55
+  },
+  {
+   "path": "miniapp/scripts/weapp-build-contract.mjs",
+   "bytes": 2447,
+   "hash": "e348928c13445153f8674ef7841a64ee86465b4a23f5d479eaf6ddc433f4cd1f",
+   "lines": 76
+  },
+  {
+   "path": "miniapp/src/app.config.ts",
+   "bytes": 1413,
+   "hash": "1b027a0ade91306108546574942876a8720dcaf98cd2c7baf64f82c36727fde4",
+   "lines": 47
+  },
+  {
+   "path": "miniapp/src/app.scss",
+   "bytes": 1647,
+   "hash": "b712788de41c2130c33ca22893c2c287b08c5267595a121d9fd749bce53a3633"
+  },
+  {
+   "path": "miniapp/src/app.ts",
+   "bytes": 989,
+   "hash": "7935f87360b82e1969cce320cbf676018021b681a0ac9035fb385bb7a7cc4f5e",
+   "lines": 26
+  },
+  {
+   "path": "miniapp/src/assets/brand/xunlian-avatar-v1.png",
+   "bytes": 996511,
+   "hash": "d92efee43fc641b84b5dff946271bc37bf90531576d33c57d232be0249ec3cfe"
+  },
+  {
+   "path": "miniapp/src/assets/icons/close-radix.svg",
+   "bytes": 688,
+   "hash": "63e2f6c0c85a13f4bfaee7010d88174cac4d4396b078c9bd26fcd9bb203d1cac"
+  },
+  {
+   "path": "miniapp/src/assets/navigation/LICENSE.txt",
+   "bytes": 3208,
+   "hash": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+  },
+  {
+   "path": "miniapp/src/assets/navigation/agent-selected.svg",
+   "bytes": 382,
+   "hash": "0c10a01c6c7cd0c327d1d5a575077494ec689e415d142eea7e6b92953cf708a6"
+  },
+  {
+   "path": "miniapp/src/assets/navigation/agent.svg",
+   "bytes": 382,
+   "hash": "c4c592fb9191f8682fe872ae27e6479ce113b9abefd9f25e7a341778ea487a99"
+  },
+  {
+   "path": "miniapp/src/assets/navigation/me-selected.svg",
+   "bytes": 328,
+   "hash": "4a855e1a7c7e3ba02fb5305efdd9876ffd338ee9933c5eb5ca922f3736bee875"
+  },
+  {
+   "path": "miniapp/src/assets/navigation/me.svg",
+   "bytes": 328,
+   "hash": "9bc6f9c2104399aedea7d92284f7dc8c637ddc3c4a8e2c9ed4bd1d1ecc6e9421"
+  },
+  {
+   "path": "miniapp/src/assets/navigation/nutrition-selected.svg",
+   "bytes": 399,
+   "hash": "a638954639c68c6f9ec16b64f01ca152320b4cdbdaf2994f8a037090a813f49a"
+  },
+  {
+   "path": "miniapp/src/assets/navigation/nutrition.svg",
+   "bytes": 399,
+   "hash": "47fc0635029b26da3b298a73e630e3754575a070ccb87749c4f2a0b86b34b7b9"
+  },
+  {
+   "path": "miniapp/src/assets/navigation/training-selected.svg",
+   "bytes": 657,
+   "hash": "54b08d9246232ca0772d0205f9fd5a4bdf4d39e50d9858e1cfe3dca8e6d54844"
+  },
+  {
+   "path": "miniapp/src/assets/navigation/training.svg",
+   "bytes": 657,
+   "hash": "311523499bdc50ee7183fe31ae55e1053fd74d67471f380cad7c3867b5a72828"
+  },
+  {
+   "path": "miniapp/src/components/AgentMessageContent.scss",
+   "bytes": 643,
+   "hash": "a2de3725e14cbe8f006ab8bb5a07731dd26186c2407abcb8506203abdcf6a4be"
+  },
+  {
+   "path": "miniapp/src/components/AgentMessageContent.tsx",
+   "bytes": 1004,
+   "hash": "33b86a0656198e47fb32f27e2bed63c353b0dc9998843d2ded68f99e5414d2d0",
+   "lines": 23
+  },
+  {
+   "path": "miniapp/src/components/CustomExerciseEntry.tsx",
+   "bytes": 9766,
+   "hash": "fbf5a19a4c16aa80b5fa52b557cfecbe920b192d10fa5dc399403a4b7b3ac160",
+   "lines": 121
+  },
+  {
+   "path": "miniapp/src/components/EdgeScrollView.scss",
+   "bytes": 315,
+   "hash": "d1b861511a31b17fc0b37bb38548de8d733ffb73a667982702bc6dca452e6b85"
+  },
+  {
+   "path": "miniapp/src/components/EdgeScrollView.tsx",
+   "bytes": 3115,
+   "hash": "5cc26bed3a1ec5c9f1c3f345b0b6e5db90cb02f5043fc74bcde9934713ae24e9",
+   "lines": 62
+  },
+  {
+   "path": "miniapp/src/components/EnergyLibraryEditor.tsx",
+   "bytes": 5713,
+   "hash": "6a72975706440b1d1e5ca44fcf6dd69f7c6a58b1b0e52ce73cc3fcb4aac6c08a",
+   "lines": 73
+  },
+  {
+   "path": "miniapp/src/components/ExercisePicker.tsx",
+   "bytes": 5292,
+   "hash": "d3f61f749ba57420bd4988441c2e0c41058b6838291a0c385e0dc324cb95b7c8",
+   "lines": 77
+  },
+  {
+   "path": "miniapp/src/components/FeedbackButton.tsx",
+   "bytes": 797,
+   "hash": "f720d8c814e5f1f4b54ca8aa8280994ceea9283a99f741224000a709b30a4662",
+   "lines": 26
+  },
+  {
+   "path": "miniapp/src/components/H5CapsuleHost.tsx",
+   "bytes": 688,
+   "hash": "b8717f0acccc02f9140ece4d88409087d7a6442f0666f69affbb636eeb1aa722",
+   "lines": 11
+  },
+  {
+   "path": "miniapp/src/components/LoadingFeedback.tsx",
+   "bytes": 993,
+   "hash": "e28988a6714f0d6d6905f9df16908adff35d3572a3968d69170325be873a0924",
+   "lines": 17
+  },
+  {
+   "path": "miniapp/src/components/PlanPageMeta.tsx",
+   "bytes": 703,
+   "hash": "458b85f267eb24ce2b74ac2b089715f0e8c7794cc5da8d4d9dec40079c765413",
+   "lines": 12
+  },
+  {
+   "path": "miniapp/src/components/SessionEnergyEditor.tsx",
+   "bytes": 10673,
+   "hash": "a8af7c4dbf0f0dc4a1816fd316890485f41c522daf3e513435a31cf518be155d",
+   "lines": 149
+  },
+  {
+   "path": "miniapp/src/components/WorkoutDisclosure.tsx",
+   "bytes": 3271,
+   "hash": "3dc573316094c7609d6fa48a6db7711bc087db6a793072945c74792b8b36d08d",
+   "lines": 66
+  },
+  {
+   "path": "miniapp/src/components/custom-exercise.scss",
+   "bytes": 3733,
+   "hash": "1dacf00097bd107150a4f642369bac0e5bc3bdce101df0e31e331a186edf22e4"
+  },
+  {
+   "path": "miniapp/src/components/energy-classification.scss",
+   "bytes": 5303,
+   "hash": "a5147bd9ac981a68c885552b86cf70bbbfbee6bed7eac2c76e75452224f38bdb"
+  },
+  {
+   "path": "miniapp/src/components/exercise-picker.scss",
+   "bytes": 3841,
+   "hash": "9d1d737b5dec8ea191f655c8889c096e2b3bd4c07940f7996473a452bdd028d3"
+  },
+  {
+   "path": "miniapp/src/components/loading-feedback.scss",
+   "bytes": 895,
+   "hash": "e46e6a920aa6494db98af86893273b307d23b5104e82b763900b74a741a63ff5"
+  },
+  {
+   "path": "miniapp/src/components/micro-interactions.scss",
+   "bytes": 1070,
+   "hash": "7acb39312233812c67583b0606cacef492b86f22d4b5c6fe4003b1551933180d"
+  },
+  {
+   "path": "miniapp/src/components/workout-disclosure.scss",
+   "bytes": 1301,
+   "hash": "ae58c51ee7f083fa4c800a3cc90e1daf958f0ffb7c596bd63c13f852678cff01"
+  },
+  {
+   "path": "miniapp/src/core/agent-message-format.ts",
+   "bytes": 3538,
+   "hash": "88c1253140cce87aa7cf23ad4f523666dd4d1d9b4270ab479c9f529c4f361c2c",
+   "lines": 89
+  },
+  {
+   "path": "miniapp/src/core/build-info.ts",
+   "bytes": 998,
+   "hash": "86915ab60e8a9ec3a8bba6a9a2c3f00959cc2b5d3b01efc07476ab5b3756a911",
+   "lines": 43
+  },
+  {
+   "path": "miniapp/src/core/capsule-navigation.ts",
+   "bytes": 3835,
+   "hash": "b7ea6dd55c19cba926a0de6894b42012ed956c157a6f52fd80d37eae4664697c",
+   "lines": 65
+  },
+  {
+   "path": "miniapp/src/core/capsule-platform.ts",
+   "bytes": 957,
+   "hash": "480bc1d988b242455c9d63b3f553fcefaad6f9042766042a766b017613f395db",
+   "lines": 20
+  },
+  {
+   "path": "miniapp/src/core/exercise-energy.ts",
+   "bytes": 1763,
+   "hash": "c0294e131b7e2c7e6eb8474d3bfbca1f8ceb976f2eec1e1ea2777b98ba67b6fd",
+   "lines": 26
+  },
+  {
+   "path": "miniapp/src/core/exercise-search.ts",
+   "bytes": 1560,
+   "hash": "57e535f19d2f494d2e3ff1f20d9593206db243fdb175082f8fc6364030bf6e13",
+   "lines": 21
+  },
+  {
+   "path": "miniapp/src/core/interaction-motion.ts",
+   "bytes": 1673,
+   "hash": "7b8b16bef584e03ceee85ca7f9acacc53817e4446a6f8bcdd58542e9f5fa7611",
+   "lines": 46
+  },
+  {
+   "path": "miniapp/src/core/meal-draft.ts",
+   "bytes": 4214,
+   "hash": "81cc7bf1c40901cb2c1a66b93cc52df6097372bce808481241ddbe71fb425c3f",
+   "lines": 74
+  },
+  {
+   "path": "miniapp/src/core/navigation-theme.ts",
+   "bytes": 196,
+   "hash": "7d3f8a7824ac7797f59747b93b85d7ea1ef160078a449c9387f59aa6f134b947",
+   "lines": 6
+  },
+  {
+   "path": "miniapp/src/core/nutrition-energy.ts",
+   "bytes": 1221,
+   "hash": "ef867aac510afaa251721277d7c0ee1f19c43b24d0f19f08a2482b12cda9e9eb",
+   "lines": 22
+  },
+  {
+   "path": "miniapp/src/core/packaged-food.ts",
+   "bytes": 2690,
+   "hash": "3fe7e3361e73424025691f58c7756874884d46e95ca64a980875e17a29d1eb8e",
+   "lines": 33
+  },
+  {
+   "path": "miniapp/src/core/plan-editor-draft.ts",
+   "bytes": 947,
+   "hash": "2780bc9c177103a4f7a17152edb8e529e6f91615a3c6ebda815f4c5abf05c1bd",
+   "lines": 15
+  },
+  {
+   "path": "miniapp/src/core/proposal-confirmation.ts",
+   "bytes": 6056,
+   "hash": "794eda35578f9a6c6a34e19d93d191565d95114d443c4c42fdb7f4e0c9dc4e7f",
+   "lines": 203
+  },
+  {
+   "path": "miniapp/src/core/proposal-decision-ui.ts",
+   "bytes": 9074,
+   "hash": "83ed7fd7212930eb95cbe866892d6de136ca298b1931ac4be2672fc1dfef84a3",
+   "lines": 344
+  },
+  {
+   "path": "miniapp/src/core/proposal-display.ts",
+   "bytes": 1768,
+   "hash": "e0691c94f9ca7191f64bba3e3bcd9b05c9d781c52b9a4559aecd0c0bd85f94b0",
+   "lines": 60
+  },
+  {
+   "path": "miniapp/src/core/proposal-interaction.ts",
+   "bytes": 8758,
+   "hash": "9b37a77b0dfcc9ae64e27588c7b8357479979f4efea5af50243ab031a16b3d9a",
+   "lines": 313
+  },
+  {
+   "path": "miniapp/src/core/proposal-reference.ts",
+   "bytes": 2062,
+   "hash": "5abd645d76a0367c16bbe0692b28ac37cfb667973154cf0246e95e494eff2dbf",
+   "lines": 69
+  },
+  {
+   "path": "miniapp/src/core/read-cache.ts",
+   "bytes": 2940,
+   "hash": "9399eb8b55b915df6b25019f59615cfcb0ab91dafaa0ef8d13281e73d683464d",
+   "lines": 69
+  },
+  {
+   "path": "miniapp/src/core/request.ts",
+   "bytes": 9302,
+   "hash": "5bac64627427a0f61e7b330f9ec8e215fa5f81cb34051c0cbef59bce7288e4a9",
+   "lines": 292
+  },
+  {
+   "path": "miniapp/src/core/scroll-edges.ts",
+   "bytes": 618,
+   "hash": "507773123a73e837969db15edc728e8c40e7a40532b0e1225bfd440c884e1436",
+   "lines": 9
+  },
+  {
+   "path": "miniapp/src/core/storage.ts",
+   "bytes": 5720,
+   "hash": "1f44983efd85d54c9c94d2103b695114b55a894acd58a0366eacdfafd08fbf24",
+   "lines": 155
+  },
+  {
+   "path": "miniapp/src/core/training.ts",
+   "bytes": 756,
+   "hash": "1e28639f0a505f31f04e6abac187f2139b8978f87214eafa838cc497c587bbfd",
+   "lines": 17
+  },
+  {
+   "path": "miniapp/src/core/use-exercise-sheet.ts",
+   "bytes": 4249,
+   "hash": "7700090935e1fe9782a3ab436900b22d169ccf9373c72e2d76090aa31974740f",
+   "lines": 96
+  },
+  {
+   "path": "miniapp/src/core/use-interaction-motion.ts",
+   "bytes": 813,
+   "hash": "66686781658545dd3de6571fb644cb6206d755fbb794283958e7bb8b114efa96",
+   "lines": 20
+  },
+  {
+   "path": "miniapp/src/core/use-plan-leave-guard.ts",
+   "bytes": 1458,
+   "hash": "2130fb06c79ed519b5be6735c859e0ded09176ded6277bdc6e43f6f78ae3a07c",
+   "lines": 33
+  },
+  {
+   "path": "miniapp/src/core/workout-disclosure.ts",
+   "bytes": 2340,
+   "hash": "e299c00e316893bf330f6cf74d2ce63fd7218a8e2efd81344ab08ccfae3feaaa",
+   "lines": 60
+  },
+  {
+   "path": "miniapp/src/core/workout-presentation.ts",
+   "bytes": 1794,
+   "hash": "694bae2056e851873f66da4c43078191929d1db12ffe8d44b85fbc102a371fa8",
+   "lines": 32
+  },
+  {
+   "path": "miniapp/src/core/workout-rest.ts",
+   "bytes": 3098,
+   "hash": "f472e836b6feafb4430de0c246eb92b237ac96c14b66a79522347a89c913814c",
+   "lines": 55
+  },
+  {
+   "path": "miniapp/src/core/workout-schedule.ts",
+   "bytes": 526,
+   "hash": "9f63e8ed3d8c85a94589a37d4c3caba70e41fed7ee4bb7f0c941af71b5aa306a",
+   "lines": 13
+  },
+  {
+   "path": "miniapp/src/custom-tab-bar/index.config.ts",
+   "bytes": 32,
+   "hash": "3472debe94424d350b13ad606d4ce84895274a5e175496ae3f30e8ecaf8ead6d",
+   "lines": 1
+  },
+  {
+   "path": "miniapp/src/custom-tab-bar/index.scss",
+   "bytes": 2068,
+   "hash": "62b2392bef54f99ef1f536e62dc1549780112934d8c86a36304e4a06ae7d0351"
+  },
+  {
+   "path": "miniapp/src/custom-tab-bar/index.tsx",
+   "bytes": 2599,
+   "hash": "949566ecb2dd8fde9ad6dbb843cdf2aa581981c96d9a81630f1587ef30e11c45",
+   "lines": 35
+  },
+  {
+   "path": "miniapp/src/evolve/api.ts",
+   "bytes": 2919,
+   "hash": "898de62d974683797bfd9e9bcb37db5e871388e35448dd9e9fc5439c1a9abf75",
+   "lines": 82
+  },
+  {
+   "path": "miniapp/src/evolve/capture/Capture.tsx",
+   "bytes": 5627,
+   "hash": "e3e0a3f08aa3ff7debb12a6bf6c9a93dc14ee663ccbfb53b4e02a76fdfbf2f15",
+   "lines": 129
+  },
+  {
+   "path": "miniapp/src/evolve/capture/record.ts",
+   "bytes": 4176,
+   "hash": "d19421380fc36a613800ff1a939c963d4dbddf627407b45bc803aa4da2d941fd",
+   "lines": 132
+  },
+  {
+   "path": "miniapp/src/evolve/coach/Coach.tsx",
+   "bytes": 3297,
+   "hash": "39620a6e6e48155eef1a6ff883a22f6b79c2cab830824d176ff83d348b9a58b7",
+   "lines": 60
+  },
+  {
+   "path": "miniapp/src/evolve/format.ts",
+   "bytes": 566,
+   "hash": "3a2165e960d23bb8559c85fb2b4ce290b2db0a60dfafb95525012329e9d7a8dc",
+   "lines": 12
+  },
+  {
+   "path": "miniapp/src/evolve/growth/Growth.tsx",
+   "bytes": 1350,
+   "hash": "7d29c2f352816ae843e2789e7359a9673dcd49bd5a3e943b5a0e38331703e4e2",
+   "lines": 26
+  },
+  {
+   "path": "miniapp/src/evolve/home/ambience.ts",
+   "bytes": 1973,
+   "hash": "d51d781c3ac42a33dd260f33998df11279b4683c7415a6f793526258f246604f",
+   "lines": 54
+  },
+  {
+   "path": "miniapp/src/evolve/home/assets.ts",
+   "bytes": 2235,
+   "hash": "aba35d0aadc8954d0ef78bf71fd3f8d899e00453d8e86b43c67eb0f35c5f4e0e",
+   "lines": 34
+  },
+  {
+   "path": "miniapp/src/evolve/home/index.config.ts",
+   "bytes": 166,
+   "hash": "dd171b0206c504c835fdc63dc581464b96f0492564dbcf5ad0d8bab0d07f8b04",
+   "lines": 6
+  },
+  {
+   "path": "miniapp/src/evolve/home/index.scss",
+   "bytes": 4927,
+   "hash": "b0ad490edc0fbbe0e76083c17e113d7c36e29ec602c4111875bfa29042257d4a"
+  },
+  {
+   "path": "miniapp/src/evolve/home/index.tsx",
+   "bytes": 6594,
+   "hash": "96440b17143ff74c573f283b87b09e3ad45d07256f99d689724ed739c8203b2c",
+   "lines": 132
+  },
+  {
+   "path": "miniapp/src/evolve/memory/MemoryList.tsx",
+   "bytes": 4298,
+   "hash": "97c6cc5374e9d58abcd06f724d14c6a66bf7222d6ac8a36d98f0c13710d61af9",
+   "lines": 89
+  },
+  {
+   "path": "miniapp/src/evolve/navigation.ts",
+   "bytes": 443,
+   "hash": "df18f7bde128ada993b0169d65441dc0df5ac928cae1e84dfbe9f074466a33a3",
+   "lines": 6
+  },
+  {
+   "path": "miniapp/src/evolve/plans/Plan.tsx",
+   "bytes": 1204,
+   "hash": "f6dc881aa6d4e1b303191f849445327302a4312993ab7c49a1f4d94082167e97",
+   "lines": 20
+  },
+  {
+   "path": "miniapp/src/index.html",
+   "bytes": 1013,
+   "hash": "bda23ef3f5507c20472f7c24f9ff34ed47a68666c628a6cda3050fa788f76f5b"
+  },
+  {
+   "path": "miniapp/src/pages/agent-conversations/index.config.ts",
+   "bytes": 78,
+   "hash": "64f6815d4c9832b280d40b07e22b209d97a8fca04eb3e602892bc10a35e520d6",
+   "lines": 3
+  },
+  {
+   "path": "miniapp/src/pages/agent-conversations/index.scss",
+   "bytes": 1131,
+   "hash": "325920f144176701aba67ed398f293ab1624e416c8e48bdfd153f49f3285a1ad"
+  },
+  {
+   "path": "miniapp/src/pages/agent-conversations/index.tsx",
+   "bytes": 3874,
+   "hash": "881d1bfcf8e2f397852c6015df8c5bc1c8e0c04606f8c371ba958ebf30e1b4cf",
+   "lines": 85
+  },
+  {
+   "path": "miniapp/src/pages/agent/index.config.ts",
+   "bytes": 78,
+   "hash": "1c05e98135d8418196041c5370352e12ee4613116ca9d4455b2f9055c5fcee12",
+   "lines": 3
+  },
+  {
+   "path": "miniapp/src/pages/agent/index.scss",
+   "bytes": 7809,
+   "hash": "e8fa3723bd5519662972b52b08715310bb89d8ebd39e157428418b00c8baef94"
+  },
+  {
+   "path": "miniapp/src/pages/agent/index.tsx",
+   "bytes": 34157,
+   "hash": "abd60af7362a3f97026d963475eca9cfb9709a4cbeb6607374eb25e80fe4bb9c",
+   "lines": 872
+  },
+  {
+   "path": "miniapp/src/pages/domain-proposal-detail/index.config.ts",
+   "bytes": 78,
+   "hash": "23dfb35bf717d172c0ea7ab9f1aec1182446e0f6202b593aa395df526e5247e9",
+   "lines": 3
+  },
+  {
+   "path": "miniapp/src/pages/domain-proposal-detail/index.scss",
+   "bytes": 3223,
+   "hash": "0e1b2be0eb33973bbfee11e30a032fddc0c1357724bb78f2040f95514f29ae0e"
+  },
+  {
+   "path": "miniapp/src/pages/domain-proposal-detail/index.tsx",
+   "bytes": 19940,
+   "hash": "eb8ca03ef945d1f3c4e47c0b865fc09699387bc7ae5aee898b14cb2e71e3008c",
+   "lines": 379
+  },
+  {
+   "path": "miniapp/src/pages/health-edit/index.config.ts",
+   "bytes": 85,
+   "hash": "6a63db74dc6f52ea5e0aedc5f8aeb510de1f506b506dc17472a95edcd1cbcd9d",
+   "lines": 1
+  },
+  {
+   "path": "miniapp/src/pages/health-edit/index.scss",
+   "bytes": 1588,
+   "hash": "04849eb52466570829e46d2e8cb8acf05cfb1fcd18a3477a6834f6a6468e5771"
+  },
+  {
+   "path": "miniapp/src/pages/health-edit/index.tsx",
+   "bytes": 6442,
+   "hash": "e2a6aae1c1c566ad4e89685f11c0a6f8be497a1b6ede0e4ca439adcfeade34a2",
+   "lines": 142
+  },
+  {
+   "path": "miniapp/src/pages/history/index.config.ts",
+   "bytes": 78,
+   "hash": "0b6b932bd182dc70265409427cdf81283e68d01b81e7fc58c477ab6631b857d2",
+   "lines": 3
+  },
+  {
+   "path": "miniapp/src/pages/history/index.scss",
+   "bytes": 4009,
+   "hash": "8a08333f2a5b51562cd92018a44f45285f2d378cced9fdb11193634667719704"
+  },
+  {
+   "path": "miniapp/src/pages/history/index.tsx",
+   "bytes": 10577,
+   "hash": "1d60dbc09d7798c1386e4f613d38ea2010dd039250ddcebd39555d4ce5b36387",
+   "lines": 204
+  },
+  {
+   "path": "miniapp/src/pages/index/index.config.ts",
+   "bytes": 72,
+   "hash": "bfae5abd74cd5a4604230c5ad48ba6a7625d365628ba8ad921bdb7e8db6089e0",
+   "lines": 3
+  },
+  {
+   "path": "miniapp/src/pages/index/index.scss",
+   "bytes": 277,
+   "hash": "7d673b51fba66458e1a613b5a681d53ab4b6332e4c09fd5827c4bb722d1b1eaa"
+  },
+  {
+   "path": "miniapp/src/pages/index/index.tsx",
+   "bytes": 982,
+   "hash": "8b3dcd2668c9b6afd64a75cb4e20495b1c2f31960f9261962f6b935d4d58c181",
+   "lines": 32
+  },
+  {
+   "path": "miniapp/src/pages/login/index.config.ts",
+   "bytes": 72,
+   "hash": "cfb800565d7a69584bc0e76aca4dc63af7e9086ce214b5749f740453cd0a5aec",
+   "lines": 3
+  },
+  {
+   "path": "miniapp/src/pages/login/index.scss",
+   "bytes": 1584,
+   "hash": "d9722638f5de207db98e27c63eaf5a41e76c8343b4fff52f08ece91c0279ba06"
+  },
+  {
+   "path": "miniapp/src/pages/login/index.tsx",
+   "bytes": 4458,
+   "hash": "9a0b62fc4660ed9883d2e880085ab228abc61cdbe63e0f7481963c3627a3a3cb",
+   "lines": 121
+  },
+  {
+   "path": "miniapp/src/pages/me/index.config.ts",
+   "bytes": 70,
+   "hash": "3d6601628c6d713363b484e3b530353532609382a14300ed95285d44461d175c",
+   "lines": 1
+  },
+  {
+   "path": "miniapp/src/pages/me/index.scss",
+   "bytes": 1508,
+   "hash": "72c905672bfdb42edf189eed512028539314a2100c7be45b8d258bead17a4540"
+  },
+  {
+   "path": "miniapp/src/pages/me/index.tsx",
+   "bytes": 6271,
+   "hash": "b0c117eb49fd0530d1624b469b9de757ce85099c99a3cfd97ea0b3979758f641",
+   "lines": 157
+  },
+  {
+   "path": "miniapp/src/pages/nutrition/index.config.ts",
+   "bytes": 97,
+   "hash": "1a2d3800568b96fb83615aa37650bf2b1299415f16b36eaab500bf18ca76179c",
+   "lines": 1
+  },
+  {
+   "path": "miniapp/src/pages/nutrition/index.scss",
+   "bytes": 10841,
+   "hash": "3b81ebf7540d2b3cda9c5467fb3cc14aa5f7b1df7302a031918a3c48195d3412"
+  },
+  {
+   "path": "miniapp/src/pages/nutrition/index.tsx",
+   "bytes": 41437,
+   "hash": "81a7f4cf2c7b1db059533f80350e1c87e2c26d6cdd466b010dd56c567e1adc7d",
+   "lines": 490
+  },
+  {
+   "path": "miniapp/src/pages/onboarding/index.config.ts",
+   "bytes": 114,
+   "hash": "dc7f5e0f4b1e338b1e9f20ad4e96778a72c7e2f2071ba9996d096df113c8d8f3",
+   "lines": 4
+  },
+  {
+   "path": "miniapp/src/pages/onboarding/index.scss",
+   "bytes": 3534,
+   "hash": "425ed7d29e0e1f24f4298d3b0da3a98bb3f35976621e4f104431863eb0e59cec"
+  },
+  {
+   "path": "miniapp/src/pages/onboarding/index.tsx",
+   "bytes": 15099,
+   "hash": "84e9ca2516d9236b525eedf3a0f8624dc6e1d5c1af08d9ef7ecee563ab33eef1",
+   "lines": 503
+  },
+  {
+   "path": "miniapp/src/pages/plan-builder/index.config.ts",
+   "bytes": 140,
+   "hash": "fcd730d6da7aae4bcf4e873fb815d74708ddad57db4592f63fd97e1b9cf7021d",
+   "lines": 5
+  },
+  {
+   "path": "miniapp/src/pages/plan-builder/index.scss",
+   "bytes": 4076,
+   "hash": "a01f28adcd99307311edf30f7ee3b05353c84b01094a6b7f741151cbee940b47"
+  },
+  {
+   "path": "miniapp/src/pages/plan-builder/index.tsx",
+   "bytes": 17935,
+   "hash": "6f848b225d8e6a8bb278a3a46ce4dce3c80caa9963a26501fbe974846288b826",
+   "lines": 387
+  },
+  {
+   "path": "miniapp/src/pages/plan-editor/index.config.ts",
+   "bytes": 104,
+   "hash": "c3b4bcd0abf4a03ea57dfe1518e71a9ec251deb34fe3fd1345b7635d7571b18c",
+   "lines": 1
+  },
+  {
+   "path": "miniapp/src/pages/plan-editor/index.scss",
+   "bytes": 2665,
+   "hash": "87512873352a00a4d7ee1c67b5049a93ed4609c57ee89cdd3a9fbc24df3af2e1"
+  },
+  {
+   "path": "miniapp/src/pages/plan-editor/index.tsx",
+   "bytes": 15732,
+   "hash": "b04b263cf52a412733cf4d5ccc65ba635bd1d7c1d84619a255b4ecbebb9dfad5",
+   "lines": 298
+  },
+  {
+   "path": "miniapp/src/pages/plan-proposal-detail/index.config.ts",
+   "bytes": 82,
+   "hash": "df77819696487dcab27d863911aca43e8efa3666449aac253828993839a67f4a",
+   "lines": 1
+  },
+  {
+   "path": "miniapp/src/pages/plan-proposal-detail/index.scss",
+   "bytes": 3609,
+   "hash": "2d8add70955d97d4d36ad2d7e05c30cdf9fd524dc895f4d51d37f483b93a8fa5"
+  },
+  {
+   "path": "miniapp/src/pages/plan-proposal-detail/index.tsx",
+   "bytes": 16084,
+   "hash": "d7e02a65ef6bcc57a93a28a60915214b84ea05314e47b27bf75f510fff303904",
+   "lines": 317
+  },
+  {
+   "path": "miniapp/src/pages/profile-edit/index.config.ts",
+   "bytes": 76,
+   "hash": "edb044164dfc0c35374aa0239f82e0134d0b4aed6181b20c1a1bb38aa2420fdb",
+   "lines": 1
+  },
+  {
+   "path": "miniapp/src/pages/profile-edit/index.scss",
+   "bytes": 898,
+   "hash": "2de5cb1bea3e6edee8ebd558ac47c0a055603e86169462724b2a5b683d064901"
+  },
+  {
+   "path": "miniapp/src/pages/profile-edit/index.tsx",
+   "bytes": 7797,
+   "hash": "008c76f4adc7283ccb992a36b2600a9e828f86a681df0e4d604c743b7319d8ff",
+   "lines": 201
+  },
+  {
+   "path": "miniapp/src/pages/proposal-detail/index.config.ts",
+   "bytes": 84,
+   "hash": "f72b25eb5ad0d9735352624867f354a8679c56f59f1f2a2a7009995d57a368db",
+   "lines": 3
+  },
+  {
+   "path": "miniapp/src/pages/proposal-detail/index.scss",
+   "bytes": 7600,
+   "hash": "6f46169d36e082fb505978df8425a6c17d3adedfd326b2d2e199abb8b2a0daa5"
+  },
+  {
+   "path": "miniapp/src/pages/proposal-detail/index.tsx",
+   "bytes": 30290,
+   "hash": "f8128a4d78d91f2241a1689fc9cd390d5dc7d5369d045cef671dff0133249849",
+   "lines": 929
+  },
+  {
+   "path": "miniapp/src/pages/weight/index.config.ts",
+   "bytes": 76,
+   "hash": "eaaa1dfffc4e99d963eae0050c821dd755f3b127791b0e8279c246f9f6423885",
+   "lines": 1
+  },
+  {
+   "path": "miniapp/src/pages/weight/index.scss",
+   "bytes": 1281,
+   "hash": "92663d6be2acecad0b215f8074d381e1325d63bf7eada1a0b1b271ab13ee04dd"
+  },
+  {
+   "path": "miniapp/src/pages/weight/index.tsx",
+   "bytes": 3636,
+   "hash": "e01c514e0d86012c2b7b03026338076ebe8ddfb81424f6d003747ef4714bdc2d",
+   "lines": 92
+  },
+  {
+   "path": "miniapp/src/pages/workout-active/index.config.ts",
+   "bytes": 99,
+   "hash": "316c8c005c9e628fdc5a861ce5e1a5b3c31f059471354a11b157618eb189cf46",
+   "lines": 4
+  },
+  {
+   "path": "miniapp/src/pages/workout-active/index.scss",
+   "bytes": 8868,
+   "hash": "ccf68485686eedf6eea13fad055863bf793064242d3e81b91d92bb2ab88bc055"
+  },
+  {
+   "path": "miniapp/src/pages/workout-active/index.tsx",
+   "bytes": 28906,
+   "hash": "a77430ae53f311741a3f1db9fdb430dd5c206e156eec933c12e6db58346ad9c3",
+   "lines": 771
+  },
+  {
+   "path": "miniapp/src/pages/workout-detail/index.config.ts",
+   "bytes": 76,
+   "hash": "cfa13caae44692e475f0643d3cab2d3e0c6f6480f1c2d4894202ccc4ffad44de",
+   "lines": 1
+  },
+  {
+   "path": "miniapp/src/pages/workout-detail/index.scss",
+   "bytes": 941,
+   "hash": "96f16dd0c41a58022146f299a229313628a36d45dd1afd76a6be99cc152cc026"
+  },
+  {
+   "path": "miniapp/src/pages/workout-detail/index.tsx",
+   "bytes": 6057,
+   "hash": "9053cd407a936d60a82d4b7a6c1dbee68f5512c0ce5d7557adbae932b5d15cdc",
+   "lines": 81
+  },
+  {
+   "path": "miniapp/src/pages/workouts/index.config.ts",
+   "bytes": 95,
+   "hash": "b3fe01046319ca569fcd4d21eae4b12011c81cdae024f8eabca8887d04a8ce61",
+   "lines": 4
+  },
+  {
+   "path": "miniapp/src/pages/workouts/index.scss",
+   "bytes": 5676,
+   "hash": "3756f029d93610606a7c61bc8ae92d8c52c6f8172ae319079d570da7a75fadce"
+  },
+  {
+   "path": "miniapp/src/pages/workouts/index.tsx",
+   "bytes": 14355,
+   "hash": "2dacf036d079d7aa49507c00e1be6c8e43d400b946bbccc838a417d66d983c7a",
+   "lines": 323
+  },
+  {
+   "path": "miniapp/src/services/agent.ts",
+   "bytes": 1486,
+   "hash": "8519e458278573a1beace66cd83d986ec79f82fa8dabeacff6a402654b2b429e",
+   "lines": 47
+  },
+  {
+   "path": "miniapp/src/services/auth.ts",
+   "bytes": 1791,
+   "hash": "a10492786df5953087bcd2050bc8a78ff2e223161512c46b92d4572c15225df5",
+   "lines": 62
+  },
+  {
+   "path": "miniapp/src/services/exercises.ts",
+   "bytes": 813,
+   "hash": "ce791d5a57a679418d7610704adbd0d3531f1b6113cad1919eae44ac90c55383",
+   "lines": 19
+  },
+  {
+   "path": "miniapp/src/services/nutrition.ts",
+   "bytes": 1573,
+   "hash": "e624beedd38703ef638e77d42727110dddb6cf2cdc0dd721c068317587330643",
+   "lines": 39
+  },
+  {
+   "path": "miniapp/src/services/plan-management.ts",
+   "bytes": 4889,
+   "hash": "fd6f9fe212de1b53885466609d89431ea3f8e7eef8a42023324f65d4a7fcb6ee",
+   "lines": 165
+  },
+  {
+   "path": "miniapp/src/services/profile.ts",
+   "bytes": 552,
+   "hash": "567bee0c5b61fd857c78649cd42192411c6223249485c0d6383e283251e75926",
+   "lines": 15
+  },
+  {
+   "path": "miniapp/src/services/proposals.ts",
+   "bytes": 7377,
+   "hash": "0cdc960fcbd7d51e8e288df96f1a21d5dbd1f5f25f7157551715c62378e4e624",
+   "lines": 242
+  },
+  {
+   "path": "miniapp/src/services/workouts.ts",
+   "bytes": 3382,
+   "hash": "397be3e9bb7b1c435d29c76bb170c1fb7501e7ba495b9408a4778459bccd4901",
+   "lines": 83
+  },
+  {
+   "path": "miniapp/src/styles/_capsule-layout.scss",
+   "bytes": 400,
+   "hash": "dbccb908ed8b0fc9b991f82822b39cae84c8773230f9457fbe9c65cbdab6fb30"
+  },
+  {
+   "path": "miniapp/src/styles/_evolve-brand.scss",
+   "bytes": 236,
+   "hash": "4c6a9429ffd83f7a6d9cd6d63b4a8280ecb1579205a8665d0e6b05ce34d78c4b"
+  },
+  {
+   "path": "miniapp/src/styles/_theme.scss",
+   "bytes": 288,
+   "hash": "30facf15d540227f6afa73dacc89ba93c7e560fcfdb17496470b89c4f7efe1d6"
+  },
+  {
+   "path": "miniapp/src/types/api.ts",
+   "bytes": 11050,
+   "hash": "71aae3ce4eb46cdf4757e3cb170ab3cbfc98fc3d8f8dbe8be0165244e77ff552",
+   "lines": 422
+  },
+  {
+   "path": "miniapp/src/types/plan-adjustment-proposal.ts",
+   "bytes": 5277,
+   "hash": "7546d2573c7e9da5b80ae85342a6f75d699a6a22c2f02aac64a9e6ee9c13d94f",
+   "lines": 204
+  },
+  {
+   "path": "miniapp/src/types/plan-management-proposal.ts",
+   "bytes": 4149,
+   "hash": "934b38e456c48b54e003f30396126f79fa57ecd251ad6d18d6405d2d08e7f3f9",
+   "lines": 167
+  },
+  {
+   "path": "miniapp/stylelint.config.mjs",
+   "bytes": 102,
+   "hash": "54282fd375e6933149e334b0eacd38d9c36d08ddae47943a65e9544bf4bad80f",
+   "lines": 4
+  },
+  {
+   "path": "miniapp/tests/agent-message-format.test.mjs",
+   "bytes": 4126,
+   "hash": "43e4f5437736e6634013b8e2050bc66b89f350e1a26bdb9060c7aa17cc4c7825",
+   "lines": 81
+  },
+  {
+   "path": "miniapp/tests/agent-new-conversation.test.mjs",
+   "bytes": 17940,
+   "hash": "91aeba79886e8e70ab35d90724f5a7af16c395215cdb1366e92e2756ce1cdf91",
+   "lines": 425
+  },
+  {
+   "path": "miniapp/tests/auth-refresh.test.mjs",
+   "bytes": 3958,
+   "hash": "f9b9e3bd878a7733cdaca7252d73cb582011b36b7b06a9f0576c88675c5cbad8",
+   "lines": 75
+  },
+  {
+   "path": "miniapp/tests/capsule-navigation.test.mjs",
+   "bytes": 5798,
+   "hash": "86ca613490804cba79786f07cef396c44523d8f5aab9e47c87d31a76c078a1f3",
+   "lines": 79
+  },
+  {
+   "path": "miniapp/tests/core-loop-contract.test.mjs",
+   "bytes": 3433,
+   "hash": "08b83b27cd883391b4bbf3f8193c82f145f9bd0fa5645eeeed095add04f52bf1",
+   "lines": 79
+  },
+  {
+   "path": "miniapp/tests/custom-exercise-sheet.test.mjs",
+   "bytes": 8635,
+   "hash": "8d12be8d2a5f8501930e0b5c4027a01163aa64266bb05b2542ed411f43a1d533",
+   "lines": 136
+  },
+  {
+   "path": "miniapp/tests/domain-proposal-confirmation.test.mjs",
+   "bytes": 17581,
+   "hash": "adffbb3905c707c1310a9fe3ce1c2cdbb2f78370188ce0926c25d1353756d495",
+   "lines": 317
+  },
+  {
+   "path": "miniapp/tests/energy-classification.test.mjs",
+   "bytes": 12870,
+   "hash": "ca027261cc417db0a9d28e821c05c749538c0dff576ecb214d4e540a5a8aac8e",
+   "lines": 198
+  },
+  {
+   "path": "miniapp/tests/evolve.test.mjs",
+   "bytes": 3696,
+   "hash": "2a6c4be4ab422c50fd757c626e75eeaefa436ef8c83882ea4f04e8d3e7073b1d",
+   "lines": 71
+  },
+  {
+   "path": "miniapp/tests/exercise-picker.test.mjs",
+   "bytes": 8030,
+   "hash": "6863720a5a769632d59abfca6d4da3351ff095f3050c10eeafad38e1f2a232cd",
+   "lines": 110
+  },
+  {
+   "path": "miniapp/tests/fixtures/plan-adjustment-proposal-interaction-cases.json",
+   "bytes": 11130,
+   "hash": "da4e537e5f2caaad1482077199491c3c8e5ec2ac4e2abea0dd66b55b68fca8ea"
+  },
+  {
+   "path": "miniapp/tests/fixtures/plan-adjustment-proposal-ui-integration-cases.json",
+   "bytes": 17542,
+   "hash": "d7d3eef4692accc887cf5615325cec00ec1d702d4fdde9194a28012d66f65bfb"
+  },
+  {
+   "path": "miniapp/tests/helpers/interaction-runtime.mjs",
+   "bytes": 6621,
+   "hash": "aa3264859a41fc533bfdeeaba930ebc4735825b22b09a52dbb5fce07943e09ca",
+   "lines": 134
+  },
+  {
+   "path": "miniapp/tests/helpers/loading-fixtures.mjs",
+   "bytes": 4843,
+   "hash": "cbec1dfde80731da2979b32dbb3e446b809fbe7c1a3877bae7f4fe5b2fe4ab13",
+   "lines": 59
+  },
+  {
+   "path": "miniapp/tests/helpers/page-runtime.mjs",
+   "bytes": 4363,
+   "hash": "b0e09a5727e8ac5e39f9769390371bb21df1a6cb82b59a66510f0bbc94aa8089",
+   "lines": 98
+  },
+  {
+   "path": "miniapp/tests/interaction-motion.test.mjs",
+   "bytes": 2711,
+   "hash": "336b361bc1a6e7a2045d5f96d01d34a554a8eaec2d9e3bd9049e9164552b20c7",
+   "lines": 57
+  },
+  {
+   "path": "miniapp/tests/loading-pages.test.mjs",
+   "bytes": 7201,
+   "hash": "88d249ddef5d819afa71a643a2d84f486700879744ea1671145b8470f148cfab",
+   "lines": 110
+  },
+  {
+   "path": "miniapp/tests/manual-proposal-confirmation.test.mjs",
+   "bytes": 10879,
+   "hash": "71e707ec61c409f1938e6d9c6701cfce19c9c2f5760b4a2590a0fa1accffd52e",
+   "lines": 208
+  },
+  {
+   "path": "miniapp/tests/meal-draft.test.mjs",
+   "bytes": 2544,
+   "hash": "53eebb474f7fbe6ccdae5e073b61329bfb3b9ca324fa0420510d51ff4f932845",
+   "lines": 47
+  },
+  {
+   "path": "miniapp/tests/nutrition-energy.test.mjs",
+   "bytes": 3035,
+   "hash": "b77b932794f2533b9c892bbf35b03f15636b57cb4af3df9c56e304546e7f5d53",
+   "lines": 51
+  },
+  {
+   "path": "miniapp/tests/nutrition-interactions.test.mjs",
+   "bytes": 29123,
+   "hash": "bb7514d5f19f9722929b7f398865bde1515f9b7f342eed380bedac64bb4f6c7b",
+   "lines": 504
+  },
+  {
+   "path": "miniapp/tests/packaged-food.test.mjs",
+   "bytes": 1850,
+   "hash": "8df36e381164ea3e5c318d728db77f59d343cdc29b08749aa9567815dbba767e",
+   "lines": 10
+  },
+  {
+   "path": "miniapp/tests/plan-adjustment-proposal-client.test.mjs",
+   "bytes": 10068,
+   "hash": "69b6f13a9baaf062d2d1ea765c5452e1a1a39810e517ef06d2227b8ef6becb1b",
+   "lines": 328
+  },
+  {
+   "path": "miniapp/tests/plan-adjustment-proposal-interaction-contract.test.mjs",
+   "bytes": 11287,
+   "hash": "3073f8c38b0e92ee708acc9d901d7b5c63104f39433e9c7f3d0ccdedfb1f9558",
+   "lines": 416
+  },
+  {
+   "path": "miniapp/tests/plan-adjustment-proposal-ui-integration-contract.test.mjs",
+   "bytes": 15923,
+   "hash": "d4070b535249bd42448dc20810f5106b3e582b727798e8a08c12b0fbea136275",
+   "lines": 557
+  },
+  {
+   "path": "miniapp/tests/plan-builder-schedule.test.mjs",
+   "bytes": 8934,
+   "hash": "c55d2244ea6aa6ca7af8409c9f7106f6c6e4fb9e17752bc6504266ccd28ff13e",
+   "lines": 166
+  },
+  {
+   "path": "miniapp/tests/plan-editor-dirty.test.mjs",
+   "bytes": 5161,
+   "hash": "59d91a39707408fc736b259140c3ba6345899665861606e2555f9c5f0d1fc73a",
+   "lines": 84
+  },
+  {
+   "path": "miniapp/tests/plan-navigation-theme.test.mjs",
+   "bytes": 4090,
+   "hash": "1d6d738c817b52e8bbd286d4c640cddd3f87c9d206e55e1cbfd3fd93997350c3",
+   "lines": 59
+  },
+  {
+   "path": "miniapp/tests/profile-save.test.mjs",
+   "bytes": 4821,
+   "hash": "bba3689fff8afe2b9ce2a4e042620b43888b199961a1d54612995212aae234e9",
+   "lines": 96
+  },
+  {
+   "path": "miniapp/tests/proposal-confirmation-adapter.test.mjs",
+   "bytes": 4315,
+   "hash": "4b09cfbc62727645aee433a357914c83e783ef10853f5e399d750a3aff507d05",
+   "lines": 151
+  },
+  {
+   "path": "miniapp/tests/proposal-reference-sync.test.mjs",
+   "bytes": 4982,
+   "hash": "55e8ebf0b2b3c99bfe5115098e4b6ffa88cdb0984e8ae5d61caa766285fe46c4",
+   "lines": 156
+  },
+  {
+   "path": "miniapp/tests/read-cache.test.mjs",
+   "bytes": 3900,
+   "hash": "1e9070046bfd9c6f7ccaad8ef5314a09f9c16368f1d7555c42567b3e14d6b371",
+   "lines": 68
+  },
+  {
+   "path": "miniapp/tests/recovery-navigation.test.mjs",
+   "bytes": 3296,
+   "hash": "227d51db87b817eee1fc0d1114bd57ee858203cb7289997ea39401363104649d",
+   "lines": 51
+  },
+  {
+   "path": "miniapp/tests/reliability-regressions.test.mjs",
+   "bytes": 2992,
+   "hash": "890372ea8a21f9d320ff3bdb0447e47c976565edaac5fe97a9241b5767cad497",
+   "lines": 57
+  },
+  {
+   "path": "miniapp/tests/scroll-edges.test.mjs",
+   "bytes": 4492,
+   "hash": "8c3ca2a251bb4e7e469169b79683f0d9abc77a82921e2e0e616f9dfd2206e948",
+   "lines": 57
+  },
+  {
+   "path": "miniapp/tests/training-interactions.test.mjs",
+   "bytes": 19565,
+   "hash": "a0099f87e9755d1a84d81e2a4f1171590b06f3a8171dd9940cca734a34c79e0a",
+   "lines": 255
+  },
+  {
+   "path": "miniapp/tests/training-motion.test.mjs",
+   "bytes": 13781,
+   "hash": "d79deccf1dc1d62b8c39ebac784b621f99fda979fdf34aa9c5b1d919dc24e059",
+   "lines": 225
+  },
+  {
+   "path": "miniapp/tests/training-ui-styles.test.mjs",
+   "bytes": 4487,
+   "hash": "fb56ee6f96affe86265ef02b3a0e884d56cd1a33eb8ccf7f55ee433402006c64",
+   "lines": 88
+  },
+  {
+   "path": "miniapp/tests/weapp-build-contract.test.mjs",
+   "bytes": 9841,
+   "hash": "2e1d91c2c04857d13e76dc5c58502c0b9d1f85515fcf7b58c4eed79dbc287520",
+   "lines": 278
+  },
+  {
+   "path": "miniapp/tests/workout-disclosure.test.mjs",
+   "bytes": 5555,
+   "hash": "dee4c33f0c473b3a0869df91694b77361e2df8eeb5d66fa94a3b69aabb74fb7e",
+   "lines": 73
+  },
+  {
+   "path": "miniapp/tests/workout-history-presentation.test.mjs",
+   "bytes": 4908,
+   "hash": "600ae8bce84ccd023ecd1142961c63ef736fad1b760323fbb8175f95e0393c2a",
+   "lines": 49
+  },
+  {
+   "path": "miniapp/tsconfig.json",
+   "bytes": 738,
+   "hash": "3a49b11d05bf95f51ff6e362c20ddd252362c48428a8b5f02c1371354f728c7b"
+  },
+  {
+   "path": "miniapp/types/global.d.ts",
+   "bytes": 2006,
+   "hash": "97fd67bcdeae1000834700ba6dd28fd3a1f944ead53379838f574c26a34d2c75",
+   "lines": 47
+  },
+  {
+   "path": "postgres/Dockerfile",
+   "bytes": 141,
+   "hash": "c01f57e07a1699d4f21c13eebbd8b4117e36223365d8faf486794f866def8c50"
+  },
+  {
+   "path": "preview/app.js",
+   "bytes": 39216,
+   "hash": "79ac26cc379468ef88d96853dbeef33f97f6295c388cdcbad9185eec8e778a66",
+   "lines": 1012
+  },
+  {
+   "path": "preview/favicon.svg",
+   "bytes": 287,
+   "hash": "197fa43aeae33c94f7f6cf589dc95d807e5e34cb40be99ff0702d8ba42779db7"
+  },
+  {
+   "path": "preview/index.html",
+   "bytes": 1523,
+   "hash": "a58bda4a6039b7bb0f3f7df74c7469cb85f6886e47a657add0328e3bca53135e"
+  },
+  {
+   "path": "preview/styles.css",
+   "bytes": 18983,
+   "hash": "c94e2ac40169ca433fd9bbc6d7c5e423d2b11480c4e7ca5605bd91e16c2db250"
+  },
+  {
+   "path": "scripts/backup_db.sh",
+   "bytes": 742,
+   "hash": "bb41299c030896af4d2223cb5fa065c1c206065cd61601e794dde50279a03a2e"
+  },
+  {
+   "path": "scripts/check_public_secrets.py",
+   "bytes": 3313,
+   "hash": "b0685345ee2e54e6aa805bedfcd958952e562b7f6b0dfbf95956b3fd91edcc4c",
+   "functions": 4,
+   "tests": 0,
+   "lines": 127
+  },
+  {
+   "path": "scripts/fetch_evolve_models.py",
+   "bytes": 2064,
+   "hash": "2bd5ef119e961ea02eb53eedb764c0b452460c22775df23e478a7207778a6d26",
+   "functions": 1,
+   "tests": 0,
+   "lines": 57
+  },
+  {
+   "path": "scripts/init_knowledge.sh",
+   "bytes": 802,
+   "hash": "e1d6cc5dfade972e893c882e2efedc63666857e5e3304d48c8ac502d9c05e6d6"
+  },
+  {
+   "path": "scripts/package_cloudbase_backend.ps1",
+   "bytes": 15641,
+   "hash": "ae501e5e7df946d5424c24727753e7badd0612b79069d5c44ccc4c0b23e68003"
+  },
+  {
+   "path": "scripts/preview_local.py",
+   "bytes": 2398,
+   "hash": "6f8c70e74c5c6199507e0b9398d57f0fd3d3804bcf845576fcb0bbfa7b3a7184",
+   "functions": 2,
+   "tests": 0,
+   "lines": 74
+  },
+  {
+   "path": "scripts/release_preflight.ps1",
+   "bytes": 7912,
+   "hash": "a60267f688c5d59bea40fd8f4e549864fd3ece10f511399332edac4d5b8659e7"
+  },
+  {
+   "path": "scripts/upload_experience.ps1",
+   "bytes": 1172,
+   "hash": "9a103d3bac79ce808f5191ecbad40c34a807a8c38748bbe395446c4df556a462"
+  }
+ ]
+}
