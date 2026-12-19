@@ -25,7 +25,9 @@ export function Rolling({data,initial,update,record,growth}:{
   const all=data.candidates||[]
   const choice=data.assistant?.output?.choice
   const options=all.filter(x=>x.day===d.date).sort((a,b)=>Number(b.id===choice)-Number(a.id===choice))
-  const primary=all.find(x=>x.id===choice)||all.find(x=>x.action_type!=='REVIEW_LONG_TERM')
+  const automatic=data.history.find(x=>x.automatic && x.id===d.override)
+  const recent=data.history[0]
+  const primary=(recent?.automatic && recent.undoable ? {day:recent.date}:undefined)||all.find(x=>x.id===choice)||all.find(x=>x.action_type!=='REVIEW_LONG_TERM')
   useEffect(()=>{if(initial===1 && primary)pick(data.week.findIndex(x=>x.date===primary.day))},[data.revision])
   useEffect(()=>{
     if(data.trial && (data.follow || proposal.action!=='keep')) void evolveApi.seen(d.date).catch(()=>undefined)
@@ -64,10 +66,11 @@ export function Rolling({data,initial,update,record,growth}:{
         {i===0?'今天':i===1?'明天':x.date.slice(8)}<Text>{x.done?'完成':x.locked?'锁定':x.proposal.action!=='keep'||all.some(c=>c.day===x.date&&c.action_type!=='REVIEW_LONG_TERM')?'待定':x.override?'已调':x.items.length?'训练':'休息'}</Text>
       </Button>)}</View>
     <View className='ev-item'>
-      <Text className='ev-hint'>{d.date} · {d.done?'已有完成记录':d.override?'已确认调整':'原计划'} {data.preferred?' · '+data.preferred:''}</Text>
+      <Text className='ev-hint'>{d.date} · {d.done?'已有完成记录':automatic?(automatic.automatic==='model'?'DeepSeek 自动调整':'本地教练自动调整'):d.override?'已确认调整':'原计划'} {data.preferred?' · '+data.preferred:''}</Text>
       <Text className='ev-heading'>{d.theme}{d.minutes?' · 约 '+d.minutes+' 分钟':''}</Text>
       {d.items.map((x,i)=><Text className='ev-line' key={i}>{lines([x])} · 休息 {x.rest} 秒</Text>)}
       {d.why && <Text className='ev-hint'>{d.why} · 原安排 {lines(d.base)}</Text>}
+      {automatic?.undoable && button('撤销自动调整','undo')}
       {data.blocked && <Text className='ev-warning'>请先核对训练限制和近期反馈，暂不开始或调整训练。</Text>}
       {d.cap!=null && <Text className='ev-hint'>可用时间 {d.cap} 分钟</Text>}
 
@@ -109,7 +112,7 @@ export function Rolling({data,initial,update,record,growth}:{
               {button('首项改为 '+x.items[0].name,'replace',x.date)}</View>
               :i>index&&button('延期至 '+x.date.slice(5),'move',x.date)))}
           </>}
-          {data.history.some(h=>h.undoable&&h.id===d.override)&&button('撤销上次调整','undo')}
+          {!automatic && data.history.some(h=>h.undoable&&h.id===d.override)&&button('撤销上次调整','undo')}
         </>}
       </>}
 
@@ -124,7 +127,7 @@ export function Rolling({data,initial,update,record,growth}:{
       {log && (data.history.length ? data.history.map(x=><View key={x.id} className='ev-claim'>
         <Text>{x.at.slice(0,10)} · {x.reason}</Text>
         {x.days.map(k=><Text key={k} className='ev-hint'>{k.slice(5)} · {lines(x.before[k])} → {lines(x.after[k])}</Text>)}
-        <Text className='ev-hint'>{x.valid?'已确认':'已撤销或依据失效'} · {x.executed?'当天有训练':'尚无训练记录'} · {x.undoable?'可撤销':'不可撤销'}</Text>
+        <Text className='ev-hint'>{x.valid?(x.automatic?'自动调整':'已确认'):'已撤销或依据失效'} · {x.executed?'当天有训练':'尚无训练记录'} · {x.undoable?'可撤销':'不可撤销'}</Text>
       </View>):<Text className='ev-hint'>还没有临时调整。</Text>)}
       <Button className='ev-link' onClick={()=>showTrial(!trial)}>个人试用与反馈 ›</Button>
       {trial && <>

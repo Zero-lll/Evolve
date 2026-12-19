@@ -10,7 +10,7 @@
 
 [页面验收](docs/v3_1/07_product_acceptance.md) · [多日规划](docs/v3_1/03_planning_agent.md) · [独立评测](docs/v3_1/04_dynamic_planning_evaluation.md) · [DeepSeek 接入状态](docs/v3_1/01_commercial_model_selection.md)
 
-[存档后的规划优化与复测](docs/planning_revision.md) · 多天限时可以一起预览、确认和撤销。模型只选候选编号，程序校验后由你决定。
+[存档后的规划优化与复测](docs/planning_revision.md) · [根据记忆自动调整短期计划](docs/autoplan.md)。确认记录后，教练可精简、调换或顺延未来 7 天内的训练。支持关闭和撤销，总计划保持不变。
 
 ### V3.1 商业模型实测
 
@@ -21,7 +21,7 @@
 | 1214 | 55.7% | 20/20 | 18/20 | 6.11 秒 |
 | 1017 | 69.0% | 19/20 | 14/20 | 6.80 秒 |
 
-在另外 10 个规划场景中，1214 直接选择动作与日期命中 3 个，从本地候选中选择命中 2 个。后者有 5 个输出未通过解析或校验。当前保留服务端约束检查和用户确认。小样本结果仅供开发参考。
+在另外 10 个规划场景中，1214 直接选择动作与日期命中 3 个，从本地候选中选择命中 2 个。后者有 5 个输出未通过解析或校验。存档版本保留服务端约束检查和用户逐次确认。小样本结果仅供开发参考。
 
 [原始实验汇总](experiments/v3_1/results/commercial.json) · [费用与延迟](docs/v3_1/06_cost_and_latency.md) · [错误分析](docs/v3_1/05_badcase_iterations.md)
 

@@ -19,6 +19,7 @@ class Decision(BaseModel):
     model_config = ConfigDict(extra="forbid")
     action: Literal["confirm", "reject"]
     expected_version: int = Field(ge=1)
+    auto_adjust: bool = Field(False, strict=True)
 
 
 class StartVoice(BaseModel):

@@ -48,7 +48,20 @@ async def preview(body: Capture, user: Account, db: DB):
 async def decide(pid: str, body: Decision, user: Account, db: DB):
     result = await memory.decide(db, user.id, pid, body)
     if body.action == "confirm":
-        await agent31.confirmed(db, user.id, pid)
+        auto = result.pop("_auto_once", False)
+        selection = await agent31.confirmed(db, user.id, pid)
+        if auto:
+            from app.evolve.autoplan import adjust
+
+            try:
+                change = await adjust(db, user.id, pid, result["memory_ids"], selection)
+                if change:
+                    result["adjustment"] = change
+            except HTTPException as exc:
+                if exc.status_code != 409:
+                    raise
+                # A concurrent update wins. The memory was already saved.
+                result["adjustment_skipped"] = "state_changed"
     else:
         agent31.prompts.pop((user.id, pid), None)
     return result

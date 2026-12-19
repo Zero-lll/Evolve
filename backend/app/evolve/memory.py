@@ -542,7 +542,12 @@ async def decide(db, uid, pid, body):
     draft.decision_action = body.action
     draft.decision_client_request_id = f"capture:{pid}"
     await db.commit()
-    return dict(status=draft.status, **(draft.result_data or {}))
+    result = dict(status=draft.status, **(draft.result_data or {}))
+    # One-shot trigger only for a newly committed decision. Retries must
+    # never reapply an adjustment the user has already undone.
+    if body.action == "confirm" and body.auto_adjust and rows and not removed:
+        result["_auto_once"] = True
+    return result
 
 
 async def list_memories(db, uid, *, include_expired, limit, offset):

@@ -86,7 +86,7 @@ export type Roll = {
   candidates:Array<{id:string;day:string;action_type:string;reason:string;affected_dates:string[];original_plan:Record<string,ExerciseLine[]>;proposed_plan:Record<string,ExerciseLine[]>}>
   revision:string; week:Daily[]; tomorrow:Daily; next_training:Daily|null; muted:boolean; trial:boolean
   blocked:boolean; follow:string|null; preferred:string|null; weekly:number|null
-  history:Array<{id:string;date:string;days:string[];at:string;reason:string;valid:boolean;executed:boolean;undoable:boolean;before:Record<string,ExerciseLine[]>;after:Record<string,ExerciseLine[]>}>
+  history:Array<{id:string;automatic?:string;date:string;days:string[];at:string;reason:string;valid:boolean;executed:boolean;undoable:boolean;before:Record<string,ExerciseLine[]>;after:Record<string,ExerciseLine[]>}>
 }
 export const evolveApi = {
   weeklySummary:()=>apiRequest<Assistant>('/evolve/weekly/summary',{method:'POST',timeout:75000}),
@@ -109,10 +109,10 @@ export const evolveApi = {
   preview: (text: string, source: Source = 'text', replaceId?: string, asNote = false, flow?: string, duration?: number) => apiRequest<Preview>(
     '/evolve/preview', { timeout:75000, method: 'POST', data: { text, source, replace_id: replaceId, as_note: asNote, ...(flow ? {flow, duration_ms: duration} : {}) } }
   ),
-  decide: (id: string, version: number, action: 'confirm' | 'reject') =>
-    apiRequest<{ status: 'applied' | 'rejected'; memory_ids?: string[] }>(
+  decide: (id: string, version: number, action: 'confirm' | 'reject', autoAdjust=false) =>
+    apiRequest<{ status: 'applied' | 'rejected'; memory_ids?: string[]; adjustment?: {day:string;source:string} }>(
       '/evolve/preview/' + encodeURIComponent(id) + '/decision',
-      { timeout:75000, method: 'POST', data: { action, expected_version: version } }
+      { timeout:75000, method: 'POST', data: { action, expected_version: version, ...(autoAdjust?{auto_adjust:true}:{}) } }
     ),
   memories: (offset = 0, includeExpired = false) => apiRequest<Memory[]>(
     '/evolve/memories', { query: { offset, include_expired: includeExpired } }

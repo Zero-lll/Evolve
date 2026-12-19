@@ -472,6 +472,7 @@ async def confirmed(db, uid, pid):
         }
     if info:
         latest[uid] = (s["revision"], info)
+    return s, info
 
 
 def attach(uid, s):

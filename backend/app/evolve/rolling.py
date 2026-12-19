@@ -236,7 +236,8 @@ async def schedule(db, uid):
                     "stale": stale,
                     "kind": v.get("kind"),
                     "executed": any(z in actual and changes[z] for z in changes),
-                    "confirmed": True,
+                    "confirmed": not v.get("automatic"),
+                    "automatic": v.get("automatic"),
                 }
             )
     days = {}
@@ -354,7 +355,7 @@ async def schedule(db, uid):
     return result
 
 
-async def apply(db, uid, body):
+async def apply(db, uid, body, *, automatic=None):
     await lock_training_user(db, uid)
     req = "daily:" + body.request_id
     old = await db.scalar(
@@ -422,7 +423,15 @@ async def apply(db, uid, body):
         changes = chosen["proposed_plan"]
         kind = chosen["action_type"]
         reason = chosen["reason"]
-        proof = chosen["evidence_ids"]
+        proof = list(chosen["evidence_ids"])
+        if automatic and kind in {"POSTPONE", "RESCHEDULE"}:
+            for target, planned in changes.items():
+                if planned:
+                    free = project(snap["events"], date.fromisoformat(target)).get(
+                        "available_time"
+                    )
+                    if free and free["correct"] not in proof:
+                        proof.append(free["correct"])
     elif a == "accept":
         if d["proposal"]["action"] not in ("short", "rest"):
             raise HTTPException(409, "没有待确认的方案")
@@ -489,6 +498,7 @@ async def apply(db, uid, body):
         payload_fingerprint=digest(body.model_dump()),
         payload_data={
             "action": a,
+            "automatic": automatic,
             "day": k,
             "kind": kind,
             "changes": changes,
