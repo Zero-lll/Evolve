@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
 from app.deps import get_current_user
-from app.evolve import inference, memory
+from app.evolve import inference, memory, rolling
 from app.evolve.coach import coach
 from app.evolve.dashboard import read_dashboard
 from app.evolve.events import track
@@ -158,6 +158,23 @@ async def weekly(body: WeeklyRequest, user: Account, db: DB):
         return await weekly_candidate(db, user.id, body)
     except PlanProposalError as exc:
         raise HTTPException(exc.status_code, exc.message) from exc
+
+
+@router.get("/rolling")
+async def week(user: Account, db: DB):
+    return await rolling.schedule(db, user.id)
+
+
+@router.post("/rolling")
+async def change_day(body: rolling.Change, user: Account, db: DB):
+    return await rolling.apply(db, user.id, body)
+
+
+@router.get("/trial")
+async def trial_report(user: Account, db: DB):
+    from app.evolve.trial import report
+
+    return await report(db, user.id)
 
 
 @router.get("/dashboard")

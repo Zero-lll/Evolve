@@ -59,6 +59,33 @@ async def coach(
         return {**result, "reply": SAFETY, "action": "safe_stop"}
     if re.search("不要调整|不调整|别改|不改|取消|保持原计划|维持原计划", question):
         return {**result, "reply": "保留原计划，不生成新提案。", "action": "answer"}
+    if re.search("没什么进步|没有进步|停滞|推不动|卡住了", question) and not propose:
+        from app.evolve.history import named_movement
+        from app.evolve.patterns import review
+
+        if not await named_movement(db, uid, question):
+            return {**result, "action": "clarify", "reply": "想看哪个动作最近的表现？"}
+        history = await workout_history(db, uid, question, None, None, None)
+        if len(history) < 2:
+            return {
+                **result,
+                "action": "clarify",
+                "reply": "还缺少两次可比较的同动作记录，可以补充重量、组数和次数吗？",
+                "history": history,
+            }
+        report = await review(db, uid)
+        reply = (
+            "".join(history_line(x) for x in history[:3])
+            + report["text"]
+            + f"有计划关联的 {report['linked_days']} 天中，完整执行了 {report['fully_executed_days']} 天。仅凭这些记录还不能判断计划有问题。"
+        )
+        return {
+            **result,
+            "action": "answer",
+            "reply": reply,
+            "history": history[:3],
+            "review": report,
+        }
     observed = re.search(
         "打卡|时间戳|实际记录|根据历史|有证据|只看|能判断|能认定|能说明|能看出|断定|是不是.*(老|总|每次)",
         question,

@@ -518,6 +518,11 @@ async def decide(db, uid, pid, body):
         draft.confirmed_at = draft.applied_at = moment
         draft.result_data = {
             "memory_ids": rows,
+            "capture_ms": duration if rows else None,
+            "corrected": any(
+                e.get("operation") == "UPDATE" or e["topic"] == "correction"
+                for e in events
+            ),
             **({"deleted_ids": removed} if removed else {}),
         }
         draft.payload_data = {}
