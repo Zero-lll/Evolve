@@ -20,8 +20,8 @@ from app.services.training_lifecycle import (
 FACTS = {
     "goal": "目标",
     "routine": "习惯|流程|怎么热身",
-    "weight": "体重",
-    "preference": "偏好|喜欢|爱好|什么时间|倾向",
+    "weight": "体重|上秤",
+    "preference": "偏好|喜欢|爱好|什么时间|倾向|几点|时段|啥时候|什么时候|场地|地点",
     "sleep": "睡|休息得",
     "energy": "精神|精力",
     "state": "临时|限制|不想练",
@@ -120,7 +120,7 @@ async def coach(
                 return {**result, "action": "clarify", "reply": "请检查日期。"}
     history_request = followup or bool(
         re.search(
-            "上次|上回|表现|多少组|多少次|几组|进步|趋势|重量|历史|对比|比较|练了|做了|几次|多少公斤",
+            "上次|上回|表现|多少组|多少次|几组|进步|趋势|重量|历史|对比|比较|练了|做了|几次|多少公斤|总量|容量|负荷变化",
             question,
         )
     )
@@ -154,6 +154,18 @@ async def coach(
         )[:3]
     if day and fact and day > training_today():
         return {**result, "action": "clarify", "reply": "这个日期的记录还没有发生。"}
+    if not advice and "preference" in matches:
+        dimensions = []
+        if re.search("时间|时段|几点|何时|时候", question):
+            dimensions.append("preference:time")
+        if re.search("地点|场地|哪里|哪儿|地方|在哪", question):
+            dimensions.append("preference:place")
+        if dimensions:
+            selected = [
+                x
+                for x in selected
+                if x.value_data["topic"] != "preference" or x.memory_key in dimensions
+            ]
     if fact == "effort" or advice:
         from app.evolve.history import named_movement
 
@@ -172,6 +184,10 @@ async def coach(
         if meal:
             selected = [x for x in selected if meal[0] in x.value_data["evidence"]]
         if fact == "weight":
+            if re.search(
+                "最近|最新|最后|现在|当前|改过|上次", question
+            ) and not re.search("对比|变化|趋势", question):
+                result["journal"] = result["journal"][:1]
             ids = {x["id"] for x in result["journal"]}
             selected = [x for x in selected if x.value_data.get("weight_log_id") in ids]
     # Keep only the latest state per dimension in advice. A good night supersedes an older poor night.

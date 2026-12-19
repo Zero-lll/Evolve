@@ -16,6 +16,7 @@ async function createPage (options = {}) {
   let current = fixture(options.type)
   const hooks = {}, writes = [], modals = [], navigations = []
   const page = runtime('../../src/pages/plan-proposal-detail/index.tsx', {
+    '../../evolve/api': { evolveApi: { learn: async (...args) => options.onLearn?.(...args) } },
     '../../core/request': { errorMessage: (e, fallback) => e?.errMsg || e?.message || fallback },
     '../../services/plan-management': { planManagementApi: {
       manualProposal: async () => options.read ? options.read(current) : structuredClone(current),
@@ -205,4 +206,13 @@ test('refreshing a pending newer version clears previous inline consent and requ
   await review(page); await page.click('primary-button'); await page.flush()
   await page.click('accept-inline-confirmation'); await page.flush()
   assert.equal(page.writes[0].version, 2)
+})
+
+test('exposure and user acknowledgement are distinct from execution', async () => {
+  const events = []
+  const page = await createPage({ onLearn: action => events.push(action) })
+  assert.deepEqual(events, ['shown'])
+  await review(page)
+  assert.deepEqual(events, ['shown', 'reviewed'])
+  assert.equal(page.writes.length, 0)
 })
