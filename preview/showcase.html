@@ -1,32 +1,40 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>选一段训练时光 · Evolve</title>
+<title>Evolve</title>
 <link rel="icon" href="data:,">
 <style>
-*{box-sizing:border-box}body{margin:0 auto;padding:clamp(24px,6vh,72px) 28px;max-width:500px;color:#203a30;font:16px/1.7 system-ui;background:white}h1{font:italic bold 35px Georgia;margin:0}b{color:#da9c4e}p{font-size:14px;color:#65736c}h2{font-size:22px;margin:38px 0 8px}button{display:block;width:100%;text-align:left;background:white;color:inherit;border:0;border-top:1px solid #e4e9e3;padding:20px 0;font:500 18px system-ui;cursor:pointer}button span{display:block;font:14px/1.7 system-ui;color:#64756c;margin-top:7px}button:disabled{opacity:.5}button:after{content:'›';float:right;margin-top:-40px}header{border-radius:4px;height:145px;margin:22px 0 0;background:url('/api/v1/evolve/media/lilies.jpg') center 52% / cover}</style>
-<h1>Evolve<b>.</b></h1><header></header>
-<h2>选一段训练时光</h2>
-<p id="status" role="status">本机合成数据，每次选择都会从头体验。请勿输入真实个人资料。</p>
-<button data-id="steady">最近有点忙<span>周均 3.25 次。打开「成长」，试着调整周计划。</span></button>
-<button data-id="early">喜欢在清晨训练<span>从中午换到早上。问教练「我喜欢几点训练？」</span></button>
-<button data-id="empty">第一次打开<span>没有计划和历史记录。先记一笔，或创建第一份计划。</span></button>
-<button data-id="start">刚开始运动<span>只有一次记录。看看教练如何处理有限的信息。</span></button>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(24px,6vh,72px) 28px;max-width:500px;color:#203a30;font:16px/1.7 system-ui;background:white}h1{font:italic bold 35px Georgia;margin:0}b{color:#da9c4e}p{font-size:14px;color:#65736c}button{padding:10px 20px;background:white;color:inherit;border:1px solid #e4e9e3;font:inherit;cursor:pointer}</style>
+<h1>Evolve<b>.</b></h1>
+
+<p id="status" role="status">本机演示使用合成记录，请勿输入真实个人资料。</p>
+<button id="retry" style="display:none">重新进入</button>
 <script>
-const buttons = document.querySelectorAll('button')
-for (const button of buttons) button.onclick = async () => {
-  buttons.forEach(b=>b.disabled=true)
-  const output = document.getElementById('status')
-  output.textContent = '正在整理这段训练记录…'
+const statusLine = document.getElementById('status')
+const retry = document.getElementById('retry')
+const requested = new URLSearchParams(location.search).get('profile')
+const profile = ['early', 'empty', 'start'].includes(requested) ? requested : 'steady'
+
+async function enter() {
+  retry.style.display = 'none'
+  statusLine.textContent = '正在打开本机演示，请勿输入真实个人资料。'
   try {
-    const response = await fetch('/__local/'+button.dataset.id,{method:'POST',headers:{'X-Evolve-Local':'synthetic'}})
-    if(!response.ok) throw Error()
-    sessionStorage.setItem('evolve-showcase',JSON.stringify(await response.json()))
+    const response = await fetch('/__local/' + profile, {
+      method: 'POST',
+      headers: {'X-Evolve-Local': 'synthetic'}
+    })
+    if (!response.ok) throw Error()
+    const login = await response.json()
+    if (!login.access || !login.refresh) throw Error()
+    sessionStorage.setItem('evolve-showcase', JSON.stringify(login))
     location.replace('/')
   } catch {
-    output.textContent='暂时无法开始，请确认本机演示服务已启动。'
-    buttons.forEach(b=>b.disabled=false)
+    statusLine.textContent = '暂时无法进入，请检查本机演示服务和浏览器存储权限。'
+    retry.style.display = 'block'
   }
 }
+
+retry.onclick = enter
+enter()
 </script>
 </html>

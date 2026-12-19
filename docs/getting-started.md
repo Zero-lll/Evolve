@@ -63,7 +63,7 @@ Set-Location ..
 .\scripts\showcase.ps1
 ```
 
-如果已有 `deploy/evolve-coach/evolve-h5-2.0.0.zip`，可在根目录用 `Expand-Archive deploy/evolve-coach/evolve-h5-2.0.0.zip .venv/showcase -Force` 代替前端构建和复制，再运行 `.\scripts\showcase.ps1`。访问 [127.0.0.1:18128/try](http://127.0.0.1:18128/try)，按[演示脚本](product/README.md)选择用户。入口用新身份重置，重启脚本会生成新的签名密钥，需重新选择场景。转写依赖已校验的本地模型，浏览器需要允许麦克风权限。
+如果已有 `deploy/evolve-coach/evolve-h5-2.0.0.zip`，可在根目录用 `Expand-Archive deploy/evolve-coach/evolve-h5-2.0.0.zip .venv/showcase -Force` 代替前端构建和复制，再运行 `.\scripts\showcase.ps1`。访问 [127.0.0.1:18128/try](http://127.0.0.1:18128/try)，直接进入带有四周合成训练记录的首页。重复打开 `/try` 会创建新的演示身份，继续当前体验请直接刷新首页。其他测试场景可在 `/try` 后追加 `?profile=early`（清晨训练）、`?profile=empty`（首次使用）或 `?profile=start`（只有一次记录）。重启服务后请重新打开 `/try`。转写依赖已校验的本地模型，浏览器需要允许麦克风权限。
 
 演示开关为 `EVOLVE_SYNTHETIC=true`、`EVOLVE_ANALYTICS=true` 和 `EVOLVE_PLAN_PROPOSALS=true`。运营表只做本机合成验证。设置其他应用真实密钥的环境不要用于演示。正式服务和 Docker 不加载这个演示入口。
 
