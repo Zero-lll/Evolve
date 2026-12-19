@@ -1,6 +1,6 @@
 # 在本地运行 Evolve
 
-V4.0.2 微信云端体验版请看[原生客户端构建说明](../deploy/phone/README.md)。本页介绍本地后端和 Taro 客户端。
+V4.1.0 微信云端体验版请看[原生客户端构建说明](../deploy/phone/README.md)。本页介绍本地后端和 Taro 客户端。
 
 [返回项目首页](../README.md) · [小程序配置](../miniapp/README.md) · [开发与验证记录](development-log.md)
 

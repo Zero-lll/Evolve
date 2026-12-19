@@ -14,6 +14,13 @@ CATALOG = [SimpleNamespace(id=s, name_zh=s) for s in
            "深蹲 卧推 硬拉 俯卧撑 引体向上 仰卧起坐 划船 哑铃划船 杠铃划船 推举 弯举 腿举 平板支撑 臀桥 高位下拉 罗马尼亚硬拉 侧平举 箭步蹲".split()]
 
 
+def parse_limits(text, anchor, add):
+    # Restrict shorthand to date-bound statements about availability.
+    s=extraction.normalize(text)
+    s=re.sub(r'('+availability.MARKERS+r')(?:也|都)?(?:不行|排不开|抽不开身|练不成)(?=$|[,。!;])',r'\1没时间',s)
+    availability.parse(s,anchor,add)
+
+
 def workouts(text, day):
     if not re.search('组|次|×|[xX*]', text):
         return []
@@ -25,11 +32,16 @@ def analyze(j, today):
     entries = sorted(j.get('entries', []),key=lambda r:(r['day'], r['id']),reverse=True)
     plan = j.get('plan',{})
     actual = defaultdict(dict)
+    cutoff=j.get('learnFrom','')
+    extras, reasons, constraints = set(), defaultdict(set), {}
     done, missed, memories, trends = set(), set(), {}, []
     for r in entries:
         d = date.fromisoformat(r['day'])
         if d>today: continue
-        if r['kind']==0:
+        text=r['text']
+        if r['kind']==0 and r.get('extra'):
+            extras.add(d)
+        elif r['kind']==0:
             done.add(d)
             if r['day'] in plan and today-d<=timedelta(days=56):
                 sets = defaultdict(list)
@@ -38,11 +50,26 @@ def analyze(j, today):
                 actual[r['day']][r['id']]=sets
         elif r['kind']==1:
             missed.add(d)
-        elif len(memories)<6 and re.search('喜欢|习惯|目标|改成|不再|偏好|倾向|减脂|增肌',r['text']):
+            if r['day']>=cutoff and 0<=(today-d).days<28:
+                for cause in ('加班','出差','开会','没时间','疲劳','睡眠不足'):
+                    if cause in text and not re.search('不是|没有|没再|并非|不再',text):
+                        reasons[cause].add(d)
+        if (today-d).days<7 and r['kind']!=0 and not extraction.unsafe(text):
+            local={}
+            def record(topic,_,data,target):
+                if topic=='correction':return
+                if today<=target<today+timedelta(days=7):
+                    cap=data.get('minutes') if topic=='available_time' else 0 if data.get('value')=='busy' else None
+                    local[(target-today).days]=(cap,data)
+            parse_limits(text,d,record)
+            for i,c in local.items():constraints.setdefault(i,c)
+        if re.search('喜欢|习惯|通常|目标|改成|不再|偏好|倾向|减脂|增肌|一般都',text):
             claims,_=extraction.extract(r['text'],d,CATALOG)
             for e in reversed(claims):
-                if e['slot'] and e['kind']=='semantic':
+                if e['slot'] and e['kind'] in ('semantic','procedural'):
                     memories.setdefault(e['slot'],r['day']+' · '+e['evidence'][:90])
+            if '目标' in text and re.search('增肌|减脂',text):
+                memories.setdefault('goal',r['day']+' · '+text[:90])
     missed-=done
     for key in sorted(actual,reverse=True):
         goals=[dict(id=f['exercise'],sets=f['sets'],reps=f['reps'],weight=f['weight_kg'])
@@ -50,19 +77,52 @@ def analyze(j, today):
         if goals:
             result=completion.evaluate({key:goals},actual)
             trends.append(dict(day=key,**result))
-    monday=today-timedelta(days=today.weekday())
-    weeks=[sum((i-1)*7<(monday-d).days<=i*7 for d in done) for i in [4,3,2,1]]
-    samples=[(datetime.combine(d,time.min),str(d),d.weekday()) for d in missed]
+    goal=sum(str(today+timedelta(days=i)) in plan for i in range(7))
+    frequency=policies.frequency(today,done|extras,None)
+    weekly=policies.frequency(today,{d for d in done if str(d)>=cutoff},goal)
+    weeks=frequency['weeks']
+    learned_misses=[d for d in missed if str(d)>=cutoff]
+    samples=[(datetime.combine(d,time.min),str(d),d.weekday()) for d in learned_misses]
     learned=policies.estimate(samples,datetime.combine(today,time.min))
-    avoid={n for n in range(7) if sum(d.weekday()==n and 0<(today-d).days<=28 for d in missed)>=3}
+    avoid={n for n in range(7) if sum(d.weekday()==n and 0<(today-d).days<=28 for d in learned_misses)>=3}
     if learned:avoid.add(learned['choice'])
-    partial=sum(r['status']=='partial' for r in trends[:4])
+    partial=sum(r['status']=='partial' for r in trends[:4] if r['day']>=cutoff)
     lines=list(memories.values())[:3]
+    if weekly['suggested']:
+        lines.append(f"按未来七天 {goal} 练对照过去四周的计划内训练，可先试试每周 {weekly['suggested']} 练。")
+    for cause,dates in reasons.items():
+        count=len(dates&missed)
+        if count>=2:lines.append(f'近四周有 {count} 个未完成日提到「{cause}」。')
+    # Recompute outcomes from current evidence so edits and deletions invalidate learning.
+    outcomes=[]
+    by_day={t['day']:t['status'] for t in trends}
+    seen=set()
+    for change in reversed(j.get('adjustments',[])):
+        if seen.intersection(change['targets']):continue
+        seen.update(change['targets'])
+        if not change.get('targets'):continue
+        days=[date.fromisoformat(x) for x in change['targets']]
+        if not all(str(d)>=cutoff and 0<=(today-d).days<28 and str(d) in plan for d in days):continue
+        if any(d in missed or by_day.get(str(d))=='partial' for d in days):ok=False
+        elif all(d in done and by_day.get(str(d),'complete')=='complete' for d in days):ok=True
+        else:continue
+        outcomes.append((max(days),change['kind'],ok))
+    outcomes.sort()
+    wins=[(datetime.combine(d,time.min),str(d),k) for d,k,ok in outcomes if ok]
+    preference=policies.estimate(wins,datetime.combine(today,time.min),'decay')
+    strategy=None
+    if preference:
+        k=preference['choice']
+        results=[ok for _,kind,ok in outcomes if kind==k]
+        if sum(results)/len(results)>=.75 and all(results[-2:]):
+            strategy=k
+            lines.append('近四周实际执行较稳定的方式是'+('精简' if k=='SHORTEN' else '调期')+'，有多个可行方案时会优先考虑。')
+    if outcomes:lines.append(f'近四周有明确反馈的调整中，完成 {sum(ok for _,_,ok in outcomes)}/{len(outcomes)} 次。')
     if avoid:lines.append('过去四周，周'+'、周'.join('一二三四五六日'[n] for n in sorted(avoid))+'多次未完成，调期时会避开。')
     if trends:
         lines.append('上次可对照的训练 · '+trends[0]['day']+'，达到重量和次数目标的组数为 '+str(trends[0]['matched'])+'/'+str(trends[0]['planned'])+'。')
     if partial>=3:lines.append('近期多次未达到目标。若你允许精简，优先考虑缩短训练。')
-    return dict(lines=lines,weeks=weeks,history=trends[:12],avoid=sorted(avoid),partial=partial),done,missed
+    return dict(lines=lines,memory=memories,constraints=constraints,strategy=strategy,weeks=weeks,history=trends[:12],avoid=sorted(avoid),partial=partial),done,missed
 
 
 def propose(j,today,s,summary,done,missed):
@@ -79,14 +139,26 @@ def propose(j,today,s,summary,done,missed):
         flags.update(k for k in ('uncertain','tentative','fixed_day','preserve') if data.get(k))
         if topic=='available_time':caps[offset]=data['minutes']
         elif data.get('value')=='busy':caps[offset]=0
-    availability.parse(extraction.normalize(s),today,add)
+    parse_limits(s,today,add)
+    if re.search('不要动|不要调整|别改计划|暂时不改|照旧',s):return stop('保留原计划。')
+    if re.search('不能调期|别挪|其他天别动|不换天|不要调期',s):flags.add('fixed_day')
     if flags & {'uncertain','tentative'}:return stop('时间还没确定，暂不修改。')
+    uncertain_days={i for i,(_,data) in summary['constraints'].items() if i not in caps and (data.get('uncertain') or data.get('tentative'))}
+    # Previously reported limits also constrain candidate destinations.
+    for i,(cap,data) in summary['constraints'].items():
+        if i in caps or cap is None:continue
+        if s and i in slots and re.search('只改今天|其他天别动',s):continue
+        if data.get('tentative') or data.get('uncertain'):continue
+        caps[i]=cap
+        flags.update(k for k in ('fixed_day','preserve') if data.get(k))
+    if not s and any(data.get('uncertain') or data.get('tentative') for _,data in summary['constraints'].values()):
+        return stop('日记中有尚未确定的时间，请先确认。')
     if not s:
         for i in slots:
-            if days[i].weekday() in summary['avoid'] or days[i] in missed:caps[i]=0
+            if i not in caps and (days[i].weekday() in summary['avoid'] or days[i] in missed):caps[i]=0
     conflicts=[i for i in slots if days[i] not in done and caps.get(i)!=None and caps[i]<slots[i]['minutes']]
     if not conflicts:return stop('未来七天没有可确认的冲突。可说明具体日期和可用时长。')
-    free=[i for i,d in enumerate(days) if i not in slots and d not in done and d.weekday() not in summary['avoid']]
+    free=[i for i,d in enumerate(days) if i not in slots and i not in uncertain_days and d not in done and d.weekday() not in summary['avoid']]
     menu,options={},{}
     def offer(kind,targets):
         after=dict(slots)
@@ -113,12 +185,37 @@ def propose(j,today,s,summary,done,missed):
         if choices:
             best=min(choices,key=lambda t:(sum(i==k for i,k in zip(conflicts,t)),sum(t),t))
             offer('RESCHEDULE',best)
+        # When there is no complete move to free days, try a bounded permutation
+        # of existing sessions. Keep completed days and unavailable targets locked.
+        if len(conflicts)>1 and not any(all(t!=i for i,t in zip(conflicts,x)) for x in choices):
+            editable=[i for i in slots if days[i] not in done and i not in uncertain_days and
+                      (i in conflicts or days[i].weekday() not in summary['avoid'])]
+            if set(conflicts)<=set(editable):
+                candidates=(p for p in permutations(editable) if all(
+                    caps.get(k) is None or slots[i]['minutes']<=caps[k] for i,k in zip(editable,p)))
+                best=min(candidates,key=lambda p:(sum(i!=k for i,k in zip(editable,p)),
+                         sum(abs(i-k) for i,k in zip(editable,p))),default=None)
+                if best:
+                    switched={k:slots[i] for i,k in zip(editable,best) if i!=k}
+                    key='C'+str(len(menu)+1)
+                    menu[key]=['SWAP',[[k,caps.get(k),slots[k]['minutes'],v['minutes']] for k,v in switched.items()]]
+                    options[key]={'changes':{str(days[k]):v for k,v in switched.items()},
+                                  'text':'；'.join(f"{days[k]} 改练 {v['title']}（{v['minutes']} 分钟）" for k,v in switched.items())}
+        if len(conflicts)==1:
+            i=conflicts[0]
+            for k in sorted(slots):
+                if k<=i or k in uncertain_days or days[k] in done or days[k].weekday() in summary['avoid']:continue
+                if slots[k]['minutes']>caps[i] or caps.get(k,180)<slots[i]['minutes']:continue
+                key='C'+str(len(menu)+1)
+                menu[key]=['SWAP',[[x,caps.get(x),slots[x]['minutes'],slots[y]['minutes']] for x,y in ((i,k),(k,i))]]
+                options[key]={'changes':{str(days[i]):slots[k],str(days[k]):slots[i]},'text':f'{days[i]} 和 {days[k]} 互换，保留两次训练。'}
+                break
     if 'preserve' not in flags and all(caps[i]>=10 for i in conflicts):
         offer('SHORTEN',conflicts)
     if not menu:return stop('无法同时满足这些限制，保留原计划。')
     ranked=policies.rank(menu)
     preferred=next(iter(ranked))
-    if summary['partial']>=3:
+    if summary['strategy']=='SHORTEN' or (not summary['strategy'] and summary['partial']>=3):
         preferred=next((k for k,v in ranked.items() if v[0]=='SHORTEN'),preferred)
     return dict(reason='共发现 '+str(len(conflicts))+' 个冲突日。',menu=ranked,options=options,preferred=preferred)
 
@@ -128,18 +225,52 @@ def process(payload):
     j=req['journal']
     today=date.fromisoformat(req['today'])
     summary,done,missed=analyze(j,today)
+    if req['action']=='summary':
+        preview=propose(j,today,'',summary,done,missed)
+        if preview.get('preferred'):
+            summary['proactive']=preview['reason']+' 可预览调整，确认后生效。'
     if req['action']=='plan':
         summary.update(propose(j,today,req.get('text',''),summary,done,missed))
     elif req['action']=='ask':
         q=req['text']
         if extraction.unsafe(q):return json.dumps({'answer':'这个问题超出了训练日记的回答范围。'})
+        if re.search('频率|每周几次|每周几练|上周练了几天',q):
+            return json.dumps({'answer':'过去四个完整周分别训练了 '+'、'.join(map(str,summary['weeks']))+' 天。'})
+        if re.search('达标|完成率|达成',q) and summary['history']:
+            return json.dumps({'answer':'\n'.join(f"{t['day']} · 达标 {t['matched']}/{t['planned']} 组" for t in summary['history'][:3])})
         terms=[c.id for c in CATALOG if c.id in q]
-        if re.search('偏好|喜欢|习惯|目标|几点',q):
-            evidence=[line for line in summary['lines'] if re.match(r'^20[0-9]{2}-',line)]
+        if re.search('偏好|喜欢|习惯|目标|几点|通常',q):
+            evidence=[v for k,v in summary['memory'].items() if ('目标' in q)==(k=='goal')]
             if evidence:return json.dumps({'answer':'\n'.join(evidence)})
-            terms+=['喜欢','习惯','偏好','目标','改成']
+            return json.dumps({'answer':'还没有找到对应的偏好或目标。'})
         if re.search('没练|放弃|原因|加班',q):terms+=['没练','放弃','加班','没时间']
         rows=sorted(j.get('entries',[]),key=lambda r:(r['day'],r['id']),reverse=True)
-        hits=[r for r in rows if any(t in r['text'] for t in terms) or (not terms and r['kind']==0 and re.search('训练|练了|上次',q))]
+        rows=[r for r in rows if r['day']<=str(today)]
+        if re.search('睡眠|睡了|体重|精神|精力',q) and not terms:
+            topic='sleep' if '睡' in q else 'weight' if '体重' in q else 'energy'
+            target=next((today-timedelta(days=n) for tag,n in [('昨天',1),('前天',2),('今天',0)] if tag in q),None)
+            evidence={}
+            for row in rows:
+                anchor=date.fromisoformat(row['day'])
+                if target and abs((anchor-target).days)>7:continue
+                if not re.search('睡|体重|精神|精力',row['text']):continue
+                for event in reversed(extraction.extract(row['text'],anchor,CATALOG,default_day=anchor)[0]):
+                    if event['topic']!=topic or not event['date']:continue
+                    when=date.fromisoformat(event['date'])
+                    if when>today or (target and target!=when):continue
+                    evidence.setdefault(when,event['evidence'][:100])
+            answer='\n'.join(str(d)+' · '+evidence[d] for d in sorted(evidence,reverse=True)[:3])
+            return json.dumps({'answer':answer or '没有找到对应日期的记录。'})
+        for tag,n in [('前天',2),('昨天',1),('今天',0)]:
+            if tag in q:rows=[r for r in rows if r['day']==str(today-timedelta(days=n))]
+        for pattern,keys in [('睡眠|睡了|睡觉',['睡']),('体重|多少斤',['体重','称重']),('精力|精神|状态',['精神','疲惫','累','状态'])]:
+            if re.search(pattern,q):terms.extend(keys)
+        if re.search('原因|为什么|没练|没去',q):
+            rows=[r for r in rows if r['kind']==1 and date.fromisoformat(r['day']) in missed]
+            terms=[]
+        elif re.search('上次|完成|练了|做了',q):rows=[r for r in rows if r['kind']==0]
+        hits=[r for r in rows if (not terms and r['kind']==1 and re.search('原因|为什么|没练|没去',q)) or any(t in r['text'] for t in terms) or (not terms and r['kind']==0 and re.search('训练|练了|上次',q))]
         summary['answer']='\n'.join(r['day']+' · '+r['text'][:120] for r in hits[:3]) or '还没有找到相应的记录。可以问我上次深蹲练了多少，或最近为什么没练。'
+    summary.pop('constraints',None)
+    summary.pop('memory',None)
     return json.dumps(summary,ensure_ascii=False)

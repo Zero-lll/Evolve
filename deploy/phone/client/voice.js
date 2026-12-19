@@ -23,7 +23,7 @@ module.exports={
   this.held=false
   if(this.data.voiceState==='recording')this.endRecording()
   else if(this.data.voiceState==='starting'&&!this.micActive){
-   this.haltVoice();this.resumeMusic();toast(message('short'))
+   this.haltVoice();this.resumeMusic();toast('授权后再按住，看到正在听就可以说话')
   }
  },
  holdCancel(){
@@ -31,6 +31,11 @@ module.exports={
   this.held=false;this.cancelled=true
   this.haltVoice();this.resumeMusic();this.setData({cancelling:false})
   toast('已取消')
+ },
+ abandonQuick(){
+  if(this.data.busy)return
+  if(this.pendingNote&&this.queue&&this.box)this.storeQueue(this.queue.filter(x=>x.id!==this.pendingNote.id))
+  this.dropQuick()
  },
  dropQuick(){
   this.clearClip();this.quick=false;this.pendingNote=null
@@ -51,7 +56,12 @@ module.exports={
   }
   const existing=this.j.entries.find(x=>x.id===note.id)
   if(existing&&existing.text!==note.text)throw 409
-  if(!existing)await this.save({entries:[note,...this.j.entries]},true)
+  if(this.commitEntry){
+   await this.commitEntry(note)
+   if(!this.j.entries.some(x=>x.id===note.id&&x.text===note.text)){
+    this.dropQuick();toast('记录已在其他设备更新，请查看记忆');return
+   }
+  }else if(!existing)await this.save({entries:[note,...this.j.entries]},true)
   this.recheck=false
   this.dropQuick()
   this.setData({savedNote:note,pending:note.kind===1||/没时间|加班|出差/.test(note.text)?note.text.slice(0,240):'',pendingDay:note.day})
@@ -64,7 +74,10 @@ module.exports={
   finally{this.setData({busy:false})}
  },
  saveProblem(e){
-  this.setData({unsaved:this.pendingNote.text,voiceError:e===401?'登录过期，请复制文字后重新登录':e===409?'日记已更新，请重试保存':'尚未确认保存，请重试'})
+  if(e===401&&this.data.queued&&this.demo){
+   this.stop();this.demo();toast('文字已暂存，请重新登录同步');return
+  }
+  this.setData({unsaved:this.pendingNote.text,voiceError:e===507?'本机空间不足，请复制文字':e===413?'云端空间已满，请复制文字':e===401?'登录过期，请复制文字后重新登录':e===409?'日记已更新，请重试保存':'尚未确认保存，请重试'})
  },
  copyQuick(){if(this.pendingNote)wx.setClipboardData({data:this.pendingNote.text})},
 
@@ -73,7 +86,7 @@ module.exports={
  cancelNote(){
   if(this.data.busy)return
   const exit=()=>this.back()
-  if(this.data.draft!==this.original||this.data.kind!==this.initialKind||this.data.day!==this.initialDay||this.clip||this.micActive){
+  if(this.data.draft!==this.original||!!this.data.extra!==!!this.editBase?.extra||this.data.kind!==this.initialKind||this.data.day!==this.initialDay||this.clip||this.micActive){
    wx.showModal({title:'离开这条记录？',content:'未保存的修改和临时录音会被丢弃。',confirmText:'离开',cancelText:'继续写',success:r=>{if(r.confirm)exit()}})
   }else exit()
  },
@@ -95,7 +108,11 @@ module.exports={
    this.held=false
    this.micEpoch=(this.micEpoch||0)+1
    clearInterval(this.clock);clearTimeout(this.watch)
-   if(this.micActive){this.skipRecording=true;try{this.mic.stop()}catch{}}
+   if(this.micActive){
+    this.skipRecording=true
+    this.watch=setTimeout(()=>this.micFailed(),3500)
+    try{this.mic.stop()}catch{this.micFailed()}
+   }
    this.releaseAudio()
    if(dispose){this.clearClip();this.setData({voiceState:'',keyboard:0,typing:false})}
    else this.setData({voiceState:''})
@@ -104,14 +121,17 @@ module.exports={
    if(this.mic)return
    const mic=this.mic=wx.getRecorderManager()
    mic.onStart(()=>{
-    if(this.skipRecording||this.data.page!==(this.quick?'首页':'记一笔')||this.hidden){mic.stop();return}
+    if(!this.micActive||this.skipRecording||this.data.page!==(this.quick?'首页':'记一笔')||this.hidden){mic.stop();return}
     clearTimeout(this.watch)
     this.setData({voiceState:'recording',seconds:0})
     if(this.quick&&!this.held){this.endRecording();return}
+    if(this.quick&&wx.vibrateShort){try{wx.vibrateShort({type:'light',fail:()=>{}})}catch{}}
+    this.watch=setTimeout(()=>this.endRecording(),30500)
     const start=Date.now()
     this.clock=setInterval(()=>this.setData({seconds:Math.min(30,Math.floor((Date.now()-start)/1000))}),500)
    })
    mic.onStop(r=>{
+    if(!this.micActive){if(this.clip!==r.tempFilePath)erase(r.tempFilePath);return}
     this.micActive=false;clearInterval(this.clock);clearTimeout(this.watch)
     if(this.skipRecording||this.data.page!==(this.quick?'首页':'记一笔')||this.hidden){erase(r.tempFilePath);return}
     this.held=false
@@ -127,7 +147,7 @@ module.exports={
    if(mic.onInterruptionBegin)mic.onInterruptionBegin(()=>{if(this.micActive){this.haltVoice();this.resumeMusic();toast('录音已中断')}})
  },
  micFailed(){
-   clearTimeout(this.watch);clearInterval(this.clock);this.micActive=false
+   clearTimeout(this.watch);clearInterval(this.clock);this.micActive=false;this.held=false
    if(this.skipRecording||this.data.page!==(this.quick?'首页':'记一笔'))return
    this.setData({voiceState:''});this.resumeMusic()
    toast('录音未启动，请检查麦克风权限')
@@ -153,9 +173,12 @@ module.exports={
    wx.hideKeyboard()
    this.pauseMusic()
    const epoch=this.micEpoch=(this.micEpoch||0)+1
+   this.watch=setTimeout(()=>{
+    if(epoch===this.micEpoch&&!this.micActive){this.haltVoice();this.resumeMusic();toast('授权超时，请重新按住')}
+   },20000)
    wx.authorize({scope:'scope.record',success:()=>{
     if(epoch!==this.micEpoch||this.hidden||this.data.page!==(this.quick?'首页':'记一笔'))return
-    this.skipRecording=false
+    clearTimeout(this.watch);this.skipRecording=false
     try{
      this.bindMic();this.micActive=true
      this.watch=setTimeout(()=>{this.micFailed();this.skipRecording=true;try{this.mic.stop()}catch{}},8000)
@@ -163,7 +186,7 @@ module.exports={
     }catch{this.micFailed()}
    },fail:()=>{
     if(epoch!==this.micEpoch)return
-    this.setData({voiceState:''});this.resumeMusic()
+    clearTimeout(this.watch);this.held=false;this.setData({voiceState:''});this.resumeMusic()
     wx.showModal({title:'麦克风暂不可用',content:'请在设置里允许录音，或直接打字。',confirmText:'去设置',cancelText:'打字',success:r=>{
      if(r.confirm)wx.openSetting({})
      else if(this.quick)this.write({currentTarget:{dataset:{}}});else this.setData({typing:true})
@@ -190,6 +213,7 @@ module.exports={
   this.setData({busy:true,converting:true,typing:false,voiceError:''})
   try{
     const {data:audio}=await new Promise((success,fail)=>wx.getFileSystemManager().readFile({filePath:file,encoding:'base64',success,fail}))
+    if(!audio)throw 'empty'
     const {code:ticket}=await new Promise((success,fail)=>wx.login({success,fail}))
     if(!ticket)throw Error()
     if(this.clip!==file)return
@@ -201,7 +225,7 @@ module.exports={
     if(!text)throw 'empty'
     if(text.length>600)throw 'long'
     if(this.quick){
-     this.pendingNote={id:Date.now(),text,day:this.noteDay,kind:this.classify(text)}
+     this.pendingNote={id:require('./outbox').nextId(),text,day:this.noteDay,kind:this.classify(text),extra:/额外加练|计划外训练/.test(text)}
      this.recheck=false
      this.setData({converting:false})
      await this.saveQuick()

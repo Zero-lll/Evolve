@@ -10,7 +10,7 @@
    </button>
    <view wx:if="{{voiceError}}" class="receipt">
     <view class="ellipsis">{{voiceError}}</view><view wx:if="{{unsaved}}" class="ellipsis">{{unsaved}}</view>
-    <view class="row"><button bindtap="retryQuick">{{unsaved?'重试保存':'重试转写'}}</button><button wx:if="{{unsaved}}" bindtap="copyQuick">复制</button><button bindtap="dropQuick">放弃</button></view>
+    <view class="row"><button bindtap="retryQuick">{{unsaved?'重试保存':'重试转写'}}</button><button wx:if="{{unsaved}}" bindtap="copyQuick">复制</button><button bindtap="abandonQuick">放弃</button></view>
    </view>
    <view wx:elif="{{savedNote}}" class="receipt row">
     <view class="snippet"><view>{{guest?'本次演示已记住':'已记住'}} ✓</view><view class="ellipsis">{{savedNote.text}}</view></view>
@@ -40,6 +40,7 @@
   <view class="footline"><text>{{guest?'仅本次演示可见':'只保存确认后的文字'}}</text><text>{{draft.length}} / 600</text></view>
  </view>
  <view class="types" wx:if="{{!voiceState}}"><button wx:for="{{kinds}}" wx:key="*this" class="{{kind===index?'picked':''}}" data-kind="{{index}}" bindtap="selectType">{{item}}</button></view>
+ <view wx:if="{{kind===0 && !voiceState && !keyboard}}" class="hint">额外加练，不计入计划达标 <switch checked="{{extra}}" bindchange="extraChange" color="#29493d"/></view>
  <view class="playline" wx:if="{{clipReady && !voiceState}}">
   <button bindtap="listen">{{listening?'停止试听':'▷ 试听'}} · {{seconds}} 秒</button>
   <button bindtap="clearClip">移除录音</button>
@@ -58,14 +59,17 @@
  <block wx:if="{{!ready}}">
   <image class="artline" src="/media/lilies.jpg" mode="aspectFill"/>
   <view class="large">回到你的训练日记</view>
-  <view class="hint">微信登录后，日记会按微信身份独立保存在腾讯云，用于跨设备同步。</view>
+  <view class="hint">微信日记按账号独立保存。待同步的文字会暂存在本机，同一账号登录后自动重试。</view>
   <button class="primary" bindtap="wechat">微信登录个人日记</button><view class="hint">原私人空间单独保存。新微信日记可在「教练」绑定项目主人的 AI 权限。</view><input password placeholder="私人访问码" bindinput="key" confirm-type="done" bindconfirm="login"/><button class="minor" bindtap="login">进入私人空间</button><button class="minor" bindtap="cancelLogin">返回访客演示</button>
  </block>
  <block wx:elif="{{page==='记忆'}}">
   <block wx:if="{{guest}}"><view class="hint">示例数据仅在本次演示中使用，完全关闭小程序后重置。</view><view class="row"><button class="inline" bindtap="resetDemo">重置演示</button><button class="inline" bindtap="privateLogin">私人空间 ›</button></view></block><button wx:else class="minor" bindtap="logout">退出私人空间，返回访客演示</button>
   <input placeholder="查找动作、偏好或感受" bindinput="search"/>
+  <view wx:if="{{queued && !guest}}" class="item">本机有 {{queued}} 项待同步
+   <button class="inline" bindtap="retryBox">重新同步</button><button class="inline" bindtap="inspectBox">核对内容</button>
+  </view>
   <view class="hint" wx:if="{{!notes.length}}">还没有匹配的记忆。</view>
-  <view class="item" wx:for="{{notes}}" wx:key="id"><view class="hint">{{item.day}}　{{kinds[item.kind]}}</view>{{item.text}}<view><button class="inline" data-id="{{item.id}}" bindtap="write">修改</button><button class="inline warn" data-id="{{item.id}}" bindtap="remove">删除</button></view></view>
+  <view class="item" wx:for="{{notes}}" wx:key="id"><view class="hint">{{item.day}}　{{item.extra?'额外加练':kinds[item.kind]}}</view>{{item.text}}<view><button class="inline" data-id="{{item.id}}" bindtap="write">修改</button><button class="inline warn" data-id="{{item.id}}" bindtap="remove">删除</button></view></view>
   <button class="primary" bindtap="write">记一笔</button><button wx:if="{{!guest}}" class="minor" bindtap="refresh">从云端刷新</button>
  </block>
  <block wx:elif="{{page==='成长'}}">
@@ -75,6 +79,7 @@
   <block wx:if="{{!guest}}">
    <view class="item">训练目标完成情况</view>
    <view class="hint">计划和记录都写明动作、重量、组数与次数，例如「深蹲40公斤3组8次」。缺失信息不会算作达标。</view>
+   <button class="minor" bindtap="resetLearning">重新学习训练规律</button>
    <view class="item" wx:for="{{history}}" wx:key="day">{{item.day}}　达标 {{item.matched}} / {{item.planned}} 组</view>
   </block>
  </block>
@@ -85,6 +90,7 @@
   <block wx:if="{{!guest}}">
    <view class="hint">依据你的云端日记 · 最近四周</view>
    <view class="item" wx:for="{{lines}}" wx:key="*this">{{item}}</view>
+   <view class="item" wx:if="{{proactive}}">{{proactive}}</view>
    <input maxlength="240" bindinput="question" placeholder="上次深蹲做了多少？" bindconfirm="ask"/>
    <button class="minor" bindtap="ask">查找记忆</button>
    <view class="item" wx:if="{{answer}}">{{answer}}</view>
@@ -106,7 +112,7 @@
   </block>
  </block>
  <block wx:else>
-  <view class="hint">点击日期，填写训练内容。留空可恢复休息日。</view>
+  <view class="hint">点击日期，填写训练内容，可注明时长，如「深蹲 20分钟」。留空可恢复休息日。</view>
   <block wx:for="{{calendar}}" wx:key="day"><button wx:if="{{page==='总计划'||!index}}" class="item row" data-day="{{item.day}}" bindtap="editPlan"><text>{{item.label}}</text><text>{{item.name}}　›</text></button></block>
   <button wx:if="{{page==='总计划'}}" class="minor" bindtap="repeatWeek">把前七天的安排复制到后七天</button>
   <button class="primary" data-to="教练" bindtap="go">和教练调整安排</button><button class="minor" bindtap="write">记下今天的训练</button>

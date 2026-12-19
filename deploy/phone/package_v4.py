@@ -16,7 +16,7 @@ def modules():
     availability=(app/'evolve/availability.py').read_text('utf8').replace('from app.evolve.extraction import _number','from extraction import _number')
     for name,src in {'extraction':extract,'availability':availability,
        'completion':(app/'evolve/completion.py').read_text('utf8'),
-       'policies':'from collections import Counter\nfrom datetime import timedelta\n'+selected('evolve/learning.py',{'estimate'})+'\n'+selected('evolve/ranking.py',{'priority','rank'})}.items():
+       'policies':'from statistics import mean\n'+selected('evolve/patterns.py',{'frequency','summary'})+'\nfrom collections import Counter\nfrom datetime import timedelta\n'+selected('evolve/learning.py',{'estimate'})+'\n'+selected('evolve/ranking.py',{'priority','rank'})}.items():
         (stage/(name+'.py')).write_text(src,'utf8')
 def bundle():
     modules()

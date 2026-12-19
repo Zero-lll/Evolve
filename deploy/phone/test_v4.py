@@ -59,5 +59,62 @@ class Agent(unittest.TestCase):
         self.j["entries"]=[]
         self.assertNotIn("晚上",ask())
 
+    def test_spoken_and_uncertain(self):
+        changes=self.plan("今天没时间，后天不行")["options"]["C1"]["changes"]
+        self.assertNotIn(day(2),changes)
+        self.assertFalse(self.plan("今天没时间，明天可能有空")["menu"])
+
+    def test_multiple_swaps(self):
+        for i in range(2,7):
+            self.j["plan"][day(i)]=dict(title=str(i),minutes=15 if i<=3 else 35)
+        result=self.plan("今天只有15分钟，明天只有20分钟")
+        key=result["preferred"]
+        self.assertEqual(result["menu"][key][0],"SWAP")
+        self.assertEqual(len(result["options"][key]["changes"]),4)
+
+    def test_dated_sleep(self):
+        self.j["entries"]=[entry(5,"昨天睡了5小时",2,0)]
+        def ask(text):
+            return json.loads(process(json.dumps(dict(action="ask",text=text,journal=self.j,today=str(TODAY)))))["answer"]
+        self.assertIn("5",ask("昨天睡了多久"))
+        self.assertNotIn("5",ask("今天睡了多久"))
+
+    def test_reset(self):
+        self.j["entries"]=[entry(i,"加班没练",1,-7*i) for i in (1,2,3)]
+        self.j['learnFrom']=day(0)
+        self.assertFalse(self.plan("")["menu"])
+
+    def test_extra(self):
+        self.j["entries"]=[entry(1,"深蹲40公斤2组8次"),dict(entry(2,"深蹲40公斤1组8次"),extra=True)]
+        self.assertEqual(analyze(self.j,TODAY)[0]["history"][0]["matched"],2)
+
+    def test_swap(self):
+        self.j["plan"][day(1)]["minutes"]=12
+        result=self.plan("今天只有15分钟")
+        self.assertIn("SWAP",[m[0] for m in result["menu"].values()])
+
+    def test_memory_limits(self):
+        self.j["entries"]=[entry(1,"今天没时间，后天没时间",2,0)]
+        changes=self.plan("")["options"]["C1"]["changes"]
+        self.assertIn(day(3),changes)
+        self.assertNotIn(day(2),changes)
+
+    def test_feedback_is_reversible(self):
+        self.j["adjustments"]=[]
+        for i in range(2,6):
+            self.j["entries"].append(entry(i,"深蹲40公斤3组8次",0,-i))
+            self.j["plan"][day(-i)]=self.j["plan"][day(0)]
+            self.j["adjustments"].append(dict(kind="SHORTEN",targets=[day(-i)]))
+        result=self.plan("今天只有15分钟")
+        self.assertEqual(result["menu"][result["preferred"]][0],"SHORTEN")
+        self.j["entries"].pop()
+        self.assertIsNone(analyze(self.j,TODAY)[0]["strategy"])
+
+    def test_reasons(self):
+        self.j["entries"]=[entry(i,"加班没练",1,-i) for i in range(1,4)]
+        self.assertIn("3 个未完成日",str(analyze(self.j,TODAY)[0]["lines"]))
+        self.j["entries"].append(entry(5,"完成训练",0,-1))
+        self.assertIn("2 个未完成日",str(analyze(self.j,TODAY)[0]["lines"]))
+
 if __name__=="__main__":
     unittest.main()

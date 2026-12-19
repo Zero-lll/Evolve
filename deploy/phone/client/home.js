@@ -5,15 +5,21 @@ const tracks=['afterglow','tide','spring','meadow','summer-night']
 const address='__PHONE_ORIGIN__/evolve-v4'
 const toast=title=>wx.showToast({title,icon:'none',duration:2600})
 Page({
- ...voice,
+ ...voice,...require('./outbox').methods,
  data:{voiceState:'',clipReady:false,keyboard:0,seconds:0,typing:false,page:'Evolve',art:'lilies',ready:false,busy:false,enabled:false,playing:false,kinds:['已完成','未完成','随记'],limits:['按历史记录判断','今天没时间','只有 10 分钟','只有 15 分钟','只有 20 分钟','只有 25 分钟','只有 30 分钟'],limit:0},
  onLoad(){
+  this.networkListener=r=>{
+   if(r.isConnected&&!this.hidden&&!this.data.guest&&this.pendingNote&&this.data.voiceError&&!this.data.busy){this.retryQuick();return}
+   if(r.isConnected&&!this.hidden&&!this.data.guest&&this.data.queued&&!this.data.busy&&!this.data.voiceState&&!this.data.voiceError&&this.data.page!=='记一笔')this.retryBox()
+  }
+  if(wx.onNetworkStatusChange)wx.onNetworkStatusChange(this.networkListener)
   this.setData({top:wx.getMenuButtonBoundingClientRect().bottom+10})
   this.picture()
   wx.removeStorageSync('evolve_personal')
   this.demo()
  },
  demo(){
+  this.box=null;this.queue=[];this.recheck=false;this.editBase=null;this.original='';this.adjustment=null;this.setData({queued:0,unsaved:'',savedNote:null})
   this.dropQuick()
   this.code='';this.token='';this.access=''
   this.rev=0
@@ -27,7 +33,7 @@ Page({
   const plan={}
   for(const i of [0,3,7,10])plan[date(i)]={title:i%7?'上肢力量':'下肢力量',minutes:35}
   this.j={entries,plan}
-  this.setData({owner:false,lines:[],history:[],question:'',answer:'',schedule:'',pending:'',guest:true,ready:true,page:'首页',enabled:false,draft:'',review:'',proposal:null,advice:'',limit:0})
+  this.setData({extra:false,proactive:'',owner:false,lines:[],history:[],question:'',answer:'',schedule:'',pending:'',guest:true,ready:true,page:'首页',enabled:false,draft:'',review:'',proposal:null,advice:'',limit:0})
   this.render()
   this.play(Number(wx.getStorageSync('music')||0))
  },
@@ -36,6 +42,7 @@ Page({
   this.setData({page:'私人空间',ready:false})
  },
  cancelLogin(){
+  if(this.data.busy)return
   this.code='';this.token='';this.access=''
   this.setData({page:'首页',ready:true})
   this.play(Number(wx.getStorageSync('music')||0))
@@ -43,9 +50,9 @@ Page({
  resetDemo(){
   wx.showModal({title:'重置本次演示？',content:'只清除访客模式下的改动。',success:r=>{if(r.confirm)this.demo()}})
  },
- onShow(){this.hidden=false;if(this.data.page==='记一笔'){this.resumeMusic();return}if(this.data.ready&&!this.data.busy)this.refresh()},
+ onShow(){this.hidden=false;if(this.data.page==='记一笔'){this.resumeMusic();return}if(this.data.ready&&!this.data.busy&&!this.data.voiceState)this.refresh()},
  onHide(){this.hidden=true;if(this.quick&&this.data.voiceState)this.haltVoice();if(this.data.page==='记一笔'){this.pauseMusic();this.haltVoice()}else this.stop()},
- onUnload(){this.hidden=true;this.haltVoice(true);this.stop()},
+ onUnload(){if(wx.offNetworkStatusChange)wx.offNetworkStatusChange(this.networkListener);this.hidden=true;this.haltVoice(true);this.stop()},
  picture(){const other=pictures.filter(x=>x!==this.data.art);this.setData({art:other[Math.floor(Math.random()*other.length)]})},
  music(){wx.showActionSheet({itemList:['晚霞','听海','清泉流水','风吹麦浪','夏夜','关闭音乐'],success:r=>{wx.setStorageSync('music',String(r.tapIndex));this.play(r.tapIndex)}})},
  stop(){clearTimeout(this.timer);if(this.audio)this.audio.destroy();this.audio=null;this.setData({playing:false})},
@@ -68,15 +75,17 @@ Page({
    })
   }})
  },
- key(e){this.code=e.detail.value.trim()},
+ key(e){if(!this.data.busy)this.code=e.detail.value.trim()},
  async run(fn){
   if(this.data.busy)return
   this.setData({busy:true})
   try{await fn()}catch(e){
+   if(e===507)return toast('本机空间不足，请先复制文字')
+   if(e===413)return toast('日记空间已满，请整理后同步')
    if(e===414)return toast('AI 已绑定其他微信')
    if(e===412)return toast('访问码不匹配')
    if(e===409){try{await this.load();this.setData({proposal:null,advice:''})}catch{toast('刷新失败，请重试');return}}
-   if(e===401&&!this.data.guest)this.logout()
+   if(e===401&&!this.data.guest){this.stop();this.demo()}
    toast(({400:'记录过长或参数有误',401:this.code?'请检查私人访问码':'请重新进行微信登录',409:'云端已更新，请核对后重试',403:'AI 未开启或额度用完',502:'模型暂不可用，请稍后再试'})[e]||'连接失败，请稍后重试')
   }finally{this.setData({busy:false})}
  },
@@ -89,12 +98,13 @@ Page({
   const r=await this.request('load')
   if(!Number.isInteger(r.rev)||!r.journal)throw 0
   if(this.rev!==r.rev)this.setData({proposal:null,advice:'',review:''})
+  this.bindBox(r.scope)
   this.rev=r.rev;this.j={plan:{},entries:[],...r.journal}
   this.setData({owner:r.owner,enabled:r.enabled,ready:true,guest:false,lines:[],history:[],answer:''})
   this.render()
  },
- login(){if(!this.code)return toast('请输入私人访问码')
-  this.run(async()=>{await this.load();this.back();this.play(Number(wx.getStorageSync('music')||0))})},
+ login(){if(this.data.busy)return;this.token='';if(!this.code)return toast('请输入私人访问码')
+  this.run(async()=>{await this.load();this.back();this.play(Number(wx.getStorageSync('music')||0));await this.flush()})},
  wechat(){
   this.run(async()=>{
    this.code='';this.token='';this.access=''
@@ -105,6 +115,7 @@ Page({
    await this.load()
    this.back()
    this.play(Number(wx.getStorageSync('music')||0))
+   await this.flush()
   })
  },
  schedule(e){this.setData({schedule:e.detail.value,limit:0,proposal:null,advice:''})},
@@ -113,12 +124,19 @@ Page({
   this.run(async()=>this.setData({answer:(await this.request('ask',{text})).answer}))
  },
  insight(){this.run(async()=>{
+  this.setData({proactive:''})
   const r=await this.request('summary')
-  this.setData({lines:r.lines,history:r.history,weeks:r.weeks})
+  this.setData({lines:r.lines,history:r.history,weeks:r.weeks,proactive:r.proactive||''})
  })},
- logout(){this.stop();this.demo()},
+ resetLearning(){
+  if(this.data.guest||this.data.busy)return
+  wx.showModal({title:'重新学习训练规律？',content:'从今天起重新统计行为规律，清空调整反馈。日记、明确偏好和原计划保留。',success:r=>{
+   if(r.confirm)this.run(()=>this.save({learnFrom:date(),adjustments:[],undoFeedback:false}))
+  }})
+ },
+ logout(){if(!this.data.busy){this.stop();this.demo()}},
  refresh(){if(this.data.guest){this.render();if(!this.audio)this.play(Number(wx.getStorageSync('music')||0));return}
-  this.run(async()=>{await this.load();if(!this.audio)this.play(Number(wx.getStorageSync('music')||0))})},
+  this.run(async()=>{await this.load();if(!this.data.voiceError)await this.flush();if(!this.audio)this.play(Number(wx.getStorageSync('music')||0))})},
  render(){
   const today=date(),calendar=[]
   for(let i=0;i<14;i++){
@@ -132,24 +150,37 @@ Page({
  async save(patch,quiet=false){
   const journal={...this.j,...patch}
   if(this.data.guest){this.j=journal;this.rev++;this.render();this.setData({proposal:null,advice:'',review:''});if(!quiet)toast('已更新本次演示');return}
-  const r=await this.request('save',{journal})
+  let r
+  try{r=await this.request('save',{journal})}
+  catch(e){
+   if(![0,503,504].includes(e)||patch.entries)throw e
+   const rev=this.rev
+   await this.load()
+   const canonical=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,b)=>{a[b]=v[b];return a},{}):v)
+   if(this.rev!==rev+1||canonical(this.j)!==canonical(journal))throw 409
+   if(!quiet)toast('已核对云端保存')
+   return
+  }
   if(r.rev!==this.rev+1)throw 0
   this.rev=r.rev;this.j=journal;this.render();this.setData({proposal:null,advice:'',review:'',lines:[],history:[],answer:'',pending:''});if(!quiet)toast('已保存到云端')
  },
- go(e){if(this.micActive||this.data.voiceError||this.data.voiceState)return;this.setData({savedNote:null});this.render()
+ go(e){if(this.data.busy||this.micActive||this.data.voiceError||this.data.voiceState)return;this.setData({savedNote:null});this.render()
   const page=e.currentTarget.dataset.to
   const schedule=page==='教练'&&this.data.pendingDay===date()?this.data.pending||'':''
   this.setData({page,advice:'',proposal:null,limit:0,schedule,answer:'',question:'',pending:''})
   if(!this.data.guest&&['成长','教练'].includes(page))this.insight()
  },
  back(){if(this.data.page==='记一笔'){this.haltVoice(true);wx.hideKeyboard();wx.setNavigationBarColor({frontColor:'#ffffff',backgroundColor:'#ffffff'})}this.setData({page:'首页',draft:'',proposal:null})},
- write(e,voice=false){if(this.micActive||this.data.voiceError||this.data.voiceState)return;this.quick=false;this.setData({savedNote:null});const item=this.j.entries.find(x=>x.id===e.currentTarget.dataset.id)
-  this.manual=!!item;this.editRev=this.rev
+ write(e,voice=false){if(this.data.busy||this.micActive||this.data.voiceError||this.data.voiceState)return;this.quick=false;this.setData({savedNote:null});const item=this.j.entries.find(x=>x.id===e.currentTarget.dataset.id)
+  this.manual=!!item;this.editBase=item;this.editId=item?item.id:require('./outbox').nextId()
   this.original=item?item.text:'';this.initialKind=item?item.kind:2;this.initialDay=item?item.day:date()
   wx.setNavigationBarColor({frontColor:'#000000',backgroundColor:'#ffffff'})
-  this.setData({page:'记一笔',keyboard:0,typing:!voice,today:date(),editing:item?item.id:0,draft:item?item.text:'',day:item?item.day:date(),kind:item?item.kind:2},()=>{if(voice)this.beginRecording()})},
+  this.setData({page:'记一笔',keyboard:0,typing:!voice,today:date(),extra:!!item?.extra,editing:item?item.id:0,draft:item?item.text:'',day:item?item.day:date(),kind:item?item.kind:2},()=>{if(voice)this.beginRecording()})},
+ extraChange(e){this.setData({extra:e.detail.value})},
  classify(text){
+  if(/(深蹲|卧推|硬拉|俯卧撑|引体向上|划船).{0,20}[0-9一二两三四五六七八九十]+(个|次)/.test(text)&&!/没|未|计划|准备|目标|打算|想练/.test(text))return 0
   if(/没练|没去|没做|未完成|没时间|跳过|放弃/.test(text))return 1
+  if(/计划|准备|目标|打算|想练/.test(text)&&!/练完|做了|完成了/.test(text))return 2
   return /练完|训练完成|完成了训练|跑了[0-9一二三四五六七八九十]|[0-9一二两三四五六七八九十]+\s*组/.test(text)?0:2
  },
  draft(e){const draft=e.detail.value;this.setData({draft,kind:this.manual?this.data.kind:this.classify(draft)})},
@@ -160,8 +191,13 @@ Page({
   if(this.clip&&!this.data.converted)return toast('请先转文字或删除本段录音')
   const {draft,day,kind,editing}=this.data,text=draft.trim()
   if(!text)return toast('先写点什么吧')
-  if(editing&&this.editRev!==this.rev)return toast('原记录已变化，请重新打开')
-  this.run(async()=>{await this.save({entries:[{id:editing||Date.now(),day,kind,text},...this.j.entries.filter(x=>x.id!==editing)]})
+  this.run(async()=>{
+   try{await this.commitEntry({id:this.editId,day,kind,text,extra:kind===0&&!!this.data.extra},this.editBase)}
+   catch(e){
+    if(![0,503,504].includes(e)||!this.data.queued)throw e
+    this.back();toast('文字已暂存本机，联网后在记忆页同步');return
+   }
+   toast(this.data.guest?'已更新本次演示':'已保存到云端')
    this.back()
    if(!this.data.guest&&day===date()&&kind!==0&&(kind===1||/分钟|没时间|没空|出差|开会|加班/.test(text))){
     this.setData({pending:text.slice(0,240),pendingDay:date()})
@@ -169,8 +205,9 @@ Page({
    }})
  },
  search(e){this.setData({notes:this.j.entries.filter(x=>x.text.includes(e.detail.value.trim()))})},
- remove(e){const id=e.currentTarget.dataset.id
-  wx.showModal({title:this.data.guest?'删除这条演示记录？':'删除这条云端记录？',success:r=>{if(r.confirm)this.run(()=>this.save({entries:this.j.entries.filter(x=>x.id!==id)}))}})},
+ remove(e){const id=e.currentTarget.dataset.id,before=this.j.entries.find(x=>x.id===id)
+  if(!before)return
+  wx.showModal({title:this.data.guest?'删除这条演示记录？':'删除这条云端记录？',success:r=>{if(r.confirm)this.run(()=>this.commitEntry(undefined,before))}})},
  repeatWeek(){
   const plan={...this.j.plan}
   let added=0
@@ -178,7 +215,7 @@ Page({
    if(plan[date(i)]&&!plan[date(i+7)]){plan[date(i+7)]=plan[date(i)];added++}
   }
   if(!added)return toast('没有可复制到空闲日的安排')
-  this.run(()=>this.save({plan,undo:this.j.plan}))
+  this.run(()=>this.save({plan,undo:this.j.plan,undoFeedback:false}))
  },
  editPlan(e){
   const day=e.currentTarget.dataset.day,old=this.j.plan[day],rev=this.rev
@@ -186,8 +223,8 @@ Page({
    if(!r.confirm)return
    if(this.rev!==rev)return toast('请重新打开最新计划')
    const plan={...this.j.plan},title=(r.content||'').trim()
-   if(title)plan[day]={title:title.slice(0,45),minutes:35};else delete plan[day]
-   this.run(()=>this.save({plan,undo:null}))
+   if(title)plan[day]={title:title.slice(0,45),minutes:Math.min(180,Number((title.match(/(\d+)分钟/)||[])[1])||old?.minutes||35)};else delete plan[day]
+   this.run(()=>this.save({plan,undo:null,undoFeedback:false,adjustments:(this.j.adjustments||[]).filter(a=>!a.targets.includes(day))}))
   }})
  },
  consent(e){
@@ -213,6 +250,7 @@ Page({
      if(r.changes[day])plan[day]=r.changes[day]
      else delete plan[day]
     }
+    this.adjustment={kind:r.kind,targets:Object.keys(r.changes).filter(k=>r.changes[k])}
     this.setData({proposal:plan,advice:r.source+' · '+r.text});return
   }
   const {move,minutes,reason}=propose(this.j,limit>1?limit*5:0,limit===1)
@@ -226,11 +264,24 @@ Page({
   else return toast('建议暂时保持原计划')
   this.setData({advice:(enabled?'DeepSeek 建议 · ':'本地建议 · ')+info,proposal:plan})
  })},
- accept(){if(this.data.proposal&&date()===this.data.today)this.run(()=>this.save({plan:this.data.proposal,undo:this.j.plan}))},
- revert(){if(this.j.undo)this.run(()=>this.save({plan:this.j.undo,undo:null}))},
+ accept(){
+  if(!this.data.proposal||date()!==this.data.today)return
+  const patch={plan:this.data.proposal,undo:this.j.plan,undoFeedback:false}
+  if(!this.data.guest&&this.adjustment?.kind){
+   patch.adjustments=[...(this.j.adjustments||[]),this.adjustment].slice(-60)
+   patch.undoFeedback=true
+  }
+  this.run(()=>this.save(patch))
+ },
+ revert(){
+  if(!this.j.undo)return
+  const patch={plan:this.j.undo,undo:null,undoFeedback:false}
+  if(this.j.undoFeedback)patch.adjustments=(this.j.adjustments||[]).slice(0,-1)
+  this.run(()=>this.save(patch))
+ },
  review(){this.run(async()=>{
   const result=this.data.guest?{choice:'TOTAL',days:this.data.weeks}:await this.request('weekly')
   const {choice:c,days}=result
-  this.setData({review:(this.data.enabled?'DeepSeek 复盘 · ':'训练小结 · ')+({TOTAL:'过去四周共训练 '+days.reduce((a,b)=>a+b,0)+' 天。',RECENT:'上一周训练了 '+days[3]+' 天。',RANGE:'每周训练 '+Math.min(...days)+' 至 '+Math.max(...days)+' 天。',KEEP:'先继续记录，暂不调整。'})[c]})
+  this.setData({review:(result.source?result.source+' · ':'训练小结 · ')+({TOTAL:'过去四周共训练 '+days.reduce((a,b)=>a+b,0)+' 天。',RECENT:'上一周训练了 '+days[3]+' 天。',RANGE:'每周训练 '+Math.min(...days)+' 至 '+Math.max(...days)+' 天。',KEEP:'先继续记录，暂不调整。'})[c]})
  })}
 })

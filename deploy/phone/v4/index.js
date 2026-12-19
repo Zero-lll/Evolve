@@ -15,6 +15,11 @@ function validDay(s){return typeof s==='string'&&/^20\d\d-\d\d-\d\d$/.test(s)&&N
 function valid(j){
  if(!j||!Array.isArray(j.entries)||Buffer.byteLength(JSON.stringify(j))>450000)return false
  if(!j.entries.every(e=>e&&validDay(e.day)&&[0,1,2].includes(e.kind)&&Number.isSafeInteger(e.id)&&typeof e.text==='string'&&e.text.length<=600))return false
+ if(j.learnFrom!==undefined&&!validDay(j.learnFrom))return false
+ if(j.adjustments!==undefined&&(!Array.isArray(j.adjustments)||j.adjustments.length>60||!j.adjustments.every(a=>
+  a&&['RESCHEDULE','SHORTEN','SWAP'].includes(a.kind)&&Array.isArray(a.targets)&&a.targets.length>=1&&a.targets.length<=7&&a.targets.every(validDay))))return false
+ if(j.acks!==undefined&&(!Array.isArray(j.acks)||j.acks.length>512||!j.acks.every(k=>typeof k==='string'&&/^\d{10,16}-[a-z0-9]{1,20}$/.test(k))))return false
+ if(j.entries.some(e=>e.extra!==undefined&&typeof e.extra!=='boolean'))return false
  if(new Set(j.entries.map(e=>e.id)).size!==j.entries.length)return false
  return [j.plan,j.undo].every(p=>p==null||typeof p==='object'&&!Array.isArray(p)&&Object.entries(p).every(([k,v])=>validDay(k)&&v&&typeof v.title==='string'&&v.title.length<=45&&Number.isInteger(v.minutes)&&v.minutes>=1&&v.minutes<=180))
 }
@@ -38,7 +43,7 @@ async function login(ticket){
 async function model(who,row,action,input){
  const weekly=action==='weekly'
  const options=weekly?['TOTAL','RANGE','RECENT','KEEP']:[...Object.keys(input),'KEEP']
- const rule=weekly?'根据四周训练天数，选择 TOTAL、RANGE、RECENT 或 KEEP。':'选择一个菜单编号。每行是[距今天数,分钟上限,原时长,新时长]。优先完整调期 RESCHEDULE，其次精简 SHORTEN，不能超限。无解选 KEEP。'
+ const rule=weekly?'根据四周训练天数，选择 TOTAL、RANGE、RECENT 或 KEEP。':'选择一个菜单编号。每行是[距今天数,分钟上限,原时长,新时长]。优先完整调期 RESCHEDULE 或互换 SWAP，其次精简 SHORTEN，不能超限。无解选 KEEP。'
  const body=JSON.stringify({model:'deepseek-v4.1-flash-1214',messages:[{role:'system',content:'只输出 JSON 对象，唯一键 choice。'+rule},{role:'user',content:JSON.stringify(input)}],max_tokens:32,response_format:{type:'json_object'},thinking:{type:'disabled'}})
  if(!env.MODEL_KEY||!row.enabled||Buffer.byteLength(body)>1500)return {error:'disabled'}
  if(!await sync(who,'charge',row.rev))return {error:'limit'}
@@ -63,10 +68,11 @@ async function handle(req){
  const owner=row.entitled===true
  const today=new Date(Date.now()+28800000).toISOString().slice(0,10)
  const action=req.action
- if(action==='load')return reply(200,{journal:row.journal,enabled:row.enabled,rev:row.rev,owner})
+ if(action==='load')return reply(200,{scope:sign('outbox:'+who).slice(0,32),journal:row.journal,enabled:row.enabled,rev:row.rev,owner})
  if(req.rev!==row.rev)return reply(409)
  if(action==='save'||action==='consent'){
    if(action==='consent'&&(!owner||typeof req.enabled!=='boolean'))return reply(403)
+   if(action==='save'&&Buffer.byteLength(JSON.stringify(req.journal||{}))>450000)return reply(413)
    if(action==='save'&&!valid(req.journal))return reply(400)
    const updated=await sync(who,action,row.rev,action==='save'?req.journal:req.enabled)
    return updated?reply(200,{rev:updated.rev}):reply(409)
@@ -83,15 +89,20 @@ async function handle(req){
  let source='规则'
  if(row.enabled&&owner){
    const selected=await model(who,row,action,weekly?result.weeks:result.menu)
-   if(!selected.choice)return reply(selected.error==='limit'?403:502)
-   choice=selected.choice
-   source='DeepSeek'
-   if(!weekly&&choice!=='KEEP'&&result.partial>=3&&result.menu[result.preferred][0]==='SHORTEN'){
+   if(!selected.choice){
+     source='模型未返回可用结果，使用规则'
+   }else{
+     choice=selected.choice
+     source='DeepSeek'
+   }
+   if(!weekly&&choice!=='KEEP'&&choice!==result.preferred&&
+      (result.strategy||result.partial>=3||result.menu[choice][0]==='SHORTEN')){
      choice=result.preferred
      source='DeepSeek + 完成度校正'
    }
  }
- return weekly?reply(200,{choice,days:result.weeks,source}):reply(200,{today,source,reason:result.reason,...result.options[choice]})
+ if(!weekly&&choice==='KEEP')return reply(200,{source,reason:'建议保留原计划。'})
+ return weekly?reply(200,{choice,days:result.weeks,source}):reply(200,{today,source,kind:result.menu[choice][0],reason:result.reason,...result.options[choice]})
 }
 exports.main=async event=>{
  try{

@@ -25,7 +25,7 @@ def build(appid, origin):
                    minifyWXSS=True, minifyWXML=True))
     (out / "project.config.json").write_text(json.dumps(project), "utf8")
     expected = set()
-    for filename in ["home.json", "app.json", "app.js", "home.wxml", "home.wxss", "home.js", "logic.js", "voice.js"]:
+    for filename in ["home.json", "app.json", "app.js", "home.wxml", "home.wxss", "home.js", "logic.js", "voice.js", "outbox.js"]:
         target = app / filename
         expected.add(target)
         shutil.copyfile(HERE / "client" / filename, target)

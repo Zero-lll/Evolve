@@ -122,3 +122,27 @@ test('44.1 kHz stereo PCM is downmixed to one second of 16 kHz',()=>{
  assert.equal(out.length,16000)
  assert.equal(out[0],0.25)
 })
+
+test('late authorization after release never starts capture',()=>{
+ const {p}=setup()
+ p.data.page='首页'
+ let grant
+ wx.authorize=o=>{grant=o.success}
+ p.holdStart({touches:[{clientY:100}]})
+ p.holdEnd()
+ grant()
+ assert(!p.micActive)
+ assert(!p.mic)
+})
+test('short clips and repeated stop callbacks never upload',async()=>{
+ const {p,requests}=home()
+ let stop
+ p.mic.onStop=fn=>{stop=fn}
+ p.mic=null
+ p.bindMic()
+ stop({tempFilePath:'short.mp3',duration:300})
+ stop({tempFilePath:'short.mp3',duration:1300})
+ await tick()
+ assert.equal(requests(),0)
+ assert(!p.data.voiceState)
+})
