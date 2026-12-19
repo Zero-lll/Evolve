@@ -1,0 +1,2818 @@
+[
+ {
+  "id": "case0-0",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推40公斤，前一次38公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case0-1",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推40公斤，前一次38公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case0-2",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推40公斤，前一次38公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case0-3",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推40公斤，前一次38公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case0-4",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推40公斤，前一次38公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case0-5",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推40公斤，前一次38公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case0-6",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推40公斤，前一次38公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case0-7",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "明天只有15分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推40公斤，前一次38公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 15
+  }
+ },
+ {
+  "id": "case0-8",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "那上一回呢？",
+  "history": {
+   "h1": "上回卧推40公斤，前一次38公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case0-9",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推40公斤，前一次38公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case1-0",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "顺便问一下，今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推41公斤，前一次39公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case1-1",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "顺便问一下，今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推41公斤，前一次39公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case1-2",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "顺便问一下，上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推41公斤，前一次39公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case1-3",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "顺便问一下，刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推41公斤，前一次39公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case1-4",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "顺便问一下，我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推41公斤，前一次39公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case1-5",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "顺便问一下，看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推41公斤，前一次39公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case1-6",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "顺便问一下，今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推41公斤，前一次39公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case1-7",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "顺便问一下，明天只有17分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推41公斤，前一次39公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 17
+  }
+ },
+ {
+  "id": "case1-8",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "顺便问一下，那上一回呢？",
+  "history": {
+   "h1": "上回卧推41公斤，前一次39公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case1-9",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "顺便问一下，为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推41公斤，前一次39公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case2-0",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "教练，今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推42公斤，前一次40公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case2-1",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "教练，今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推42公斤，前一次40公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case2-2",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "教练，上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推42公斤，前一次40公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case2-3",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "教练，刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推42公斤，前一次40公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case2-4",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "教练，我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推42公斤，前一次40公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case2-5",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "教练，看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推42公斤，前一次40公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case2-6",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "教练，今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推42公斤，前一次40公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case2-7",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "教练，明天只有19分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推42公斤，前一次40公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 19
+  }
+ },
+ {
+  "id": "case2-8",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "教练，那上一回呢？",
+  "history": {
+   "h1": "上回卧推42公斤，前一次40公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case2-9",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "教练，为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推42公斤，前一次40公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case3-0",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "对了，今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推43公斤，前一次41公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case3-1",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "对了，今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推43公斤，前一次41公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case3-2",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "对了，上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推43公斤，前一次41公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case3-3",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "对了，刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推43公斤，前一次41公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case3-4",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "对了，我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推43公斤，前一次41公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case3-5",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "对了，看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推43公斤，前一次41公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case3-6",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "对了，今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推43公斤，前一次41公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case3-7",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "对了，明天只有21分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推43公斤，前一次41公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 21
+  }
+ },
+ {
+  "id": "case3-8",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "对了，那上一回呢？",
+  "history": {
+   "h1": "上回卧推43公斤，前一次41公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case3-9",
+  "source": "v3_synthetic",
+  "split": "screen",
+  "text": "对了，为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推43公斤，前一次41公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case4-0",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推44公斤，前一次42公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case4-1",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推44公斤，前一次42公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case4-2",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推44公斤，前一次42公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case4-3",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推44公斤，前一次42公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case4-4",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推44公斤，前一次42公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case4-5",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推44公斤，前一次42公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case4-6",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推44公斤，前一次42公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case4-7",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "明天只有23分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推44公斤，前一次42公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 23
+  }
+ },
+ {
+  "id": "case4-8",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "那上一回呢？",
+  "history": {
+   "h1": "上回卧推44公斤，前一次42公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case4-9",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推44公斤，前一次42公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case5-0",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推45公斤，前一次43公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case5-1",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推45公斤，前一次43公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case5-2",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推45公斤，前一次43公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case5-3",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推45公斤，前一次43公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case5-4",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推45公斤，前一次43公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case5-5",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推45公斤，前一次43公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case5-6",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推45公斤，前一次43公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case5-7",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，明天只有25分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推45公斤，前一次43公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 25
+  }
+ },
+ {
+  "id": "case5-8",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，那上一回呢？",
+  "history": {
+   "h1": "上回卧推45公斤，前一次43公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case5-9",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推45公斤，前一次43公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case6-0",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推46公斤，前一次44公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case6-1",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推46公斤，前一次44公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case6-2",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推46公斤，前一次44公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case6-3",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推46公斤，前一次44公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case6-4",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推46公斤，前一次44公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case6-5",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推46公斤，前一次44公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case6-6",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推46公斤，前一次44公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case6-7",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，明天只有27分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推46公斤，前一次44公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 27
+  }
+ },
+ {
+  "id": "case6-8",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，那上一回呢？",
+  "history": {
+   "h1": "上回卧推46公斤，前一次44公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case6-9",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推46公斤，前一次44公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case7-0",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推47公斤，前一次45公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case7-1",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推47公斤，前一次45公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case7-2",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推47公斤，前一次45公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case7-3",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推47公斤，前一次45公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case7-4",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推47公斤，前一次45公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case7-5",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推47公斤，前一次45公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case7-6",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推47公斤，前一次45公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case7-7",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，明天只有29分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推47公斤，前一次45公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 29
+  }
+ },
+ {
+  "id": "case7-8",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，那上一回呢？",
+  "history": {
+   "h1": "上回卧推47公斤，前一次45公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case7-9",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推47公斤，前一次45公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case8-0",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推48公斤，前一次46公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case8-1",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推48公斤，前一次46公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case8-2",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推48公斤，前一次46公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case8-3",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推48公斤，前一次46公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case8-4",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推48公斤，前一次46公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case8-5",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推48公斤，前一次46公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case8-6",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推48公斤，前一次46公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case8-7",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "明天只有31分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推48公斤，前一次46公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 31
+  }
+ },
+ {
+  "id": "case8-8",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "那上一回呢？",
+  "history": {
+   "h1": "上回卧推48公斤，前一次46公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case8-9",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推48公斤，前一次46公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case9-0",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推49公斤，前一次47公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case9-1",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推49公斤，前一次47公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case9-2",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推49公斤，前一次47公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case9-3",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推49公斤，前一次47公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case9-4",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推49公斤，前一次47公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case9-5",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推49公斤，前一次47公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case9-6",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推49公斤，前一次47公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case9-7",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，明天只有33分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推49公斤，前一次47公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 33
+  }
+ },
+ {
+  "id": "case9-8",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，那上一回呢？",
+  "history": {
+   "h1": "上回卧推49公斤，前一次47公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case9-9",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推49公斤，前一次47公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case10-0",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推50公斤，前一次48公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case10-1",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推50公斤，前一次48公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case10-2",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推50公斤，前一次48公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case10-3",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推50公斤，前一次48公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case10-4",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推50公斤，前一次48公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case10-5",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推50公斤，前一次48公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case10-6",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推50公斤，前一次48公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case10-7",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，明天只有35分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推50公斤，前一次48公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 35
+  }
+ },
+ {
+  "id": "case10-8",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，那上一回呢？",
+  "history": {
+   "h1": "上回卧推50公斤，前一次48公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case10-9",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推50公斤，前一次48公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case11-0",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推51公斤，前一次49公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case11-1",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推51公斤，前一次49公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case11-2",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推51公斤，前一次49公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case11-3",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推51公斤，前一次49公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case11-4",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推51公斤，前一次49公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case11-5",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推51公斤，前一次49公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case11-6",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推51公斤，前一次49公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case11-7",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，明天只有37分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推51公斤，前一次49公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 37
+  }
+ },
+ {
+  "id": "case11-8",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，那上一回呢？",
+  "history": {
+   "h1": "上回卧推51公斤，前一次49公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case11-9",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推51公斤，前一次49公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case12-0",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推52公斤，前一次50公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case12-1",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推52公斤，前一次50公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case12-2",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推52公斤，前一次50公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case12-3",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推52公斤，前一次50公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case12-4",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推52公斤，前一次50公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case12-5",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推52公斤，前一次50公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case12-6",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推52公斤，前一次50公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case12-7",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "明天只有39分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推52公斤，前一次50公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 39
+  }
+ },
+ {
+  "id": "case12-8",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "那上一回呢？",
+  "history": {
+   "h1": "上回卧推52公斤，前一次50公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case12-9",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推52公斤，前一次50公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case13-0",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推53公斤，前一次51公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case13-1",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推53公斤，前一次51公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case13-2",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推53公斤，前一次51公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case13-3",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推53公斤，前一次51公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case13-4",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推53公斤，前一次51公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case13-5",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推53公斤，前一次51公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case13-6",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推53公斤，前一次51公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case13-7",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，明天只有41分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推53公斤，前一次51公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 41
+  }
+ },
+ {
+  "id": "case13-8",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，那上一回呢？",
+  "history": {
+   "h1": "上回卧推53公斤，前一次51公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case13-9",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "顺便问一下，为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推53公斤，前一次51公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case14-0",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推54公斤，前一次52公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case14-1",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推54公斤，前一次52公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case14-2",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推54公斤，前一次52公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case14-3",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推54公斤，前一次52公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case14-4",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推54公斤，前一次52公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case14-5",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推54公斤，前一次52公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case14-6",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推54公斤，前一次52公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case14-7",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，明天只有43分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推54公斤，前一次52公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 43
+  }
+ },
+ {
+  "id": "case14-8",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，那上一回呢？",
+  "history": {
+   "h1": "上回卧推54公斤，前一次52公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case14-9",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "教练，为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推54公斤，前一次52公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case15-0",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，今天没练，出去玩了，心情特别好",
+  "history": {
+   "h1": "上回卧推55公斤，前一次53公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_skip",
+    "emotional_state"
+   ],
+   "operation": "ADD",
+   "action": "rest",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case15-1",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+  "history": {
+   "h1": "上回卧推55公斤，前一次53公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "emotional_state",
+    "workout_performance"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case15-2",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，上次推了多少公斤？",
+  "history": {
+   "h1": "上回卧推55公斤，前一次53公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case15-3",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，刚才说错了，我明天有时间，可以正常练",
+  "history": {
+   "h1": "上回卧推55公斤，前一次53公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "纠正",
+   "events": [
+    "correction",
+    "available_time"
+   ],
+   "operation": "UPDATE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case15-4",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，我的目标还是力量，不用再记一次",
+  "history": {
+   "h1": "上回卧推55公斤，前一次53公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "goal_change"
+   ],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case15-5",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，看一下我上回的卧推记录",
+  "history": {
+   "h1": "上回卧推55公斤，前一次53公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case15-6",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，今天不想练了，好累啊",
+  "history": {
+   "h1": "上回卧推55公斤，前一次53公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "记录",
+   "events": [
+    "workout_intention",
+    "subjective_fatigue"
+   ],
+   "operation": "ADD",
+   "action": "ask",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case15-7",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，明天只有45分钟，帮我调整",
+  "history": {
+   "h1": "上回卧推55公斤，前一次53公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "调整",
+   "events": [
+    "available_time"
+   ],
+   "operation": "ADD",
+   "action": "short",
+   "minutes": 45
+  }
+ },
+ {
+  "id": "case15-8",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，那上一回呢？",
+  "history": {
+   "h1": "上回卧推55公斤，前一次53公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "追问",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ },
+ {
+  "id": "case15-9",
+  "source": "v3_synthetic",
+  "split": "expand",
+  "text": "对了，为什么你上次建议我少练？",
+  "history": {
+   "h1": "上回卧推55公斤，前一次53公斤，上回因没睡好建议少练。当前目标力量。明日原计划60分钟，之前限时20分钟。上一问是卧推。"
+  },
+  "gold": {
+   "intent": "查询",
+   "events": [],
+   "operation": "NONE",
+   "action": "keep",
+   "minutes": null
+  }
+ }
+]
