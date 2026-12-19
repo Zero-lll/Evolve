@@ -10,7 +10,7 @@ from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 
-from app.evolve import candidates, execution, memory, patterns
+from app.evolve import candidates, execution, memory, patterns, rhythm
 from app.evolve.daily import duration, fit, recommend
 from app.evolve.feedback import latest_feedback
 from app.evolve.state import project, summarize
@@ -27,6 +27,7 @@ TYPE = "evolve_day_v3"
 class Change(BaseModel):
     model_config = ConfigDict(extra="forbid")
     action: Literal[
+        "pass_rhythm",
         "resume_edits",
         "auto_on",
         "auto_off",
@@ -417,6 +418,9 @@ async def schedule(db, uid):
         "weekly": review["suggested"],
     }
     result["candidates"] = candidates.build(result, validate, digest)
+    await rhythm.suggest(
+        db, uid, result, events, counts, history, log, validate, digest, moment
+    )
     return result
 
 
@@ -484,7 +488,7 @@ async def apply(db, uid, body, *, automatic=None, permission_revision=None):
         if settings.EVOLVE_SYNTHETIC or uid.startswith("evolve-smoke-"):
             raise HTTPException(403, "模拟账号不能加入个人试用")
     kind = None
-    if a == "candidate":
+    if a in ("candidate", "pass_rhythm"):
         chosen = next(
             (
                 x
@@ -497,8 +501,14 @@ async def apply(db, uid, body, *, automatic=None, permission_revision=None):
             raise HTTPException(409, "候选已失效或需要先补充信息。")
         changes = chosen["proposed_plan"]
         kind = chosen["action_type"]
-        reason = chosen["reason"]
+        reason = "根据近期记录尝试调期" if kind == "RHYTHM" else chosen["reason"]
         proof = list(chosen["evidence_ids"])
+        if automatic and kind == "RHYTHM":
+            raise HTTPException(409, "规律调期需要本人确认。")
+        if a == "pass_rhythm":
+            if kind != "RHYTHM":
+                raise HTTPException(409, "调期建议已变化。")
+            changes = {}
         if automatic and kind in {"POSTPONE", "RESCHEDULE"}:
             for target, planned in changes.items():
                 if planned:

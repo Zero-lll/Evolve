@@ -180,7 +180,16 @@ async def preview(db: AsyncSession, uid, body, *, model_hint=None):
         from app.evolve.fragments import enrich
 
         contextual = await enrich(
-            db, uid, body, catalog, training_today(), now(), events, errors, owned(uid)
+            db,
+            uid,
+            body,
+            catalog,
+            training_today(),
+            now(),
+            events,
+            errors,
+            owned(uid),
+            default_day=date.fromisoformat(old.value_data["date"]) if old else None,
         )
     if contextual is not None:
         events, errors, prior = contextual

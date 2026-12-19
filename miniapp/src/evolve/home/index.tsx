@@ -141,9 +141,9 @@ export default function EvolveHome() {
         {process.env.TARO_ENV === 'h5' && ['http://127.0.0.1:18128','http://127.0.0.1:18130'].includes(window.location.origin) &&
           <Button className='ev-link' onClick={() => {
             Taro.showActionSheet({
-              itemList: ['最近有点忙', '喜欢在清晨训练', '第一次打开', '刚开始运动'],
+              itemList: ['最近有点忙', '喜欢在清晨训练', '第一次打开', '刚开始运动', '连续三周加班'],
               success: ({ tapIndex }) => {
-                const profile = ['steady', 'early', 'empty', 'start'][tapIndex]
+                const profile = ['steady', 'early', 'empty', 'start', 'rhythm'][tapIndex]
                 if (profile) window.location.replace('/try?profile=' + profile)
               }
             })

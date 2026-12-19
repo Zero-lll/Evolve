@@ -85,7 +85,8 @@ export type Roll = {
   base:{id:string}|null; weekday:number; active_session:string|null; paused_actions:string[]
   auto_enabled: boolean | null
   assistant?: Assistant
-  candidates:Array<{id:string;day:string;action_type:string;reason:string;affected_dates:string[];original_plan:Record<string,ExerciseLine[]>;proposed_plan:Record<string,ExerciseLine[]>}>
+  rhythm_result?:string|null
+  candidates:Array<{id:string;day:string;observed_dates?:string[];action_type:string;reason:string;affected_dates:string[];original_plan:Record<string,ExerciseLine[]>;proposed_plan:Record<string,ExerciseLine[]>}>
   revision:string; week:Daily[]; tomorrow:Daily; next_training:Daily|null; muted:boolean; trial:boolean
   blocked:boolean; follow:string|null; preferred:string|null; weekly:number|null
   history:Array<{id:string;automatic?:string;date:string;days:string[];at:string;reason:string;valid:boolean;executed:boolean;undoable:boolean;before:Record<string,ExerciseLine[]>;after:Record<string,ExerciseLine[]>}>

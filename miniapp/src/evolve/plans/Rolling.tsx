@@ -25,6 +25,7 @@ export function Rolling({data,initial,update,record,growth,autoEnabled}:{
   const d=data.week[index]
   const proposal=d.proposal
   const all=data.candidates||[]
+  const rhythm=all.find(x=>x.action_type==='RHYTHM')
   const choice=data.assistant?.output?.choice
   const options=all.filter(x=>x.day===d.date).sort((a,b)=>Number(b.id===choice)-Number(a.id===choice))
   const automatic=data.history.find(x=>x.automatic && x.id===d.override)
@@ -45,9 +46,10 @@ export function Rolling({data,initial,update,record,growth,autoEnabled}:{
         await openPage('workout-active')
         return
       }
-      const result=await evolveApi.change({day:d.date,action,...(action==='candidate'?{candidate_id:target}:{target}),limit,revision:data.revision,request_id:Date.now()+'_'+Math.random().toString(36).slice(2)})
+      const result=await evolveApi.change({day:d.date,action,...(['candidate','pass_rhythm'].includes(action)?{candidate_id:target}:{target}),limit,revision:data.revision,request_id:Date.now()+'_'+Math.random().toString(36).slice(2)})
       update(result)
       toggle(false)
+      if(action==='pass_rhythm')hint('本次保留原安排。')
       if(action==='undo' && automatic)hint('已撤销，接下来 7 天同类调整会先问你。')
       if(action==='bad_plan'||action==='bad_memory')hint('已记入试用报告')
     } catch(e) {
@@ -69,6 +71,8 @@ export function Rolling({data,initial,update,record,growth,autoEnabled}:{
       <Button key={x.date} className={i===index?'kept':''} onClick={()=>{pick(i);toggle(false);hint('')}}>
         {i===0?'今天':i===1?'明天':x.date.slice(8)}<Text>{x.running?'训练中':x.done?'已记录':x.locked?'锁定':x.proposal.action!=='keep'||all.some(c=>c.day===x.date&&c.action_type!=='REVIEW_LONG_TERM')?'待定':x.override?'已调':x.items.length?'训练':'休息'}</Text>
       </Button>)}</View>
+    {index===0 && data.rhythm_result && <Text className='ev-hint'>{data.rhythm_result}</Text>}
+    {index===0 && rhythm && rhythm.day!==d.date && <Button className='ev-link' onClick={()=>{pick(data.week.findIndex(x=>x.date===rhythm.day));toggle(false);hint('')}}>看看 {rhythm.day.slice(5)} 的调期建议 ›</Button>}
     {!!data.active_session && <Button className='ev-primary' disabled={pending} onClick={()=>openPage('workout-active')}>继续逐组训练</Button>}
     <View className='ev-item'>
       <Text className='ev-hint'>{d.date} · {d.running?'正在训练':d.done?'已有完成记录':automatic?(automatic.automatic==='model'?'DeepSeek 自动调整':'本地教练自动调整'):d.override?'已确认调整':'原计划'} {data.preferred?' · '+data.preferred:''}</Text>
@@ -84,8 +88,10 @@ export function Rolling({data,initial,update,record,growth,autoEnabled}:{
         <Text className='ev-line'>{x.id===choice?'推荐 · ':''}{x.reason}</Text>
         {x.action_type==='RESTORE'?button('确认恢复调整前的安排','undo'):['ASK','PROGRESS'].includes(x.action_type)?
           <Button className='ev-link' onClick={()=>record('')}>补充记录</Button>:<>
+          {x.observed_dates && <Text className='ev-hint'>依据记录 {x.observed_dates.map(day=>day.slice(5)).join('、')}</Text>}
           {x.affected_dates.map(k=><Text className='ev-hint' key={k}>{k.slice(5)} · {lines(x.original_plan[k])} → {lines(x.proposed_plan[k])}</Text>)}
-          {button((x.affected_dates.length>1 && x.action_type==='SHORTEN'?'确认多日精简':({REST:'确认本次休息',SHORTEN:'确认精简',REDUCE:'确认减量',POSTPONE:'确认延期',SWAP:'确认交换',RESCHEDULE:'确认多日重排',REORDER:'确认换序',SUBSTITUTE:'确认替换'} as Record<string,string>)[x.action_type]||'接受这次调整'),'candidate',x.id)}
+          {button((x.affected_dates.length>1 && x.action_type==='SHORTEN'?'确认多日精简':({RHYTHM:'这次试试调期',REST:'确认本次休息',SHORTEN:'确认精简',REDUCE:'确认减量',POSTPONE:'确认延期',SWAP:'确认交换',RESCHEDULE:'确认多日重排',REORDER:'确认换序',SUBSTITUTE:'确认替换'} as Record<string,string>)[x.action_type]||'接受这次调整'),'candidate',x.id)}
+        {x.action_type==='RHYTHM' && button('这次不调','pass_rhythm',x.id)}
         </>}
       </View>)}
       {proposal.action!=='keep' && <>

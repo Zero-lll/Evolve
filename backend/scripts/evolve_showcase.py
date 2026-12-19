@@ -44,6 +44,7 @@ if (
     raise RuntimeError("Live integrations are disabled in this demo")
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
 profiles = {
+    "rhythm": ("晚上", "力量", "", [], 1),
     "empty": ("", "力量", "", [], 0),
     "steady": ("晚上", "增肌", "没睡好", [3, 4, 3, 3], 5),
     "early": ("早上", "力量", "睡得很好", [3, 3, 3, 3], 3),
@@ -97,7 +98,7 @@ async def create(db, name):
         db.add(
             PlannedExercise(
                 plan_id=plan.id,
-                day_of_week=i + 1,
+                day_of_week=training_today().isoweekday() if name == "rhythm" else i + 1,
                 exercise_id=ex.id,
                 sets=4,
                 reps="8",
@@ -118,6 +119,10 @@ async def create(db, name):
         )
 
     today = training_today()
+    if name == "rhythm":
+        for days in (7, 14, 21):
+            await remember(f"{days}天前因为加班没练")
+        return uid
     start = today - timedelta(days=28 + today.weekday())
     for w, count in enumerate(weeks):
         for d in range(count):

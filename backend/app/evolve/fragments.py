@@ -210,7 +210,9 @@ def signals(text, today, names=()):
     return items
 
 
-async def enrich(db, uid, body, catalog, today, moment, events, errors, scope):
+async def enrich(
+    db, uid, body, catalog, today, moment, events, errors, scope, default_day=None
+):
     if body.as_note:
         return None
     s = normalize(body.text).replace("和朋友出去吃饭", "出去吃饭")
@@ -218,6 +220,11 @@ async def enrich(db, uid, body, catalog, today, moment, events, errors, scope):
         "朋友|同事|别人|家人|他今天|她今天|不是我|不要记|别记|不要保存|不记录", s
     ):
         return None
+    from app.evolve.rhythm import reported_skip
+
+    skipped = reported_skip(body.text, today, default_day)
+    if skipped:
+        return [skipped], [], None
     correction = re.search(
         r"不是(?:做了?)?(\d+)(?:个|下|次),?(?:应该)?是(\d+)(?:个|下|次)", s
     )

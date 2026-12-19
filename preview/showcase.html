@@ -13,7 +13,7 @@
 const statusLine = document.getElementById('status')
 const retry = document.getElementById('retry')
 const requested = new URLSearchParams(location.search).get('profile')
-const profile = ['early', 'empty', 'start'].includes(requested) ? requested : 'steady'
+const profile = ['early', 'empty', 'start', 'rhythm'].includes(requested) ? requested : 'steady'
 
 async function enter() {
   retry.style.display = 'none'
