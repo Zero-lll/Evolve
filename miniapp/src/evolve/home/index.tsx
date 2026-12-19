@@ -123,7 +123,7 @@ export default function EvolveHome() {
       {page === 'music' && <>
         <View className='ev-row'>
           <Button onClick={() => music.toggle(!music.playing)}>{music.playing ? '暂停' : '播放'}</Button>
-          <Button onClick={() => music.setLoop(!music.loop)}>{music.loop ? '单曲循环' : '顺序播放'}</Button>
+          <Button onClick={() => music.setLoop(!music.loop)}>{music.loop ? '单曲循环' : '每 5 分钟换一首'}</Button>
         </View>
         {tracks.map((x,i) => <Button className='ev-link' key={x.file} onClick={() => music.select(i)}>
           {music.track === i ? '♪ ' : ''}{x.title}<Text className='ev-hint'>{x.sound}</Text>

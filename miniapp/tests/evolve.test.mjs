@@ -69,3 +69,93 @@ test('all paintings rotate without replacement and sounds keep the approved orde
   assert.notEqual(first.at(-1),env.nextPainting())
   assert.deepEqual(files.tracks.map(t => t.title),['晚霞','听海','清泉流水','风吹麦浪','夏夜'])
 })
+
+function musicPlayer(saved = 'on') {
+  const events = {}
+  let currentTime = 0
+  const player = {
+    paused: true,
+    duration: 37,
+    set src(value) { this.url = value; currentTime = 0 },
+    get currentTime() { return currentTime },
+    play() { this.paused = false; events.play() },
+    pause() { this.paused = true; events.pause() },
+    onPlay(fn) { events.play = fn },
+    onPause(fn) { events.pause = fn },
+    onTimeUpdate(fn) { events.progress = fn },
+    onError(fn) { events.error = fn },
+    onStop(fn) { events.stop = fn }
+  }
+  const env = runtime('../../src/evolve/home/ambience.ts', {
+    '../../core/request': {API_BASE_URL:'http://127.0.0.1:8000/api/v1'},
+    '@tarojs/taro': {__esModule:true,default:{
+      getStorageSync: () => saved,
+      setStorageSync: (_, value) => { saved = value },
+      createInnerAudioContext: () => player
+    }}
+  })
+  let music
+  env.exports.default = ({ visible }) => { music = env.exports.useAmbience(visible) }
+  function render(visible = true) {
+    env.render({ visible })
+    return music
+  }
+  function advance(seconds) {
+    // Drive actual media position, including wraps of a clip shorter than five minutes.
+    for (let i = 0; i < seconds * 4; i++) {
+      if (!player.paused) currentTime = (currentTime + 0.25) % player.duration
+      events.progress()
+    }
+    render()
+  }
+  render()
+  return { player, advance, render }
+}
+
+test('ambience reduces the original volume by 30% and changes tracks only after five minutes of playback', () => {
+  const { player, advance } = musicPlayer()
+  assert.equal(player.volume, 0.224)
+  assert.equal(player.loop, true)
+  for (const name of ['afterglow', 'tide', 'spring', 'meadow', 'summer-night']) {
+    advance(299.75)
+    assert.equal(player.url.split('/').at(-1), name + '.mp3')
+    advance(0.25)
+  }
+  assert.match(player.url, /afterglow\.mp3$/)
+})
+
+test('recording, manual pause and disabled startup do not run down the track clock', () => {
+  const { player, advance, render } = musicPlayer('off')
+  assert.equal(player.paused, true)
+  render().toggle(true)
+  render()
+  advance(120)
+  render(false)
+  assert.equal(player.paused, true)
+  render(true)
+  render().toggle(false)
+  render()
+  advance(600)
+  assert.equal(player.paused, true)
+  render().toggle(true)
+  render()
+  advance(179)
+  assert.match(player.url, /afterglow\.mp3$/)
+  advance(1)
+  assert.match(player.url, /tide\.mp3$/)
+})
+
+test('manual selection starts a new turn and single-track repeat overrides rotation', () => {
+  const { player, advance, render } = musicPlayer()
+  advance(285)
+  render().select(2)
+  render()
+  advance(299)
+  assert.match(player.url, /spring\.mp3$/)
+  render().setLoop(true)
+  advance(601)
+  assert.match(player.url, /spring\.mp3$/)
+  render().setLoop(false)
+  advance(300)
+  assert.match(player.url, /meadow\.mp3$/)
+})

@@ -214,7 +214,14 @@ function artMenu() {
   )
 }
 const music = new Audio()
-music.volume = Math.min(1, Math.max(0, Number(saved('volume', .35)) || 0))
+const maxMusicVolume = 0.7
+const trackSeconds = 5 * 60
+let volumeLevel = Math.min(1, Math.max(0, Number(saved('volume', .35)) || 0))
+music.volume = volumeLevel * maxMusicVolume
+music.loop = true
+let repeatOne = false
+let elapsed = 0
+let lastPosition = 0
 let track = 0
 let musicEnabled = true
 let musicHeld = false
@@ -237,8 +244,15 @@ function musicStatus() {
 }
 music.addEventListener('play', musicStatus)
 music.addEventListener('pause', musicStatus)
-music.addEventListener('ended', () => {
-  if (musicEnabled && !music.loop) playTrack((track + 1) % tracks.length)
+music.addEventListener('timeupdate', () => {
+  if (music.paused || !musicEnabled || musicHeld) return
+  const position = music.currentTime
+  const wrap = position < lastPosition ? music.duration : 0
+  const delta = position + wrap - lastPosition
+  lastPosition = position
+  if (repeatOne || !Number.isFinite(delta) || delta <= 0) return
+  elapsed += delta
+  if (elapsed >= trackSeconds) playTrack((track + 1) % tracks.length)
 })
 function musicMenu() {
   sheet(
@@ -248,14 +262,15 @@ function musicMenu() {
     ).join('') +
       '<label class="row volume">' + ic(15, 20) +
       '<input type="range" min="0" max="100" id="volume" aria-label="音乐音量" value="' +
-      Math.round(music.volume * 100) + '"></label>' +
+      Math.round(volumeLevel * 100) + '"></label>' +
       '<div class="spread"><p class="sub">录音时自动暂停</p>' +
-      btn('loop', music.loop ? '单曲循环' : '顺序循环', 'loopMode') + '</div>',
+      btn('loop', repeatOne ? '单曲循环' : '每 5 分钟换一首', 'loopMode') + '</div>',
   )
   musicStatus()
   $('volume').oninput = (e) => {
-    music.volume = e.target.valueAsNumber / 100
-    save('volume', music.volume)
+    volumeLevel = e.target.valueAsNumber / 100
+    music.volume = volumeLevel * maxMusicVolume
+    save('volume', volumeLevel)
   }
 }
 async function resumeMusic() {
@@ -273,6 +288,7 @@ function playTrack(index) {
   musicEnabled = true
   if (track !== index) {
     track = index
+    elapsed = lastPosition = 0
     music.src = '/api/v1/evolve/media/' + tracks[index].file + '.mp3'
   }
   resumeMusic()
@@ -824,8 +840,9 @@ async function act(a) {
   }
   if (a === 'music') return musicMenu()
   if (a === 'loop') {
-    music.loop = !music.loop
-    document.querySelector('.loopMode').textContent = music.loop ? '单曲循环' : '顺序循环'
+    repeatOne = !repeatOne
+    elapsed = 0
+    document.querySelector('.loopMode').textContent = repeatOne ? '单曲循环' : '每 5 分钟换一首'
     return
   }
   if (a.startsWith('track-')) return toggleTrack(Number(a.slice(6)))
