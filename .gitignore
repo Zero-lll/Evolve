@@ -36,3 +36,6 @@ docs/current-status.md
 docs/e2e-acceptance.md
 docs/experience-release.md
 docs/miniapp-roadmap.md
+
+# Rendered CloudBase SQL contains deployment credential digests
+/cloudbase/migrations/20261219*_evolve_*.sql

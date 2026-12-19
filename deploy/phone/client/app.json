@@ -1,0 +1,10 @@
+{
+  "pages": [
+    "home"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#ffffff"
+  }
+}

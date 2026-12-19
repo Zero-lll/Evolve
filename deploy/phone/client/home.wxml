@@ -1,0 +1,114 @@
+<view class="scene" wx:if="{{page==='首页'}}">
+ <image class="art" src="/media/{{art}}.jpg" mode="aspectFill"/><view class="shade"></view>
+ <view class="stack" style="padding-top:{{top}}px">
+  <view class="row"><text class="brand">Evolve<text class="gold">.</text></text><text class="tiny">{{guest?"访客演示":"私人"}}</text><button class="icon" bindtap="picture" aria-label="更换画作">◫</button><button class="icon" bindtap="music" aria-label="背景音乐">{{playing?'♫':'♪'}}</button></view>
+  <view class="center">
+   <button class="voice {{voiceState?'held':''}}" catchtouchstart="holdStart" catchtouchend="holdEnd" catchtouchcancel="holdCancel" catchtouchmove="holdMove" aria-label="按住说话，松手自动转写并保存">
+    <view class="mic"></view>
+    <text>{{voiceState==='recording'?(cancelling?'松手取消':'正在听'):voiceState?'请稍候':'记一笔'}}</text>
+    <text class="tiny">{{voiceState==='recording'?seconds+' 秒 · 上滑取消':label}}</text>
+   </button>
+   <view wx:if="{{voiceError}}" class="receipt">
+    <view class="ellipsis">{{voiceError}}</view><view wx:if="{{unsaved}}" class="ellipsis">{{unsaved}}</view>
+    <view class="row"><button bindtap="retryQuick">{{unsaved?'重试保存':'重试转写'}}</button><button wx:if="{{unsaved}}" bindtap="copyQuick">复制</button><button bindtap="dropQuick">放弃</button></view>
+   </view>
+   <view wx:elif="{{savedNote}}" class="receipt row">
+    <view class="snippet"><view>{{guest?'本次演示已记住':'已记住'}} ✓</view><view class="ellipsis">{{savedNote.text}}</view></view>
+    <button bindtap="editQuick">修改</button>
+   </view>
+   <view wx:else class="holdTip">{{voiceState?'松手结束 · 最长 30 秒':'按住说话，松手云端转写并保存'}}</view>
+   <button wx:if="{{!voiceError}}" class="type" bindtap="write">✎　打字记录</button>
+  </view>
+  <view class="pair"><button class="glass" data-to="今日计划" bindtap="go">今日计划　›<view class="tiny gold ellipsis">{{todayName||'休息日'}}</view></button><button class="glass" data-to="总计划" bindtap="go">总计划　›<view class="tiny gold">未来两周 · {{count}} 练</view></button></view>
+  <view class="tabs"><button data-to="教练" bindtap="go"><text class="symbol">◌</text>教练{{pending?" ·":""}}</button><button data-to="成长" bindtap="go"><text class="symbol">♧</text>成长</button><button data-to="记忆" bindtap="go"><text class="symbol">▤</text>记忆</button></view>
+ </view>
+</view>
+<view wx:elif="{{page==='记一笔'}}" class="note {{keyboard?'compact':''}}" style="top:{{top}}px;bottom:{{keyboard}}px">
+ <view class="noteBar">
+  <button class="leave" bindtap="cancelNote" aria-label="返回"><view></view></button>
+  <text>{{editing?'修改记录':'记一笔'}}</text>
+  <picker mode="date" end="{{today}}" value="{{day}}" bindchange="day"><view class="date">{{day===today?'今天':day}} ﹀</view></picker>
+ </view>
+ <image wx:if="{{!keyboard}}" class="painting" src="/media/{{art}}.jpg" mode="aspectFill"/>
+ <view class="compose">
+  <view wx:if="{{voiceState}}" class="recording">
+   <view class="waves"><view></view><view></view><view></view><view></view><view></view></view>
+   <text>{{voiceState==='recording'?'正在听 · '+seconds+' 秒':voiceState==='starting'?'准备录音…':'正在结束…'}}</text>
+   <text class="caption">最长 30 秒，录完可以试听</text>
+  </view>
+  <textarea wx:else class="journalText" focus="{{typing}}" value="{{draft}}" maxlength="600" placeholder="今天练得怎么样？" placeholder-style="color:#8a9992" bindinput="draft" bindkeyboardheightchange="keyboard" adjust-position="{{false}}" hold-keyboard="{{false}}" show-confirm-bar="{{false}}" cursor-spacing="8"/>
+  <view class="footline"><text>{{guest?'仅本次演示可见':'只保存确认后的文字'}}</text><text>{{draft.length}} / 600</text></view>
+ </view>
+ <view class="types" wx:if="{{!voiceState}}"><button wx:for="{{kinds}}" wx:key="*this" class="{{kind===index?'picked':''}}" data-kind="{{index}}" bindtap="selectType">{{item}}</button></view>
+ <view class="playline" wx:if="{{clipReady && !voiceState}}">
+  <button bindtap="listen">{{listening?'停止试听':'▷ 试听'}} · {{seconds}} 秒</button>
+  <button bindtap="clearClip">移除录音</button>
+ </view>
+ <view class="actions">
+  <button wx:if="{{voiceState}}" class="recordBtn finish" bindtap="toggleVoice"><view class="square"></view>{{voiceState==='recording'?'结束录音':'请稍候'}}</button>
+  <block wx:else>
+   <button class="recordBtn" bindtap="toggleVoice"><view class="mic"></view>{{clipReady?'重录':'说一段'}}</button>
+   <button wx:if="{{clipReady && !converted}}" class="commit" bindtap="convert">转文字</button>
+   <button wx:else class="commit" bindtap="saveEntry" disabled="{{!draft.length}}">{{editing?'保存修改':'存入记忆'}}</button>
+  </block>
+ </view>
+</view>
+<view wx:else class="sheet"  style="padding-top:{{top}}px">
+ <view class="bar"><button wx:if="{{ready}}" class="back" bindtap="back">‹</button>{{page}}</view>
+ <block wx:if="{{!ready}}">
+  <image class="artline" src="/media/lilies.jpg" mode="aspectFill"/>
+  <view class="large">回到你的训练日记</view>
+  <view class="hint">微信登录后，日记会按微信身份独立保存在腾讯云，用于跨设备同步。</view>
+  <button class="primary" bindtap="wechat">微信登录个人日记</button><view class="hint">原私人空间单独保存。新微信日记可在「教练」绑定项目主人的 AI 权限。</view><input password placeholder="私人访问码" bindinput="key" confirm-type="done" bindconfirm="login"/><button class="minor" bindtap="login">进入私人空间</button><button class="minor" bindtap="cancelLogin">返回访客演示</button>
+ </block>
+ <block wx:elif="{{page==='记忆'}}">
+  <block wx:if="{{guest}}"><view class="hint">示例数据仅在本次演示中使用，完全关闭小程序后重置。</view><view class="row"><button class="inline" bindtap="resetDemo">重置演示</button><button class="inline" bindtap="privateLogin">私人空间 ›</button></view></block><button wx:else class="minor" bindtap="logout">退出私人空间，返回访客演示</button>
+  <input placeholder="查找动作、偏好或感受" bindinput="search"/>
+  <view class="hint" wx:if="{{!notes.length}}">还没有匹配的记忆。</view>
+  <view class="item" wx:for="{{notes}}" wx:key="id"><view class="hint">{{item.day}}　{{kinds[item.kind]}}</view>{{item.text}}<view><button class="inline" data-id="{{item.id}}" bindtap="write">修改</button><button class="inline warn" data-id="{{item.id}}" bindtap="remove">删除</button></view></view>
+  <button class="primary" bindtap="write">记一笔</button><button wx:if="{{!guest}}" class="minor" bindtap="refresh">从云端刷新</button>
+ </block>
+ <block wx:elif="{{page==='成长'}}">
+  <view class="large">最近四个完整周</view><view class="item" wx:for="{{weeks}}" wx:key="index">前 {{4-index}} 周　　 {{item}} 天</view>
+  <view class="hint">按已完成训练的日期统计。同一天多次训练只计一天。</view>
+  <button class="primary" bindtap="review">{{enabled?'请 AI 选复盘重点':'查看训练小结'}}</button><view>{{review}}</view>
+  <block wx:if="{{!guest}}">
+   <view class="item">训练目标完成情况</view>
+   <view class="hint">计划和记录都写明动作、重量、组数与次数，例如「深蹲40公斤3组8次」。缺失信息不会算作达标。</view>
+   <view class="item" wx:for="{{history}}" wx:key="day">{{item.day}}　达标 {{item.matched}} / {{item.planned}} 组</view>
+  </block>
+ </block>
+ <block wx:elif="{{page==='教练'}}">
+  <view wx:if="{{guest}}" class="hint">访客演示 · 本地规则建议　试试调整今天的安排，看看过去四周的记录如何影响建议。演示不会调用付费模型。</view>
+  <block wx:elif="{{owner}}"><view class="row">个人 AI · DeepSeek<switch color="#29493d" checked="{{enabled}}" bindchange="consent"/></view>
+  <view class="hint">开启后，仅在你请求建议或复盘时，经 CloseAI 发送脱敏的调期、精简选项或四周训练天数。记录原话、录音和身份不会发给模型。关闭后使用云端规则。</view></block>
+  <block wx:if="{{!guest}}">
+   <view class="hint">依据你的云端日记 · 最近四周</view>
+   <view class="item" wx:for="{{lines}}" wx:key="*this">{{item}}</view>
+   <input maxlength="240" bindinput="question" placeholder="上次深蹲做了多少？" bindconfirm="ask"/>
+   <button class="minor" bindtap="ask">查找记忆</button>
+   <view class="item" wx:if="{{answer}}">{{answer}}</view>
+   <view class="hint">未来七天 · 写下时间变化，或在下方选择时长</view>
+   <input maxlength="240" value="{{schedule}}" bindinput="schedule" placeholder="今天只有15分钟，明天没时间"/>
+  </block>
+  <view class="item" wx:if="{{guest}}">{{reason}}</view>
+  <view wx:if="{{recent}}" class="hint">最近一次训练 · {{recent}}</view>
+  <view wx:if="{{guest && preference}}" class="hint">你提到过 · {{preference}}</view>
+  <picker range="{{limits}}" value="{{limit}}" bindchange="limit"><view class="choice">{{limits[limit]}}　⌄</view></picker>
+  <button class="primary" bindtap="suggest">{{guest?'帮我调整今天':'预览七天调整'}}</button>
+  <view wx:if="{{advice}}">{{advice}}</view><button class="minor" wx:if="{{proposal}}" bindtap="accept">采用这次调整</button>
+  <button class="minor" wx:if="{{undo}}" bindtap="revert">撤回上次调整</button>
+  <button class="minor" data-to="总计划" bindtap="go">查看总计划</button>
+  <block wx:if="{{!guest && !owner}}">
+   <view class="hint">当前由云端规则提供建议。项目主人可以绑定一个微信使用 DeepSeek。</view>
+   <input password placeholder="原私人访问码" bindinput="access"/>
+   <button class="minor" bindtap="link">绑定个人 AI 权限</button>
+  </block>
+ </block>
+ <block wx:else>
+  <view class="hint">点击日期，填写训练内容。留空可恢复休息日。</view>
+  <block wx:for="{{calendar}}" wx:key="day"><button wx:if="{{page==='总计划'||!index}}" class="item row" data-day="{{item.day}}" bindtap="editPlan"><text>{{item.label}}</text><text>{{item.name}}　›</text></button></block>
+  <button wx:if="{{page==='总计划'}}" class="minor" bindtap="repeatWeek">把前七天的安排复制到后七天</button>
+  <button class="primary" data-to="教练" bindtap="go">和教练调整安排</button><button class="minor" bindtap="write">记下今天的训练</button>
+ </block>
+</view><view wx:if="{{busy}}" class="busy"><text>{{converting?'正在转成文字…':'请稍候…'}}</text></view>

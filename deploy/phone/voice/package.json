@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "sherpa-onnx-linux-x64": "^2.0.4",
+    "sherpa-onnx-node": "^2.0.4"
+  }
+}

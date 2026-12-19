@@ -1,0 +1,23 @@
+CREATE FUNCTION public.evolve_phone_sync(ticket text, version_num integer DEFAULT NULL, counter integer DEFAULT NULL, patch jsonb DEFAULT NULL)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE rec public.evolve_phone_v1;
+BEGIN
+ IF ticket IS NULL OR encode(sha256(convert_to(ticket,'UTF8')),'hex') <> '__PHONE_DB_PASS_SHA256__' THEN
+  RAISE insufficient_privilege;
+ END IF;
+ IF patch IS NULL THEN
+  SELECT * INTO rec FROM public.evolve_phone_v1 WHERE id='owner';
+ ELSE
+  UPDATE public.evolve_phone_v1 SET
+   rev=rev+CASE WHEN patch ? 'calls' THEN 0 ELSE 1 END,
+   calls=calls+CASE WHEN patch ? 'calls' THEN 1 ELSE 0 END,
+   journal=coalesce(patch->'journal',journal),
+   enabled=coalesce((patch->>'enabled')::boolean,enabled)
+  WHERE id='owner' AND rev=version_num AND calls=counter
+    AND (NOT (patch ? 'calls') OR (enabled AND calls<40)) RETURNING * INTO rec;
+ END IF;
+ IF rec.id IS NULL THEN RETURN NULL; END IF;
+ RETURN to_jsonb(rec);
+END $$;
+REVOKE ALL ON FUNCTION public.evolve_phone_sync(text,integer,integer,jsonb) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.evolve_phone_sync(text,integer,integer,jsonb) TO anon;

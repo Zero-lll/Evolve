@@ -1,0 +1,5 @@
+CREATE TABLE public.evolve_phone_v1 (id text PRIMARY KEY, rev integer NOT NULL DEFAULT 0, calls integer NOT NULL DEFAULT 0 CHECK(calls BETWEEN 0 AND 40), enabled boolean NOT NULL DEFAULT false, journal jsonb NOT NULL DEFAULT '{}'::jsonb);
+ALTER TABLE public.evolve_phone_v1 ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.evolve_phone_v1 FROM PUBLIC, anon, authenticated;
+GRANT SELECT,UPDATE ON public.evolve_phone_v1 TO service_role;
+INSERT INTO public.evolve_phone_v1(id) VALUES ('owner');

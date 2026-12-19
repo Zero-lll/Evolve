@@ -1,0 +1,28 @@
+CREATE TABLE public.evolve_vfour_probe (id boolean PRIMARY KEY CHECK(id), created_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE public.evolve_vfour_probe ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.evolve_vfour_probe FROM PUBLIC,anon,authenticated;
+CREATE FUNCTION public.evolve_vfour(ticket text, who text, op text, version_num integer DEFAULT NULL, patch jsonb DEFAULT NULL)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE rec public.evolve_phone_v1;
+BEGIN
+ IF ticket IS NULL OR encode(sha256(convert_to(ticket,'UTF8')),'hex') <> '__V4_DB_PASS_SHA256__' OR who IS NULL OR (who <> 'owner' AND who !~ '^wx_[0-9a-f]{64}$') THEN RAISE insufficient_privilege; END IF;
+ IF op='probe' AND who='owner' THEN
+  INSERT INTO public.evolve_vfour_probe(id) VALUES (true) ON CONFLICT DO NOTHING;
+  IF NOT FOUND THEN RETURN NULL; END IF;
+  UPDATE public.evolve_phone_v1 SET calls=calls+1 WHERE id=who AND calls<40 RETURNING * INTO rec;
+ ELSIF op='load' THEN
+  INSERT INTO public.evolve_phone_v1(id) VALUES(who) ON CONFLICT DO NOTHING;
+  SELECT * INTO rec FROM public.evolve_phone_v1 WHERE id=who;
+ ELSIF op='charge' AND who='owner' THEN
+  UPDATE public.evolve_phone_v1 SET calls=calls+1 WHERE id=who AND rev=version_num AND enabled AND calls<40 RETURNING * INTO rec;
+ ELSIF op='save' AND jsonb_typeof(patch->'entries')='array' THEN
+  UPDATE public.evolve_phone_v1 SET rev=rev+1,journal=patch WHERE id=who AND rev=version_num RETURNING * INTO rec;
+ ELSIF op='consent' AND who='owner' AND jsonb_typeof(patch)='boolean' THEN
+  UPDATE public.evolve_phone_v1 SET rev=rev+1,enabled=patch::boolean WHERE id=who AND rev=version_num RETURNING * INTO rec;
+ END IF;
+ IF rec.id IS NULL THEN RETURN NULL; END IF;
+ IF op IN ('charge','probe') THEN RETURN jsonb_build_object('charged',true); END IF;
+ RETURN to_jsonb(rec)-'id';
+END $$;
+REVOKE ALL ON FUNCTION public.evolve_vfour(text,text,text,integer,jsonb) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.evolve_vfour(text,text,text,integer,jsonb) TO anon;

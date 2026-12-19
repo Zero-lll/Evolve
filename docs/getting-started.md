@@ -1,5 +1,7 @@
 # 在本地运行 Evolve
 
+V4.0.2 微信云端体验版请看[原生客户端构建说明](../deploy/phone/README.md)。本页介绍本地后端和 Taro 客户端。
+
 [返回项目首页](../README.md) · [小程序配置](../miniapp/README.md) · [开发与验证记录](development-log.md)
 
 先体验 V2 的周报、记忆和建议，用[正式 H5 合成账号](#showcase)。原[独立演示](#demo)保留用于视觉对照。常规登录见[正式客户端](#client)。三种入口各自使用独立的数据库。
