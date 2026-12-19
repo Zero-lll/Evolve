@@ -123,7 +123,7 @@ export default function Capture({voice,old,initial,close,allowAuto}: Props) {
     catch (e) { setError(errorMessage(e,'操作失败，请稍后重试。')) }
     finally { locked.current = false; setBusy(false) }
   }
-  const [conflict,setConflict]=useState<Preview['conflict']>()
+  const [duplicate,setConflict]=useState<Preview['conflict']>()
   function preview(note: boolean, resolution?:import('../api').Resolution) {
     setConflict(undefined)
     if (!text.trim()) return setError('先写一句想记住的事吧。')
@@ -222,13 +222,13 @@ export default function Capture({voice,old,initial,close,allowAuto}: Props) {
       {audio && <Button onClick={()=>void transcribe(audio,++generation.current)}>重试转写本段录音</Button>}
       <Textarea className='ev-field' maxlength={800} value={text} disabled={busy}
         placeholder='今天做了什么，或者有什么感受？' onInput={e => {setConflict(undefined);edit(e.detail.value)}} />
-      {conflict && <View className='ev-item'>
-        {conflict.rows.map(row=><View key={row.id}>
+      {duplicate && <View className='ev-item'>
+        {duplicate.rows.map(row=><View key={row.id}>
           <Text className='ev-hint'>{row.label}</Text>
-          <Button disabled={busy} onClick={()=>preview(false,{action:'append',target:row.id,version:conflict.version})}>把本次输入作为追加组</Button>
-          <Button disabled={busy} onClick={()=>preview(false,{action:'correct',target:row.id,version:conflict.version})}>用本次输入替换这条的全部组</Button>
+          <Button disabled={busy} onClick={()=>preview(false,{action:'append',target:row.id,version:duplicate.version})}>把本次输入作为追加组</Button>
+          <Button disabled={busy} onClick={()=>preview(false,{action:'correct',target:row.id,version:duplicate.version})}>用本次输入替换这条的全部组</Button>
         </View>)}
-        <Button disabled={busy} onClick={()=>preview(false,{action:'separate',version:conflict.version})}>这是另一次训练</Button>
+        <Button disabled={busy} onClick={()=>preview(false,{action:'separate',version:duplicate.version})}>这是另一次训练</Button>
         <Button disabled={busy} onClick={()=>{setConflict(undefined);setError('')}}>取消保存</Button>
       </View>}
       <View className='ev-row'>
