@@ -25,6 +25,9 @@ from sqlalchemy.engine import make_url
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.staticfiles import StaticFiles
 
+PORT = int(os.getenv("EVOLVE_SHOWCASE_PORT", "18128"))
+if PORT not in (18128,18130):
+    raise RuntimeError("Only local showcase ports are supported")
 base = Path(__file__).resolve().parents[2]
 url = make_url(settings.DATABASE_URL)
 if (
@@ -134,7 +137,7 @@ async def intro():
 async def start(name: str, request: Request, response: Response):
     if (
         name not in profiles
-        or request.headers.get("origin") != "http://127.0.0.1:18128"
+        or request.headers.get("origin") != f"http://127.0.0.1:{PORT}"
         or request.headers.get("x-evolve-local") != "synthetic"
     ):
         raise HTTPException(403)
@@ -144,10 +147,15 @@ async def start(name: str, request: Request, response: Response):
     return {"access": create_access_token(uid), "refresh": create_refresh_token(uid)}
 
 
+@app.get("/week")
+async def week_demo():
+    return FileResponse(base / "docs/v3/week.html", headers={"Cache-Control": "no-store"})
+
+
 webroot = Path(os.getenv("EVOLVE_H5_DIR", str(base / "miniapp" / "dist"))).resolve()
 if not (webroot / "index.html").is_file():
     raise RuntimeError("Build H5 first")
 app.mount("/", StaticFiles(directory=webroot, html=True), name="h5")
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=18128, access_log=False)
+    uvicorn.run(app, host="127.0.0.1", port=PORT, access_log=False)

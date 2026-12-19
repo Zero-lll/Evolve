@@ -9,7 +9,7 @@ import './index.scss'
 export default function Index () {
   useLoad(() => {
     const redirect = async () => {
-      if (process.env.TARO_ENV === 'h5' && window.location.origin === 'http://127.0.0.1:18128') {
+      if (process.env.TARO_ENV === 'h5' && ['http://127.0.0.1:18128','http://127.0.0.1:18130'].includes(window.location.origin)) {
         const raw = sessionStorage.getItem('evolve-showcase')
         if (raw) {
           sessionStorage.removeItem('evolve-showcase')

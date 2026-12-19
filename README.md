@@ -1,10 +1,16 @@
-<h1 align="center">Evolve 2.1</h1>
+<h1 align="center">Evolve 3.0</h1>
 
 <p align="center"><strong>练完了，随口记一笔。</strong></p>
 
 <p align="center">
   一个有长期记忆的 AI 私人教练。记住你练了什么，也记住你为什么停下来。
 </p>
+
+**V3.0 · 今天的反馈，明天的安排**　说一句「明天要加班，只有 20 分钟」，查看精简前后的动作和时间。接受后只调整当天，也可以撤销。长期总计划另行确认。
+
+[本机体验](docs/v3/01_product_definition.md) · [七天回放](docs/v3/week.html) · [计划引擎](docs/v3/05_adaptive_planning.md) · [架构](docs/v3/06_agent_architecture.md) · [个人试用](docs/v3/09_personal_trial.md) · [验收与限制](docs/v3/07_evaluation_results.md)
+
+本地规则版本在 192 个冻结合成决策点通过 176 个。商业模型仅完成适配和模拟验证，尚无付费对照结果。[模型选型](docs/v3/02_model_selection.md) · [原始记录](experiments/v3/results/)
 
 **V2.1 · 由你确认的行为偏好**　如果最近几次训练都在晚上，教练会先问你是否喜欢晚练。采纳后，下一练建议才会优先考虑晚上。之后告诉它「我现在喜欢早上练」，新偏好就会优先。
 

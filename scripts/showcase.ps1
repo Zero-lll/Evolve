@@ -19,6 +19,10 @@ $env:DEEPSEEK_API_KEY = ''
 $env:EMBEDDING_API_KEY = ''
 $env:WECHAT_APP_SECRET = ''
 $web = Join-Path $root '.venv/showcase'
+if ($env:EVOLVE_SHOWCASE_PORT -eq '18130') {
+    $web = Join-Path $root '.venv/h5v3-local'
+    if (-not (Test-Path -LiteralPath (Join-Path $web 'index.html'))) { throw 'Build V3 H5 for port 18130 first.' }
+}
 if (Test-Path -LiteralPath (Join-Path $web 'index.html')) {
     $env:EVOLVE_H5_DIR = $web
 } else {

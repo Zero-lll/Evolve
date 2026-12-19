@@ -45,7 +45,7 @@ async def lifespan(_app: FastAPI):
                 await asyncio.gather(worker_task, return_exceptions=True)
 
 
-app = FastAPI(title="Evolve API", version="2.0.0", lifespan=lifespan)
+app = FastAPI(title="Evolve API", version="3.0.0", lifespan=lifespan)
 
 
 @app.exception_handler(AIServiceError)
