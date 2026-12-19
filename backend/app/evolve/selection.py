@@ -39,6 +39,26 @@ async def choose(model, text, snapshot, trace, phase):
     options = menu(snapshot)
     if not options:
         return None
+    # Only the existing synthetic integration may send utterances. Personal
+    # ranking continues to use the anonymised numeric menu in personal_ai.
+    if phase == "integrated" and any(
+        d["cap"] is not None and duration(d["items"]) > d["cap"]
+        for d in snapshot.get("week", [])
+    ):
+        from app.evolve import plan_intent
+
+        msg = await closeai.chat(
+            model, "调期意图", plan_intent.messages(text), trace, phase=phase, limit=40
+        )
+        intent = plan_intent.parse(msg) if trace[-1].get("served") == model else None
+        chosen = plan_intent.resolve(intent, snapshot, options)
+        trace[-1].update(
+            selector="intent-v34",
+            intent=intent,
+            options=len(options),
+            selection=chosen["action_type"] if chosen else "abstain",
+        )
+        return chosen
     context = {
         "反馈": text,
         "今天": snapshot["today"],

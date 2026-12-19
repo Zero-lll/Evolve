@@ -9,7 +9,7 @@ from app.evolve.daily import duration
 
 def rotation(days, conflicts, excluded, validate):
     """Smallest feasible change, then least total displacement and calendar order."""
-    if not 2 <= len(conflicts) <= 4 or excluded.intersection(conflicts):
+    if not 1 <= len(conflicts) <= 7 or excluded.intersection(conflicts):
         return None
     active = [
         k
@@ -22,7 +22,7 @@ def rotation(days, conflicts, excluded, validate):
         return None
     pos = {k: i for i, k in enumerate(days)}
     extras = [k for k in active if k not in conflicts]
-    for n in range(min(4, len(active)) - len(conflicts) + 1):
+    for n in range(len(active) - len(conflicts) + 1):
         valid = []
         for more in combinations(extras, n):
             keys = tuple(sorted([*conflicts, *more]))

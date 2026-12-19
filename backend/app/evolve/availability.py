@@ -6,7 +6,7 @@ from datetime import timedelta
 from app.evolve.extraction import _number
 
 MARKERS = r"今天|明天|大后天|后天|周[一二三四五六日天]|(?<!\d)[1-6]天后|隔(?:一|1)天"
-MAYBE = r"还两说|不好说|还说不准|未确定|不一定|未必|可能|也许|或许|没准|看情况|不确定|说不准|还没定|待定|不清楚|不知道|还没决定|如果|假如|要是|二选一|还是.{0,5}分钟"
+MAYBE = r"等通知|等.*回复|等我消息|还要看|说不好|还两说|不好说|还说不准|未确定|不一定|未必|(?<!尽)可能|也许|或许|没准|看情况|不确定|说不准|还没定|待定|不清楚|不知道|还没决定|如果|假如|要是|二选一|还是.{0,5}分钟"
 RELEASE = r"不限时|不再限时|时间限制取消|取消.{0,4}时间限制|恢复正常训练|照常训练|能正常练|可以正常练|有空|有时间"
 ZERO = r"没(?:有)?(?:时间|空)|一点时间也没有|抽不出时间|练不了|没时间练|无法训练"
 DURATION = re.compile(r"半个?小时|(?<![\d.])(\d+)(分钟|分左右|小时)")
@@ -32,6 +32,18 @@ def parse(s, today, add):
     # Avoid mapping out-of-window references to this week.
     if re.search(r"下周|上周末|(?<!\d)(?:[7-9]|\d{2,})天后", s):
         return
+    # Distinguish when an estimate was made from the day it concerns.
+    s = re.sub("是我?(?:昨天|之前|刚才)的(?:估计|预计|猜测)", "是原估计", s)
+    s = re.sub(r"(?:从)?\d+个?小时(?:缩到|压到|改成|改为)", "现在只有", s)
+    s = re.sub(
+        r"("
+        + MARKERS
+        + r")(?:和|、|与)("
+        + MARKERS
+        + r")分别(?:只剩|只有|最多|限时|有)?(\d+)(?:分钟)?[、,和](\d+)分钟",
+        r"\1只有\3分钟,\2只有\4分钟",
+        s,
+    )
     sequence = re.search(
         r"(?:今明后三天|今明后|今天、明天、后天)(?:分别|各)?(?:只有|剩|最多)?(\d+)[、,](\d+)[、,](\d+)分钟",
         s,
@@ -100,6 +112,12 @@ def parse(s, today, add):
         values = []
         for clause in re.split("[,。!;]", text):
             if re.search(
+                "另外|其余|其他日|其他天|别的日子|午饭|午餐|晚饭|吃饭|热身用|会议时长",
+                clause,
+            ):
+                continue
+            clause = re.sub(r"从?\d+分钟(?:缩到|压到|改成|改为)", "现在只有", clause)
+            if re.search(
                 "睡了|睡眠|跑了|练了|做了|已经练|练完|用了|耗时|花了|不止|不只|不是|至少|超过了|休息了|热身了|通勤|路上",
                 clause,
             ):
@@ -108,7 +126,7 @@ def parse(s, today, add):
             if re.search("并非|不能正常|不可以|不可能|没有说|未必|限时没取消", clause):
                 continue
             if minutes and re.search(
-                "只|最多|顶多|至多|能练|限时|时间|腾出|挤出|抽得出|抽出|有|剩|仅|上限|空档|就|能训练",
+                "只|最多|顶多|至多|能练|先留|不超过|限时|时间|腾出|挤出|抽得出|抽出|有|剩|仅|上限|空档|就|能训练",
                 clause,
             ):
                 for m in minutes:
@@ -140,6 +158,16 @@ def parse(s, today, add):
             add("schedule_constraint", text, {"value": "busy"}, day)
         if values:
             fields = {"minutes": values[-1]}
+            if re.search(
+                "不能换天|别动其他|不考虑延期|不考虑互换|不能调期|不要互换|请精简|今天减组|别挪|不挪|不要调期|不调期|别换日|别换天|不换天|不想调到|其他.*别动|后面.*不要动|后面.*别动|不改日期|别改日期|只改今天|想减量|想少做|少做几组",
+                s,
+            ) and not re.search("不想减量|不想少做|不要少做", s):
+                fields["fixed_day"] = True
+            if re.search(
+                "不要减组|别删动作|动作别删|不许减组|不能减组|别减组|不要砍组|不能少一组|一组也不能少|不要删动作|不允许减量",
+                s,
+            ):
+                fields["preserve"] = True
             if "可能只能练" in text:
                 fields["tentative"] = True
             add("available_time", text, fields, day)

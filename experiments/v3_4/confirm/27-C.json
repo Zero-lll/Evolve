@@ -1,0 +1,19 @@
+{
+  "model": "deepseek-v4.1-flash-1214",
+  "task": "confirm",
+  "prompt": "evolve-3.1.3",
+  "status": "ok",
+  "mode": "api",
+  "reserved": 7085,
+  "http": 200,
+  "served": "deepseek-v4.1-flash-1214",
+  "inputs": 124,
+  "outputs": 6,
+  "cached": 0,
+  "estimated_micro_cny": 550,
+  "reasoning": 0,
+  "ms": 2848.6,
+  "index": 27,
+  "arm": "C",
+  "prediction": "P"
+}

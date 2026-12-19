@@ -62,13 +62,18 @@ def route_key(kind, source, target, items):
         kind,
         date.fromisoformat(source).weekday(),
         date.fromisoformat(target).weekday(),
-        tuple(sorted((x["id"], x["sets"]) for x in items)),
+        tuple(
+            sorted(
+                (x["id"], x["sets"], str(x.get("reps")), str(x.get("weight")))
+                for x in items
+            )
+        ),
     )
 
 
 def route_scores(history, counts, today):
     """Only matched sessions count. No entry is not evidence of failure."""
-    scores = Counter()
+    samples = {}
     for h in history:
         if (
             h["kind"] not in {"SWAP", "POSTPONE"}
@@ -90,14 +95,28 @@ def route_scores(history, counts, today):
                 continue
             key = route_key(h["kind"], source, target, items)
             if followed({target: items}, counts):
-                scores[key] += 1
+                samples.setdefault(key, {})[target] = 1
             elif any(
                 session.get(x["id"], 0) > 0
                 for session in counts.get(target, {}).values()
                 for x in items
             ):
-                scores[key] -= 1
-    return {k: v for k, v in scores.items() if abs(v) >= 2}
+                samples.setdefault(key, {})[target] = -1
+    scores = {}
+    for k, by_day in samples.items():
+        latest = sorted(by_day, reverse=True)
+        if len(latest) < 2:
+            continue
+        # Require recent corroboration. A reversal must not be masked by older wins.
+        a, b = latest[:2]
+        if (
+            by_day[a] != by_day[b]
+            or (today - date.fromisoformat(a)).days > 14
+            or (date.fromisoformat(a) - date.fromisoformat(b)).days > 14
+        ):
+            continue
+        scores[k] = by_day[a] * sum(v == by_day[a] for v in by_day.values())
+    return scores
 
 
 def paused_actions(log, basis, now):

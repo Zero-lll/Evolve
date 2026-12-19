@@ -44,12 +44,18 @@ def build(snapshot, validate, digest):
     uncertain = set()
     busy = set()
     tired = set()
+    fixed = set()
+    preserve = set()
     availability = {}
     for when, signals in current.items():
         constraint = signals.get("schedule_constraint", {}).get("value", {})
         time = signals.get("available_time")
         if time:
             availability[when] = time["correct"]
+            if time["value"].get("fixed_day"):
+                fixed.add(when)
+            if time["value"].get("preserve"):
+                preserve.add(when)
             if time["value"]["minutes"] != 0:
                 free_days.add(when)
         if constraint.get("uncertain") or (time and time["value"].get("tentative")):
@@ -90,6 +96,18 @@ def build(snapshot, validate, digest):
         ]
 
         def add(kind, changes, reason, proof=None, priority=0, *, k=k, p=p):
+            if fixed.intersection(changes) and kind in (
+                "SWAP",
+                "RESCHEDULE",
+                "POSTPONE",
+            ):
+                return
+            if preserve.intersection(changes):
+                remaining = list(changes.values())
+                for t in preserve.intersection(changes):
+                    if days[t]["items"] not in remaining:
+                        return
+                    remaining.remove(days[t]["items"])
             if uncertain.intersection(changes):
                 return
             if any(
@@ -147,13 +165,15 @@ def build(snapshot, validate, digest):
                 25,
             )
             continue
+        if k in preserve and p["action"] in ("short", "rest"):
+            add("ASK", {}, "保留全部内容需要另选时间，哪天方便？", priority=6)
         if len(conflicts) > 1 and k == conflicts[0]:
             batch = conflicts
             proposed = {z: days[z]["proposal"]["items"] for z in batch}
             proof = list(
                 dict.fromkeys(i for z in batch for i in days[z]["proposal"]["evidence"])
             )
-            rotated = rotation(days, conflicts, excluded | tired, validate)
+            rotated = rotation(days, conflicts, excluded | tired | fixed, validate)
             if rotated:
                 add(
                     "RESCHEDULE",
@@ -209,6 +229,22 @@ def build(snapshot, validate, digest):
                     p["reason"] if skip else "只休息这一次，其他日子照常。",
                     priority=5,
                 )
+                if (
+                    len(conflicts) == 1
+                    and k == conflicts[0]
+                    and k not in tired | fixed
+                    and not skip
+                ):
+                    rotated = rotation(
+                        days, conflicts, excluded | tired | fixed, validate
+                    )
+                    if rotated and len(rotated) > 2:
+                        add(
+                            "RESCHEDULE",
+                            rotated,
+                            "直接互换无法满足限时，轮换后可保留所有训练。请核对。",
+                            priority=21,
+                        )
                 for z, b in days.items():
                     if (
                         z in excluded

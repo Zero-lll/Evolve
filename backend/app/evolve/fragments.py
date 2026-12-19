@@ -65,7 +65,11 @@ def signals(text, today, names=()):
             s,
         )
     )
-    done = bool(re.search("练完|已经练了|训练结束", s))
+    done = bool(re.search("练完|已经练了|训练结束", s)) and not re.search(
+        MAYBE
+        + "|希望练完|争取练完|准备练完|能练完|想练完|打算练完|练完吗|练完后再|明天.*练完|后天.*练完",
+        s,
+    )
     if before and not re.search("不想练腿|不想练胸|不想练背|不是不想", s):
         add(
             "workout_intention",
@@ -126,7 +130,9 @@ def signals(text, today, names=()):
         )
     if re.search("恢复好了|恢复不错|练完.*感觉.*好|练完特别舒服|缓过来", s):
         add("recovery_feedback", text, {"value": "feeling_good"}, ttl=2)
-    if "没睡好" in s and not re.search("不是|昨天|前天|上周", s):
+    if re.search("没睡好|几乎没睡|整晚没睡", s) and not re.search(
+        "不是|昨天|前天|上周", s
+    ):
         add("sleep", "没睡好", {"state": "poor"}, ttl=2)
     if re.search("挺累|累得|好累|累坏|累死|太累|很累|疲惫|疲劳", s) and not re.search(
         "不累|不太累|没有?很累|不疲劳|没那么累|不算|不怎么累", s
@@ -139,7 +145,7 @@ def signals(text, today, names=()):
             ttl=2,
         )
     if re.search(
-        "不用调整|别动计划|不需要改计划|照旧|别调整|不改计划|不要调整|不要改计划|不用改|先别改|只是聊聊",
+        "不用调整|别动计划|不需要改计划|(?<!总量尽量)(?<!总量)照旧|别调整|不改计划|不要调整|不要改计划|不用改|先别改|只是聊聊",
         s,
     ):
         return [_event("free_note", today, text, {"no_adjust": True}, ttl=1)]
