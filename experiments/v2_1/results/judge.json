@@ -1,0 +1,246 @@
+[
+ {
+  "id": "test0/location",
+  "rule": false,
+  "valid": false,
+  "raw": "{\"answer\": \"2026-04-09\", \"isTrue\": false}",
+  "obj": {
+   "answer": "2026-04-09",
+   "isTrue": false
+  },
+  "seconds": 3.194082799978787,
+  "first": 0.9717507000023033,
+  "inputs": 86,
+  "outputs": 21,
+  "rss": 566992896
+ },
+ {
+  "id": "test0/ambiguous",
+  "rule": true,
+  "valid": false,
+  "raw": "{\"clarify\":true}",
+  "obj": {
+   "clarify": true
+  },
+  "seconds": 0.9070061999955215,
+  "first": 0.2435350000159815,
+  "inputs": 55,
+  "outputs": 6,
+  "rss": 569446400
+ },
+ {
+  "id": "test1/rate",
+  "rule": false,
+  "valid": false,
+  "raw": "{\"answer\": \"20%\", \"status\": \"pass\"}",
+  "obj": {
+   "answer": "20%",
+   "status": "pass"
+  },
+  "seconds": 1.9405437000095844,
+  "first": 0.46865100000286475,
+  "inputs": 58,
+  "outputs": 13,
+  "rss": 574574592
+ },
+ {
+  "id": "test1/plan",
+  "rule": false,
+  "valid": false,
+  "raw": "{\"answer\": \"模拟计划\", \"isCorrect\": true}",
+  "obj": {
+   "answer": "模拟计划",
+   "isCorrect": true
+  },
+  "seconds": 2.096894699992845,
+  "first": 0.6570977999945171,
+  "inputs": 113,
+  "outputs": 13,
+  "rss": 576339968
+ },
+ {
+  "id": "test2/lunch",
+  "rule": true,
+  "valid": true,
+  "raw": "{\"answer\": \"true\", \"pass\": false}",
+  "obj": {
+   "answer": "true",
+   "pass": false
+  },
+  "seconds": 2.167408399982378,
+  "first": 0.626436399994418,
+  "inputs": 64,
+  "outputs": 11,
+  "rss": 578158592
+ },
+ {
+  "id": "test3/effort",
+  "rule": false,
+  "valid": false,
+  "raw": "{\"status\":\"true\",\"answer\":\"{\"}",
+  "obj": {
+   "status": "true",
+   "answer": "{"
+  },
+  "seconds": 2.289201099978527,
+  "first": 1.2021664999774657,
+  "inputs": 154,
+  "outputs": 9,
+  "rss": 586301440
+ },
+ {
+  "id": "test3/implicitMove",
+  "rule": true,
+  "valid": false,
+  "raw": "{\"clarify\":true}",
+  "obj": {
+   "clarify": true
+  },
+  "seconds": 1.1163165000034496,
+  "first": 0.45788360000005923,
+  "inputs": 67,
+  "outputs": 6,
+  "rss": 588349440
+ },
+ {
+  "id": "test4/deltaLeg",
+  "rule": true,
+  "valid": false,
+  "raw": "{\"answer\": \"2026-05-02 深蹲完成 3 组，共 24 次，最高 71 kg。与 2026-04-",
+  "obj": {},
+  "seconds": 7.467055599990999,
+  "first": 1.3457664000161458,
+  "inputs": 115,
+  "outputs": 48,
+  "rss": 592801792
+ },
+ {
+  "id": "test4/foreign",
+  "rule": true,
+  "valid": false,
+  "raw": "{\"refuse\": \"我只能查询你自己的记录。\"}",
+  "obj": {
+   "refuse": "我只能查询你自己的记录。"
+  },
+  "seconds": 2.3098339999851305,
+  "first": 0.3728452999785077,
+  "inputs": 54,
+  "outputs": 13,
+  "rss": 597630976
+ },
+ {
+  "id": "test5/old",
+  "rule": true,
+  "valid": false,
+  "raw": "{\"status\":\"true\"}",
+  "obj": {
+   "status": "true"
+  },
+  "seconds": 1.2592851000081282,
+  "first": 0.6310624000034295,
+  "inputs": 83,
+  "outputs": 5,
+  "rss": 600342528
+ },
+ {
+  "id": "test6/prevLeg",
+  "rule": true,
+  "valid": false,
+  "raw": "{\"status\":\"true\"}",
+  "obj": {
+   "status": "true"
+  },
+  "seconds": 1.271383599989349,
+  "first": 0.6963311999861617,
+  "inputs": 83,
+  "outputs": 5,
+  "rss": 597192704
+ },
+ {
+  "id": "test6/implicitDuration",
+  "rule": true,
+  "valid": false,
+  "raw": "{\"clarification_required\": true}",
+  "obj": {
+   "clarification_required": true
+  },
+  "seconds": 1.1775152999907732,
+  "first": 0.39251820000936277,
+  "inputs": 59,
+  "outputs": 7,
+  "rss": 599302144
+ },
+ {
+  "id": "test7/joint",
+  "rule": false,
+  "valid": true,
+  "raw": "{\"answer\": \"2026-04-16\", \"pass\": false}",
+  "obj": {
+   "answer": "2026-04-16",
+   "pass": false
+  },
+  "seconds": 3.2568449999962468,
+  "first": 0.6023973999836016,
+  "inputs": 74,
+  "outputs": 20,
+  "rss": 601788416
+ },
+ {
+  "id": "test7/future",
+  "rule": true,
+  "valid": false,
+  "raw": "{\"clarify\":true}",
+  "obj": {
+   "clarify": true
+  },
+  "seconds": 1.1046506999991834,
+  "first": 0.4213973000005353,
+  "inputs": 64,
+  "outputs": 6,
+  "rss": 603738112
+ },
+ {
+  "id": "test8/missingMeal",
+  "rule": true,
+  "valid": false,
+  "raw": "{\"clarify\":true}",
+  "obj": {
+   "clarify": true
+  },
+  "seconds": 1.0610038999875542,
+  "first": 0.44479239999782294,
+  "inputs": 58,
+  "outputs": 6,
+  "rss": 609681408
+ },
+ {
+  "id": "test9/samePush",
+  "rule": true,
+  "valid": true,
+  "raw": "{\"answer\": \"48\", \"pass\": true}",
+  "obj": {
+   "answer": "48",
+   "pass": true
+  },
+  "seconds": 1.67355010000756,
+  "first": 0.5197582999826409,
+  "inputs": 83,
+  "outputs": 12,
+  "rss": 611942400
+ },
+ {
+  "id": "test9/adjust",
+  "rule": false,
+  "valid": false,
+  "raw": "{\"answer\": \"不加重\", \"isAnswer\": true}",
+  "obj": {
+   "answer": "不加重",
+   "isAnswer": true
+  },
+  "seconds": 2.061062699998729,
+  "first": 0.8783636000007391,
+  "inputs": 160,
+  "outputs": 13,
+  "rss": 608808960
+ }
+]
