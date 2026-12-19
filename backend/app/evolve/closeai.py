@@ -3,6 +3,7 @@
 import asyncio
 import hashlib
 import json
+import os
 import sqlite3
 import time
 import uuid
@@ -55,10 +56,22 @@ class Budget(Ledger):
         FROM (SELECT day,phase,coalesce(charged,reserved) v FROM costs JOIN closeai USING(id))""",
                 (today,),
             ).fetchone()
+            # Explicit one-day synthetic allowance, shared ledger and cumulative cap.
+            extra = 0
+            if (
+                phase == "v34_synthetic"
+                and os.getenv("EVOLVE_V34_SYNTHETIC_DAY") == today
+            ):
+                used = c.execute(
+                    "SELECT coalesce(sum(coalesce(charged,reserved)),0) FROM costs JOIN closeai USING(id) WHERE phase='v34_synthetic'"
+                ).fetchone()[0]
+                if used + amount > 1000000:
+                    return None
+                extra = 1000000
             if (
                 amount <= 0
                 or total + amount > self.total
-                or daily + amount > self.daily
+                or daily + amount > self.daily + extra
                 or (phase == "probe" and probe + amount > 500000)
             ):
                 return None
