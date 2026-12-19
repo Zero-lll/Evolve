@@ -279,6 +279,7 @@ export interface WorkoutFeedback {
 }
 
 export interface WorkoutCompleteInput extends WorkoutFeedback {
+  expected_revision?: number
   duration_min?: number
   notes?: string
 }
@@ -294,6 +295,7 @@ export interface WorkoutAdjustment {
 }
 
 export interface WorkoutSession {
+  revision: number
   energy_classification_version?: number
   orphaned?: boolean
   id: string

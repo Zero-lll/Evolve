@@ -94,6 +94,19 @@ def report():
                 pairs.setdefault(row["case"], []).append(i)
         idx = sum(pairs.values(), [])
         wrong = [i for i in idx if results[i].get("choice") != rows[i]["gold"]]
+        changes = sum(
+            len({results[i].get("choice") for i in indexes}) > 1
+            for indexes in pairs.values()
+        )
+        print(
+            "order differences", changes, "of", sum(len(p) > 1 for p in pairs.values())
+        )
+        from collections import Counter
+
+        print(
+            "expected / received",
+            Counter((rows[i]["gold"], results[i].get("choice")) for i in idx),
+        )
         print(
             group,
             "all",

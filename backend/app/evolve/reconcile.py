@@ -16,8 +16,8 @@ from app.models.workout import WorkoutSession as Session
 async def matches(db, uid, event):
     f = event["fields"]
     rows = list(
-        await db.scalars(
-            select(Line)
+        await db.execute(
+            select(Line, Session.feedback_data, Session.plan_id)
             .join(Session)
             .where(
                 Session.user_id == uid,
@@ -28,13 +28,23 @@ async def matches(db, uid, event):
             .order_by(Session.created_at, Line.id)
         )
     )
-    return [x for x in rows if any(s.get("reps") for s in x.sets_data)]
+    result = []
+    for line, feedback, plan in rows:
+        if any(s.get("reps") for s in line.sets_data):
+            line.attribution = (
+                "额外训练"
+                if (feedback or {}).get("evolve_attribution") == "extra"
+                else ("计划训练" if plan else "手动记录")
+            )
+            result.append(line)
+    return result
 
 
 def version(rows):
     return hashlib.sha256(
         json.dumps(
-            [(r.session_id, r.id, r.sets_data) for r in rows], sort_keys=True
+            [(r.session_id, r.id, r.attribution, r.sets_data) for r in rows],
+            sort_keys=True,
         ).encode()
     ).hexdigest()
 
@@ -43,9 +53,13 @@ def choices(rows):
     out = []
     for i, row in enumerate(rows, 1):
         sets = [s for s in row.sets_data if s.get("reps")]
-        label = f"{i} · {row.exercise_name or '同动作'} {len(sets)} 组 · 首组 {sets[0].get('weight_kg') or 0}kg × {sets[0]['reps']}"
+        label = f"{i} · {row.attribution} · {row.exercise_name or '同动作'} {len(sets)} 组 · 首组 {sets[0].get('weight_kg') or 0}kg × {sets[0]['reps']}"
         out.append({"id": row.id, "label": label})
-    return {"version": version(rows), "rows": out}
+    return {
+        "version": version(rows),
+        "rows": out,
+        "can_plan": all(r.attribution == "额外训练" for r in rows),
+    }
 
 
 async def owner(db, uid, target):
@@ -61,6 +75,10 @@ async def owner(db, uid, target):
 def check(rows, resolution):
     if resolution["version"] != version(rows) or not rows:
         raise HTTPException(409, "训练已变化，请重新核对。")
+    if resolution["action"] == "planned":
+        if any(r.attribution != "额外训练" for r in rows):
+            raise HTTPException(409, "已有可归属的记录，请选择追加或更正。")
+        return None
     if resolution["action"] == "separate":
         return None
     row = next((x for x in rows if x.id == resolution["target"]), None)
@@ -73,6 +91,8 @@ async def apply(db, uid, event):
     decision = event.pop("resolution")
     row = check(await matches(db, uid, event), decision)
     if row is None:
+        if decision["action"] == "separate":
+            event["attribution"] = "extra"
         return
     data = [s.model_dump() for s in actual_sets(event["fields"])]
     if decision["action"] == "append":
@@ -135,5 +155,8 @@ async def log_once(db, uid, body, stage):
         db, uid, body, session_key=key if body.client_request_id else None
     )
     if body.client_request_id:
-        session.feedback_data = {"manual_hash": digest}
+        session.feedback_data = {
+            "manual_hash": digest,
+            **({"evolve_attribution": "extra"} if body.separate_session else {}),
+        }
     return session

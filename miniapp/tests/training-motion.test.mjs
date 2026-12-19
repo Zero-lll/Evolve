@@ -4,14 +4,19 @@ import { deferred } from './helpers/page-runtime.mjs'
 import { interactionRuntime, manualClock } from './helpers/interaction-runtime.mjs'
 
 const exercise = { id: 'sx', exercise_id: 'e', exercise_name: '测试卧推', target_sets: 2, target_reps: '8', rest_seconds: 90, sets_data: [], previous_sets_data: [] }
-const blank = { id: 's', status: 'in_progress', started_at: '2026-09-10T01:00:00Z', total_sets: 0, total_volume_kg: 0, exercises: [exercise] }
-async function setup ({ storedPreference = false, setGate, failRest = false, lostSet = false, personalRecord = false, initialSession = blank } = {}) {
+const blank = { id: 's', revision: 0, status: 'in_progress', started_at: '2026-09-10T01:00:00Z', total_sets: 0, total_volume_kg: 0, exercises: [exercise] }
+async function setup ({ storedPreference = false, setGate, conflict = false, failRest = false, lostSet = false, personalRecord = false, initialSession = blank } = {}) {
   const hooks = {}, storage = new Map([['fitness_reduce_motion_v1', storedPreference]]), calls = { sets: [], rests: [], reads: 0, planReads: 0, toasts: [], completes: [], earlyEnds: [], navigations: [], preferenceReads: 0 }, clock = manualClock()
   let current = structuredClone(initialSession), shouldFailRest = failRest
   const api = {
     active: async () => { calls.reads++; return current }, plans: async () => { calls.planReads++; return [] },
+    detail: async () => ({ ...current, revision: 4 }),
     recordSet: async (...args) => {
       calls.sets.push(args)
+      if (conflict) {
+        conflict = false
+        throw Object.assign(new Error('版本冲突'), { statusCode: 409 })
+      }
       const [, , number, reps, weight, started] = args
       if (setGate) await setGate.promise
       current = { ...current, total_sets: 1, exercises: [{ ...exercise, sets_data: [{ set_number: number, reps, weight_kg: weight, rest_started_at: started, is_personal_record: personalRecord }] }] }
@@ -221,5 +226,17 @@ test('previously early-ended records still show their preserved result and detai
   await page.click('ended-detail')
   assert.deepEqual(page.calls.navigations, [{ url: '/pages/workout-detail/index?id=s' }])
   assert.equal(page.calls.earlyEnds.length, 0); assert.equal(page.calls.completes.length, 0)
+  page.unmount()
+})
+
+
+test('conflicting device reloads revision without silently retrying the set', async () => {
+  const page = await setup({ conflict: true })
+  await page.click('set-save'); await page.flush()
+  assert.match(page.text(), /已重新读取训练/)
+  assert.equal(page.calls.sets.length, 1)
+  assert.equal(page.calls.sets[0][6], 0)
+  await page.click('set-save'); await page.flush()
+  assert.equal(page.calls.sets[1][6], 4)
   page.unmount()
 })

@@ -10,6 +10,7 @@ from app.evolve import execution, memory
 from app.evolve.events import Metric
 from app.evolve.rolling import digest, records, schedule
 from app.models.agent import AgentProposal
+from app.models.workout import WorkoutPlan
 from app.services.training_lifecycle import TRAINING_TIMEZONE, lock_training_user
 
 
@@ -45,7 +46,16 @@ async def report(db, uid):
     corrected = sum(bool(x.get("corrected")) for x in data)
     times = [x["capture_ms"] for x in data if x.get("capture_ms") is not None]
     until = end.astimezone(TRAINING_TIMEZONE).date()
-    actual, _ = await execution.observations(db, uid, until, trial=(begin, end))
+    plan_id = await db.scalar(
+        select(WorkoutPlan.id).where(
+            WorkoutPlan.user_id == uid,
+            WorkoutPlan.is_active,
+            WorkoutPlan.hidden_at.is_(None),
+        )
+    )
+    actual, _ = await execution.observations(
+        db, uid, until, trial=(begin, end), plan_id=plan_id
+    )
     edits = [
         p
         for p in log

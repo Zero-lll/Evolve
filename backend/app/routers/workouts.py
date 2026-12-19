@@ -555,6 +555,25 @@ async def get_session(
     return await build_session_detail(db, session)
 
 
+def check_revision(session, expected):
+    current = (session.feedback_data or {}).get("session_revision", 0)
+    if expected is None and (session.feedback_data or {}).get("revision_required"):
+        raise HTTPException(409, "本次训练已启用版本核对，请更新客户端再继续。")
+    if expected is not None and expected != current:
+        raise HTTPException(409, "训练已在其他设备更新，请重新核对。")
+    if expected is not None:
+        session.feedback_data = {**(session.feedback_data or {}), "revision_required": True}
+    return current
+
+
+async def save_revision(db, session, revision):
+    session.feedback_data = {**(session.feedback_data or {}), "session_revision": revision + 1}
+    await db.flush()
+    detail = await build_session_detail(db, session)
+    await db.commit()
+    return detail
+
+
 @router.put(
     "/sessions/{session_id}/exercises/{session_exercise_id}/sets/{set_number}",
     response_model=WorkoutSessionDetail,
@@ -613,6 +632,11 @@ async def record_workout_set(
         ),
         None,
     )
+    if existing_index is not None and all(
+        sets_data[existing_index].get(k) == record[k] for k in ("reps", "weight_kg")
+    ):
+        return await build_session_detail(db, session)
+    revision = check_revision(session, body.expected_revision)
     if existing_index is None:
         record['recorded_at'] = datetime.now(timezone.utc).isoformat()
         if body.finished_at is not None:
@@ -625,8 +649,7 @@ async def record_workout_set(
         sets_data[existing_index] = {**sets_data[existing_index], **record}
     sets_data.sort(key=lambda item: item.get("set_number", 0))
     exercise.sets_data = sets_data
-    await db.commit()
-    return await build_session_detail(db, session)
+    return await save_revision(db, session, revision)
 
 
 @router.post(
@@ -648,8 +671,14 @@ async def complete_session(
     )
     if not session:
         raise HTTPException(status_code=404, detail="训练记录不存在")
+    import hashlib
+    digest = hashlib.sha256(body.model_dump_json().encode()).hexdigest()
     if session.status != "in_progress":
+        if (session.status == "completed" and body.expected_revision is not None
+                and (session.feedback_data or {}).get("completion_digest") == digest):
+            return await build_session_detail(db, session)
         raise HTTPException(status_code=409, detail="训练已经完成")
+    revision = check_revision(session, body.expected_revision)
 
     exercises = (await db.execute(
         select(SessionExercise).where(SessionExercise.session_id == session.id)
@@ -704,6 +733,8 @@ async def complete_session(
         if feedback_fields.intersection(body.model_fields_set)
         else {}
     )
+    if body.expected_revision is not None:
+        session.feedback_data['completion_digest'] = digest
     session.adjustments_data = adjustments
     session.adaptive_proposal_id = proposal.id if proposal is not None else None
 
@@ -719,8 +750,7 @@ async def complete_session(
     session.duration_min = body.duration_min or elapsed_minutes
     if body.notes is not None:
         session.notes = body.notes
-    await db.commit()
-    result = await build_session_detail(db, session)
+    result = await save_revision(db, session, revision)
     if adaptive_status in {"blocked_by_existing", "failed"}:
         result.adaptive_adjustment_status = adaptive_status
     return result
@@ -749,15 +779,15 @@ async def record_rest(session_id: str, session_exercise_id: str, set_number: int
         raise HTTPException(409, '该组休息已经记录，不可重复覆盖')
     if session.status != 'in_progress':
         raise HTTPException(409, '训练已结束，不能补写未知休息')
+    revision = check_revision(session, body.expected_revision)
     record.update(expected)
     record['rest_source'] = 'client_timer'
     exercise.sets_data = records
-    await db.commit()
-    return await build_session_detail(db, session)
+    return await save_revision(db, session, revision)
 
 
 @router.post('/sessions/{session_id}/finish-early', response_model=WorkoutSessionDetail)
-async def finish_early(session_id: str, current_user: User = Depends(get_billed_user), db: AsyncSession = Depends(get_db)):
+async def finish_early(session_id: str, expected_revision: int | None = None, current_user: User = Depends(get_billed_user), db: AsyncSession = Depends(get_db)):
     await lock_training_user(db, current_user.id)
     session = await get_user_workout_session(db, user_id=current_user.id, session_id=session_id)
     if session is None:
@@ -766,18 +796,19 @@ async def finish_early(session_id: str, current_user: User = Depends(get_billed_
         return await build_session_detail(db, session)
     if session.status != 'in_progress':
         raise HTTPException(409, '训练已经完成，不能改为提前结束')
+    revision = check_revision(session, expected_revision)
     now = datetime.now(timezone.utc)
     started = session.started_at.replace(tzinfo=timezone.utc) if session.started_at.tzinfo is None else session.started_at
     session.status = 'ended_early'
     session.completed_at = now
     session.duration_min = max(1, round((now - started).total_seconds() / 60))
-    await db.commit()
-    return await build_session_detail(db, session)
+    return await save_revision(db, session, revision)
 
 
 @router.delete("/sessions/{session_id}", status_code=204)
 async def abandon_session(
     session_id: str,
+    expected_revision: int | None = None,
     current_user: User = Depends(get_billed_user),
     db: AsyncSession = Depends(get_db),
 ):
@@ -792,6 +823,7 @@ async def abandon_session(
         raise HTTPException(status_code=404, detail="训练记录不存在")
     if session.status != "in_progress":
         raise HTTPException(status_code=409, detail="已完成的训练不能放弃")
+    check_revision(session, expected_revision)
     await db.execute(
         delete(SessionExercise).where(SessionExercise.session_id == session.id)
     )

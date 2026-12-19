@@ -41,6 +41,7 @@ export default function Capture({voice,old,initial,close,allowAuto}: Props) {
     persist(value)
   }
   const [draft, setDraft] = useState<Preview>()
+  const [followUp,setFollowUp]=useState('')
   const [auto,setAuto] = useState(true)
   const adjustable = allowAuto && !replaceId && canAdjust(draft)
   const [original, setOriginal] = useState('')
@@ -124,15 +125,15 @@ export default function Capture({voice,old,initial,close,allowAuto}: Props) {
     finally { locked.current = false; setBusy(false) }
   }
   const [duplicate,setConflict]=useState<Preview['conflict']>()
-  function preview(note: boolean, resolution?:import('../api').Resolution) {
+  function preview(note: boolean, resolution?:import('../api').Resolution, extra=false) {
     setConflict(undefined)
     if (!text.trim()) return setError('先写一句想记住的事吧。')
     void run(async () => {
       noteMode.current=note
       persist(text)
       const source = !original ? 'text' : original === text ? 'voice' : 'voice_edited'
-      const result = await evolveApi.preview(text.trim(), source, replaceId, note, flow.current, Math.min(86400000, Math.max(0, Date.now() - opened.current)),resolution)
-      if(result.conflict)setConflict(result.conflict)
+      const result = await evolveApi.preview(text.trim(), source, replaceId, note, flow.current, Math.min(86400000, Math.max(0, Date.now() - opened.current)),resolution,extra)
+      if(result.conflict){setDraft(undefined);setConflict(result.conflict)}
       if (result.questions.length) setError(result.questions.join(' '))
       else setDraft(result)
     })
@@ -147,6 +148,17 @@ export default function Capture({voice,old,initial,close,allowAuto}: Props) {
     persist(text,request)
     const result=await evolveApi.decide(request.id,request.version,'confirm',request.auto)
     if(result.status!=='applied')throw new Error('请核对保存状态。')
+    if (result.planning_question && saved.active()) {
+      saved.store('')
+      setPending(undefined)
+      setDraft(undefined)
+      setText('')
+      setOriginal('')
+      opened.current=Date.now()
+      flow.current=Date.now().toString(16)+Math.random().toString(16).slice(2).padEnd(12,'0')
+      setFollowUp(result.planning_question)
+      return
+    }
     completed(result.planning_review?'已记下，多日调期请到今日计划确认':result.adjustment?'已记下，短期计划已自动调整':result.adjustment_skipped?'已记下，请核对计划':draft?captureFeedback(draft):'已确认保存',result.planning_review?.day || result.adjustment?.day || request.date)
   }
   function reconcile(retry=false){
@@ -176,7 +188,7 @@ export default function Capture({voice,old,initial,close,allowAuto}: Props) {
         try{ await evolveApi.decide(draft.proposal_id,draft.version,'reject') }
         catch{ Taro.showToast({title:'预览过期后自动失效',icon:'none'}) }
       }
-      if(leave){saved.store('');close(false)}
+      if(leave){saved.store('');close(Boolean(followUp))}
       else setDraft(undefined)
     })
   }
@@ -190,10 +202,12 @@ export default function Capture({voice,old,initial,close,allowAuto}: Props) {
       <Text className='ev-title'>{pending?'核对保存结果':replaceId ? '纠正记忆' : draft ? '确认一下' : '记一笔'}</Text>
       <Button disabled={busy} onClick={async()=>{
         if(pending)return close(false)
+        if(followUp && !text.trim())return completed('已记下，计划未变')
         if(text.trim() && text!==old?.evidence && !(await Taro.showModal({title:'丢弃这次输入？',content:'取消后将清除本机草稿。',confirmText:'丢弃',cancelText:'继续编辑'})).confirm)return
         decide('reject',true)
       }}>{pending?'稍后核对':'取消'}</Button>
     </View>
+    {!!followUp && !draft && !pending && <Text className='ev-hint'>已记下，计划未变。{followUp}</Text>}
     {!!warning && <Text className='ev-warning'>{warning}</Text>}
     {pending ? <>
       <Text className='ev-hint'>{busy?'正在确认保存…':'上次保存结果尚未确认。重试会先查询原记录，不会另建一条。'}</Text>
@@ -211,6 +225,10 @@ export default function Capture({voice,old,initial,close,allowAuto}: Props) {
         <Text>{detail(x)}</Text>
         {x.previous_text && <Text className='ev-warning'>{x.operation === 'DELETE' ? '将删除这条记录及关联补记' : '将替换「' + x.previous_text + '」'}</Text>}
       </View>)}
+      {!replaceId && draft.events.some(x=>x.topic==='workout' && !x.resolution && !x.replaces && x.operation!=='DELETE') && <View className='ev-row'>
+        <Text className='ev-hint'>额外训练，不计入计划完成度</Text>
+        <Switch checked={draft.events.some(x=>x.attribution==='extra')} disabled={busy} color='#52745c' onChange={e=>preview(false,undefined,e.detail.value)} />
+      </View>}
       {adjustable && <View className='ev-row'>
         <Text className='ev-hint'>这次允许教练调整未来 7 天 · 可撤销</Text>
         <Switch checked={auto} disabled={busy} color='#52745c' onChange={e=>setAuto(e.detail.value)} />
@@ -228,7 +246,8 @@ export default function Capture({voice,old,initial,close,allowAuto}: Props) {
           <Button disabled={busy} onClick={()=>preview(false,{action:'append',target:row.id,version:duplicate.version})}>把本次输入作为追加组</Button>
           <Button disabled={busy} onClick={()=>preview(false,{action:'correct',target:row.id,version:duplicate.version})}>用本次输入替换这条的全部组</Button>
         </View>)}
-        <Button disabled={busy} onClick={()=>preview(false,{action:'separate',version:duplicate.version})}>这是另一次训练</Button>
+        {duplicate.can_plan && <Button disabled={busy} onClick={()=>preview(false,{action:'planned',version:duplicate.version})}>这次按计划训练</Button>}
+        <Button disabled={busy} onClick={()=>preview(false,{action:'separate',version:duplicate.version})}>额外训练，不计入计划完成度</Button>
         <Button disabled={busy} onClick={()=>{setConflict(undefined);setError('')}}>取消保存</Button>
       </View>}
       <View className='ev-row'>

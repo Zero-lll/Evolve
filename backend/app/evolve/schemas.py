@@ -7,13 +7,14 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class Resolution(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    action: Literal["separate", "correct", "append"]
+    action: Literal["separate", "correct", "append", "planned"]
     target: str | None = Field(None, max_length=80)
     version: str = Field(pattern="^[0-9a-f]{64}$")
 
 
 class Capture(BaseModel):
     resolution: Resolution | None = None
+    extra_session: bool = Field(False, strict=True)
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     text: str = Field(min_length=1, max_length=800)
     flow: str | None = Field(default=None, pattern=r"^[a-f0-9]{16,40}$")

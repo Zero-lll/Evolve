@@ -211,6 +211,16 @@ async def preview(db: AsyncSession, uid, body, *, model_hint=None):
         errors.append("纠正时请只提供一条同类型记录。")
     conflict = None
     workouts = [e for e in events if e["topic"] == "workout"]
+    if body.extra_session:
+        if (
+            old
+            or body.resolution
+            or not workouts
+            or any(e.get("operation") == "DELETE" for e in workouts)
+        ):
+            raise HTTPException(409, "只能把新记录标为额外训练。")
+        for workout in workouts:
+            workout["attribution"] = "extra"
     if body.resolution and (old or len(workouts) != 1 or len(events) != 1):
         raise HTTPException(409, "请单独核对一个动作。")
     if not old:
@@ -381,6 +391,11 @@ async def _retire(db, uid, row, status, replacement=None):
         if not pair:
             raise HTTPException(409, "原训练已发生变化，请重新核对。")
         session, exercise = pair
+        if (
+            replacement
+            and (session.feedback_data or {}).get("evolve_attribution") == "extra"
+        ):
+            replacement["attribution"] = "extra"
         if replacement and replacement["date"] == data["date"]:
             from app.services.exercise_energy import classification_snapshot
             from app.services.workout_logging import validate_owned_exercises
@@ -435,8 +450,8 @@ async def _stage_workouts(db, uid, events):
     days = defaultdict(list)
     for item in events:
         if item["topic"] == "workout" and not item.get("session_id"):
-            days[item["date"]].append(item)
-    for day, batch in days.items():
+            days[item["date"], item.get("attribution")].append(item)
+    for (day, attribution), batch in days.items():
         exercises = []
         for item in batch:
             f = item["fields"]
@@ -449,6 +464,11 @@ async def _stage_workouts(db, uid, events):
         session = await stage_manual_session(
             db, uid, WorkoutSessionCreate(trained_at=day, exercises=exercises)
         )
+        if attribution == "extra":
+            session.feedback_data = {
+                **(session.feedback_data or {}),
+                "evolve_attribution": "extra",
+            }
         await db.flush()
         links = (
             await db.scalars(

@@ -194,6 +194,7 @@ class WorkoutSessionStart(BaseModel):
 
 
 class WorkoutSetRecord(BaseModel):
+    expected_revision: int | None = Field(default=None, ge=0, strict=True)
     reps: int = Field(ge=1, le=1000)
     weight_kg: float | None = Field(default=None, ge=0, le=1000)
     finished_at: datetime | None = None
@@ -207,6 +208,7 @@ class WorkoutSetRecord(BaseModel):
 
 
 class WorkoutRestRecord(BaseModel):
+    expected_revision: int | None = Field(default=None, ge=0, strict=True)
     model_config = {'extra': 'forbid'}
     event_id: str = Field(min_length=8, max_length=100)
     actual_rest_seconds: int = Field(ge=0, le=86400)
@@ -239,6 +241,7 @@ class WorkoutFeedback(BaseModel):
 
 
 class WorkoutSessionComplete(WorkoutFeedback):
+    expected_revision: int | None = Field(default=None, ge=0, strict=True)
     duration_min: int | None = Field(default=None, ge=1, le=1440)
     notes: str | None = Field(default=None, max_length=2000)
 
@@ -305,6 +308,7 @@ class AdaptiveAdjustmentProposalResponse(BaseModel):
 
 
 class WorkoutSessionDetail(WorkoutSessionResponse):
+    revision: int = 0
     energy_classification_version: int = 0
     plan_name: str | None = None
     orphaned: bool = False

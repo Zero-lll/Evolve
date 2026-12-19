@@ -345,6 +345,10 @@ async def build_session_detail(
     total_sets = 0
     total_reps = 0
     total_volume = 0.0
+    # Appended sets have distinct row IDs, but share the exercise and session.
+    session_sets: dict[str, list[dict]] = {}
+    for line in exercises:
+        session_sets.setdefault(line.exercise_id, []).extend(normalized_sets(line.sets_data))
     for item in exercises:
         sets_data = normalized_sets(item.sets_data)
         source = catalog.get(item.exercise_id)
@@ -356,7 +360,7 @@ async def build_session_detail(
             for history_item in history
             for history_set in normalized_sets(history_item.sets_data)
         ]
-        best_weight, best_reps = best_performance([*all_sets, *sets_data])
+        best_weight, best_reps = best_performance([*all_sets, *session_sets[item.exercise_id]])
         sets_count, reps, volume = sets_metrics(sets_data)
         total_sets += sets_count
         total_reps += reps
@@ -393,6 +397,12 @@ async def build_session_detail(
     result.total_reps = total_reps
     result.total_volume_kg = round(total_volume, 1)
     feedback_data = session.feedback_data if isinstance(session.feedback_data, dict) else {}
+    feedback_data = dict(feedback_data)
+    result.revision = feedback_data.pop("session_revision", 0)
+    feedback_data.pop("revision_required", None)
+    feedback_data.pop("completion_digest", None)
+    feedback_data.pop("manual_hash", None)
+    feedback_data.pop("evolve_attribution", None)
     result.feedback = WorkoutFeedback.model_validate(feedback_data) if feedback_data else None
     adjustment_data = session.adjustments_data if isinstance(session.adjustments_data, list) else []
     result.adjustments = [

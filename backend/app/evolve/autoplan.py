@@ -134,6 +134,14 @@ async def adjust(db, uid, pid, ids, selection):
                 return
             token, code = await personal_ai.pick(db, uid, "plan", data, data)
             if token:
+                if code == "Q":
+                    if (await rolling.schedule(db, uid))["revision"] != s[
+                        "revision"
+                    ] or token != await personal_ai.current(db, uid):
+                        return
+                    return {
+                        "question": f"{chosen['day']} 的训练可以换到哪天？请说出具体日期和可练分钟数，也可以先保持原计划。"
+                    }
                 proposed = personal_ai.resolve_plan(s, options, data, code)
                 if not proposed:
                     return

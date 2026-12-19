@@ -9,13 +9,16 @@ from app.evolve.completion import actual_sets, evaluate
 from app.models.workout import PlannedExercise, SessionExercise, WorkoutSession
 
 
-async def observations(db, uid, today, *, trial=None):
+async def observations(db, uid, today, *, trial=None, plan_id=None, trained_days=None):
     rows = await db.execute(
         select(
             WorkoutSession.trained_at,
             WorkoutSession.id,
             SessionExercise.exercise_id,
             SessionExercise.sets_data,
+            WorkoutSession.day_of_week,
+            WorkoutSession.plan_id,
+            WorkoutSession.feedback_data,
         )
         .join(SessionExercise, SessionExercise.session_id == WorkoutSession.id)
         .order_by(SessionExercise.id)
@@ -27,12 +30,24 @@ async def observations(db, uid, today, *, trial=None):
         )
     )
     counts = {}
-    for day, sid, exercise, sets in rows:
+    sources = {}
+    for day, sid, exercise, sets, weekday, owner, feedback in rows:
         rows_for_exercise = list(actual_sets(sets))
-        if rows_for_exercise:
-            counts.setdefault(str(day), {}).setdefault(sid, {}).setdefault(
-                exercise, []
-            ).extend(rows_for_exercise)
+        if not rows_for_exercise:
+            continue
+        if trained_days is not None:
+            trained_days.add(str(day))
+        if owner and weekday and weekday != day.isoweekday():
+            continue
+        if (feedback or {}).get("evolve_attribution") == "extra" or (
+            owner and plan_id and owner != plan_id
+        ):
+            continue
+        sources[sid] = bool(owner)
+        counts.setdefault(str(day), {}).setdefault(sid, {}).setdefault(
+            exercise, []
+        ).extend(rows_for_exercise)
+    counts = attributed(counts, sources)
     active = await db.scalar(
         select(WorkoutSession)
         .where(WorkoutSession.user_id == uid, WorkoutSession.status == "in_progress")
@@ -40,6 +55,25 @@ async def observations(db, uid, today, *, trial=None):
         .limit(1)
     )
     return counts, active
+
+
+def attributed(counts, sources):
+    """One owner per exercise/day. Never resolve ties using performance."""
+    result = {}
+    for day, sessions in counts.items():
+        owners = {}
+        for sid, items in sessions.items():
+            for exercise in items:
+                owners.setdefault(exercise, []).append(sid)
+        for exercise, ids in owners.items():
+            linked = [sid for sid in ids if sources[sid]]
+            candidates = linked or ids
+            if len(candidates) == 1:
+                sid = candidates[0]
+                result.setdefault(day, {}).setdefault(sid, {})[exercise] = sessions[
+                    sid
+                ][exercise]
+    return result
 
 
 def followed(changes, counts):

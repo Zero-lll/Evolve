@@ -236,7 +236,10 @@ async def schedule(db, uid):
         )
     )
     ids = {r.id for r in rows}
-    counts, running = await execution.observations(db, uid, today)
+    trained_days = set()
+    counts, running = await execution.observations(
+        db, uid, today, plan_id=plan.id if plan else None, trained_days=trained_days
+    )
     actual = {day: min(sessions) for day, sessions in counts.items()}
     running_day = str(running.trained_at) if running else None
     review = await patterns.review(db, uid, snapshot=(today, moment, plan, rows))
@@ -409,6 +412,7 @@ async def schedule(db, uid):
             blocked,
             sorted(ids),
             counts,
+            sorted(trained_days),
             running.id if running else None,
             [x.id for x in log],
             pref,
@@ -461,7 +465,18 @@ async def schedule(db, uid):
             )
             day["estimate"] = day["minutes"]
     await rhythm.suggest(
-        db, uid, result, events, counts, history, log, validate, digest, moment, reset
+        db,
+        uid,
+        result,
+        events,
+        counts,
+        history,
+        log,
+        validate,
+        digest,
+        moment,
+        reset,
+        trained_days=trained_days,
     )
     return result
 

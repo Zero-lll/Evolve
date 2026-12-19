@@ -71,7 +71,9 @@ async def decide(pid: str, body: Decision, user: Account, db: DB):
 
             try:
                 change = await adjust(db, user.id, pid, result["memory_ids"], selection)
-                if change:
+                if change and change.get("question"):
+                    result["planning_question"] = change["question"]
+                elif change:
                     result[
                         "planning_review" if change.get("review") else "adjustment"
                     ] = change

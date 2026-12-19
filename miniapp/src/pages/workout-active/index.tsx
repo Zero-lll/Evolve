@@ -101,24 +101,40 @@ export default function ActiveWorkoutPage () {
     }
   }, [rest, motion.visible])
 
+  const refreshConflict = async (err: unknown) => {
+    if ((err as {statusCode?: number} | null)?.statusCode !== 409 || !session) return
+    setFeedbackOpen(false)
+    try {
+      const latest = await workoutApi.detail(session.id)
+      setSession(latest)
+      const restored = recoverRest(latest)
+      restRef.current = restored
+      setRest(restored)
+      setError('已重新读取训练，请核对最新记录。本次操作未自动重试。')
+    } catch {
+      setError('训练有变化，请重新读取后再操作。')
+    }
+  }
+
   const persistRest = async (reason: 'next_set' | 'workout_ended') => {
     const current = restRef.current
-    if (!current) return
+    if (!current || !session) return
     const token = motion.capture()
     const ended = endRest(current, reason)
     saveRest(ended)
     restRef.current = ended; setRest(ended)
-    const updated = await workoutApi.recordRest(ended.sessionId, ended.exerciseId, ended.setNumber, restPayload(ended))
+    const updated = await workoutApi.recordRest(ended.sessionId, ended.exerciseId, ended.setNumber, { ...restPayload(ended), expected_revision: session.revision })
     clearRest(ended.sessionId)
     restRef.current = null; setRest(null); setSession(updated)
     if (reason === 'next_set' && motion.pulse('rest-exit', token, motionTiming.state)) setExitedRest(ended)
+    return updated.revision
   }
 
   const finishRest = async () => {
     if (busy.current) return
     busy.current = true; setSaving(true); setError('')
     try { await persistRest('next_set') }
-    catch (e) { setError(errorMessage(e, '休息记录保存失败，点击重试会保留原结束时刻')) }
+    catch (e) { setError(errorMessage(e, '休息记录保存失败，点击重试会保留原结束时刻')); await refreshConflict(e) }
     finally { busy.current = false; setSaving(false) }
   }
 
@@ -156,7 +172,8 @@ export default function ActiveWorkoutPage () {
         setNumber,
         reps,
         weightKg,
-        journal ? new Date(journal.startedAt).toISOString() : undefined
+        journal ? new Date(journal.startedAt).toISOString() : undefined,
+        session.revision
       )
       setSession(updated)
       motion.pulse(`set:${exercise.id}:${setNumber}`, token)
@@ -177,6 +194,8 @@ export default function ActiveWorkoutPage () {
     } catch (requestError) {
       const message = errorMessage(requestError, '本组保存失败')
       setError(message)
+      if (!existing && (requestError as {statusCode?: number} | null)?.statusCode === 409) clearRest(session.id)
+      await refreshConflict(requestError)
       throw requestError
     } finally {
       setSaving(false)
@@ -196,12 +215,13 @@ export default function ActiveWorkoutPage () {
     setSaving(true)
     setError('')
     try {
-      await persistRest('workout_ended')
-      const completed = await workoutApi.complete(session.id, feedback)
+      const revision = await persistRest('workout_ended') ?? session.revision
+      const completed = await workoutApi.complete(session.id, { ...feedback, expected_revision: revision })
       setSession(completed)
       setFeedbackOpen(false)
     } catch (requestError) {
       setError(errorMessage(requestError, '无法完成训练'))
+      await refreshConflict(requestError)
     } finally {
       setSaving(false)
       busy.current = false
@@ -219,10 +239,11 @@ export default function ActiveWorkoutPage () {
     if (!result.confirm) return
     setSaving(true)
     try {
-      await workoutApi.abandon(session.id)
+      await workoutApi.abandon(session.id, session.revision)
       await Taro.navigateBack()
     } catch (requestError) {
       setError(errorMessage(requestError, '无法放弃训练'))
+      await refreshConflict(requestError)
     } finally {
       setSaving(false)
     }

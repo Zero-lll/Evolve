@@ -43,12 +43,12 @@ export const workoutApi = {
     `/workouts/sessions/${encodeURIComponent(id)}/energy-classifications`, { method: 'PUT', data }
   ),
   removeArchived: (id: string) => apiRequest<void>(`/workouts/plans/${encodeURIComponent(id)}`, { method: 'DELETE' }),
-  finishEarly: (id: string) => apiRequest<WorkoutSession>(`/workouts/sessions/${encodeURIComponent(id)}/finish-early`, { method: 'POST' }),
+  finishEarly: (id: string, revision: number) => apiRequest<WorkoutSession>(`/workouts/sessions/${encodeURIComponent(id)}/finish-early`, { method: 'POST', query: { expected_revision: revision } }),
   history: () => apiRequest<WorkoutSession[]>('/workouts/sessions'),
   progress: (weeks = 8, weekStart?: string) => apiRequest<WorkoutProgress>('/workouts/sessions/progress', {
     query: { weeks, ...(weekStart ? { week_start: weekStart } : {}) }
   }),
-  recordRest: (sessionId: string, exerciseId: string, setNumber: number, data: { event_id: string, actual_rest_seconds: number, end_reason: 'next_set' | 'workout_ended' }) => apiRequest<WorkoutSession>(
+  recordRest: (sessionId: string, exerciseId: string, setNumber: number, data: { expected_revision: number, event_id: string, actual_rest_seconds: number, end_reason: 'next_set' | 'workout_ended' }) => apiRequest<WorkoutSession>(
     `/workouts/sessions/${sessionId}/exercises/${exerciseId}/sets/${setNumber}/rest`, { method: 'PUT', data }
   ),
   start: (planId: string, dayOfWeek: number, rollingRevision?: string) => apiRequest<WorkoutSession>(
@@ -63,21 +63,22 @@ export const workoutApi = {
     sessionExerciseId: string,
     setNumber: number,
     reps: number,
-    weightKg?: number | null,
-    finishedAt?: string
+    weightKg: number | null,
+    finishedAt: string | undefined,
+    revision: number
   ) => apiRequest<WorkoutSession>(
     `/workouts/sessions/${sessionId}/exercises/${sessionExerciseId}/sets/${setNumber}`,
     {
       method: 'PUT',
-      data: { reps, weight_kg: weightKg != null ? weightKg : null, ...(finishedAt ? { finished_at: finishedAt } : {}) }
+      data: { expected_revision: revision, reps, weight_kg: weightKg != null ? weightKg : null, ...(finishedAt ? { finished_at: finishedAt } : {}) }
     }
   ),
   complete: (sessionId: string, data: WorkoutCompleteInput) => apiRequest<WorkoutSession>(
     `/workouts/sessions/${sessionId}/complete`,
     { method: 'POST', data }
   ),
-  abandon: (sessionId: string) => apiRequest<void>(
+  abandon: (sessionId: string, revision: number) => apiRequest<void>(
     `/workouts/sessions/${sessionId}`,
-    { method: 'DELETE' }
+    { method: 'DELETE', query: { expected_revision: revision } }
   )
 }

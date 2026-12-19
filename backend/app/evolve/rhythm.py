@@ -127,7 +127,19 @@ async def learning_reset(db, uid, moment):
 
 
 async def suggest(
-    db, uid, snap, events, counts, history, log, validate, digest, moment, reset=None
+    db,
+    uid,
+    snap,
+    events,
+    counts,
+    history,
+    log,
+    validate,
+    digest,
+    moment,
+    reset=None,
+    *,
+    trained_days=None,
 ):
     if not snap["learning_enabled"] or not snap["base"] or snap["blocked"]:
         return
@@ -150,7 +162,9 @@ async def suggest(
         or snap["state"].get("free_note", {}).get("value", {}).get("no_adjust")
     ):
         return
-    groups = occurrences(events, counts, today, reset)
+    groups = occurrences(
+        events, trained_days if trained_days is not None else counts, today, reset
+    )
     days = {d["date"]: d for d in snap["week"]}
     recent = [
         p.payload_data
