@@ -1,0 +1,1739 @@
+{
+ "summary": {
+  "target": 176,
+  "action": 176,
+  "fact": 192,
+  "explanation": 192,
+  "plan": 176
+ },
+ "rows": [
+  {
+   "uid": 8,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 8,
+   "seq": 1,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 8,
+   "seq": 2,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 8,
+   "seq": 3,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 8,
+   "seq": 4,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 8,
+   "seq": 5,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 8,
+   "seq": 6,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 8,
+   "seq": 7,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 8,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 8,
+   "seq": 9,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 8,
+   "seq": 10,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 8,
+   "seq": 11,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 9,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 9,
+   "seq": 1,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 9,
+   "seq": 2,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 9,
+   "seq": 3,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 9,
+   "seq": 4,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 9,
+   "seq": 5,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 9,
+   "seq": 6,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 9,
+   "seq": 7,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 9,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 9,
+   "seq": 9,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 9,
+   "seq": 10,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 9,
+   "seq": 11,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 10,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 10,
+   "seq": 1,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 10,
+   "seq": 2,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 10,
+   "seq": 3,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 10,
+   "seq": 4,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 10,
+   "seq": 5,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 10,
+   "seq": 6,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 10,
+   "seq": 7,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 10,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 10,
+   "seq": 9,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 10,
+   "seq": 10,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 10,
+   "seq": 11,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 11,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 11,
+   "seq": 1,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 11,
+   "seq": 2,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 11,
+   "seq": 3,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 11,
+   "seq": 4,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 11,
+   "seq": 5,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 11,
+   "seq": 6,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 11,
+   "seq": 7,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 11,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 11,
+   "seq": 9,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 11,
+   "seq": 10,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 11,
+   "seq": 11,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 12,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 12,
+   "seq": 1,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 12,
+   "seq": 2,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 12,
+   "seq": 3,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 12,
+   "seq": 4,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 12,
+   "seq": 5,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 12,
+   "seq": 6,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 12,
+   "seq": 7,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 12,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 12,
+   "seq": 9,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 12,
+   "seq": 10,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 12,
+   "seq": 11,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 13,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 13,
+   "seq": 1,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 13,
+   "seq": 2,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 13,
+   "seq": 3,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 13,
+   "seq": 4,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 13,
+   "seq": 5,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 13,
+   "seq": 6,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 13,
+   "seq": 7,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 13,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 13,
+   "seq": 9,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 13,
+   "seq": 10,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 13,
+   "seq": 11,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 14,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 14,
+   "seq": 1,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 14,
+   "seq": 2,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 14,
+   "seq": 3,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 14,
+   "seq": 4,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 14,
+   "seq": 5,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 14,
+   "seq": 6,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 14,
+   "seq": 7,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 14,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 14,
+   "seq": 9,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 14,
+   "seq": 10,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 14,
+   "seq": 11,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 15,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 15,
+   "seq": 1,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 15,
+   "seq": 2,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 15,
+   "seq": 3,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 15,
+   "seq": 4,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 15,
+   "seq": 5,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 15,
+   "seq": 6,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 15,
+   "seq": 7,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 15,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 15,
+   "seq": 9,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 15,
+   "seq": 10,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 15,
+   "seq": 11,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 16,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 16,
+   "seq": 1,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 16,
+   "seq": 2,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 16,
+   "seq": 3,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 16,
+   "seq": 4,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 16,
+   "seq": 5,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 16,
+   "seq": 6,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 16,
+   "seq": 7,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 16,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 16,
+   "seq": 9,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 16,
+   "seq": 10,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 16,
+   "seq": 11,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 17,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 17,
+   "seq": 1,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 17,
+   "seq": 2,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 17,
+   "seq": 3,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 17,
+   "seq": 4,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 17,
+   "seq": 5,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 17,
+   "seq": 6,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 17,
+   "seq": 7,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 17,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 17,
+   "seq": 9,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 17,
+   "seq": 10,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 17,
+   "seq": 11,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 18,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 18,
+   "seq": 1,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 18,
+   "seq": 2,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 18,
+   "seq": 3,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 18,
+   "seq": 4,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 18,
+   "seq": 5,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 18,
+   "seq": 6,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 18,
+   "seq": 7,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 18,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 18,
+   "seq": 9,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 18,
+   "seq": 10,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 18,
+   "seq": 11,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 19,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 19,
+   "seq": 1,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 19,
+   "seq": 2,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 19,
+   "seq": 3,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 19,
+   "seq": 4,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 19,
+   "seq": 5,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 19,
+   "seq": 6,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 19,
+   "seq": 7,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 19,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 19,
+   "seq": 9,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 19,
+   "seq": 10,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 19,
+   "seq": 11,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 20,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 20,
+   "seq": 1,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 20,
+   "seq": 2,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 20,
+   "seq": 3,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 20,
+   "seq": 4,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 20,
+   "seq": 5,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 20,
+   "seq": 6,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 20,
+   "seq": 7,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 20,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 20,
+   "seq": 9,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 20,
+   "seq": 10,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 20,
+   "seq": 11,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 21,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 21,
+   "seq": 1,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 21,
+   "seq": 2,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 21,
+   "seq": 3,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 21,
+   "seq": 4,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 21,
+   "seq": 5,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 21,
+   "seq": 6,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 21,
+   "seq": 7,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 21,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 21,
+   "seq": 9,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 21,
+   "seq": 10,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 21,
+   "seq": 11,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 22,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 22,
+   "seq": 1,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 22,
+   "seq": 2,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 22,
+   "seq": 3,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 22,
+   "seq": 4,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 22,
+   "seq": 5,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 22,
+   "seq": 6,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 22,
+   "seq": 7,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 22,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 22,
+   "seq": 9,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 22,
+   "seq": 10,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 22,
+   "seq": 11,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 23,
+   "seq": 0,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 23,
+   "seq": 1,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 23,
+   "seq": 2,
+   "target": false,
+   "action": false,
+   "fact": true,
+   "explanation": true,
+   "plan": false
+  },
+  {
+   "uid": 23,
+   "seq": 3,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 23,
+   "seq": 4,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 23,
+   "seq": 5,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 23,
+   "seq": 6,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 23,
+   "seq": 7,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 23,
+   "seq": 8,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 23,
+   "seq": 9,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 23,
+   "seq": 10,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  },
+  {
+   "uid": 23,
+   "seq": 11,
+   "target": true,
+   "action": true,
+   "fact": true,
+   "explanation": true,
+   "plan": true
+  }
+ ]
+}

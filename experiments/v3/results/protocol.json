@@ -1,0 +1,38 @@
+{
+ "id": "case0-0",
+ "model": "qwen-flash",
+ "prompt": "coach-v3.1",
+ "calls": [
+  {
+   "trace": "582251ed79ef4a69b7c1cb2955e65b5c",
+   "attempt": 0,
+   "http": 200,
+   "inputs": 20,
+   "outputs": 10,
+   "micro_rmb": 0
+  },
+  {
+   "trace": "bd9060ae7f5b4eeba62250cfb634244a",
+   "attempt": 0,
+   "http": 200,
+   "inputs": 20,
+   "outputs": 10,
+   "micro_rmb": 0
+  }
+ ],
+ "mode": "mock",
+ "status": "ok",
+ "tools": [
+  "lookup:self"
+ ],
+ "result": {
+  "intent": "查询",
+  "events": [],
+  "operation": "NONE",
+  "action": "keep",
+  "minutes": null,
+  "answer": "仅做协议验证",
+  "evidence": []
+ },
+ "ms": 13.26
+}

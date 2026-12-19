@@ -7,10 +7,11 @@ from statistics import mean
 from sqlalchemy import select
 
 from app.evolve import memory
-from app.evolve.rolling import records
+from app.evolve.events import Metric
+from app.evolve.rolling import digest, records, schedule
 from app.models.agent import AgentProposal
 from app.models.workout import WorkoutSession
-from app.services.training_lifecycle import TRAINING_TIMEZONE
+from app.services.training_lifecycle import TRAINING_TIMEZONE, lock_training_user
 
 
 async def report(db, uid):
@@ -56,7 +57,23 @@ async def report(db, uid):
     }
     accepted = [x for x in actions if x["action"] == "accept"]
     scheduled = [x for x in accepted if x["changes"].get(x["day"])]
+    seen = Counter(
+        await db.scalars(
+            select(Metric.action).where(
+                Metric.user_id == uid,
+                Metric.cohort == "trial",
+                Metric.at.between(begin, end),
+            )
+        )
+    )
+    decisions = counts["keep"] + len(accepted)
+    executions = sum(x["day"] in actual for x in scheduled)
     return {
+        "suggestions_seen": seen["suggestion"],
+        "questions_seen": seen["question"],
+        "accept_rate": len(accepted) / decisions if decisions else None,
+        "reject_rate": counts["keep"] / decisions if decisions else None,
+        "execution_rate": executions / len(scheduled) if scheduled else None,
         "active": True,
         "days": days,
         "records": len(data),
@@ -71,3 +88,32 @@ async def report(db, uid):
         "unreasonable": counts["bad_plan"],
         "memory_errors": counts["bad_memory"],
     }
+
+
+async def seen(db, uid, day):
+    await lock_training_user(db, uid)
+    snap = await schedule(db, uid)
+    if not snap["trial"]:
+        return
+    row = next((x for x in snap["week"] if x["date"] == day), None)
+    if not row:
+        return
+    for action, value in [
+        ("question", snap["follow"]),
+        (
+            "suggestion",
+            row["proposal"] if row["proposal"]["action"] != "keep" else None,
+        ),
+    ]:
+        if not value:
+            continue
+        key = digest(
+            [uid, day if action == "suggestion" else snap["today"], action, value]
+        )
+        if not await db.scalar(
+            select(Metric.id).where(
+                Metric.user_id == uid, Metric.cohort == "trial", Metric.flow == key
+            )
+        ):
+            db.add(Metric(user_id=uid, cohort="trial", action=action, flow=key))
+    await db.commit()

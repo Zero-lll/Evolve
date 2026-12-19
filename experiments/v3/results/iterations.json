@@ -1,0 +1,341 @@
+{
+ "extract": {
+  "exact": 3,
+  "covered": 3,
+  "median_ms": 0.191,
+  "rows": [
+   {
+    "text": "今天不想练了，好累啊",
+    "missing": [
+     "subjective_fatigue",
+     "workout_intention"
+    ],
+    "extra": [],
+    "exact": false,
+    "covered": false,
+    "ms": 18.619
+   },
+   {
+    "text": "今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+    "missing": [
+     "emotional_state",
+     "workout_performance"
+    ],
+    "extra": [],
+    "exact": false,
+    "covered": false,
+    "ms": 1.239
+   },
+   {
+    "text": "今天卧推最后一组比计划多做了5个",
+    "missing": [
+     "workout_performance"
+    ],
+    "extra": [],
+    "exact": false,
+    "covered": false,
+    "ms": 0.285
+   },
+   {
+    "text": "今天卧推比上次多做了五个",
+    "missing": [
+     "workout_performance"
+    ],
+    "extra": [],
+    "exact": false,
+    "covered": false,
+    "ms": 0.037
+   },
+   {
+    "text": "最近实验太忙了，明天还要和导师开会，可能只能练半个小时",
+    "missing": [
+     "available_time",
+     "schedule_constraint"
+    ],
+    "extra": [],
+    "exact": false,
+    "covered": false,
+    "ms": 0.032
+   },
+   {
+    "text": "今天没练，出去玩了，心情特别好",
+    "missing": [
+     "emotional_state",
+     "workout_skip"
+    ],
+    "extra": [],
+    "exact": false,
+    "covered": false,
+    "ms": 0.021
+   },
+   {
+    "text": "我今天虽然不太想练，但是练完以后感觉特别好",
+    "missing": [
+     "recovery_feedback",
+     "workout_completion",
+     "workout_intention"
+    ],
+    "extra": [],
+    "exact": false,
+    "covered": false,
+    "ms": 0.097
+   },
+   {
+    "text": "明天只有30分钟",
+    "missing": [
+     "available_time"
+    ],
+    "extra": [],
+    "exact": false,
+    "covered": false,
+    "ms": 0.021
+   },
+   {
+    "text": "今天特别开心",
+    "missing": [
+     "emotional_state"
+    ],
+    "extra": [],
+    "exact": false,
+    "covered": false,
+    "ms": 0.057
+   },
+   {
+    "text": "今天没睡好",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 0.542
+   },
+   {
+    "text": "卧推60公斤3组每组8次",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 0.537
+   },
+   {
+    "text": "今天很累",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 0.33
+   }
+  ]
+ },
+ "signals": {
+  "exact": 9,
+  "covered": 9,
+  "median_ms": 0.16599999999999998,
+  "rows": [
+   {
+    "text": "今天不想练了，好累啊",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 5.081
+   },
+   {
+    "text": "今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+    "missing": [
+     "workout_performance"
+    ],
+    "extra": [],
+    "exact": false,
+    "covered": false,
+    "ms": 0.595
+   },
+   {
+    "text": "今天卧推最后一组比计划多做了5个",
+    "missing": [
+     "workout_performance"
+    ],
+    "extra": [],
+    "exact": false,
+    "covered": false,
+    "ms": 0.14
+   },
+   {
+    "text": "今天卧推比上次多做了五个",
+    "missing": [
+     "workout_performance"
+    ],
+    "extra": [],
+    "exact": false,
+    "covered": false,
+    "ms": 0.062
+   },
+   {
+    "text": "最近实验太忙了，明天还要和导师开会，可能只能练半个小时",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 0.784
+   },
+   {
+    "text": "今天没练，出去玩了，心情特别好",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 0.956
+   },
+   {
+    "text": "我今天虽然不太想练，但是练完以后感觉特别好",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 0.684
+   },
+   {
+    "text": "明天只有30分钟",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 0.101
+   },
+   {
+    "text": "今天特别开心",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 0.148
+   },
+   {
+    "text": "今天没睡好",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 0.146
+   },
+   {
+    "text": "卧推60公斤3组每组8次",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 0.184
+   },
+   {
+    "text": "今天很累",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 0.119
+   }
+  ]
+ },
+ "preview": {
+  "exact": 12,
+  "covered": 12,
+  "median_ms": 17.314,
+  "rows": [
+   {
+    "text": "今天不想练了，好累啊",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 55.099
+   },
+   {
+    "text": "今天特别开心，卧推60公斤本来打算做8个，最后做了13个",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 27.159
+   },
+   {
+    "text": "今天卧推最后一组比计划多做了5个",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 17.602
+   },
+   {
+    "text": "今天卧推比上次多做了五个",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 44.442
+   },
+   {
+    "text": "最近实验太忙了，明天还要和导师开会，可能只能练半个小时",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 19.022
+   },
+   {
+    "text": "今天没练，出去玩了，心情特别好",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 18.629
+   },
+   {
+    "text": "我今天虽然不太想练，但是练完以后感觉特别好",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 17.026
+   },
+   {
+    "text": "明天只有30分钟",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 12.538
+   },
+   {
+    "text": "今天特别开心",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 10.088
+   },
+   {
+    "text": "今天没睡好",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 12.225
+   },
+   {
+    "text": "卧推60公斤3组每组8次",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 15.826
+   },
+   {
+    "text": "今天很累",
+    "missing": [],
+    "extra": [],
+    "exact": true,
+    "covered": true,
+    "ms": 15.037
+   }
+  ]
+ }
+}

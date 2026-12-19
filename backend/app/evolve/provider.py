@@ -6,6 +6,7 @@ import os
 import sqlite3
 import time
 import uuid
+from contextlib import closing
 from pathlib import Path
 
 import httpx
@@ -40,7 +41,7 @@ class Output(BaseModel):
 class Ledger:
     def __init__(self, path):
         self.path = path
-        with sqlite3.connect(path) as c:
+        with closing(sqlite3.connect(path)) as c, c:
             c.execute(
                 "CREATE TABLE IF NOT EXISTS costs(id TEXT PRIMARY KEY, model TEXT, reserved INTEGER, actual INTEGER, tokens_in INTEGER, tokens_out INTEGER)"
             )
@@ -48,7 +49,7 @@ class Ledger:
     def reserve(self, model):
         a, b = CONFIG[model][2:]
         charge = (8192 * a + 512 * b + 99) // 100
-        with sqlite3.connect(self.path) as c:
+        with closing(sqlite3.connect(self.path)) as c, c:
             c.execute("BEGIN IMMEDIATE")
             total, n = c.execute(
                 "SELECT coalesce(sum(coalesce(actual,reserved)),0),count(*) FROM costs"
@@ -65,7 +66,7 @@ class Ledger:
     def finish(self, key, model, inp, out):
         a, b = CONFIG[model][2:]
         cost = (inp * a + out * b + 99) // 100
-        with sqlite3.connect(self.path) as c:
+        with closing(sqlite3.connect(self.path)) as c, c:
             c.execute(
                 "UPDATE costs SET actual=?,tokens_in=?,tokens_out=? WHERE id=?",
                 (cost, inp, out, key),

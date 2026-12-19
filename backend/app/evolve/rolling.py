@@ -68,12 +68,17 @@ async def records(db, uid):
     )
 
 
-def validate(days, changes):
+def validate(days, changes, *, restore_base=False):
     for key, items in changes.items():
         row = days[key]
         if row["locked"] or row["done"]:
             raise HTTPException(409, "已锁定或已完成，不能覆盖。")
-        if row["cap"] is not None and duration(items) > row["cap"]:
+        # Undo restores the original pending proposal. Start still enforces the cap.
+        if (
+            row["cap"] is not None
+            and duration(items) > row["cap"]
+            and not (restore_base and items == row["base"])
+        ):
             raise HTTPException(409, "超过可用时间，请先精简或纠正时间。")
         if items and not row["items"]:
             i = list(days).index(key)
@@ -274,7 +279,20 @@ async def schedule(db, uid):
             ):
                 follow = "上次多做了几次，今天这个动作感觉如何？"
                 break
-    pref = next(
+    preferred = next(
+        (
+            e["original_text"]
+            for e in events
+            if e["event_type"] == "preference"
+            and any(
+                k in e["original_text"]
+                for k in ("早上", "中午", "上午", "下午", "晚上")
+            )
+            and not any(k in e["original_text"] for k in ("不喜欢", "不爱", "不想"))
+        ),
+        None,
+    )
+    pref = preferred or next(
         (
             p["choice"]
             for p in review["learning"]["items"]
@@ -401,7 +419,7 @@ async def apply(db, uid, body):
         if not record:
             raise HTTPException(409, "不能撤销已过期、覆盖或执行的安排。")
         undo = record["id"]
-        validate(days, record["before"])
+        validate(days, record["before"], restore_base=True)
     elif a == "start":
         if k != snap["today"] or not items or d["done"]:
             raise HTTPException(409, "当前没有可开始的训练")

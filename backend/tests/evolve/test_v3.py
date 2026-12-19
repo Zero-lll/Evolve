@@ -68,6 +68,15 @@ async def test_limit_and_retract(client, account, db_session):
     assert snap["tomorrow"]["cap"] == 30 and snap["tomorrow"]["estimate"] <= 30
     r = await client.post(ROOT + "/rolling", json=request(snap, "accept", 1))
     assert r.status_code == 200 and r.json()["tomorrow"]["minutes"] <= 30
+    restored = (
+        await client.post(ROOT + "/rolling", json=request(r.json(), "undo", 1))
+    ).json()
+    assert restored["tomorrow"]["minutes"] == 37
+    assert restored["tomorrow"]["estimate"] <= 30
+    assert restored["tomorrow"]["proposal"]["action"] == "short"
+    assert (
+        await client.post(ROOT + "/rolling", json=request(restored, "accept", 1))
+    ).status_code == 200
     await capture(client, "刚才说错了，我明天有时间，可以正常练。")
     s = await week(client)
     assert s["tomorrow"]["minutes"] == 37 and not s["tomorrow"]["override"]
@@ -118,3 +127,108 @@ async def test_state_distinctions(client, account):
         and "goal_change" in s
         and s["workout_intention"]["value"]["phase"] == "before"
     )
+
+
+async def test_private_report(client, account, db_session):
+    await configure(db_session, account)
+    assert not (await client.get(ROOT + "/trial")).json()["active"]
+    snap = await week(client)
+    res = await client.post(ROOT + "/rolling", json=request(snap, "trial"))
+    assert res.status_code == 200
+    await capture(client, "今天只有20分钟")
+    for _ in range(2):
+        assert (
+            await client.post(ROOT + "/trial/seen", params={"day": snap["today"]})
+        ).status_code == 200
+    await client.post(ROOT + "/rolling", json=request(await week(client), "accept"))
+    rep = await client.get(ROOT + "/trial")
+    assert rep.json()["suggestions_seen"] == 1 and rep.json()["accept_rate"] == 1
+    assert account not in rep.text and "分钟" not in rep.text
+    _, headers = await seed(db_session)
+    assert (await client.get(ROOT + "/trial", headers=headers)).json() == {
+        "active": False
+    }
+
+
+async def test_provider_blocks_untrusted_tools_and_budget(tmp_path):
+    import httpx
+    import pytest
+    from app.evolve.provider import Ledger, Provider
+
+    ledger = Ledger(tmp_path / "costs.db")
+
+    def response(req):
+        return httpx.Response(
+            200,
+            json={
+                "usage": {"prompt_tokens": 200, "completion_tokens": 30},
+                "choices": [
+                    {
+                        "message": {
+                            "tool_calls": [
+                                {
+                                    "id": "x",
+                                    "function": {"name": "write", "arguments": "{}"},
+                                }
+                            ]
+                        }
+                    }
+                ],
+            },
+        )
+
+    adapter = Provider(
+        {"plan": "deepseek-flash"}, ledger, mock=httpx.MockTransport(response)
+    )
+    with pytest.raises(ValueError):
+        await adapter.run("plan", {"source": "personal"})
+    trace = await adapter.run(
+        "plan", {"source": "v3_synthetic", "text": "测试", "id": "x"}, tools=True
+    )
+    assert trace["status"] == "fallback" and not trace["tools"]
+    import sqlite3
+    from contextlib import closing
+
+    with closing(sqlite3.connect(tmp_path / "costs.db")) as c, c:
+        c.execute("UPDATE costs SET reserved=9999999")
+    assert not ledger.reserve("qwen-flash")
+
+
+async def test_multiple_days_and_deleted_constraint(client, account, db_session):
+    await configure(db_session, account)
+    await capture(client, "昨天很累")
+    await capture(client, "今天很累")
+    s = await week(client)
+    assert "连续" in s["week"][0]["proposal"]["reason"]
+    assert s["follow"]
+    await client.post(ROOT + "/rolling", json=request(s, "mute"))
+    assert not (await week(client))["follow"]
+    (mid,) = await capture(client, "今天只有20分钟")
+    s = await week(client)
+    await client.post(ROOT + "/rolling", json=request(s, "accept"))
+    assert (await week(client))["week"][0]["minutes"] <= 20
+    assert (
+        await client.delete(ROOT + "/memories/" + mid, params={"version": 1})
+    ).status_code == 204
+    assert (await week(client))["week"][0]["minutes"] == 37
+
+
+async def test_collision_rejected(client, account, db_session):
+    item = await configure(db_session, account)
+    db_session.add(
+        PlannedExercise(
+            plan_id=item.plan_id,
+            exercise_id=item.exercise_id,
+            day_of_week=(training_today() + timedelta(days=1)).isoweekday(),
+            sets=4,
+            reps="10",
+        )
+    )
+    await db_session.commit()
+    s = await week(client)
+    assert (
+        await client.post(
+            ROOT + "/rolling", json=request(s, "move", target=s["tomorrow"]["date"])
+        )
+    ).status_code == 409
+    assert not (await week(client))["history"]

@@ -170,6 +170,14 @@ async def change_day(body: rolling.Change, user: Account, db: DB):
     return await rolling.apply(db, user.id, body)
 
 
+@router.post("/trial/seen")
+async def seen(day: str, user: Account, db: DB):
+    from app.evolve.trial import seen as observe
+
+    await observe(db, user.id, day)
+    return {"ok": True}
+
+
 @router.get("/trial")
 async def trial_report(user: Account, db: DB):
     from app.evolve.trial import report

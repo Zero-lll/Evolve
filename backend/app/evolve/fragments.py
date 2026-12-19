@@ -128,16 +128,17 @@ def signals(text, today, names=()):
             )
             if 0 <= n <= 1440:
                 add("available_time", clause, {"minutes": n}, day)
-        elif re.search("可以正常练|照常训练|能正常练|有时间|没时间|没空", clause):
-            if not any(
-                x["topic"] == "available_time" and x["date"] == str(day) for x in items
-            ):
-                add(
-                    "available_time",
-                    clause,
-                    {"minutes": 0 if re.search("没时间|没空", clause) else None},
-                    day,
-                )
+        elif re.search(
+            "可以正常练|照常训练|能正常练|有时间|没时间|没空", clause
+        ) and not any(
+            x["topic"] == "available_time" and x["date"] == str(day) for x in items
+        ):
+            add(
+                "available_time",
+                clause,
+                {"minutes": 0 if re.search("没时间|没空", clause) else None},
+                day,
+            )
     if re.search("说错|更正|改口", s) and any(
         x["topic"] == "available_time" for x in items
     ):

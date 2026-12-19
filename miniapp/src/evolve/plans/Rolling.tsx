@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Button, Text, View, Input } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { errorMessage } from '../../core/request'
@@ -22,8 +22,15 @@ export function Rolling({data,initial,update,record,growth}:{
   const [trial,showTrial]=useState(false)
   const d=data.week[index]
   const proposal=d.proposal
+  useEffect(()=>{
+    if(data.trial && (data.follow || proposal.action!=='keep')) void evolveApi.seen(d.date).catch(()=>undefined)
+  },[d.date,data.revision])
   async function change(action:string,target?:string,limit?:number) {
     if(pending) return
+    if(['move','swap','replace','rest','short','reverse','undo'].includes(action)) {
+      const result=await Taro.showModal({title:'确认这次临时调整？',content:d.date+(target?' → '+target:'')+'，总计划保持不变。'})
+      if(!result.confirm) return
+    }
     setPending(true)
     hint('')
     try {
@@ -52,7 +59,7 @@ export function Rolling({data,initial,update,record,growth}:{
         {i===0?'今天':i===1?'明天':x.date.slice(8)}<Text>{x.done?'完成':x.locked?'锁定':x.proposal.action!=='keep'?'待定':x.override?'已调':x.items.length?'训练':'休息'}</Text>
       </Button>)}</View>
     <View className='ev-item'>
-      <Text className='ev-hint'>{d.date} · {d.done?'已有完成记录':d.override?'已确认调整':'原计划'} {data.preferred?' · 偏好'+data.preferred:''}</Text>
+      <Text className='ev-hint'>{d.date} · {d.done?'已有完成记录':d.override?'已确认调整':'原计划'} {data.preferred?' · '+data.preferred:''}</Text>
       <Text className='ev-heading'>{d.theme}{d.minutes?' · 约 '+d.minutes+' 分钟':''}</Text>
       {d.items.map((x,i)=><Text className='ev-line' key={i}>{lines([x])} · 休息 {x.rest} 秒</Text>)}
       {d.why && <Text className='ev-hint'>{d.why} · 原安排 {lines(d.base)}</Text>}
@@ -90,7 +97,7 @@ export function Rolling({data,initial,update,record,growth}:{
           {data.history.some(h=>h.undoable&&h.id===d.override)&&button('撤销上次调整','undo')}
         </>}
       </>}
-      {message && <Text className='ev-warning'>{message}</Text>}
+
     </View>
     <View className='ev-item'>
       <Text className='ev-hint'>明天 · {data.tomorrow.theme} {data.tomorrow.proposal.action!=='keep'?' · 有建议待确认':''}</Text>
@@ -112,6 +119,7 @@ export function Rolling({data,initial,update,record,growth}:{
         {data.trial?<>{button('反馈一次不合理调整','bad_plan')}{button('反馈一次记忆错误','bad_memory')}
           <Button className='ev-link' onClick={exportTrial}>复制脱敏试用报告</Button></>:button('开启 14 天个人试用','trial')}
       </>}
+      {message && <Text className='ev-warning'>{message}</Text>}
     </View>
   </>
 }

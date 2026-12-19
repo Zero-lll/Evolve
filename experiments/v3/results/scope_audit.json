@@ -1,0 +1,130 @@
+[
+ {
+  "account": 0,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ },
+ {
+  "account": 1,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ },
+ {
+  "account": 2,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ },
+ {
+  "account": 3,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ },
+ {
+  "account": 4,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ },
+ {
+  "account": 5,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ },
+ {
+  "account": 6,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ },
+ {
+  "account": 7,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ },
+ {
+  "account": 8,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ },
+ {
+  "account": 9,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ },
+ {
+  "account": 10,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ },
+ {
+  "account": 11,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ },
+ {
+  "account": 12,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ },
+ {
+  "account": 13,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ },
+ {
+  "account": 14,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ },
+ {
+  "account": 15,
+  "correct": true,
+  "preferred": true,
+  "today": "rest",
+  "tomorrow": "keep",
+  "stable": true
+ }
+]

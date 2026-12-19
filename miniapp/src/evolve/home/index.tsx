@@ -117,8 +117,10 @@ export default function EvolveHome() {
       {page === 'growth' && <Growth key={revision} />}
       {page === 'memory' && <MemoryList key={revision} edit={old => setCapture({voice:false,old})} refresh={refresh} />}
       {page === 'menu' && <>
-        {process.env.TARO_ENV === 'h5' && window.location.origin === 'http://127.0.0.1:18128' &&
+        {process.env.TARO_ENV === 'h5' && ['http://127.0.0.1:18128','http://127.0.0.1:18130'].includes(window.location.origin) &&
           <Button className='ev-link' onClick={() => window.location.replace('/try')}>重置体验 · 切换模拟账号 ›</Button>}
+        {process.env.TARO_ENV === 'h5' && window.location.origin === 'http://127.0.0.1:18130' &&
+          <Button className='ev-link' onClick={() => window.location.assign('/week')}>七天动态回放 ›</Button>}
         {['训练与计划', '饮食与营养','完整 Agent','个人档案'].map((label,i) =>
           <Button className='ev-link' key={label} onClick={() => tab(['workouts','nutrition','agent','me'][i])}>{label} ›</Button>)}
       </>}

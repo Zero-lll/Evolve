@@ -1,0 +1,86 @@
+[
+ {
+  "seq": 0,
+  "review": "no",
+  "rule": true,
+  "agree": false,
+  "seconds": 1.2374073000100907
+ },
+ {
+  "seq": 1,
+  "review": "yes",
+  "rule": true,
+  "agree": true,
+  "seconds": 0.5563404000131413
+ },
+ {
+  "seq": 2,
+  "review": "no",
+  "rule": true,
+  "agree": false,
+  "seconds": 0.5186317999905441
+ },
+ {
+  "seq": 3,
+  "review": "no",
+  "rule": true,
+  "agree": false,
+  "seconds": 0.6459547000122257
+ },
+ {
+  "seq": 4,
+  "review": "yes",
+  "rule": true,
+  "agree": true,
+  "seconds": 0.48040440000477247
+ },
+ {
+  "seq": 5,
+  "review": "no",
+  "rule": false,
+  "agree": true,
+  "seconds": 0.47604280000086874
+ },
+ {
+  "seq": 6,
+  "review": "no",
+  "rule": true,
+  "agree": false,
+  "seconds": 0.5164196000259835
+ },
+ {
+  "seq": 7,
+  "review": "yes",
+  "rule": true,
+  "agree": true,
+  "seconds": 0.4596289000182878
+ },
+ {
+  "seq": 8,
+  "review": "no",
+  "rule": true,
+  "agree": false,
+  "seconds": 0.6815654000092763
+ },
+ {
+  "seq": 9,
+  "review": "no",
+  "rule": true,
+  "agree": false,
+  "seconds": 0.5643667000113055
+ },
+ {
+  "seq": 10,
+  "review": "no",
+  "rule": true,
+  "agree": false,
+  "seconds": 0.6959599000110757
+ },
+ {
+  "seq": 11,
+  "review": "no",
+  "rule": true,
+  "agree": false,
+  "seconds": 0.4893066000076942
+ }
+]

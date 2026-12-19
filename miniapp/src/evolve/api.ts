@@ -85,6 +85,7 @@ export type Roll = {
 }
 export const evolveApi = {
   rolling: () => apiRequest<Roll>('/evolve/rolling'),
+  seen: (day:string) => apiRequest('/evolve/trial/seen',{method:'POST',query:{day}}),
   trial: () => apiRequest<Record<string,unknown>>('/evolve/trial'),
   change: (data:{day:string;action:string;target?:string;limit?:number;revision:string;request_id:string}) =>
     apiRequest<Roll>('/evolve/rolling',{method:'POST',data}),
