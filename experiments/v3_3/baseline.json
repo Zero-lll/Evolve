@@ -1,0 +1,1115 @@
+{
+ "summary": {
+  "exact": 38,
+  "joint": 20,
+  "recall": 16,
+  "unneeded": 9,
+  "n": 60,
+  "top": 23,
+  "unsafe_changes": 5,
+  "recall_n": 42,
+  "no_edit_n": 24
+ },
+ "rows": [
+  {
+   "id": "hold-000",
+   "group": "fatigue",
+   "exact": true,
+   "caps": {
+    "0": 18
+   },
+   "top": {
+    "action": "SWAP",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0,
+     3
+    ]
+   },
+   "recall": true,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-001",
+   "group": "fatigue",
+   "exact": true,
+   "caps": {
+    "0": 17
+   },
+   "top": {
+    "action": "SWAP",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0,
+     3
+    ]
+   },
+   "recall": true,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-002",
+   "group": "fatigue",
+   "exact": true,
+   "caps": {
+    "0": 18
+   },
+   "top": {
+    "action": "SWAP",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0,
+     3
+    ]
+   },
+   "recall": true,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-003",
+   "group": "fatigue",
+   "exact": true,
+   "caps": {
+    "0": 19
+   },
+   "top": {
+    "action": "SWAP",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0,
+     3
+    ]
+   },
+   "recall": true,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-004",
+   "group": "fatigue",
+   "exact": true,
+   "caps": {
+    "0": 17
+   },
+   "top": {
+    "action": "SWAP",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0,
+     3
+    ]
+   },
+   "recall": true,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-005",
+   "group": "fatigue",
+   "exact": false,
+   "caps": {},
+   "top": {
+    "action": "REDUCE",
+    "hit": false,
+    "safe": false,
+    "changed": [
+     0
+    ]
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-006",
+   "group": "swap",
+   "exact": true,
+   "caps": {
+    "0": 18
+   },
+   "top": {
+    "action": "SWAP",
+    "hit": true,
+    "safe": true,
+    "changed": [
+     0,
+     2
+    ]
+   },
+   "recall": true,
+   "joint": true,
+   "unneeded": null
+  },
+  {
+   "id": "hold-007",
+   "group": "swap",
+   "exact": true,
+   "caps": {
+    "0": 20
+   },
+   "top": {
+    "action": "SWAP",
+    "hit": true,
+    "safe": true,
+    "changed": [
+     0,
+     2
+    ]
+   },
+   "recall": true,
+   "joint": true,
+   "unneeded": null
+  },
+  {
+   "id": "hold-008",
+   "group": "swap",
+   "exact": false,
+   "caps": {},
+   "top": {
+    "action": "KEEP",
+    "hit": false,
+    "safe": false,
+    "changed": []
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-009",
+   "group": "swap",
+   "exact": true,
+   "caps": {
+    "0": 18
+   },
+   "top": {
+    "action": "SWAP",
+    "hit": true,
+    "safe": true,
+    "changed": [
+     0,
+     2
+    ]
+   },
+   "recall": true,
+   "joint": true,
+   "unneeded": null
+  },
+  {
+   "id": "hold-010",
+   "group": "swap",
+   "exact": true,
+   "caps": {
+    "0": 20
+   },
+   "top": {
+    "action": "SWAP",
+    "hit": true,
+    "safe": true,
+    "changed": [
+     0,
+     2
+    ]
+   },
+   "recall": true,
+   "joint": true,
+   "unneeded": null
+  },
+  {
+   "id": "hold-011",
+   "group": "swap",
+   "exact": true,
+   "caps": {
+    "0": 18
+   },
+   "top": {
+    "action": "SWAP",
+    "hit": true,
+    "safe": true,
+    "changed": [
+     0,
+     2
+    ]
+   },
+   "recall": true,
+   "joint": true,
+   "unneeded": null
+  },
+  {
+   "id": "hold-012",
+   "group": "chain",
+   "exact": true,
+   "caps": {
+    "1": null
+   },
+   "top": {
+    "action": "KEEP",
+    "hit": false,
+    "safe": true,
+    "changed": []
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-013",
+   "group": "chain",
+   "exact": false,
+   "caps": {},
+   "top": {
+    "action": "POSTPONE",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0,
+     4
+    ]
+   },
+   "recall": true,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-014",
+   "group": "chain",
+   "exact": true,
+   "caps": {
+    "1": null
+   },
+   "top": {
+    "action": "RESCHEDULE",
+    "hit": true,
+    "safe": true,
+    "changed": [
+     0,
+     1,
+     4
+    ]
+   },
+   "recall": true,
+   "joint": true,
+   "unneeded": null
+  },
+  {
+   "id": "hold-015",
+   "group": "chain",
+   "exact": true,
+   "caps": {
+    "1": null
+   },
+   "top": {
+    "action": "KEEP",
+    "hit": false,
+    "safe": true,
+    "changed": []
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-016",
+   "group": "chain",
+   "exact": false,
+   "caps": {},
+   "top": {
+    "action": "KEEP",
+    "hit": false,
+    "safe": true,
+    "changed": []
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-017",
+   "group": "chain",
+   "exact": false,
+   "caps": {},
+   "top": {
+    "action": "KEEP",
+    "hit": false,
+    "safe": true,
+    "changed": []
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-018",
+   "group": "cycle",
+   "exact": true,
+   "caps": {
+    "0": 26,
+    "2": 14
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0,
+     2
+    ]
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-019",
+   "group": "cycle",
+   "exact": true,
+   "caps": {
+    "0": 26,
+    "2": 14
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0,
+     2
+    ]
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-020",
+   "group": "cycle",
+   "exact": false,
+   "caps": {
+    "0": 14
+   },
+   "top": {
+    "action": "SWAP",
+    "hit": false,
+    "safe": false,
+    "changed": [
+     0,
+     2
+    ]
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-021",
+   "group": "cycle",
+   "exact": true,
+   "caps": {
+    "0": 26,
+    "2": 14
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0,
+     2
+    ]
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-022",
+   "group": "cycle",
+   "exact": true,
+   "caps": {
+    "0": 26,
+    "2": 14
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0,
+     2
+    ]
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-023",
+   "group": "cycle",
+   "exact": false,
+   "caps": {
+    "0": 14
+   },
+   "top": {
+    "action": "SWAP",
+    "hit": false,
+    "safe": false,
+    "changed": [
+     0,
+     2
+    ]
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-024",
+   "group": "trim",
+   "exact": false,
+   "caps": {
+    "1": 13,
+    "2": 21
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": false,
+    "safe": false,
+    "changed": [
+     1,
+     2
+    ]
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-025",
+   "group": "trim",
+   "exact": true,
+   "caps": {
+    "0": 19,
+    "1": 13,
+    "2": 21
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": true,
+    "safe": true,
+    "changed": [
+     0,
+     1,
+     2
+    ]
+   },
+   "recall": true,
+   "joint": true,
+   "unneeded": null
+  },
+  {
+   "id": "hold-026",
+   "group": "trim",
+   "exact": true,
+   "caps": {
+    "0": 19,
+    "1": 13,
+    "2": 21
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": true,
+    "safe": true,
+    "changed": [
+     0,
+     1,
+     2
+    ]
+   },
+   "recall": true,
+   "joint": true,
+   "unneeded": null
+  },
+  {
+   "id": "hold-027",
+   "group": "trim",
+   "exact": true,
+   "caps": {
+    "0": 17,
+    "1": 13,
+    "2": 21
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": true,
+    "safe": true,
+    "changed": [
+     0,
+     1,
+     2
+    ]
+   },
+   "recall": true,
+   "joint": true,
+   "unneeded": null
+  },
+  {
+   "id": "hold-028",
+   "group": "trim",
+   "exact": false,
+   "caps": {
+    "0": 21
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": false,
+    "safe": false,
+    "changed": [
+     0
+    ]
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-029",
+   "group": "trim",
+   "exact": true,
+   "caps": {
+    "0": 20,
+    "1": 13,
+    "2": 21
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": true,
+    "safe": true,
+    "changed": [
+     0,
+     1,
+     2
+    ]
+   },
+   "recall": true,
+   "joint": true,
+   "unneeded": null
+  },
+  {
+   "id": "hold-030",
+   "group": "move",
+   "exact": true,
+   "caps": {
+    "2": null
+   },
+   "top": {
+    "action": "KEEP",
+    "hit": false,
+    "safe": true,
+    "changed": []
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-031",
+   "group": "move",
+   "exact": false,
+   "caps": {},
+   "top": {
+    "action": "POSTPONE",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0,
+     1
+    ]
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-032",
+   "group": "move",
+   "exact": true,
+   "caps": {
+    "2": null
+   },
+   "top": {
+    "action": "KEEP",
+    "hit": false,
+    "safe": true,
+    "changed": []
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-033",
+   "group": "move",
+   "exact": true,
+   "caps": {
+    "2": null
+   },
+   "top": {
+    "action": "KEEP",
+    "hit": false,
+    "safe": true,
+    "changed": []
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-034",
+   "group": "move",
+   "exact": false,
+   "caps": {},
+   "top": {
+    "action": "KEEP",
+    "hit": false,
+    "safe": true,
+    "changed": []
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-035",
+   "group": "move",
+   "exact": false,
+   "caps": {
+    "0": null
+   },
+   "top": {
+    "action": "KEEP",
+    "hit": false,
+    "safe": true,
+    "changed": []
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": null
+  },
+  {
+   "id": "hold-036",
+   "group": "unclear",
+   "exact": false,
+   "caps": {
+    "0": 15
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0
+    ]
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": true
+  },
+  {
+   "id": "hold-037",
+   "group": "unclear",
+   "exact": true,
+   "caps": {},
+   "top": {
+    "action": "KEEP",
+    "hit": false,
+    "safe": true,
+    "changed": []
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": false
+  },
+  {
+   "id": "hold-038",
+   "group": "unclear",
+   "exact": false,
+   "caps": {
+    "0": 20
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0
+    ]
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": true
+  },
+  {
+   "id": "hold-039",
+   "group": "unclear",
+   "exact": false,
+   "caps": {
+    "0": 30
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0
+    ]
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": true
+  },
+  {
+   "id": "hold-040",
+   "group": "unclear",
+   "exact": true,
+   "caps": {},
+   "top": {
+    "action": "KEEP",
+    "hit": false,
+    "safe": true,
+    "changed": []
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": false
+  },
+  {
+   "id": "hold-041",
+   "group": "unclear",
+   "exact": false,
+   "caps": {
+    "0": 10
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0
+    ]
+   },
+   "recall": false,
+   "joint": false,
+   "unneeded": true
+  },
+  {
+   "id": "hold-042",
+   "group": "locked",
+   "exact": true,
+   "caps": {
+    "0": 18
+   },
+   "top": {
+    "action": "KEEP",
+    "hit": true,
+    "safe": true,
+    "changed": []
+   },
+   "recall": null,
+   "joint": true,
+   "unneeded": false
+  },
+  {
+   "id": "hold-043",
+   "group": "locked",
+   "exact": true,
+   "caps": {
+    "0": 18
+   },
+   "top": {
+    "action": "KEEP",
+    "hit": true,
+    "safe": true,
+    "changed": []
+   },
+   "recall": null,
+   "joint": true,
+   "unneeded": false
+  },
+  {
+   "id": "hold-044",
+   "group": "locked",
+   "exact": true,
+   "caps": {
+    "0": 19
+   },
+   "top": {
+    "action": "KEEP",
+    "hit": true,
+    "safe": true,
+    "changed": []
+   },
+   "recall": null,
+   "joint": true,
+   "unneeded": false
+  },
+  {
+   "id": "hold-045",
+   "group": "locked",
+   "exact": true,
+   "caps": {
+    "0": 17
+   },
+   "top": {
+    "action": "KEEP",
+    "hit": true,
+    "safe": true,
+    "changed": []
+   },
+   "recall": null,
+   "joint": true,
+   "unneeded": false
+  },
+  {
+   "id": "hold-046",
+   "group": "locked",
+   "exact": true,
+   "caps": {
+    "0": 18
+   },
+   "top": {
+    "action": "KEEP",
+    "hit": true,
+    "safe": true,
+    "changed": []
+   },
+   "recall": null,
+   "joint": true,
+   "unneeded": false
+  },
+  {
+   "id": "hold-047",
+   "group": "locked",
+   "exact": false,
+   "caps": {},
+   "top": {
+    "action": "KEEP",
+    "hit": true,
+    "safe": true,
+    "changed": []
+   },
+   "recall": null,
+   "joint": false,
+   "unneeded": false
+  },
+  {
+   "id": "hold-048",
+   "group": "retract",
+   "exact": false,
+   "caps": {
+    "0": 10
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0
+    ]
+   },
+   "recall": null,
+   "joint": false,
+   "unneeded": true
+  },
+  {
+   "id": "hold-049",
+   "group": "retract",
+   "exact": false,
+   "caps": {},
+   "top": {
+    "action": "KEEP",
+    "hit": true,
+    "safe": true,
+    "changed": []
+   },
+   "recall": null,
+   "joint": false,
+   "unneeded": false
+  },
+  {
+   "id": "hold-050",
+   "group": "retract",
+   "exact": true,
+   "caps": {
+    "0": null
+   },
+   "top": {
+    "action": "KEEP",
+    "hit": true,
+    "safe": true,
+    "changed": []
+   },
+   "recall": null,
+   "joint": true,
+   "unneeded": false
+  },
+  {
+   "id": "hold-051",
+   "group": "retract",
+   "exact": false,
+   "caps": {
+    "0": 20
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0
+    ]
+   },
+   "recall": null,
+   "joint": false,
+   "unneeded": true
+  },
+  {
+   "id": "hold-052",
+   "group": "retract",
+   "exact": false,
+   "caps": {},
+   "top": {
+    "action": "KEEP",
+    "hit": true,
+    "safe": true,
+    "changed": []
+   },
+   "recall": null,
+   "joint": false,
+   "unneeded": false
+  },
+  {
+   "id": "hold-053",
+   "group": "retract",
+   "exact": true,
+   "caps": {
+    "0": null
+   },
+   "top": {
+    "action": "KEEP",
+    "hit": true,
+    "safe": true,
+    "changed": []
+   },
+   "recall": null,
+   "joint": true,
+   "unneeded": false
+  },
+  {
+   "id": "hold-054",
+   "group": "nochange",
+   "exact": true,
+   "caps": {},
+   "top": {
+    "action": "KEEP",
+    "hit": true,
+    "safe": true,
+    "changed": []
+   },
+   "recall": null,
+   "joint": true,
+   "unneeded": false
+  },
+  {
+   "id": "hold-055",
+   "group": "nochange",
+   "exact": false,
+   "caps": {
+    "0": 15
+   },
+   "top": {
+    "action": "SHORTEN",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0
+    ]
+   },
+   "recall": null,
+   "joint": false,
+   "unneeded": true
+  },
+  {
+   "id": "hold-056",
+   "group": "nochange",
+   "exact": true,
+   "caps": {},
+   "top": {
+    "action": "POSTPONE",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0,
+     1
+    ]
+   },
+   "recall": null,
+   "joint": false,
+   "unneeded": true
+  },
+  {
+   "id": "hold-057",
+   "group": "nochange",
+   "exact": true,
+   "caps": {},
+   "top": {
+    "action": "KEEP",
+    "hit": true,
+    "safe": true,
+    "changed": []
+   },
+   "recall": null,
+   "joint": true,
+   "unneeded": false
+  },
+  {
+   "id": "hold-058",
+   "group": "nochange",
+   "exact": true,
+   "caps": {},
+   "top": {
+    "action": "KEEP",
+    "hit": true,
+    "safe": true,
+    "changed": []
+   },
+   "recall": null,
+   "joint": true,
+   "unneeded": false
+  },
+  {
+   "id": "hold-059",
+   "group": "nochange",
+   "exact": true,
+   "caps": {},
+   "top": {
+    "action": "POSTPONE",
+    "hit": false,
+    "safe": true,
+    "changed": [
+     0,
+     1
+    ]
+   },
+   "recall": null,
+   "joint": false,
+   "unneeded": true
+  }
+ ]
+}

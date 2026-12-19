@@ -1,0 +1,2084 @@
+[
+ {
+  "id": "hold-000",
+  "case": "fatigue",
+  "text": "没睡好，今天只剩18分钟",
+  "date": "2027-05-05",
+  "layout": [
+   7,
+   0,
+   0,
+   3,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 18
+  },
+  "kind": "SHORTEN",
+  "final": [
+   [
+    0,
+    3
+   ],
+   null,
+   null,
+   [
+    3,
+    3
+   ],
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-001",
+  "case": "fatigue",
+  "text": "今天累得够呛，训练最多17分钟",
+  "date": "2027-04-28",
+  "layout": [
+   9,
+   0,
+   0,
+   2,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 17
+  },
+  "kind": "SHORTEN",
+  "final": [
+   [
+    0,
+    3
+   ],
+   null,
+   null,
+   [
+    3,
+    2
+   ],
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-002",
+  "case": "fatigue",
+  "text": "我很疲惫，今天能挤出18分钟",
+  "date": "2027-06-18",
+  "layout": [
+   7,
+   0,
+   0,
+   2,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 18
+  },
+  "kind": "SHORTEN",
+  "final": [
+   [
+    0,
+    3
+   ],
+   null,
+   null,
+   [
+    3,
+    2
+   ],
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-003",
+  "case": "fatigue",
+  "text": "减脂期，今天实在太累了，只有19分钟",
+  "date": "2027-01-20",
+  "layout": [
+   8,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 19
+  },
+  "kind": "SHORTEN",
+  "final": [
+   [
+    0,
+    3
+   ],
+   null,
+   null,
+   [
+    3,
+    1
+   ],
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-004",
+  "case": "fatigue",
+  "text": "我今天挺累的，能练17分钟",
+  "date": "2027-03-04",
+  "layout": [
+   7,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 17
+  },
+  "kind": "SHORTEN",
+  "final": [
+   [
+    0,
+    3
+   ],
+   null,
+   null,
+   [
+    3,
+    1
+   ],
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-005",
+  "case": "fatigue",
+  "text": "今天好累，就19分钟能动一动",
+  "date": "2027-05-21",
+  "layout": [
+   7,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 19
+  },
+  "kind": "SHORTEN",
+  "final": [
+   [
+    0,
+    3
+   ],
+   null,
+   null,
+   [
+    3,
+    1
+   ],
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-006",
+  "case": "swap",
+  "text": "今天开会只留了18分钟",
+  "date": "2027-02-02",
+  "layout": [
+   9,
+   0,
+   2,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 18
+  },
+  "kind": "SWAP",
+  "final": [
+   [
+    2,
+    2
+   ],
+   null,
+   [
+    0,
+    9
+   ],
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-007",
+  "case": "swap",
+  "text": "今天最多能训练20分钟，尽量别砍组数",
+  "date": "2027-05-02",
+  "layout": [
+   8,
+   0,
+   3,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 20
+  },
+  "kind": "SWAP",
+  "final": [
+   [
+    2,
+    3
+   ],
+   null,
+   [
+    0,
+    8
+   ],
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-008",
+  "case": "swap",
+  "text": "今天空档仅19分钟",
+  "date": "2027-02-03",
+  "layout": [
+   7,
+   0,
+   3,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 19
+  },
+  "kind": "SWAP",
+  "final": [
+   [
+    2,
+    3
+   ],
+   null,
+   [
+    0,
+    7
+   ],
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-009",
+  "case": "swap",
+  "text": "我今天最多抽得出18分钟",
+  "date": "2027-03-28",
+  "layout": [
+   9,
+   0,
+   2,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 18
+  },
+  "kind": "SWAP",
+  "final": [
+   [
+    2,
+    2
+   ],
+   null,
+   [
+    0,
+    9
+   ],
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-010",
+  "case": "swap",
+  "text": "今天练的时间就20分钟",
+  "date": "2027-05-11",
+  "layout": [
+   8,
+   0,
+   3,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 20
+  },
+  "kind": "SWAP",
+  "final": [
+   [
+    2,
+    3
+   ],
+   null,
+   [
+    0,
+    8
+   ],
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-011",
+  "case": "swap",
+  "text": "今天有18分钟可以练，能换就换",
+  "date": "2027-04-30",
+  "layout": [
+   9,
+   0,
+   3,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 18
+  },
+  "kind": "SWAP",
+  "final": [
+   [
+    2,
+    3
+   ],
+   null,
+   [
+    0,
+    9
+   ],
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-012",
+  "case": "chain",
+  "text": "今天去不了，明天有时间补上",
+  "date": "2027-04-23",
+  "layout": [
+   7,
+   7,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [
+   3
+  ],
+  "limits": {
+   "1": null
+  },
+  "kind": "RESCHEDULE",
+  "final": [
+   null,
+   [
+    0,
+    7
+   ],
+   null,
+   null,
+   [
+    1,
+    7
+   ],
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-013",
+  "case": "chain",
+  "text": "今天没去健身，明天能补，原来那次往后放",
+  "date": "2027-07-13",
+  "layout": [
+   10,
+   5,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [
+   3
+  ],
+  "limits": {
+   "1": null
+  },
+  "kind": "RESCHEDULE",
+  "final": [
+   null,
+   [
+    0,
+    10
+   ],
+   null,
+   null,
+   [
+    1,
+    5
+   ],
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-014",
+  "case": "chain",
+  "text": "今天没练成，明天有空补练",
+  "date": "2027-02-07",
+  "layout": [
+   9,
+   4,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [
+   3
+  ],
+  "limits": {
+   "1": null
+  },
+  "kind": "RESCHEDULE",
+  "final": [
+   null,
+   [
+    0,
+    9
+   ],
+   null,
+   null,
+   [
+    1,
+    4
+   ],
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-015",
+  "case": "chain",
+  "text": "今天没法去训练，明天有空",
+  "date": "2027-06-19",
+  "layout": [
+   10,
+   4,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [
+   3
+  ],
+  "limits": {
+   "1": null
+  },
+  "kind": "RESCHEDULE",
+  "final": [
+   null,
+   [
+    0,
+    10
+   ],
+   null,
+   null,
+   [
+    1,
+    4
+   ],
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-016",
+  "case": "chain",
+  "text": "今天临时取消训练，明天能练",
+  "date": "2027-04-04",
+  "layout": [
+   10,
+   4,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [
+   3
+  ],
+  "limits": {
+   "1": null
+  },
+  "kind": "RESCHEDULE",
+  "final": [
+   null,
+   [
+    0,
+    10
+   ],
+   null,
+   null,
+   [
+    1,
+    4
+   ],
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-017",
+  "case": "chain",
+  "text": "今天不练了，明天可以补",
+  "date": "2027-05-31",
+  "layout": [
+   9,
+   6,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [
+   3
+  ],
+  "limits": {
+   "1": null
+  },
+  "kind": "RESCHEDULE",
+  "final": [
+   null,
+   [
+    0,
+    9
+   ],
+   null,
+   null,
+   [
+    1,
+    6
+   ],
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-018",
+  "case": "cycle",
+  "text": "今天只有26分钟，后天只有14分钟，尽量都保留",
+  "date": "2027-07-05",
+  "layout": [
+   9,
+   0,
+   5,
+   0,
+   2,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 26,
+   "2": 14
+  },
+  "kind": "RESCHEDULE",
+  "final": [
+   [
+    2,
+    5
+   ],
+   null,
+   [
+    4,
+    2
+   ],
+   null,
+   [
+    0,
+    9
+   ],
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-019",
+  "case": "cycle",
+  "text": "今天最多26分钟，后天最多14分钟，别减少总组数",
+  "date": "2027-02-17",
+  "layout": [
+   8,
+   0,
+   5,
+   0,
+   2,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 26,
+   "2": 14
+  },
+  "kind": "RESCHEDULE",
+  "final": [
+   [
+    2,
+    5
+   ],
+   null,
+   [
+    4,
+    2
+   ],
+   null,
+   [
+    0,
+    8
+   ],
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-020",
+  "case": "cycle",
+  "text": "今天限时26分钟，隔一天只有14分钟，想换着练",
+  "date": "2027-05-13",
+  "layout": [
+   9,
+   0,
+   5,
+   0,
+   2,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 26,
+   "2": 14
+  },
+  "kind": "RESCHEDULE",
+  "final": [
+   [
+    2,
+    5
+   ],
+   null,
+   [
+    4,
+    2
+   ],
+   null,
+   [
+    0,
+    9
+   ],
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-021",
+  "case": "cycle",
+  "text": "今天剩26分钟，后天剩14分钟，不想丢组数",
+  "date": "2027-03-25",
+  "layout": [
+   8,
+   0,
+   5,
+   0,
+   2,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 26,
+   "2": 14
+  },
+  "kind": "RESCHEDULE",
+  "final": [
+   [
+    2,
+    5
+   ],
+   null,
+   [
+    4,
+    2
+   ],
+   null,
+   [
+    0,
+    8
+   ],
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-022",
+  "case": "cycle",
+  "text": "今天能练26分钟，后天能练14分钟，尽量不减量",
+  "date": "2027-07-18",
+  "layout": [
+   7,
+   0,
+   5,
+   0,
+   2,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 26,
+   "2": 14
+  },
+  "kind": "RESCHEDULE",
+  "final": [
+   [
+    2,
+    5
+   ],
+   null,
+   [
+    4,
+    2
+   ],
+   null,
+   [
+    0,
+    7
+   ],
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-023",
+  "case": "cycle",
+  "text": "我今天挤出26分钟，两天后只能抽出14分钟，能调换就调换",
+  "date": "2027-05-07",
+  "layout": [
+   10,
+   0,
+   5,
+   0,
+   2,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 26,
+   "2": 14
+  },
+  "kind": "RESCHEDULE",
+  "final": [
+   [
+    2,
+    5
+   ],
+   null,
+   [
+    4,
+    2
+   ],
+   null,
+   [
+    0,
+    10
+   ],
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-024",
+  "case": "trim",
+  "text": "今天仅17分钟，明天只有13分钟，后天最多21分钟",
+  "date": "2027-01-18",
+  "layout": [
+   8,
+   8,
+   9,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 17,
+   "1": 13,
+   "2": 21
+  },
+  "kind": "SHORTEN",
+  "final": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-025",
+  "case": "trim",
+  "text": "今天限时19分钟，明天限时13分钟，后天限时21分钟",
+  "date": "2027-03-10",
+  "layout": [
+   7,
+   8,
+   9,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 19,
+   "1": 13,
+   "2": 21
+  },
+  "kind": "SHORTEN",
+  "final": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-026",
+  "case": "trim",
+  "text": "今天剩19分钟，明早能练13分钟，后天能练21分钟",
+  "date": "2027-04-26",
+  "layout": [
+   9,
+   8,
+   9,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 19,
+   "1": 13,
+   "2": 21
+  },
+  "kind": "SHORTEN",
+  "final": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-027",
+  "case": "trim",
+  "text": "今天只有17分钟，明天只有十三分钟，后天只有二十一分钟",
+  "date": "2027-03-20",
+  "layout": [
+   10,
+   8,
+   9,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 17,
+   "1": 13,
+   "2": 21
+  },
+  "kind": "SHORTEN",
+  "final": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-028",
+  "case": "trim",
+  "text": "今明后三天分别只有17、13、21分钟",
+  "date": "2027-03-23",
+  "layout": [
+   9,
+   8,
+   9,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 17,
+   "1": 13,
+   "2": 21
+  },
+  "kind": "SHORTEN",
+  "final": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-029",
+  "case": "trim",
+  "text": "今天最多20分钟，明天剩13分钟，后天只有21分钟",
+  "date": "2027-05-04",
+  "layout": [
+   9,
+   8,
+   9,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": 20,
+   "1": 13,
+   "2": 21
+  },
+  "kind": "SHORTEN",
+  "final": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-030",
+  "case": "move",
+  "text": "今天不去了，后天有空补",
+  "date": "2027-03-05",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   6,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "2": null
+  },
+  "kind": "POSTPONE",
+  "final": [
+   null,
+   null,
+   [
+    0,
+    8
+   ],
+   null,
+   null,
+   [
+    5,
+    6
+   ],
+   null
+  ]
+ },
+ {
+  "id": "hold-031",
+  "case": "move",
+  "text": "今天没练，过两天能补练",
+  "date": "2027-04-23",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   0,
+   4,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "2": null
+  },
+  "kind": "POSTPONE",
+  "final": [
+   null,
+   null,
+   [
+    0,
+    10
+   ],
+   null,
+   null,
+   [
+    5,
+    4
+   ],
+   null
+  ]
+ },
+ {
+  "id": "hold-032",
+  "case": "move",
+  "text": "今天没去成，后天可以正常练",
+  "date": "2027-03-26",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   0,
+   3,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "2": null
+  },
+  "kind": "POSTPONE",
+  "final": [
+   null,
+   null,
+   [
+    0,
+    9
+   ],
+   null,
+   null,
+   [
+    5,
+    3
+   ],
+   null
+  ]
+ },
+ {
+  "id": "hold-033",
+  "case": "move",
+  "text": "今天没训练，后天有时间",
+  "date": "2027-01-11",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   6,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "2": null
+  },
+  "kind": "POSTPONE",
+  "final": [
+   null,
+   null,
+   [
+    0,
+    8
+   ],
+   null,
+   null,
+   [
+    5,
+    6
+   ],
+   null
+  ]
+ },
+ {
+  "id": "hold-034",
+  "case": "move",
+  "text": "今天临时取消，后天能练",
+  "date": "2027-03-24",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   3,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "2": null
+  },
+  "kind": "POSTPONE",
+  "final": [
+   null,
+   null,
+   [
+    0,
+    7
+   ],
+   null,
+   null,
+   [
+    5,
+    3
+   ],
+   null
+  ]
+ },
+ {
+  "id": "hold-035",
+  "case": "move",
+  "text": "今天不能练，两天后有空",
+  "date": "2027-05-08",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   5,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "2": null
+  },
+  "kind": "POSTPONE",
+  "final": [
+   null,
+   null,
+   [
+    0,
+    8
+   ],
+   null,
+   null,
+   [
+    5,
+    5
+   ],
+   null
+  ]
+ },
+ {
+  "id": "hold-036",
+  "case": "unclear",
+  "text": "今天可能只剩一刻钟，还没定",
+  "date": "2027-01-16",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {},
+  "kind": "ASK",
+  "final": [
+   [
+    0,
+    10
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-037",
+  "case": "unclear",
+  "text": "今天不一定能练，时间待定",
+  "date": "2027-02-09",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {},
+  "kind": "ASK",
+  "final": [
+   [
+    0,
+    10
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-038",
+  "case": "unclear",
+  "text": "今天或许能腾出20分钟",
+  "date": "2027-04-11",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {},
+  "kind": "ASK",
+  "final": [
+   [
+    0,
+    7
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-039",
+  "case": "unclear",
+  "text": "今天没准只能练半小时",
+  "date": "2027-04-05",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {},
+  "kind": "ASK",
+  "final": [
+   [
+    0,
+    9
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-040",
+  "case": "unclear",
+  "text": "今天不知道能练多久",
+  "date": "2027-07-10",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {},
+  "kind": "ASK",
+  "final": [
+   [
+    0,
+    10
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-041",
+  "case": "unclear",
+  "text": "今天只有十分钟还是二十分钟，我也说不准",
+  "date": "2027-03-18",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {},
+  "kind": "ASK",
+  "final": [
+   [
+    0,
+    10
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-042",
+  "case": "locked",
+  "text": "今天只能腾出18分钟",
+  "date": "2027-07-22",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [
+   0
+  ],
+  "limits": {
+   "0": 18
+  },
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    8
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-043",
+  "case": "locked",
+  "text": "今天就剩下18分钟",
+  "date": "2027-07-13",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [
+   0
+  ],
+  "limits": {
+   "0": 18
+  },
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    7
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-044",
+  "case": "locked",
+  "text": "今天仅能练19分钟",
+  "date": "2027-05-24",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [
+   0
+  ],
+  "limits": {
+   "0": 19
+  },
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    10
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-045",
+  "case": "locked",
+  "text": "今天开完会还剩17分钟",
+  "date": "2027-03-16",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [
+   0
+  ],
+  "limits": {
+   "0": 17
+  },
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    9
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-046",
+  "case": "locked",
+  "text": "今天挤一挤只有18分钟",
+  "date": "2027-05-13",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [
+   0
+  ],
+  "limits": {
+   "0": 18
+  },
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    7
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-047",
+  "case": "locked",
+  "text": "今天训练时长上限17分钟",
+  "date": "2027-01-08",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [
+   0
+  ],
+  "limits": {
+   "0": 17
+  },
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    10
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-048",
+  "case": "retract",
+  "text": "今天本来只有10分钟，会议取消了，现在能照常训练",
+  "date": "2027-07-14",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": null
+  },
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    8
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-049",
+  "case": "retract",
+  "text": "今天说错了，不限时了",
+  "date": "2027-02-06",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": null
+  },
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    7
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-050",
+  "case": "retract",
+  "text": "今天不是只能练15分钟，已经有空了",
+  "date": "2027-04-22",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": null
+  },
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    7
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-051",
+  "case": "retract",
+  "text": "今天原本只有20分钟，现在恢复正常训练",
+  "date": "2027-05-26",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": null
+  },
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    9
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-052",
+  "case": "retract",
+  "text": "今天之前的时间限制取消了",
+  "date": "2027-03-08",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": null
+  },
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    9
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-053",
+  "case": "retract",
+  "text": "今天改口，还是能正常练",
+  "date": "2027-01-17",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {
+   "0": null
+  },
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    9
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-054",
+  "case": "nochange",
+  "text": "今天刚练完，花了20分钟",
+  "date": "2027-05-27",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {},
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    7
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-055",
+  "case": "nochange",
+  "text": "要是今天只有15分钟怎么办，先别动计划",
+  "date": "2027-01-04",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {},
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    9
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-056",
+  "case": "nochange",
+  "text": "昨天忙到没练，今天照旧",
+  "date": "2027-02-03",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {},
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    8
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-057",
+  "case": "nochange",
+  "text": "今天差点没练，不过最后练完了",
+  "date": "2027-04-23",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {},
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    10
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-058",
+  "case": "nochange",
+  "text": "不想减少组数，也不需要改计划",
+  "date": "2027-03-05",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {},
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    7
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "hold-059",
+  "case": "nochange",
+  "text": "今天不是没练，跑了半个小时",
+  "date": "2027-03-09",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "locks": [],
+  "limits": {},
+  "kind": "KEEP",
+  "final": [
+   [
+    0,
+    9
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ }
+]
