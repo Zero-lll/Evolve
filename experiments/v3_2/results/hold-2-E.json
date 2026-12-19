@@ -1,0 +1,42 @@
+{
+ "i": 2,
+ "split": "hold",
+ "arm": "E",
+ "menu": {
+  "C1": [
+   "SHORTEN",
+   [
+    [
+     0,
+     17,
+     41,
+     17
+    ]
+   ]
+  ],
+  "C2": [
+   "SWAP",
+   [
+    [
+     0,
+     17,
+     41,
+     13
+    ],
+    [
+     3,
+     50,
+     13,
+     41
+    ]
+   ]
+  ]
+ },
+ "trace": [],
+ "raw": null,
+ "choice": "C2",
+ "ok": true,
+ "local": "C2",
+ "valid": true,
+ "fallback": false
+}

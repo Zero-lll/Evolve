@@ -1,0 +1,13 @@
+{
+ "i": 4,
+ "split": "hold",
+ "arm": "R",
+ "menu": {},
+ "trace": [],
+ "raw": null,
+ "choice": "KEEP",
+ "ok": true,
+ "local": "KEEP",
+ "valid": true,
+ "fallback": false
+}

@@ -88,7 +88,9 @@ def eligible(s, ids):
 
 async def adjust(db, uid, pid, ids, selection):
     s, info = selection if selection else (await rolling.schedule(db, uid), None)
-    options = eligible(s, ids)
+    from app.evolve import ranking
+
+    options = ranking.automatic(s, eligible(s, ids))
     if not options:
         return
     paused = set(s.get("paused_actions", []))
@@ -120,7 +122,8 @@ async def adjust(db, uid, pid, ids, selection):
                     return
                 proposed = options[int(code[1:]) - 1]
                 if proposed != chosen and (
-                    chosen["action_type"] in {"SWAP", "RESCHEDULE"}
+                    ranking.automatic(s, [chosen, proposed])[0] != proposed
+                    or chosen["action_type"] in {"SWAP", "RESCHEDULE"}
                     or not set(chosen["affected_dates"])
                     <= set(proposed["affected_dates"])
                 ):

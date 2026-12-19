@@ -1,0 +1,54 @@
+{
+ "i": 1,
+ "split": "dev",
+ "arm": "B",
+ "menu": {
+  "C1": [
+   "REDUCE",
+   [
+    [
+     1,
+     15,
+     25,
+     21
+    ]
+   ]
+  ],
+  "C2": [
+   "SHORTEN",
+   [
+    [
+     1,
+     15,
+     25,
+     13
+    ]
+   ]
+  ]
+ },
+ "trace": [
+  {
+   "id": "4672885397e447f2b4fbdf990a51a22b",
+   "model": "deepseek-v4.1-flash-1214",
+   "task": "plan",
+   "prompt": "evolve-3.1.3",
+   "status": "ok",
+   "mode": "api",
+   "reserved": 6577,
+   "http": 200,
+   "served": "deepseek-v4.1-flash-1214",
+   "inputs": 128,
+   "outputs": 7,
+   "cached": 0,
+   "estimated_micro_cny": 579,
+   "reasoning": 0,
+   "ms": 2129.5
+  }
+ ],
+ "raw": "{\"choice\":\"C1\"}",
+ "choice": "C1",
+ "ok": false,
+ "local": "C2",
+ "valid": false,
+ "fallback": false
+}

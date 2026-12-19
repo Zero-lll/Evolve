@@ -162,13 +162,20 @@ def allowed_choice(menu, code):
 
 
 def build_messages(scope, data):
+    from app.evolve.ranking import RULES
+
     rules = (
-        "按可用时间选首选方案。每行依次为距今天数、时间上限、调整前后分钟。优先解决所有冲突且保留训练，不能确定选KEEP。"
+        RULES
         if scope == "plan"
         else "数据为最近四个完整周每周训练天数。选择复盘重点：TOTAL总量、RECENT最近一周、RANGE每周分布。不确定选KEEP。"
     )
     return [
-        {"role": "system", "content": rules + '只返回 JSON {"choice":"编号"}。'},
+        {
+            "role": "system",
+            "content": rules
+            if scope == "plan"
+            else rules + '只返回 JSON {"choice":"编号"}。',
+        },
         {"role": "user", "content": json.dumps(data)},
     ]
 

@@ -29,7 +29,7 @@ def describe(c):
 
 
 def menu(snapshot):
-    candidates = snapshot["candidates"]
+    candidates = [c for c in snapshot["candidates"] if c["action_type"] != "RHYTHM"]
     if snapshot.get("blocked"):
         return {}
     return {f"C{i}": c for i, c in enumerate(candidates[:21], 1)}
@@ -66,8 +66,8 @@ async def choose(model, text, snapshot, trace, phase):
         if not isinstance(result, dict) or set(result) != {"choice"}:
             raise ValueError()
         code = result["choice"]
-        if code == "KEEP":
-            trace[-1]["selection"] = "KEEP"
+        if code in ("KEEP", "ASK", "NONE"):
+            trace[-1]["selection"] = code
             return None
         chosen = options[code]
         trace[-1]["code"] = code
