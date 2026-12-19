@@ -5,10 +5,10 @@ from datetime import timedelta
 
 from app.evolve.extraction import _number
 
-MARKERS = r"今天|明天|大后天|后天|周[一二三四五六日天]|[1-6]天后"
+MARKERS = r"今天|明天|大后天|后天|周[一二三四五六日天]|(?<!\d)[1-6]天后|隔(?:一|1)天"
 MAYBE = r"不一定|未必|可能|也许|或许|没准|看情况|不确定|说不准|还没定|待定|不清楚|不知道|还没决定|如果|假如|要是|二选一|还是.{0,5}分钟"
 RELEASE = r"不限时|不再限时|时间限制取消|取消.{0,4}时间限制|恢复正常训练|照常训练|能正常练|可以正常练|有空|有时间"
-ZERO = r"没(?:有)?(?:时间|空)|一点时间也没有|抽不出时间|练不了|没时间练|不能练|无法训练"
+ZERO = r"没(?:有)?(?:时间|空)|一点时间也没有|抽不出时间|练不了|没时间练|无法训练"
 DURATION = re.compile(r"半个?小时|(?<![\d.])(\d+)(分钟|分左右|小时)")
 
 
@@ -26,6 +26,9 @@ def parse(s, today, add):
         ("半钟头", "半小时"),
     ):
         s = s.replace(a, b)
+    # Avoid mapping out-of-window references to this week.
+    if re.search(r"下周|上周末|(?<!\d)(?:[7-9]|\d{2,})天后", s):
+        return
     sequence = re.search(
         r"(?:今明后三天|今明后|今天、明天、后天)(?:分别|各)?(?:只有|剩|最多)?(\d+)[、,](\d+)[、,](\d+)分钟",
         s,
@@ -48,6 +51,12 @@ def parse(s, today, add):
     for i, c in enumerate(chunks):
         if i % 2:
             marker = c
+            if c.startswith("隔"):
+                if day is not None:
+                    day += timedelta(days=2)
+                    if day > today + timedelta(days=6):
+                        day = None
+                continue
             if c.startswith("周"):
                 n = (
                     "一二三四五六日".index(c[1].replace("天", "日")) - today.weekday()
@@ -68,7 +77,7 @@ def parse(s, today, add):
         if (
             re.search(MAYBE, text.replace("可能只能练", "只能练"))
             and re.search("时间|练|分钟|小时|空|定|看情况|说不准", text)
-        ) or re.search(r"\d+(?:分钟)?(?:到|至|或|[-~])\d+分钟", text):
+        ) or re.search(r"分钟(?:吗|[?])|\d+(?:分钟)?(?:到|至|或|[-~])\d+分钟", text):
             add("schedule_constraint", text, {"uncertain": True}, day)
             continue
         if "周末比较空" in text:
@@ -80,6 +89,11 @@ def parse(s, today, add):
         if window:
             add("schedule_constraint", text, {"window": window[1]}, day)
             continue
+        if re.search("不能练|不打算练|不愿练|不练了", text) and not re.search(
+            "不是|更正|说错", text
+        ):
+            add("schedule_constraint", text, {"value": "busy"}, day)
+            continue
         values = []
         for clause in re.split("[,。!;]", text):
             if re.search(
@@ -88,6 +102,8 @@ def parse(s, today, add):
             ):
                 continue
             minutes = list(DURATION.finditer(clause))
+            if re.search("并非|不能正常|不可以|不可能|没有说|未必|限时没取消", clause):
+                continue
             if minutes and re.search(
                 "只|最多|顶多|至多|能练|限时|时间|腾出|挤出|抽得出|抽出|有|剩|仅|上限|空档|就|能训练",
                 clause,
@@ -100,12 +116,11 @@ def parse(s, today, add):
                     )
                     if 0 <= n <= 1440:
                         values.append(n)
+            elif re.search("不想练", clause):
+                # A decision to skip is not a numeric time budget.
+                continue
             elif re.search(ZERO, clause):
                 values.append(0)
-            elif re.search(
-                "并非|不能正常|不可以|不可能|没有说|未必|限时没取消", clause
-            ):
-                continue
             elif re.search(RELEASE, clause) or re.search(
                 r"(?:可以|能)(?:补练?|练)(?:了|上)?$", clause
             ):

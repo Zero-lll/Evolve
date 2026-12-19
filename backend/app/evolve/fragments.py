@@ -5,6 +5,7 @@ from datetime import timedelta
 
 from sqlalchemy import select
 
+from app.evolve.availability import MARKERS, MAYBE, parse
 from app.evolve.extraction import MASS, _event, kg, normalize, unsafe
 from app.evolve.history import workout_history
 from app.models.agent import AgentMemory
@@ -72,14 +73,24 @@ def signals(text, today, names=()):
         )
     if "动力" in s:
         add("motivation", s, {"value": "low" if "没动力" in s else "unknown"})
-    current = re.split("明天|后天|过两天|两天后", s)[0].rstrip(",")
-    current = current.split("今天")[-1] if "今天" in current else current
+
+    # Scope skips independently of the order of clauses.
+    current = re.split(
+        MARKERS + "|明早|明晚|过两天|两天后|昨天|前天", s.split("今天")[-1]
+    )[0].rstrip(",")
+
     if (
         re.search(
             "没去成|没训练|去不了|没法去训练|取消训练|临时取消$|临时取消[,。]|不能练|不去了|不练了|健身没去成|没能去健身房|没去成健身房|没练|没去健身|没有训练|没去训练|没去健身房|休息了",
             current,
         )
         and not done
+        and not re.search(
+            MAYBE
+            + "|会议|饭局|聚餐|约会|演出|电影|航班|上课|没去成公司|中途休息|休息了\\d",
+            current,
+        )
+        and not re.search("(?:不是|可能|如果|假如|要是)今天", s)
         and not re.search("没练[腿胸背肩](?!,明天)", s)
         and not re.search(
             "昨天|前天|上周|天前|不是|差点|如果|假如|要是|还没练|没练完|没有训练计划",
@@ -131,8 +142,6 @@ def signals(text, today, names=()):
     for phrase, request in [("调换动作顺序", "reorder"), ("换个动作", "substitute")]:
         if phrase in s:
             add("schedule_constraint", text, {"request": request})
-    from app.evolve.availability import parse
-
     parse(s, today, add)
     return items
 

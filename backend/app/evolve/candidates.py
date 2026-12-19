@@ -55,7 +55,7 @@ def build(snapshot, validate, digest):
             uncertain.add(when)
         if constraint.get("value") == "free":
             free_days.add(when)
-        if constraint.get("value") == "busy" and (
+        if (constraint.get("value") == "busy" or constraint.get("window")) and (
             not time or time["updated"] < signals["schedule_constraint"]["updated"]
         ):
             busy.add(when)
@@ -69,7 +69,7 @@ def build(snapshot, validate, digest):
     conflicts = [
         z
         for z, b in days.items()
-        if z not in uncertain
+        if z not in excluded
         and b["cap"] is not None
         and duration(b["items"]) > b["cap"]
         and not b["locked"]
