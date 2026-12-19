@@ -31,8 +31,8 @@ export function Permission() {
   }
   return <View className='ev-item'>
     <Text className='ev-heading'>外部 AI · {state ? (state.allowed ? state.available?'已开启':'已授权，暂不可用':'未授权'):'正在核对'}</Text>
-    <Text className='ev-hint'>默认使用本地教练。授权后，确认记录并允许自动调整时，可由 DeepSeek 选择短期方案。在成长页请求复盘时，可由它选择统计重点。</Text>
-    <Text className='ev-hint'>发送给 CloseAI 的只有调整类型、相对日期、时长或四周训练天数。不发送录音、记忆原文、动作名称、聊天原文或账号。普通问答留在本地。</Text>
+    <Text className='ev-hint'>默认使用本地教练。授权后，确认记录并允许自动调整时，DeepSeek 可根据脱敏候选建议调期或精简。三天及以上的重排仍需你确认。在成长页请求复盘时，可由它选择统计重点。</Text>
+    <Text className='ev-hint'>发送给 CloseAI 的只有调整类型、相对日期、时长或四周训练天数。不发送录音、记忆原文、动作名称、聊天原文或账号。实际重量、次数和组数只在本地核对，普通问答留在本地。</Text>
     {state && !state.available && <Text className='ev-hint'>当前服务未开放个人 AI 调用。已授权的账号仍可撤回。</Text>}
     {state && (state.allowed || state.available) && <Button className='ev-link' disabled={busy} onClick={change}>{state.allowed?'撤回外部 AI 授权':'查看并授权'}</Button>}
     {!!message && <Text className='ev-hint'>{message}</Text>}

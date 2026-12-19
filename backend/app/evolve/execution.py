@@ -1,13 +1,12 @@
 """Join daily plan edits to actual sets, including quick logs and full sessions."""
 
-from collections import Counter
 from datetime import date, timedelta
 
 from fastapi import HTTPException
 from sqlalchemy import select
 
+from app.evolve.completion import actual_sets, evaluate
 from app.models.workout import PlannedExercise, SessionExercise, WorkoutSession
-from app.services.workout_queries import sets_metrics
 
 
 async def observations(db, uid, today, *, trial=None):
@@ -19,6 +18,7 @@ async def observations(db, uid, today, *, trial=None):
             SessionExercise.sets_data,
         )
         .join(SessionExercise, SessionExercise.session_id == WorkoutSession.id)
+        .order_by(SessionExercise.id)
         .where(
             WorkoutSession.user_id == uid,
             WorkoutSession.status == "completed",
@@ -28,9 +28,11 @@ async def observations(db, uid, today, *, trial=None):
     )
     counts = {}
     for day, sid, exercise, sets in rows:
-        n = sets_metrics(sets)[0]
-        if n:
-            counts.setdefault(str(day), {}).setdefault(sid, Counter())[exercise] += n
+        rows_for_exercise = list(actual_sets(sets))
+        if rows_for_exercise:
+            counts.setdefault(str(day), {}).setdefault(sid, {}).setdefault(
+                exercise, []
+            ).extend(rows_for_exercise)
     active = await db.scalar(
         select(WorkoutSession)
         .where(WorkoutSession.user_id == uid, WorkoutSession.status == "in_progress")
@@ -41,20 +43,7 @@ async def observations(db, uid, today, *, trial=None):
 
 
 def followed(changes, counts):
-    """Every prescribed exercise and set must be present. Rest alone is not proof."""
-    training = {day: items for day, items in changes.items() if items}
-    if not training:
-        return False
-    for day, items in training.items():
-        target = Counter()
-        for item in items:
-            target[item["id"]] += item["sets"]
-        performed = Counter()
-        for session in counts.get(day, {}).values():
-            performed.update(session)
-        if not target <= performed:
-            return False
-    return True
+    return evaluate(changes, counts)["status"] == "complete"
 
 
 def route_key(kind, source, target, items):
@@ -94,14 +83,9 @@ def route_scores(history, counts, today):
             ):
                 continue
             key = route_key(h["kind"], source, target, items)
-            if followed({target: items}, counts):
-                samples.setdefault(key, {})[target] = 1
-            elif any(
-                session.get(x["id"], 0) > 0
-                for session in counts.get(target, {}).values()
-                for x in items
-            ):
-                samples.setdefault(key, {})[target] = -1
+            status = evaluate({target: items}, counts)["status"]
+            if status != "unknown":
+                samples.setdefault(key, {})[target] = 1 if status == "complete" else -1
     scores = {}
     for k, by_day in samples.items():
         latest = sorted(by_day, reverse=True)

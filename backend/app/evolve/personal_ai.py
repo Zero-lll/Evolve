@@ -161,6 +161,50 @@ def allowed_choice(menu, code):
     return True
 
 
+def planning_menu(snapshot, options):
+    """The server owns feasibility, user restrictions and all actual exercises."""
+    from app.evolve.ranking import compatible
+
+    if not options or snapshot.get("blocked"):
+        return {}
+    first = options[0]
+    data = feasible(menu(snapshot, options))
+    valid = {}
+    for code, row in data.items():
+        c = options[int(code[1:]) - 1]
+        if c["day"] != first["day"] or not compatible(snapshot, c):
+            continue
+        # Fatigue and explicit fixed-day preferences outrank generic preservation.
+        if first["action_type"] in {"SHORTEN", "REDUCE"} and row[0] not in {
+            "SHORTEN",
+            "REDUCE",
+        }:
+            continue
+        valid[code] = row
+    return {code: row for code, row in valid.items() if allowed_choice(valid, code)}
+
+
+def resolve_plan(snapshot, options, data, code):
+    from app.evolve.plan_intent import resolve
+
+    if code in ("K", "Q", None):
+        return None
+    allowed = {
+        key: options[int(key[1:]) - 1] for key in data if allowed_choice(data, key)
+    }
+    if code in ("P", "T"):
+        return resolve(code, snapshot, allowed)
+    # Older transports may still return a concrete menu id. Apply the same veto.
+    c = allowed.get(code)
+    if not c or c["action_type"] == "REORDER":
+        return c
+    intent = "T" if c["action_type"] in {"SHORTEN", "REDUCE"} else "P"
+    return c if resolve(intent, snapshot, allowed) is c else None
+
+
+PLAN_POLICY = """你只能审阅脱敏候选，不得生成训练内容。每项为[调整类型,日期行]，每行为[相对日期,时间上限,原分钟,新分钟]，null表示不限时。仅从满足全部上限的候选中判断策略。优先完整调期P，包括保留整节训练的交换、延期和轮换。仅在没有可行的完整调期且提供了精简候选时选T。无解选K，不确定选Q。只返回JSON对象 {"choice":"P"}，字母可选P、T、K、Q。"""
+
+
 def build_messages(scope, data):
     from app.evolve.ranking import RULES
 
@@ -169,6 +213,11 @@ def build_messages(scope, data):
         if scope == "plan"
         else "数据为最近四个完整周每周训练天数。选择复盘重点：TOTAL总量、RECENT最近一周、RANGE每周分布。不确定选KEEP。"
     )
+    if scope == "plan" and any(
+        v[0] in {"SWAP", "RESCHEDULE", "POSTPONE", "SHORTEN", "REDUCE"}
+        for v in data.values()
+    ):
+        rules = PLAN_POLICY
     return [
         {
             "role": "system",
@@ -178,6 +227,12 @@ def build_messages(scope, data):
         },
         {"role": "user", "content": json.dumps(data)},
     ]
+
+
+def single_choice(pairs):
+    if len(pairs) != 1 or pairs[0][0] != "choice" or type(pairs[0][1]) is not str:
+        raise ValueError("Expected exactly one choice")
+    return dict(pairs)
 
 
 async def pick(db, uid, scope, data, choices):
@@ -193,11 +248,12 @@ async def pick(db, uid, scope, data, choices):
         )
         if not msg or trace[-1].get("served") != MODEL:
             return token, None
-        result = json.loads(msg["content"])
-        if (
-            type(result) != dict
-            or set(result) != {"choice"}
-            or result["choice"] not in choices
+        result = json.loads(msg["content"], object_pairs_hook=single_choice)
+        if type(result) is not dict:
+            return token, None
+        code = result["choice"]
+        if code not in choices and not (
+            scope == "plan" and code in {"P", "T", "K", "Q"}
         ):
             return token, None
         if token != await current(db, uid):

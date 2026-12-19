@@ -87,16 +87,24 @@ def outcomes(history, counts, today, reset):
         key = (weekday(h["date"]), weekday(target))
         if h["executed"]:
             scores[key] += 1
-            result = "动作和组数都已完成，下次会优先考虑这一天。"
+            result = "已设定的训练目标都已完成，下次会优先考虑这一天。"
         elif target == str(today):
             continue
+        elif (h.get("completion") or {}).get("status") == "unknown" and any(
+            item["id"] in session
+            for session in counts.get(target, {}).values()
+            for item in h["after"][target]
+        ):
+            result = "实际记录不足以核实全部目标，暂不判断效果。"
         elif any(
             item["id"] in session
             for session in counts.get(target, {}).values()
             for item in h["after"][target]
         ):
             scores[key] -= 1
-            result = "有训练记录，尚未核实全部目标组数。下次会优先看看其他空档。"
+            result = (
+                "有训练记录，尚未核实全部组数、次数和重量目标。下次会优先看看其他空档。"
+            )
         else:
             result = "还没看到对应动作的记录，暂不判断效果。"
         if summary is None:

@@ -72,7 +72,9 @@ async def decide(pid: str, body: Decision, user: Account, db: DB):
             try:
                 change = await adjust(db, user.id, pid, result["memory_ids"], selection)
                 if change:
-                    result["adjustment"] = change
+                    result[
+                        "planning_review" if change.get("review") else "adjustment"
+                    ] = change
             except HTTPException as exc:
                 if exc.status_code != 409:
                     raise

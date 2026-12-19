@@ -8,6 +8,7 @@ from statistics import mean
 
 from sqlalchemy import select
 
+from app.evolve.completion import actual_sets, evaluate
 from app.evolve.memory import now, owned, start_of
 from app.models.agent import AgentMemory as Memory
 from app.models.profile import WeightLog
@@ -99,11 +100,20 @@ async def review(db, uid, *, snapshot=None, weekday_sources=None):
     end = today - timedelta(days=today.weekday())
     start = end - timedelta(days=28)
     schedule = defaultdict(set)
+    base_targets = defaultdict(list)
     if plan:
         for ex in await db.scalars(
             select(PlannedExercise).where(PlannedExercise.plan_id == plan.id)
         ):
             schedule[ex.day_of_week].add(ex.exercise_id)
+            base_targets[ex.day_of_week].append(
+                {
+                    "id": ex.exercise_id,
+                    "sets": ex.sets,
+                    "reps": ex.reps,
+                    "weight": ex.recommended_weight_kg,
+                }
+            )
     history = list(
         await db.execute(
             select(WorkoutSession, SessionExercise)
@@ -126,7 +136,11 @@ async def review(db, uid, *, snapshot=None, weekday_sources=None):
     fulfilled = set()
     timed = {}
     did = defaultdict(set)
-    session_targets = defaultdict(set)
+    session_targets = defaultdict(list)
+    records = defaultdict(dict)
+    checked_sessions = set()
+    session_plans = defaultdict(list)
+    session_records = defaultdict(dict)
     potential = Counter()
     timeline = []
     proofs = set()
@@ -134,10 +148,21 @@ async def review(db, uid, *, snapshot=None, weekday_sources=None):
         # Include skipped exercises in the session targets. A shortened day
         # should not be measured against unrelated items in the base plan.
         key = None
+        if s.day_of_week and x.target_sets:
+            target = {
+                "id": x.exercise_id,
+                "sets": x.target_sets,
+                "reps": x.target_reps,
+                "weight": x.target_weight_kg,
+            }
+            session_plans[s.id].append(target)
+        measured = list(actual_sets(x.sets_data))
+        session_records[s.id].setdefault(x.exercise_id, []).extend(measured)
         if plan and s.plan_id == plan.id and s.day_of_week and s.trained_at < end:
             key = (s.trained_at - timedelta(days=s.trained_at.weekday()), s.day_of_week)
             if x.target_sets:
-                session_targets[key].add(x.exercise_id)
+                session_targets[key].append(target)
+            records[key][s.id] = session_records[s.id]
         sets, reps, volume = sets_metrics(x.sets_data)
         if not sets:
             continue
@@ -174,9 +199,16 @@ async def review(db, uid, *, snapshot=None, weekday_sources=None):
             continue
         if key and (key in session_targets or s.day_of_week in schedule):
             did[key].add(x.exercise_id)
+    for sid, targets in session_plans.items():
+        if (
+            evaluate({sid: targets}, {sid: {sid: session_records[sid]}})["status"]
+            == "complete"
+        ):
+            checked_sessions.add(sid)
     for key, done in did.items():
-        planned = session_targets.get(key) or schedule[key[1]]
-        if planned.issubset(done):
+        targets = session_targets.get(key) or base_targets[key[1]]
+        planned = {x["id"] for x in targets}
+        if evaluate({key: targets}, records)["status"] == "complete":
             fulfilled.add(key)
         potential.update(planned - done)
     report = frequency(
@@ -300,11 +332,31 @@ async def review(db, uid, *, snapshot=None, weekday_sources=None):
     followups = []
     for s, x in history:
         row = plans.get(s.plan_id)
-        if row and s.completed_at and s.completed_at > row.confirmed_at:
+        if (
+            row
+            and s.day_of_week
+            and s.completed_at
+            and s.completed_at > row.confirmed_at
+        ):
             f = row.value_data["fields"]
-            if f.get("weekly") or (
+            if (f.get("weekly") and s.id in checked_sessions) or (
                 x.exercise_id == f.get("exercise_id")
-                and f.get("after_sets") == sets_metrics(x.sets_data)[0]
+                and f.get("after_sets")
+                and x.target_sets == f["after_sets"]
+                and evaluate(
+                    {
+                        s.id: [
+                            {
+                                "id": x.exercise_id,
+                                "sets": x.target_sets,
+                                "reps": x.target_reps,
+                                "weight": x.target_weight_kg,
+                            }
+                        ]
+                    },
+                    {s.id: {s.id: session_records[s.id]}},
+                )["status"]
+                == "complete"
             ):
                 followups.append(row.id)
     report["decisions"] = {

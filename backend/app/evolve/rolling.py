@@ -291,6 +291,9 @@ async def schedule(db, uid):
             for key, items in changes.items():
                 active[key] = (items, p.id, v["reason"])
         if changes:
+            completion = (
+                execution.evaluate(changes, counts) if valid and not stale else None
+            )
             history.append(
                 {
                     "id": p.id,
@@ -305,9 +308,8 @@ async def schedule(db, uid):
                     "valid": valid,
                     "stale": stale,
                     "kind": v.get("kind"),
-                    "executed": valid
-                    and not stale
-                    and execution.followed(changes, counts),
+                    "completion": completion,
+                    "executed": bool(completion and completion["status"] == "complete"),
                     "confirmed": not v.get("automatic"),
                     "automatic": v.get("automatic"),
                 }

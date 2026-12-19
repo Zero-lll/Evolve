@@ -6,6 +6,19 @@ import { evolveApi, type Roll, type ExerciseLine } from '../api'
 import { workoutApi } from '../../services/workouts'
 import { openPage, tab } from '../navigation'
 
+function executionText(entry: Roll['history'][number]) {
+  const c = entry.completion
+  if (!c || !c.planned) return entry.executed ? '已完成' : '尚未核实完成'
+  const label = '已核实 ' + c.matched + '/' + c.planned + ' 组达标'
+  if (c.status === 'complete') return label
+  const reasons: Record<string, string> = {
+    sets: '组数不足', reps: '次数未达标', weight: '重量未达标',
+    missing_weight: '重量未记录', missing: '缺少动作记录',
+    unsupported: '次数目标待核对', joint: '重量和次数未在同一组达标'
+  }
+  return [label, ...c.issues.map(x => reasons[x]).filter(Boolean)].join(' · ')
+}
+
 function lines(list: ExerciseLine[]) {
   return list.map(x=>x.name+' '+(x.weight==null?'':x.weight+'kg · ')+x.sets+' 组 × '+x.reps).join('，') || '休息'
 }
@@ -142,7 +155,7 @@ export function Rolling({data,initial,update,record,growth,autoEnabled}:{
       {log && (data.history.length ? data.history.map(x=><View key={x.id} className='ev-claim'>
         <Text>{x.at.slice(0,10)} · {x.reason}</Text>
         {x.days.map(k=><Text key={k} className='ev-hint'>{k.slice(5)} · {lines(x.before[k])} → {lines(x.after[k])}</Text>)}
-        <Text className='ev-hint'>{x.valid?(x.automatic?'自动调整':'已确认'):'已撤销或依据失效'} · {x.executed?'动作与组数已完成':'尚未核实完成'} · {x.undoable?'可撤销':'不可撤销'}</Text>
+        <Text className='ev-hint'>{x.valid?(x.automatic?'自动调整':'已确认'):'已撤销或依据失效'} · {executionText(x)} · {x.undoable?'可撤销':'不可撤销'}</Text>
       </View>):<Text className='ev-hint'>还没有临时调整。</Text>)}
       <Button className='ev-link' onClick={()=>showTrial(!trial)}>个人试用与反馈 ›</Button>
       {trial && <>

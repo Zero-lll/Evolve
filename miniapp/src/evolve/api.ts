@@ -91,7 +91,7 @@ export type Roll = {
   candidates:Array<{id:string;day:string;observed_dates?:string[];action_type:string;reason:string;affected_dates:string[];original_plan:Record<string,ExerciseLine[]>;proposed_plan:Record<string,ExerciseLine[]>}>
   revision:string; week:Daily[]; tomorrow:Daily; next_training:Daily|null; muted:boolean; trial:boolean
   blocked:boolean; follow:string|null; preferred:string|null; weekly:number|null
-  history:Array<{id:string;automatic?:string;date:string;days:string[];at:string;reason:string;valid:boolean;executed:boolean;undoable:boolean;before:Record<string,ExerciseLine[]>;after:Record<string,ExerciseLine[]>}>
+  history:Array<{id:string;automatic?:string;date:string;days:string[];at:string;reason:string;valid:boolean;executed:boolean;completion?:{status:'complete'|'partial'|'unknown';planned:number;matched:number;issues:string[]}|null;undoable:boolean;before:Record<string,ExerciseLine[]>;after:Record<string,ExerciseLine[]>}>
 }
 export type AiPermission = {policy:string;revision:string;available:boolean;allowed:boolean}
 export const evolveApi = {
@@ -119,7 +119,7 @@ export const evolveApi = {
     '/evolve/preview', { timeout:75000, method: 'POST', data: { text, source, ...(resolution ? {resolution} : {}), replace_id: replaceId, as_note: asNote, ...(flow ? {flow, duration_ms: duration} : {}) } }
   ),
   decide: (id: string, version: number, action: 'confirm' | 'reject', autoAdjust=false) =>
-    apiRequest<{ status: 'applied' | 'rejected'; memory_ids?: string[]; adjustment?: {day:string;source:string}; adjustment_skipped?:string }>(
+    apiRequest<{ status: 'applied' | 'rejected'; memory_ids?: string[]; adjustment?: {day:string;source:string}; planning_review?:{day:string;candidate_id:string}; adjustment_skipped?:string }>(
       '/evolve/preview/' + encodeURIComponent(id) + '/decision',
       { timeout:75000, method: 'POST', data: { action, expected_version: version, ...(autoAdjust?{auto_adjust:true}:{}) } }
     ),

@@ -147,7 +147,7 @@ export default function Capture({voice,old,initial,close,allowAuto}: Props) {
     persist(text,request)
     const result=await evolveApi.decide(request.id,request.version,'confirm',request.auto)
     if(result.status!=='applied')throw new Error('请核对保存状态。')
-    completed(result.adjustment?'已记下，短期计划已自动调整':result.adjustment_skipped?'已记下，请核对计划':draft?captureFeedback(draft):'已确认保存',result.adjustment?.day || request.date)
+    completed(result.planning_review?'已记下，多日调期请到今日计划确认':result.adjustment?'已记下，短期计划已自动调整':result.adjustment_skipped?'已记下，请核对计划':draft?captureFeedback(draft):'已确认保存',result.planning_review?.day || result.adjustment?.day || request.date)
   }
   function reconcile(retry=false){
     if(!pending)return

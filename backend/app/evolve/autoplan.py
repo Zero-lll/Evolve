@@ -6,7 +6,7 @@ from app.evolve import rolling
 from app.evolve.state import project
 
 
-def eligible(s, ids):
+def eligible(s, ids, *, include_review=False):
     if (
         s.get("auto_enabled") is False
         or s["blocked"]
@@ -37,7 +37,7 @@ def eligible(s, ids):
             and len(first["affected_dates"]) >= 3
             and fresh.intersection(first["evidence_ids"])
         ):
-            return []
+            return [first] if include_review else []
     options = []
     for c in s["candidates"]:
         kind = c["action_type"]
@@ -104,7 +104,9 @@ async def adjust(db, uid, pid, ids, selection):
     s, info = selection if selection else (await rolling.schedule(db, uid), None)
     from app.evolve import ranking
 
-    options = [c for c in eligible(s, ids) if ranking.compatible(s, c)]
+    options = [
+        c for c in eligible(s, ids, include_review=True) if ranking.compatible(s, c)
+    ]
     if not options:
         return
     paused = set(s.get("paused_actions", []))
@@ -112,6 +114,11 @@ async def adjust(db, uid, pid, ids, selection):
         return
     options = [c for c in options if c["action_type"] not in paused]
     chosen = options[0]
+    review = (
+        chosen["action_type"] == "RESCHEDULE" and len(chosen["affected_dates"]) >= 3
+    )
+    if review and selection:
+        return
     if selection:
         choice = ((info or {}).get("output") or {}).get("choice")
         chosen = next((c for c in options if c["id"] == choice), None)
@@ -122,19 +129,14 @@ async def adjust(db, uid, pid, ids, selection):
         from app.evolve import personal_ai
 
         if personal_ai.available():
-            data = personal_ai.feasible(personal_ai.menu(s, options))
-            data = {
-                code: value
-                for code, value in data.items()
-                if personal_ai.allowed_choice(data, code)
-            }
+            data = personal_ai.planning_menu(s, options)
             if not data:
                 return
             token, code = await personal_ai.pick(db, uid, "plan", data, data)
             if token:
-                if not code or not personal_ai.allowed_choice(data, code):
+                proposed = personal_ai.resolve_plan(s, options, data, code)
+                if not proposed:
                     return
-                proposed = options[int(code[1:]) - 1]
                 if proposed != chosen and (
                     ranking.automatic(s, [chosen, proposed])[0] != proposed
                     or chosen["action_type"] in {"SWAP", "RESCHEDULE"}
@@ -143,6 +145,20 @@ async def adjust(db, uid, pid, ids, selection):
                 ):
                     return
                 chosen = proposed
+    if review:
+        if (
+            not token
+            or (await rolling.schedule(db, uid))["revision"] != s["revision"]
+            or token != await personal_ai.current(db, uid)
+        ):
+            return
+        return {
+            "review": True,
+            "day": chosen["day"],
+            "kind": chosen["action_type"],
+            "source": "model",
+            "candidate_id": chosen["id"],
+        }
     source = "model" if selection or token else "local"
     body = rolling.Change(
         action="candidate",
