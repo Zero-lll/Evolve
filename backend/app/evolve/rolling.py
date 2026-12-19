@@ -9,13 +9,13 @@ from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 
-from app.evolve import candidates, memory, patterns
+from app.evolve import candidates, execution, memory, patterns
 from app.evolve.daily import duration, fit, recommend
 from app.evolve.feedback import latest_feedback
 from app.evolve.state import project, summarize
 from app.models.agent import AgentMemory, AgentProposal
 from app.models.exercise import Exercise
-from app.models.workout import PlannedExercise, WorkoutPlan, WorkoutSession
+from app.models.workout import PlannedExercise, WorkoutPlan
 from app.services.custom_exercises import visible_exercise
 from app.services.plan_safety import evaluate_plan_safety
 from app.services.training_lifecycle import lock_training_user, training_today
@@ -26,6 +26,7 @@ TYPE = "evolve_day_v3"
 class Change(BaseModel):
     model_config = ConfigDict(extra="forbid")
     action: Literal[
+        "resume_edits",
         "auto_on",
         "auto_off",
         "candidate",
@@ -164,16 +165,9 @@ async def schedule(db, uid):
         )
     )
     ids = {r.id for r in rows}
-    actual = {
-        str(s.trained_at): s.id
-        for s in await db.scalars(
-            select(WorkoutSession).where(
-                WorkoutSession.user_id == uid,
-                WorkoutSession.status == "completed",
-                WorkoutSession.trained_at.between(today - timedelta(days=28), today),
-            )
-        )
-    }
+    counts, running = await execution.observations(db, uid, today)
+    actual = {day: min(sessions) for day, sessions in counts.items()}
+    running_day = str(running.trained_at) if running else None
     review = await patterns.review(db, uid)
     events, state = summarize(rows, today, review, l1, actual)
     log = await records(db, uid)
@@ -240,7 +234,9 @@ async def schedule(db, uid):
                     "valid": valid,
                     "stale": stale,
                     "kind": v.get("kind"),
-                    "executed": any(z in actual and changes[z] for z in changes),
+                    "executed": valid
+                    and not stale
+                    and execution.followed(changes, counts),
                     "confirmed": not v.get("automatic"),
                     "automatic": v.get("automatic"),
                 }
@@ -253,7 +249,12 @@ async def schedule(db, uid):
         items, override, why = active.get(key, (original, None, ""))
         signals = project(events, d)
         done = key in actual or "workout_completion" in signals
-        choice = recommend(items, signals, done=done, locked=key in locks or blocked)
+        choice = recommend(
+            items,
+            signals,
+            done=done,
+            locked=key in locks or blocked or key == running_day,
+        )
         if signals.get("free_note", {}).get("value", {}).get("no_adjust"):
             choice.update(action="keep", items=items, reason="", evidence=[])
         if override and choice["action"] != "keep":
@@ -274,7 +275,8 @@ async def schedule(db, uid):
             "override": override,
             "why": why,
             "done": done,
-            "locked": key in locks,
+            "locked": key in locks or key == running_day,
+            "running": key == running_day,
             "cap": choice["cap"],
             "proposal": choice,
             "estimate": duration(suggestion),
@@ -335,13 +337,28 @@ async def schedule(db, uid):
         None,
     )
     version = digest(
-        [uid, basis, today, blocked, sorted(ids), actual, [x.id for x in log], pref]
+        [
+            uid,
+            basis,
+            today,
+            blocked,
+            sorted(ids),
+            counts,
+            running.id if running else None,
+            [x.id for x in log],
+            pref,
+            review["learning"]["enabled"],
+        ]
     )
     week = list(days.values())
     result = {
         "revision": version,
         "basis": basis,
         "today": str(today),
+        "weekday": today.isoweekday(),
+        "active_session": running.id if running else None,
+        "paused_actions": execution.paused_actions(log, basis, moment),
+        "learning_enabled": review["learning"]["enabled"],
         "week": week,
         "tomorrow": week[1],
         "next_training": next((v for v in week[1:] if v["items"]), None),
@@ -387,6 +404,7 @@ async def apply(db, uid, body, *, automatic=None, permission_revision=None):
     d = days[k]
     a = body.action
     control = a in (
+        "resume_edits",
         "auto_on",
         "auto_off",
         "lock",
@@ -398,6 +416,8 @@ async def apply(db, uid, body, *, automatic=None, permission_revision=None):
         "bad_plan",
         "bad_memory",
     )
+    if d["running"] and a in ("lock", "unlock", "start"):
+        raise HTTPException(409, "请先结束正在进行的训练。")
     if not control and (snap["blocked"] or not snap["base"]):
         raise HTTPException(409, "请先复核当前计划和训练限制。")
     if not control and (d["done"] or (d["locked"] and a != "start")):

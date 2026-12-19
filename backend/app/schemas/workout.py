@@ -186,6 +186,7 @@ class WorkoutSessionCreate(BaseModel):
 
 
 class WorkoutSessionStart(BaseModel):
+    rolling_revision: str | None = Field(default=None, pattern=r'^[a-f0-9]{64}$')
     plan_id: str
     day_of_week: int = Field(ge=1, le=7)
 

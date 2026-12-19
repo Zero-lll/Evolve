@@ -10,6 +10,12 @@
 
 [产品审视报告与验收步骤](docs/product/journey-review.md) · [自动调整规则](docs/autoplan.md) · [规划优化与复测](docs/planning_revision.md) · [本地运行](docs/getting-started.md#showcase)
 
+### 从今日计划开始训练
+
+「开始训练」会带入当天确认后的动作、组数、次数和休息时间。离开页面后，可以从今日计划继续逐组记录。已经练完也可以直接选择「已练完，快捷记录」。
+
+教练会核对实际记录的动作和组数。撤销自动调整后，同一份计划下的同类调整暂停自动执行 7 天，可提前恢复。详见[训练记录和反馈规则](docs/product/execution.md)。
+
 ### P0 · 个人 AI 与记录恢复
 
 [授权范围、配置和验收结果](docs/product/p0.md) · [合成场景原始结果](experiments/p0)

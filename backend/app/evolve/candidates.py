@@ -17,7 +17,14 @@ def build(snapshot, validate, digest):
     if snapshot["blocked"] or not snapshot["base"]:
         return []
     history = snapshot["history"]
-    decisions = [h.get("kind") for h in history if h["valid"] and h["executed"]]
+    decisions = [
+        h.get("kind")
+        for h in history
+        if snapshot.get("learning_enabled", True)
+        and h["valid"]
+        and h["executed"]
+        and not h.get("automatic")
+    ]
     events = snapshot["events"]
     results = []
     if any(

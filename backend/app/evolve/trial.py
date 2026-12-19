@@ -6,11 +6,10 @@ from statistics import mean
 
 from sqlalchemy import select
 
-from app.evolve import memory
+from app.evolve import execution, memory
 from app.evolve.events import Metric
 from app.evolve.rolling import digest, records, schedule
 from app.models.agent import AgentProposal
-from app.models.workout import WorkoutSession
 from app.services.training_lifecycle import TRAINING_TIMEZONE, lock_training_user
 
 
@@ -45,18 +44,24 @@ async def report(db, uid):
     )
     corrected = sum(bool(x.get("corrected")) for x in data)
     times = [x["capture_ms"] for x in data if x.get("capture_ms") is not None]
-    actual = {
-        str(d)
-        for d in await db.scalars(
-            select(WorkoutSession.trained_at).where(
-                WorkoutSession.user_id == uid,
-                WorkoutSession.status == "completed",
-                WorkoutSession.completed_at.between(begin, end),
-            )
-        )
+    until = end.astimezone(TRAINING_TIMEZONE).date()
+    actual, _ = await execution.observations(db, uid, until, trial=(begin, end))
+    edits = [
+        p
+        for p in log
+        if begin <= p.created_at <= end
+        and p.payload_data["action"] in ("accept", "candidate")
+    ]
+    revoked = {x.get("undo") for x in actions}
+    automatic = [p for p in edits if p.payload_data.get("automatic")]
+    accepted = [p for p in edits if not p.payload_data.get("automatic")]
+    scheduled = {}
+    for p in edits:
+        if p.id not in revoked:
+            scheduled.update(p.payload_data["changes"])
+    scheduled = {
+        day: items for day, items in scheduled.items() if items and day <= str(until)
     }
-    accepted = [x for x in actions if x["action"] in ("accept", "candidate")]
-    scheduled = [x for x in accepted if x["changes"].get(x["day"])]
     seen = Counter(
         await db.scalars(
             select(Metric.action).where(
@@ -67,7 +72,9 @@ async def report(db, uid):
         )
     )
     decisions = counts["keep"] + len(accepted)
-    executions = sum(x["day"] in actual for x in scheduled)
+    executions = sum(
+        execution.followed({day: items}, actual) for day, items in scheduled.items()
+    )
     return {
         "suggestions_seen": seen["suggestion"],
         "questions_seen": seen["question"],
@@ -83,7 +90,10 @@ async def report(db, uid):
         "acknowledged_questions": counts["dismiss"],
         "accepted": len(accepted),
         "rejected": counts["keep"],
-        "executed_days": sum(x["day"] in actual for x in scheduled),
+        "executed_days": executions,
+        "automatic": len(automatic),
+        "automatic_undone": sum(p.id in revoked for p in automatic),
+        "manual_undone": sum(p.id in revoked for p in accepted),
         "scheduled": len(scheduled),
         "unreasonable": counts["bad_plan"],
         "memory_errors": counts["bad_memory"],

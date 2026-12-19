@@ -373,9 +373,23 @@ async def build_adaptive_adjustment_proposals(
             ))
             continue
 
+        # A time-limited session can have fewer sets than the weekly template.
+        # Assess today's targets, but do not extrapolate an easier workload to
+        # permanent progression. Explicit difficulty and safety still matter.
+        temporary = (
+            session_item.target_sets not in (None, planned_item.sets)
+            or session_item.target_reps not in (None, planned_item.reps)
+        )
+        if temporary and not (
+            feedback.pain_level
+            or feedback.difficulty_feedback == "too_hard"
+            or (feedback.perceived_exertion or 0) >= 9
+            or feedback.energy_level == 1
+        ):
+            continue
         decision = decide_exercise_adjustment(
-            target_sets=planned_item.sets,
-            target_reps=planned_item.reps,
+            target_sets=session_item.target_sets or planned_item.sets,
+            target_reps=session_item.target_reps or planned_item.reps,
             rest_seconds=planned_item.rest_seconds,
             sets_data=session_item.sets_data,
             feedback=feedback,

@@ -448,6 +448,9 @@ async def start_session(
         )
         .order_by(PlannedExercise.order_index)
     )).scalars().all()
+    if body.rolling_revision:
+        from app.evolve.execution import planned_today
+        planned = await planned_today(db, current_user.id, plan, body)
     if not planned:
         raise HTTPException(status_code=400, detail="该训练日没有动作安排")
 

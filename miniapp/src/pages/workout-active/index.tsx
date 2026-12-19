@@ -64,7 +64,9 @@ export default function ActiveWorkoutPage () {
     }
   }
 
-  useLoad(() => {
+  const fromEvolve=useRef(false)
+  useLoad(params => {
+    fromEvolve.current=params?.from==='evolve'
     void load()
   })
 
@@ -240,7 +242,7 @@ export default function ActiveWorkoutPage () {
   }
 
   if (session.status === 'completed') {
-    return <CompletionSummary session={session} />
+    return <CompletionSummary session={session} fromEvolve={fromEvolve.current} />
   }
 
   if (session.status === 'ended_early') {
@@ -628,7 +630,7 @@ function FeedbackPanel ({
   )
 }
 
-function CompletionSummary ({ session }: { session: WorkoutSession }) {
+function CompletionSummary ({ session,fromEvolve }: { session: WorkoutSession,fromEvolve:boolean }) {
   const presentation = adaptivePresentation(session)
   const proposal = session.adaptive_adjustment_proposal
   return (
@@ -662,7 +664,9 @@ function CompletionSummary ({ session }: { session: WorkoutSession }) {
         )}
       </View>
 
-      <Button className='primary-button' onClick={() => Taro.reLaunch({ url: '/pages/workouts/index' })}>查看下一练</Button>
+      {fromEvolve
+        ? <Button className='primary-button' onClick={() => Taro.navigateBack()}>返回今日计划</Button>
+        : <Button className='primary-button' onClick={() => Taro.reLaunch({ url: '/pages/workouts/index' })}>查看下一练</Button>}
       <Button className='secondary-button completion-history' onClick={() => Taro.redirectTo({ url: '/pages/history/index' })}>查看训练历史</Button>
     </View>
   )

@@ -110,6 +110,20 @@ async def _duplicates(db, uid, event, old):
     fields = event["fields"]
     day = date.fromisoformat(event["date"])
     if event["topic"] == "workout":
+        if not old and await db.scalar(
+            select(SessionExercise.id)
+            .join(WorkoutSession)
+            .where(
+                WorkoutSession.user_id == uid,
+                WorkoutSession.trained_at == day,
+                WorkoutSession.status == "in_progress",
+                SessionExercise.exercise_id == fields["exercise_id"],
+            )
+            .limit(1)
+        ):
+            raise HTTPException(
+                409, "这个动作正在逐组训练中，请回到今日计划继续记录，避免重复。"
+            )
         q = (
             select(SessionExercise)
             .join(WorkoutSession)

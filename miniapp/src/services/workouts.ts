@@ -51,11 +51,11 @@ export const workoutApi = {
   recordRest: (sessionId: string, exerciseId: string, setNumber: number, data: { event_id: string, actual_rest_seconds: number, end_reason: 'next_set' | 'workout_ended' }) => apiRequest<WorkoutSession>(
     `/workouts/sessions/${sessionId}/exercises/${exerciseId}/sets/${setNumber}/rest`, { method: 'PUT', data }
   ),
-  start: (planId: string, dayOfWeek: number) => apiRequest<WorkoutSession>(
+  start: (planId: string, dayOfWeek: number, rollingRevision?: string) => apiRequest<WorkoutSession>(
     '/workouts/sessions/start',
     {
       method: 'POST',
-      data: { plan_id: planId, day_of_week: dayOfWeek }
+      data: { plan_id: planId, day_of_week: dayOfWeek, ...(rollingRevision ? {rolling_revision:rollingRevision} : {}) }
     }
   ),
   recordSet: (

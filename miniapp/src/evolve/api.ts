@@ -78,10 +78,11 @@ export type Insights = {
 export type ExerciseLine = { id:string; name:string; sets:number; reps:string; rest:number; weight:number|null }
 type Daily = {
   date:string; theme:string; cap:number|null; minutes:number; items:ExerciseLine[]; base:ExerciseLine[]
-  done:boolean; locked:boolean; override:string|null; why:string; estimate:number; sources:string[]
+  running:boolean; done:boolean; locked:boolean; override:string|null; why:string; estimate:number; sources:string[]
   proposal:{action:string;reason:string;items:ExerciseLine[]}
 }
 export type Roll = {
+  base:{id:string}|null; weekday:number; active_session:string|null; paused_actions:string[]
   auto_enabled: boolean | null
   assistant?: Assistant
   candidates:Array<{id:string;day:string;action_type:string;reason:string;affected_dates:string[];original_plan:Record<string,ExerciseLine[]>;proposed_plan:Record<string,ExerciseLine[]>}>

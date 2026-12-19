@@ -3,6 +3,7 @@ import { Button, Text, View, Input } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { errorMessage } from '../../core/request'
 import { evolveApi, type Roll, type ExerciseLine } from '../api'
+import { workoutApi } from '../../services/workouts'
 import { openPage, tab } from '../navigation'
 
 function lines(list: ExerciseLine[]) {
@@ -18,7 +19,8 @@ export function Rolling({data,initial,update,record,growth,autoEnabled}:{
   const [pending,setPending]=useState(false)
   const [message,hint]=useState('')
   const [minutes,setMinutes]=useState('20')
-  const [running,start]=useState(false)
+  const kinds:Record<string,string>={SHORTEN:'精简',REDUCE:'减量',POSTPONE:'延期',RESCHEDULE:'多日重排',SWAP:'交换',REORDER:'换序'}
+  const paused=data.paused_actions || []
   const [trial,showTrial]=useState(false)
   const d=data.week[index]
   const proposal=d.proposal
@@ -38,10 +40,15 @@ export function Rolling({data,initial,update,record,growth,autoEnabled}:{
     setPending(true)
     hint('')
     try {
+      if(action==='start' && data.base){
+        if(!data.active_session)await workoutApi.start(data.base.id,data.weekday,data.revision)
+        await openPage('workout-active')
+        return
+      }
       const result=await evolveApi.change({day:d.date,action,...(action==='candidate'?{candidate_id:target}:{target}),limit,revision:data.revision,request_id:Date.now()+'_'+Math.random().toString(36).slice(2)})
       update(result)
       toggle(false)
-      if(!['auto_on','auto_off','mute','resume'].includes(action)) start(action==='start')
+      if(action==='undo' && automatic)hint('已撤销，接下来 7 天同类调整会先问你。')
       if(action==='bad_plan'||action==='bad_memory')hint('已记入试用报告')
     } catch(e) {
       hint(errorMessage(e,'暂时无法调整'))
@@ -59,11 +66,12 @@ export function Rolling({data,initial,update,record,growth,autoEnabled}:{
     <Button key={action+(target||'')} disabled={pending} className='ev-link' onClick={()=>change(action,target,limit)}>{label}</Button>
   return <>
     <View className='ev-days ev-dates'>{data.week.map((x,i)=>
-      <Button key={x.date} className={i===index?'kept':''} onClick={()=>{pick(i);toggle(false);start(false);hint('')}}>
-        {i===0?'今天':i===1?'明天':x.date.slice(8)}<Text>{x.done?'完成':x.locked?'锁定':x.proposal.action!=='keep'||all.some(c=>c.day===x.date&&c.action_type!=='REVIEW_LONG_TERM')?'待定':x.override?'已调':x.items.length?'训练':'休息'}</Text>
+      <Button key={x.date} className={i===index?'kept':''} onClick={()=>{pick(i);toggle(false);hint('')}}>
+        {i===0?'今天':i===1?'明天':x.date.slice(8)}<Text>{x.running?'训练中':x.done?'已记录':x.locked?'锁定':x.proposal.action!=='keep'||all.some(c=>c.day===x.date&&c.action_type!=='REVIEW_LONG_TERM')?'待定':x.override?'已调':x.items.length?'训练':'休息'}</Text>
       </Button>)}</View>
+    {!!data.active_session && <Button className='ev-primary' disabled={pending} onClick={()=>openPage('workout-active')}>继续逐组训练</Button>}
     <View className='ev-item'>
-      <Text className='ev-hint'>{d.date} · {d.done?'已有完成记录':automatic?(automatic.automatic==='model'?'DeepSeek 自动调整':'本地教练自动调整'):d.override?'已确认调整':'原计划'} {data.preferred?' · '+data.preferred:''}</Text>
+      <Text className='ev-hint'>{d.date} · {d.running?'正在训练':d.done?'已有完成记录':automatic?(automatic.automatic==='model'?'DeepSeek 自动调整':'本地教练自动调整'):d.override?'已确认调整':'原计划'} {data.preferred?' · '+data.preferred:''}</Text>
       <Text className='ev-heading'>{d.theme}{d.minutes?' · 约 '+d.minutes+' 分钟':''}</Text>
       {d.items.map((x,i)=><Text className='ev-line' key={i}>{lines([x])} · 休息 {x.rest} 秒</Text>)}
       {d.why && <Text className='ev-hint'>{d.why} · 原安排 {lines(d.base)}</Text>}
@@ -90,13 +98,10 @@ export function Rolling({data,initial,update,record,growth,autoEnabled}:{
         </>}
         {button('保持原计划','keep')}
       </>}
-      {!data.blocked && !d.done && <>
-        {index===0 && d.items.length>0 && !running && (d.cap!=null && d.minutes>d.cap
+      {!data.blocked && !d.done && !d.running && <>
+        {index===0 && d.items.length>0 && !data.active_session && (d.cap!=null && d.minutes>d.cap
           ? <Text className='ev-hint'>原计划超出可用时间，请先调整训练或纠正时间。</Text> : button('开始训练','start'))}
-        {running && <View className='ev-claim'>
-          <Text>按自己的节奏来，完成后说说实际组数和次数。</Text>
-          <Button className='ev-primary' onClick={()=>record(d.items.map(x=>x.name).join('，'))}>记录实际训练</Button>
-        </View>}
+        {index===0 && d.items.length>0 && !data.active_session && <Button className='ev-link' onClick={()=>record(d.items.map(x=>x.name).join('，'))}>已练完，快捷记录</Button>}
         {button(d.locked?'解锁这天':'锁定这天',d.locked?'unlock':'lock')}
         {!d.locked && <Button className='ev-link' onClick={()=>toggle(!edit)}>{edit?'收起':'临时修改 ›'}</Button>}
         {edit && !d.locked && <>
@@ -120,6 +125,10 @@ export function Rolling({data,initial,update,record,growth,autoEnabled}:{
       <Text>下次训练 · {data.next_training ? data.next_training.date.slice(5)+' '+data.next_training.theme:'七天内暂无安排'}</Text>
       {data.weekly && <Button className='ev-link' onClick={growth}>查看每周 {data.weekly} 练的长期建议 ›</Button>}
       {data.follow && <><Text>{data.follow}</Text><Button className='ev-link' onClick={()=>record('')}>说说近况</Button>{button('今天先不问','dismiss')}</>}
+      {autoEnabled && paused.length>0 && <View className='ev-claim'>
+        <Text className='ev-hint'>你最近撤销过{paused.map(k=>kinds[k]||k).join('、')}。撤销后 7 天内，同类调整只给建议。</Text>
+        {button('提前恢复这些自动调整','resume_edits')}
+      </View>}
       {button(autoEnabled?'关闭自动调整':'开启自动调整',autoEnabled?'auto_off':'auto_on')}
       <Text className='ev-hint'>{autoEnabled?'确认新记录后，教练可调整未来 7 天。总计划不变。':'只给建议，等你确认。开启后仅对新记录生效。'}</Text>
       {button(data.muted?'开启追问':'关闭追问',data.muted?'resume':'mute')}
@@ -127,7 +136,7 @@ export function Rolling({data,initial,update,record,growth,autoEnabled}:{
       {log && (data.history.length ? data.history.map(x=><View key={x.id} className='ev-claim'>
         <Text>{x.at.slice(0,10)} · {x.reason}</Text>
         {x.days.map(k=><Text key={k} className='ev-hint'>{k.slice(5)} · {lines(x.before[k])} → {lines(x.after[k])}</Text>)}
-        <Text className='ev-hint'>{x.valid?(x.automatic?'自动调整':'已确认'):'已撤销或依据失效'} · {x.executed?'当天有训练':'尚无训练记录'} · {x.undoable?'可撤销':'不可撤销'}</Text>
+        <Text className='ev-hint'>{x.valid?(x.automatic?'自动调整':'已确认'):'已撤销或依据失效'} · {x.executed?'动作与组数已完成':'尚未核实完成'} · {x.undoable?'可撤销':'不可撤销'}</Text>
       </View>):<Text className='ev-hint'>还没有临时调整。</Text>)}
       <Button className='ev-link' onClick={()=>showTrial(!trial)}>个人试用与反馈 ›</Button>
       {trial && <>

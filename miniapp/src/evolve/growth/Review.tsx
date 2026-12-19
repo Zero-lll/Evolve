@@ -68,14 +68,14 @@ export function Review({about = false}: {about?: boolean}) {
       <Button className='ev-link' disabled={busy} onClick={async()=>{setBusy(true);try{const r=await evolveApi.weeklySummary();setSummary(r.output?'DeepSeek · '+r.output.answer:'本地复盘 · 请查看下方四周记录')}catch{setSummary('暂时无法生成复盘')}finally{setBusy(false)}}}>听听教练怎么说</Button>
       {summary && <Text className='ev-line'>{summary}</Text>}
       <Text className='ev-hint'>{data.start} 至 {data.through} · 最近四个完整周</Text>
-      {data.sample===0 ? <Text>这四周还没有已完成的训练。随时可以从一笔记录开始。</Text> : <>
+      {data.sample===0 ? <Text>前四个完整周没有训练记录。本周的训练会在下周纳入复盘。</Text> : <>
         <Text className='ev-heading'>平均每周 {data.average} 练</Text>
         <View className='ev-weeks'>{data.weeks.map((n,i)=><View key={i}>
           <Text>{n} 天</Text><View className='ev-bar' style={{height: (n*7+2)+'px'}} />
           <Text className='ev-hint'>{3-i===0?'上周':(4-i)+' 周前'}</Text>
         </View>)}</View>
         {data.completion_pct!==null && <Text>按当前每周 {data.target} 练，出勤完成率 {data.completion_pct}%</Text>}
-        <Text className='ev-hint'>同日只计一次，每周最多计至目标。{data.linked_days? '有计划关联的 '+data.linked_days+' 天中，'+data.fully_executed_days+' 天完成了全部计划动作。':'自由训练和补记只计出勤。'}</Text>
+        <Text className='ev-hint'>同日只计一次，每周最多计至目标。{data.linked_days? '有计划关联的 '+data.linked_days+' 天中，'+data.fully_executed_days+' 天练到了当次安排的所有动作。':'自由训练和补记只计出勤。'}</Text>
         {data.performance.slice(0,2).map(x=><Text className='ev-line' key={x.exercise}>{x.exercise} · {x.samples} 次记录，{x.first_kg || '自重'} → {x.latest_kg || '自重'}{x.peak_kg ? ' kg，最高 '+x.peak_kg+' kg' : ''}</Text>)}
         {data.weight_delta!==null && <Text className='ev-line'>体重变化 {data.weight_delta>0?'+':''}{data.weight_delta} kg</Text>}
         {data.decisions.accepted+data.decisions.rejected>0 && <Text className='ev-hint'>最近 90 天采纳 {data.decisions.accepted} 次，保留原计划 {data.decisions.rejected} 次。本窗口观察到 {data.decisions.observed} 个新计划的后续训练。</Text>}

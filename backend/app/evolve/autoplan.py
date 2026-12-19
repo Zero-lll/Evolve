@@ -91,6 +91,10 @@ async def adjust(db, uid, pid, ids, selection):
     options = eligible(s, ids)
     if not options:
         return
+    paused = set(s.get("paused_actions", []))
+    if options[0]["action_type"] in paused:
+        return
+    options = [c for c in options if c["action_type"] not in paused]
     chosen = options[0]
     if selection:
         choice = ((info or {}).get("output") or {}).get("choice")
@@ -103,6 +107,11 @@ async def adjust(db, uid, pid, ids, selection):
 
         if personal_ai.available():
             data = personal_ai.feasible(personal_ai.menu(s, options))
+            data = {
+                code: value
+                for code, value in data.items()
+                if personal_ai.allowed_choice(data, code)
+            }
             if not data:
                 return
             token, code = await personal_ai.pick(db, uid, "plan", data, data)

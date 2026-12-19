@@ -104,10 +104,18 @@ async def review(db, uid):
     fulfilled = set()
     timed = {}
     did = defaultdict(set)
+    session_targets = defaultdict(set)
     potential = Counter()
     timeline = []
     proofs = set()
     for s, x in history:
+        # Include skipped exercises in the session targets. A shortened day
+        # should not be measured against unrelated items in the base plan.
+        key = None
+        if plan and s.plan_id == plan.id and s.day_of_week and s.trained_at < end:
+            key = (s.trained_at - timedelta(days=s.trained_at.weekday()), s.day_of_week)
+            if x.target_sets:
+                session_targets[key].add(x.exercise_id)
         sets, reps, volume = sets_metrics(x.sets_data)
         if not sets:
             continue
@@ -142,11 +150,10 @@ async def review(db, uid):
             timed[s.id] = "上午" if h < 12 else ("下午" if h < 18 else "晚上")
         if d >= end:
             continue
-        if plan and s.plan_id == plan.id and s.day_of_week in schedule:
-            key = (d - timedelta(days=d.weekday()), s.day_of_week)
+        if key and (key in session_targets or s.day_of_week in schedule):
             did[key].add(x.exercise_id)
     for key, done in did.items():
-        planned = schedule[key[1]]
+        planned = session_targets.get(key) or schedule[key[1]]
         if planned.issubset(done):
             fulfilled.add(key)
         potential.update(planned - done)

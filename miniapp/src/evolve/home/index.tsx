@@ -99,7 +99,7 @@ export default function EvolveHome() {
       <View className='ev-pair'>
         {(['today','overview'] as const).map(key => <Button key={key} onClick={() => enter(key)}>
           <View><Text>{titles[key]}</Text><Text className='ev-tag'>{!state ? '…' : key === 'today'
-            ? roll && state.plan ? (roll.week[0].done?'已记录':roll.week[0].items.length?roll.week[0].items[0].name+' · '+roll.week[0].minutes+'分'+(roll.week[0].override?' 已调':''):'休息日') : !state.plan ? '自由安排' : '请重试'
+            ? roll && state.plan ? (roll.active_session?'继续训练':roll.week[0].done?'已记录':roll.week[0].items.length?roll.week[0].items[0].name+' · '+roll.week[0].minutes+'分'+(roll.week[0].override?' 已调':''):'休息日') : !state.plan ? '自由安排' : '请重试'
             : state.plan ? state.duration_weeks + ' 周 · 每周 ' + state.days_per_week + ' 练' : '暂无计划'}</Text></View>
           <Image src={icon('right')} />
         </Button>)}
