@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
 from app.deps import get_current_user
-from app.evolve import agent31, inference, memory, rolling
+from app.evolve import agent31, inference, memory, personal_ai, rolling
 from app.evolve.coach import coach
 from app.evolve.dashboard import read_dashboard
 from app.evolve.events import track
@@ -38,6 +38,21 @@ router = APIRouter(
 )
 Account = Annotated[User, Depends(get_current_user)]
 DB = Annotated[AsyncSession, Depends(get_db)]
+
+
+@router.get("/ai-permission")
+async def ai_permission(user: Account, db: DB):
+    return await personal_ai.permission(db, user.id)
+
+
+@router.put("/ai-permission")
+async def set_permission(body: personal_ai.Permission, user: Account, db: DB):
+    return await personal_ai.update(db, user.id, body)
+
+
+@router.get("/preview/{pid}/status")
+async def capture_status(pid: str, user: Account, db: DB):
+    return await memory.capture_status(db, user.id, pid)
 
 
 @router.post("/preview")
@@ -210,9 +225,13 @@ async def week(user: Account, db: DB):
 
 @router.post("/weekly/summary")
 async def summarize_week(user: Account, db: DB):
-    return await agent31.infer(
-        db, user.id, "复盘", "结合过去四周实际训练记录，给出一句周复盘。"
-    ) or {"mode": "local_rules"}
+    return (
+        await personal_ai.review(db, user.id)
+        or await agent31.infer(
+            db, user.id, "复盘", "结合过去四周实际训练记录，给出一句周复盘。"
+        )
+        or {"mode": "local_rules"}
+    )
 
 
 @router.post("/rolling")

@@ -89,7 +89,11 @@ export type Roll = {
   blocked:boolean; follow:string|null; preferred:string|null; weekly:number|null
   history:Array<{id:string;automatic?:string;date:string;days:string[];at:string;reason:string;valid:boolean;executed:boolean;undoable:boolean;before:Record<string,ExerciseLine[]>;after:Record<string,ExerciseLine[]>}>
 }
+export type AiPermission = {policy:string;revision:string;available:boolean;allowed:boolean}
 export const evolveApi = {
+  permission:()=>apiRequest<AiPermission>('/evolve/ai-permission'),
+  setPermission:(allow:boolean,s:AiPermission)=>apiRequest<AiPermission>('/evolve/ai-permission',{method:'PUT',data:{allow,policy:s.policy,revision:s.revision}}),
+  captureStatus:(id:string)=>apiRequest<{status:string;version:number}>('/evolve/preview/'+encodeURIComponent(id)+'/status'),
   weeklySummary:()=>apiRequest<Assistant>('/evolve/weekly/summary',{method:'POST',timeout:75000}),
   rolling: () => apiRequest<Roll>('/evolve/rolling'),
   seen: (day:string) => apiRequest('/evolve/trial/seen',{method:'POST',query:{day}}),

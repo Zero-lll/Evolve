@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Button, Input, Text, View } from '@tarojs/components'
 import { errorMessage } from '../../core/request'
 import { evolveApi, type Advice, type Dashboard } from '../api'
+import { Permission } from './Permission'
 import { reviewProposal, tab } from '../navigation'
 
 export function Coach({state, refresh}: {state: Dashboard; refresh: () => Promise<void>}) {
@@ -10,6 +11,7 @@ export function Coach({state, refresh}: {state: Dashboard; refresh: () => Promis
   const [advice, setAdvice] = useState<Advice>()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [privacy,showPrivacy]=useState(false)
   const [expanded, setExpanded] = useState(false)
   const lock = useRef(false)
   async function ask(q: string, propose = false) {
@@ -56,6 +58,8 @@ export function Coach({state, refresh}: {state: Dashboard; refresh: () => Promis
     {error && <Text className='ev-warning'>{error}</Text>}
     {(advice ? ['下一练怎么安排？'] : ['上次训练表现怎么样？','下一练怎么安排？','还记得我的习惯吗？','过去四周训练完成率？']).map(q =>
       <Button key={q} disabled={busy} className='ev-link' onClick={() => ask(q)}>{q}</Button>)}
+    <Button className='ev-link' onClick={()=>showPrivacy(!privacy)}>外部 AI 与隐私 {privacy?'−':'+'}</Button>
+    {privacy && <Permission />}
     <Button className='ev-link' onClick={() => tab('agent')}>完整 Agent 与会话历史 ›</Button>
   </>
 }

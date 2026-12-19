@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react'
 import { Button, Image, Text, View } from '@tarojs/components'
 import Taro, { useDidHide, useDidShow } from '@tarojs/taro'
-import { isAuthenticated } from '../../core/storage'
+import { CAPTURE_SESSION, isAuthenticated } from '../../core/storage'
 import { errorMessage } from '../../core/request'
 import { evolveApi, type Dashboard, type Memory, type Roll } from '../api'
 import { icon, paintings, tracks } from './assets'
 import { media, nextPainting, useAmbience } from './ambience'
+import { journal } from '../capture/recovery'
 import Capture from '../capture/Capture'
 import { Coach } from '../coach/Coach'
 import { Growth } from '../growth/Growth'
@@ -28,6 +29,7 @@ export default function EvolveHome() {
   const [visible,setVisible] = useState(false)
   const [state,setState] = useState<Dashboard>()
   const [error,setError] = useState('')
+  const [hasDraft,setHasDraft]=useState(false)
   const [capture,setCapture] = useState<{voice:boolean; old?: Memory; initial?:string}>()
   const [roll,setRoll]=useState<Roll>()
   const [targetDate,setTargetDate]=useState<string>()
@@ -35,6 +37,7 @@ export default function EvolveHome() {
   const autoEnabled=!!state?.plan && !!roll && (roll.auto_enabled ?? (Taro.getStorageSync('evolve.autoPlan')!=='off'))
   const [revision,setRevision] = useState(0)
   const seq = useRef(0)
+  const owner = useRef(Taro.getStorageSync(CAPTURE_SESSION))
   const music = useAmbience(visible && !capture)
   const painting = paintings[art]
   async function refresh() {
@@ -55,6 +58,15 @@ export default function EvolveHome() {
       void Taro.reLaunch({url:'/pages/login/index'})
       return
     }
+    if(owner.current!==Taro.getStorageSync(CAPTURE_SESSION)){
+      setCapture(undefined)
+      setState(undefined)
+      setRoll(undefined)
+      setPage('home')
+      setTargetDate(undefined)
+      owner.current=Taro.getStorageSync(CAPTURE_SESSION)
+    }
+    setHasDraft(!!journal().read())
     setVisible(true)
     setRevision(n => n+1)
     void refresh()
@@ -82,7 +94,7 @@ export default function EvolveHome() {
         <Button className='ev-mic' aria-label='记一笔' onClick={() => setCapture({voice:true})}>
           <Image src={icon('mic')} /><Text>记一笔</Text><Text className='ev-date'>{date}</Text>
         </Button>
-        <Button className='ev-type' onClick={() => setCapture({voice:false})}><Image src={icon('edit')} />打字记录</Button>
+        <Button className='ev-type' onClick={() => setCapture({voice:false})}><Image src={icon('edit')} />{hasDraft?'继续草稿':'打字记录'}</Button>
       </View>
       <View className='ev-pair'>
         {(['today','overview'] as const).map(key => <Button key={key} onClick={() => enter(key)}>
@@ -100,6 +112,7 @@ export default function EvolveHome() {
   return <View className='ev ev-panel' style={safeStyle}>
     {capture ? <Capture initial={capture.initial} voice={capture.voice} old={capture.old} allowAuto={autoEnabled} close={(saved,feedback,date) => {
       setCapture(undefined)
+      setHasDraft(!!journal().read())
       if (saved) {
         if(!capture.old && date && state?.plan) {
           setPage('today')

@@ -179,3 +179,67 @@ test('private memory search uses the request body and retains paging',async()=>{
   assert.equal(result.opts.method,'POST')
   assert.deepEqual(result.opts.data,{keyword:'卧推',offset:50,include_expired:true})
 })
+
+test('capture recovery retains a pending receipt through renewal and clears it on login or logout',()=>{
+  const values=new Map()
+  let session=0
+  const cache={readCacheSession:()=>session,resetReadCacheSession:()=>session++}
+  const taro={__esModule:true,default:{getStorageSync:k=>values.get(k),setStorageSync:(k,v)=>values.set(k,v),removeStorageSync:k=>values.delete(k)}}
+  const store=runtime('../../src/core/storage.ts',{'@tarojs/taro':taro,'./read-cache':cache,'./proposal-interaction':{}}).exports
+  const {journal}=runtime('../../src/evolve/capture/recovery.ts',{'@tarojs/taro':taro,'../../core/read-cache':cache,'../../core/storage':store}).exports
+  store.saveTokens('a','r')
+  const old=journal()
+  old.store('未保存的文本',{id:'pid',version:1,auto:false})
+  store.saveTokens('a2','r2',true)
+  assert.equal(journal().read().pending.id,'pid')
+  store.saveTokens('b','other')
+  assert.equal(old.store('迟到的转写'),false)
+  assert.equal(journal().read(),undefined)
+  journal().store('过期文本')
+  values.get(store.CAPTURE_DRAFT).at=0
+  assert.equal(journal().read(),undefined)
+  journal().store('待清除')
+  store.clearTokens()
+  assert.equal(values.has(store.CAPTURE_DRAFT),false)
+})
+
+test('interrupted native audio stops and releases the temporary file',()=>{
+  let begin,stopped,done=0,cleared=0
+  const manager={onStart:()=>{},onError:()=>{},onInterruptionBegin:f=>{begin=f},onStop:f=>{stopped=f},start:()=>{},stop:()=>stopped({tempFilePath:'sample.wav'})}
+  const {record}=runtime('../../src/evolve/capture/record.ts',{'@tarojs/taro':{__esModule:true,default:{
+    getRecorderManager:()=>manager,getFileSystemManager:()=>({readFile:({success,complete})=>{success({data:new ArrayBuffer(144)});complete()},unlink:()=>cleared++})
+  }}},{process:{env:{TARO_ENV:'weapp'}}}).exports
+  record({ready:()=>{},done:()=>done++,failed:assert.fail})
+  begin()
+  assert.equal(done,1)
+  assert.equal(cleared,1)
+})
+
+for (const applied of [true,false]) test('capture timeout checks original receipt before retry, already applied='+applied,async()=>{
+  let pending,commits=0,queries=0,closed=false
+  const api={
+    preview:async()=>({events:[],questions:[],proposal_id:'fixed',version:7}),
+    decide:async(id,version)=>{
+      assert.equal(id,'fixed');assert.equal(version,7)
+      if(++commits===1)throw new Error('timeout')
+      return {status:'applied'}
+    },
+    captureStatus:async id=>{queries++;assert.equal(id,'fixed');return {status:applied?'applied':'pending_confirmation',version:7}}
+  }
+  const overrides={
+    '../api':{evolveApi:api},'../../core/request':{errorMessage:e=>e.message},
+    './recovery':{journal:()=>({active:()=>true,read:()=>pending,store:(text,p)=>{pending=text?{text,pending:p}:undefined;return true}})}
+  }
+  const props={voice:false,allowAuto:true,close:()=>{closed=true}}
+  const settle=async p=>{await new Promise(resolve=>setImmediate(resolve));p.render(props)}
+  const p=runtime('../../src/evolve/capture/Capture.tsx',overrides,{process:{env:{TARO_ENV:'weapp'}}})
+  p.render(props);p.input('ev-field','测试输入');p.render(props)
+  p.click('ev-primary');await settle(p)
+  p.click('ev-primary');await settle(p)
+  assert.equal(pending.pending.id,'fixed')
+  assert.equal(closed,false)
+  const restored=runtime('../../src/evolve/capture/Capture.tsx',overrides,{process:{env:{TARO_ENV:'weapp'}}})
+  restored.render(props);restored.click('ev-primary');await settle(restored)
+  assert.equal(queries,1);assert.equal(commits,applied?1:2)
+  assert.equal(closed,true);assert.equal(pending,undefined)
+})

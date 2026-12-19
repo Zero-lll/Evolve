@@ -361,8 +361,13 @@ async def schedule(db, uid):
     return result
 
 
-async def apply(db, uid, body, *, automatic=None):
+async def apply(db, uid, body, *, automatic=None, permission_revision=None):
     await lock_training_user(db, uid)
+    if permission_revision:
+        from app.evolve.personal_ai import current
+
+        if permission_revision != await current(db, uid):
+            raise HTTPException(409, "外部 AI 授权已变化。")
     req = "daily:" + body.request_id
     old = await db.scalar(
         select(AgentProposal).where(

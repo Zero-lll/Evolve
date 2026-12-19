@@ -422,6 +422,22 @@ async def _stage_workouts(db, uid, events):
             item.update(session_id=session.id, session_exercise_id=link.id)
 
 
+async def capture_status(db, uid, pid):
+    row = await db.scalar(
+        select(Proposal).where(
+            Proposal.id == pid,
+            Proposal.user_id == uid,
+            Proposal.proposal_type == CAPTURE,
+        )
+    )
+    if not row:
+        raise HTTPException(404, "没有找到这条预览。")
+    status = row.status
+    if status == "pending_confirmation" and row.expires_at <= now():
+        status = "expired"
+    return {"status": status, "version": row.version}
+
+
 async def decide(db, uid, pid, body):
     await lock_training_user(db, uid)
     draft = await db.scalar(

@@ -97,7 +97,27 @@ async def adjust(db, uid, pid, ids, selection):
         chosen = next((c for c in options if c["id"] == choice), None)
         if not chosen:
             return
-    source = "model" if selection else "local"
+    token = None
+    if not selection:
+        from app.evolve import personal_ai
+
+        if personal_ai.available():
+            data = personal_ai.feasible(personal_ai.menu(s, options))
+            if not data:
+                return
+            token, code = await personal_ai.pick(db, uid, "plan", data, data)
+            if token:
+                if not code or not personal_ai.allowed_choice(data, code):
+                    return
+                proposed = options[int(code[1:]) - 1]
+                if proposed != chosen and (
+                    chosen["action_type"] in {"SWAP", "RESCHEDULE"}
+                    or not set(chosen["affected_dates"])
+                    <= set(proposed["affected_dates"])
+                ):
+                    return
+                chosen = proposed
+    source = "model" if selection or token else "local"
     body = rolling.Change(
         action="candidate",
         candidate_id=chosen["id"],
@@ -105,7 +125,7 @@ async def adjust(db, uid, pid, ids, selection):
         revision=s["revision"],
         request_id="auto_" + rolling.digest(pid),
     )
-    await rolling.apply(db, uid, body, automatic=source)
+    await rolling.apply(db, uid, body, automatic=source, permission_revision=token)
     return {
         "day": chosen["day"],
         "source": source,

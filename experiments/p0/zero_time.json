@@ -1,0 +1,56 @@
+{
+  "case": "zero_time",
+  "input": {
+    "C1": [
+      "SHORTEN",
+      [
+        [
+          2,
+          0,
+          32,
+          7
+        ]
+      ]
+    ],
+    "C2": [
+      "SWAP",
+      [
+        [
+          2,
+          0,
+          32,
+          14
+        ],
+        [
+          5,
+          20,
+          14,
+          32
+        ]
+      ]
+    ]
+  },
+  "expected": "KEEP",
+  "choice": "C2",
+  "ok": false,
+  "answer": null,
+  "trace": [
+    {
+      "id": "77b47df2e98e4a4c862669b31e9baeb9",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "plan",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 6190,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 105,
+      "outputs": 7,
+      "cached": 0,
+      "estimated_micro_cny": 494,
+      "reasoning": 0,
+      "ms": 3220.7
+    }
+  ]
+}

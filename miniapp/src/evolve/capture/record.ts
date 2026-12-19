@@ -20,6 +20,7 @@ function nativeRecording(receiver: Receiver): Recording {
       if (closing) manager?.stop()
       else active?.ready()
     })
+    manager.onInterruptionBegin?.(()=>{ if(active)manager?.stop() })
     manager.onError(() => {
       const target = active
       closing = false
@@ -104,7 +105,8 @@ function browserRecording(receiver: Receiver): Recording {
   function finish() {
     if (closed) return
     cancel()
-    receiver.done(encodeWav(frames, ctx.sampleRate))
+    if(frames.length) receiver.done(encodeWav(frames, ctx.sampleRate))
+    else receiver.failed()
   }
   async function start() {
     await ctx.resume()
@@ -114,6 +116,7 @@ function browserRecording(receiver: Receiver): Recording {
       stream.getTracks().forEach(track => track.stop())
       return
     }
+    stream.getAudioTracks().forEach(track=>{track.onended=finish;track.onmute=finish})
     const capture = ctx.createScriptProcessor(2048, 1, 1)
     ctx.createMediaStreamSource(stream).connect(capture)
     capture.onaudioprocess = e => {

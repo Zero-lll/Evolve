@@ -1,0 +1,32 @@
+{
+  "case": "recent",
+  "input": [
+    2,
+    2,
+    2,
+    0
+  ],
+  "expected": null,
+  "choice": "TOTAL",
+  "ok": true,
+  "answer": "过去四个完整周共训练 6 天。",
+  "trace": [
+    {
+      "id": "c7629de870c34d1f8382376ff2a1de68",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "weekly",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 5818,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 59,
+      "outputs": 7,
+      "cached": 0,
+      "estimated_micro_cny": 322,
+      "reasoning": 0,
+      "ms": 4082.4
+    }
+  ]
+}

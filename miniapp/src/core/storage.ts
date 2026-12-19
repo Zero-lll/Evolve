@@ -5,6 +5,8 @@ import { isPendingProposalDecision } from './proposal-interaction'
 import type { PendingPlanAdjustmentProposalDecision } from '../types/plan-adjustment-proposal'
 import type { AgentArtifactAction, AgentClarificationAction } from '../types/api'
 
+export const CAPTURE_DRAFT = 'evolve.pendingCapture.v1'
+export const CAPTURE_SESSION = 'evolve.captureSession'
 const ACCESS_TOKEN_KEY = 'fitness_access_token'
 const REFRESH_TOKEN_KEY = 'fitness_refresh_token'
 const AGENT_CONVERSATION_KEY = 'fitness_agent_conversation_id'
@@ -56,13 +58,19 @@ export function getRefreshToken(): string {
 }
 
 export function saveTokens(accessToken: string, refreshToken: string, renewal = false): void {
-  if (!renewal) resetReadCacheSession()
+  if (!renewal) {
+    resetReadCacheSession()
+    Taro.removeStorageSync(CAPTURE_DRAFT)
+    Taro.setStorageSync(CAPTURE_SESSION, Date.now().toString(36)+Math.random().toString(36).slice(2))
+  }
   Taro.setStorageSync(ACCESS_TOKEN_KEY, accessToken)
   Taro.setStorageSync(REFRESH_TOKEN_KEY, refreshToken)
 }
 
 export function clearTokens(): void {
   resetReadCacheSession()
+  Taro.removeStorageSync(CAPTURE_DRAFT)
+  Taro.removeStorageSync(CAPTURE_SESSION)
   Taro.removeStorageSync(ACCESS_TOKEN_KEY)
   Taro.removeStorageSync(REFRESH_TOKEN_KEY)
   Taro.removeStorageSync(AGENT_CONVERSATION_KEY)
