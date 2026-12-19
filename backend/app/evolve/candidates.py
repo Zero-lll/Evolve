@@ -165,8 +165,6 @@ def build(snapshot, validate, digest):
                 25,
             )
             continue
-        if k in preserve and p["action"] in ("short", "rest"):
-            add("ASK", {}, "保留全部内容需要另选时间，哪天方便？", priority=6)
         if len(conflicts) > 1 and k == conflicts[0]:
             batch = conflicts
             proposed = {z: days[z]["proposal"]["items"] for z in batch}
@@ -277,6 +275,16 @@ def build(snapshot, validate, digest):
                                     f"本次放到 {z[5:]}，原训练顺延到 {y[5:]}。",
                                     priority=14 if z in free_days else 7,
                                 )
+        if (
+            k in preserve
+            and p["action"] in ("short", "rest")
+            and not any(
+                k in r["affected_dates"]
+                and r["action_type"] in {"SWAP", "RESCHEDULE", "POSTPONE"}
+                for r in results
+            )
+        ):
+            add("ASK", {}, "保留全部内容需要另选时间，哪天方便？", priority=12)
         for e in scoped:
             f = e["structured_fields"]
             proof = [e["event_id"]]

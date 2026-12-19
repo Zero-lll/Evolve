@@ -1,0 +1,70 @@
+{
+  "pairedA": {
+    "n": 24,
+    "hits": 12,
+    "wrong_trim": 8,
+    "correct_trim": 4,
+    "required_trim": 4,
+    "null": 0,
+    "p50_ms": 3042.95,
+    "p95_ms": 4386.5
+  },
+  "pairedB": {
+    "n": 24,
+    "hits": 16,
+    "wrong_trim": 0,
+    "correct_trim": 2,
+    "required_trim": 4,
+    "null": 1,
+    "p50_ms": 2995.95,
+    "p95_ms": 4237.0
+  },
+  "confirmA": {
+    "n": 28,
+    "hits": 15,
+    "wrong_trim": 5,
+    "correct_trim": 4,
+    "required_trim": 5,
+    "null": 0,
+    "p50_ms": 3082.6499999999996,
+    "p95_ms": 3955.7
+  },
+  "confirmC": {
+    "n": 28,
+    "hits": 27,
+    "wrong_trim": 1,
+    "correct_trim": 5,
+    "required_trim": 5,
+    "null": 0,
+    "p50_ms": 3152.1499999999996,
+    "p95_ms": 7597.6,
+    "both_intent_and_local_correct": 20
+  },
+  "finalA": {
+    "n": 12,
+    "hits": 7,
+    "wrong_trim": 2,
+    "correct_trim": 1,
+    "required_trim": 4,
+    "null": 0,
+    "p50_ms": 3150.2,
+    "p95_ms": 4262.0
+  },
+  "finalC": {
+    "n": 12,
+    "hits": 11,
+    "wrong_trim": 0,
+    "correct_trim": 4,
+    "required_trim": 4,
+    "null": 1,
+    "p50_ms": 3264.2,
+    "p95_ms": 5590.1
+  },
+  "totals": {
+    "inputs": 21634,
+    "outputs": 768,
+    "reserved": 950745,
+    "estimated_micro_cny": 91784,
+    "calls": 128
+  }
+}

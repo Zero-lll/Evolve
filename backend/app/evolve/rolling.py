@@ -313,12 +313,15 @@ async def schedule(db, uid):
                 }
             )
     days = {}
+    preserve = set()
     for i in range(7):
         d = today + timedelta(days=i)
         key = str(d)
         original = base[d.isoweekday()]
         items, override, why = active.get(key, (original, None, ""))
         signals = project(events, d)
+        if signals.get("available_time", {}).get("value", {}).get("preserve"):
+            preserve.add(key)
         done = key in actual or "workout_completion" in signals
         choice = recommend(
             items,
@@ -445,6 +448,16 @@ async def schedule(db, uid):
         validate,
         digest,
     )
+    # The quick accept button must not offer a reduction the user ruled out.
+    for day in week:
+        p = day["proposal"]
+        if p["action"] in ("short", "rest") and day["date"] in preserve:
+            p.update(
+                action="ask",
+                items=day["items"],
+                reason="你希望保留全部内容，请核对调期方案或补充可用日期。",
+            )
+            day["estimate"] = day["minutes"]
     await rhythm.suggest(
         db, uid, result, events, counts, history, log, validate, digest, moment, reset
     )

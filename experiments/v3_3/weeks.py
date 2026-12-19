@@ -11,7 +11,7 @@ session = [{"name": "卧推", "id": "x", "sets": 8, "rest": 180}]
 other = [{"name": "深蹲", "id": "y", "sets": 2, "rest": 180}]
 
 
-def replay(states, kind):
+def replay(states, kind, *, expected=None):
     history = []
     counts = {}
     for i, s in enumerate(states, 1):
@@ -77,11 +77,9 @@ def replay(states, kind):
 
     baseline = days[2 if kind == "SWAP" else 1]["date"]
     selected = choose()
-    assert selected == (
-        days[4]["date"]
-        if states.count("full") - states.count("part") >= 2
-        else baseline
-    )
+    if expected is None:
+        expected = states.count("full") - states.count("part") >= 2
+    assert selected == (days[4]["date"] if expected else baseline)
     snap["learning_enabled"] = False
     assert choose() == baseline
     snap["learning_enabled"] = True

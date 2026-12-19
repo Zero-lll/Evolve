@@ -18,6 +18,7 @@ DENIED = re.compile(r"(?:没有说|没说|没讲过|并没表示|没表示|没�
 def parse(s, today, add):
     s = re.sub(r"周([1-7])", lambda m: "周" + "一二三四五六日"[int(m[1]) - 1], s)
     s = re.sub(r"[一二两三四五六七八九十百]+(?=分钟|天后)", _number, s)
+    s = re.sub(r"[一二两三四五六七八九十百]+(?=[、,][0-9]+分钟)", _number, s)
     for a, b in (
         ("今晚", "今天晚上"),
         ("明晚", "明天晚上"),
