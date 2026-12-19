@@ -3,6 +3,7 @@ import { Button, Text, View } from '@tarojs/components'
 import { errorMessage } from '../../core/request'
 import { evolveApi, type Insights } from '../api'
 import { day, reviewProposal } from '../navigation'
+import { Learning } from './Learning'
 import { labels } from '../format'
 
 export function Review({about = false}: {about?: boolean}) {
@@ -46,6 +47,7 @@ export function Review({about = false}: {about?: boolean}) {
   if (about) return <View className='ev-item ev-about'>
     <Button className='ev-fold' onClick={() => setExpanded(!expanded)}>教练对我的了解<Text>{expanded?'收起':'展开'}</Text></Button>
     {expanded && <>
+      <Learning data={data.learning} refresh={()=>setRetry(n=>n+1)} />
       {data.profile.length===0 && <Text className='ev-hint'>说说你的目标或习惯，确认后会在这里看到。</Text>}
       {data.profile.map(x=><View key={x.id} className='ev-claim'>
         <Text>{x.text}</Text><Text className='ev-hint'>{labels[x.topic]} · {x.date} · {x.source?.includes('voice')?'语音':'文字'} · 第 {x.version} 版</Text>
@@ -75,6 +77,7 @@ export function Review({about = false}: {about?: boolean}) {
         {data.weight_delta!==null && <Text className='ev-line'>体重变化 {data.weight_delta>0?'+':''}{data.weight_delta} kg</Text>}
         {data.decisions.accepted+data.decisions.rejected>0 && <Text className='ev-hint'>最近 90 天采纳 {data.decisions.accepted} 次，保留原计划 {data.decisions.rejected} 次。本窗口观察到 {data.decisions.observed} 个新计划的后续训练。</Text>}
       </>}
+      <Learning data={data.learning} refresh={()=>setRetry(n=>n+1)} />
       {data.suggested ? <>
         <Text className='ev-heading'>试试每周 {data.suggested} 练？</Text>
         {!editing ? <Button className='ev-link' onClick={()=>setEditing(true)}>选择保留的训练日 ›</Button> : <>

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Button, Text, View } from '@tarojs/components'
 import Taro, { useDidHide, useDidShow, useLoad } from '@tarojs/taro'
 
+import { evolveApi } from '../../evolve/api'
 import { errorMessage } from '../../core/request'
 import { planManagementApi } from '../../services/plan-management'
 import type {
@@ -63,6 +64,7 @@ export default function PlanProposalDetailPage () {
       if (sequence !== readSequence.current) return null
       currentProposal.current = value
       setProposal(value)
+      void evolveApi.learn('shown', undefined, id).catch(() => undefined)
       verifiedRef.current = true
       setVerified(true)
       return value
@@ -179,6 +181,7 @@ export default function PlanProposalDetailPage () {
     if (interactionLock.current || inlineTarget.current || !verifiedRef.current) return
     reviewedRef.current = !reviewedRef.current
     setReviewed(reviewedRef.current)
+    if (reviewedRef.current) void evolveApi.learn('reviewed', undefined, proposalId).catch(() => undefined)
   }
 
   if (loading) return <View className='loading-state'>正在读取计划提案…</View>

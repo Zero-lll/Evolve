@@ -39,3 +39,18 @@ class Question(BaseModel):
     propose: bool = False
     reference_session_id: str | None = Field(default=None, min_length=1, max_length=80)
     reference_exercise_id: str | None = Field(default=None, min_length=1, max_length=80)
+
+
+class LearningFeedback(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    action: Literal[
+        "on", "off", "observe", "accept", "reject", "correct", "shown", "reviewed"
+    ]
+    kind: (
+        Literal[
+            "time", "weekly", "sets", "swap", "duration", "order", "morning", "evening"
+        ]
+        | None
+    ) = None
+    version: str | None = Field(default=None, max_length=80)
+    choice: Literal["采纳", "保留", "临时", "器械"] | None = None

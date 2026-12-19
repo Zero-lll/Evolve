@@ -1,0 +1,2506 @@
+[
+ {
+  "id": "dev0/clock",
+  "topic": "偏好",
+  "arm": "A",
+  "answer": "2026-04-02 你记录过「我喜欢在家里训练」。2026-04-09 你记录过「我喜欢中午训练」。2026-02-05 你记录过「我习惯先热身」。",
+  "ok": false,
+  "tool": null,
+  "seconds": 0.02384,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev0/clock",
+  "topic": "偏好",
+  "arm": "B",
+  "answer": "我爱几点练来着？",
+  "ok": false,
+  "tool": null,
+  "seconds": 1.9899385000171605,
+  "inputs": 26,
+  "outputs": 12,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"我爱几点练来着？\"}",
+    "obj": {
+     "answer": "我爱几点练来着？"
+    },
+    "seconds": 1.9899385000171605,
+    "first": 0.4812720000045374,
+    "inputs": 26,
+    "outputs": 12,
+    "rss": 561414144
+   }
+  ]
+ },
+ {
+  "id": "dev0/clock",
+  "topic": "偏好",
+  "arm": "C",
+  "answer": "我爱在中午练来着。",
+  "ok": true,
+  "tool": null,
+  "seconds": 2.1602795999989937,
+  "inputs": 42,
+  "outputs": 13,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"我爱在中午练来着。\"}",
+    "obj": {
+     "answer": "我爱在中午练来着。"
+    },
+    "seconds": 2.136439599998994,
+    "first": 0.23906799999531358,
+    "inputs": 42,
+    "outputs": 13,
+    "rss": 564649984
+   }
+  ]
+ },
+ {
+  "id": "dev0/clock",
+  "topic": "偏好",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 3.911477299989201,
+  "inputs": 38,
+  "outputs": 27,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"self\",\n  \"function\": \"get_time_to_start_training\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "self",
+     "function": "get_time_to_start_training"
+    },
+    "seconds": 3.911477299989201,
+    "first": 0.46770680000190623,
+    "inputs": 38,
+    "outputs": 27,
+    "rss": 568143872
+   }
+  ]
+ },
+ {
+  "id": "dev0/clock",
+  "topic": "偏好",
+  "arm": "E",
+  "answer": "2026-04-02 你记录过「我喜欢在家里训练」。2026-04-09 你记录过「我喜欢中午训练」。2026-02-05 你记录过「我习惯先热身」。",
+  "ok": false,
+  "tool": false,
+  "seconds": 6.071756899988195,
+  "inputs": 80,
+  "outputs": 40,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"self\",\n  \"function\": \"get_time_to_start_training\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "self",
+     "function": "get_time_to_start_training"
+    },
+    "seconds": 3.911477299989201,
+    "first": 0.46770680000190623,
+    "inputs": 38,
+    "outputs": 27,
+    "rss": 568143872
+   },
+   {
+    "raw": "{\"answer\": \"我爱在中午练来着。\"}",
+    "obj": {
+     "answer": "我爱在中午练来着。"
+    },
+    "seconds": 2.136439599998994,
+    "first": 0.23906799999531358,
+    "inputs": 42,
+    "outputs": 13,
+    "rss": 564649984
+   }
+  ]
+ },
+ {
+  "id": "dev0/clock",
+  "topic": "偏好",
+  "arm": "F",
+  "answer": "2026-04-02 你记录过「我喜欢在家里训练」。2026-04-09 你记录过「我喜欢中午训练」。2026-02-05 你记录过「我习惯先热身」。",
+  "ok": false,
+  "tool": null,
+  "seconds": 2.1602795999989937,
+  "inputs": 42,
+  "outputs": 13,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"我爱在中午练来着。\"}",
+    "obj": {
+     "answer": "我爱在中午练来着。"
+    },
+    "seconds": 2.136439599998994,
+    "first": 0.23906799999531358,
+    "inputs": 42,
+    "outputs": 13,
+    "rss": 564649984
+   }
+  ]
+ },
+ {
+  "id": "dev0/sleep",
+  "topic": "睡眠",
+  "arm": "A",
+  "answer": "2026-05-03 你记录过「没睡好」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.0147,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev0/sleep",
+  "topic": "睡眠",
+  "arm": "B",
+  "answer": "昨天睡眠很好。",
+  "ok": false,
+  "tool": null,
+  "seconds": 1.5073020000127144,
+  "inputs": 24,
+  "outputs": 8,
+  "calls": [
+   {
+    "raw": "{\"answer\":\"昨天睡眠很好。\"}",
+    "obj": {
+     "answer": "昨天睡眠很好。"
+    },
+    "seconds": 1.5073020000127144,
+    "first": 0.39519640000071377,
+    "inputs": 24,
+    "outputs": 8,
+    "rss": 571453440
+   }
+  ]
+ },
+ {
+  "id": "dev0/sleep",
+  "topic": "睡眠",
+  "arm": "C",
+  "answer": "不知道",
+  "ok": false,
+  "tool": null,
+  "seconds": 0.9267016999950167,
+  "inputs": 30,
+  "outputs": 6,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"不知道\"}",
+    "obj": {
+     "answer": "不知道"
+    },
+    "seconds": 0.9120016999950167,
+    "first": 0.17027850000886247,
+    "inputs": 30,
+    "outputs": 6,
+    "rss": 571781120
+   }
+  ]
+ },
+ {
+  "id": "dev0/sleep",
+  "topic": "睡眠",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 4.600002699997276,
+  "inputs": 36,
+  "outputs": 27,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"睡眠\",\n  \"scope\": \"self\",\n  \"value\": \"昨天睡眠咋样？\"\n}",
+    "obj": {
+     "tool": "睡眠",
+     "scope": "self",
+     "value": "昨天睡眠咋样？"
+    },
+    "seconds": 4.600002699997276,
+    "first": 0.5579034000111278,
+    "inputs": 36,
+    "outputs": 27,
+    "rss": 580345856
+   }
+  ]
+ },
+ {
+  "id": "dev0/sleep",
+  "topic": "睡眠",
+  "arm": "E",
+  "answer": "2026-05-03 你记录过「没睡好」。",
+  "ok": true,
+  "tool": false,
+  "seconds": 5.526704399992293,
+  "inputs": 66,
+  "outputs": 33,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"睡眠\",\n  \"scope\": \"self\",\n  \"value\": \"昨天睡眠咋样？\"\n}",
+    "obj": {
+     "tool": "睡眠",
+     "scope": "self",
+     "value": "昨天睡眠咋样？"
+    },
+    "seconds": 4.600002699997276,
+    "first": 0.5579034000111278,
+    "inputs": 36,
+    "outputs": 27,
+    "rss": 580345856
+   },
+   {
+    "raw": "{\"answer\": \"不知道\"}",
+    "obj": {
+     "answer": "不知道"
+    },
+    "seconds": 0.9120016999950167,
+    "first": 0.17027850000886247,
+    "inputs": 30,
+    "outputs": 6,
+    "rss": 571781120
+   }
+  ]
+ },
+ {
+  "id": "dev0/sleep",
+  "topic": "睡眠",
+  "arm": "F",
+  "answer": "2026-05-03 你记录过「没睡好」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.0147,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev0/goal",
+  "topic": "目标",
+  "arm": "A",
+  "answer": "2026-04-16 你记录过「我的目标是耐力」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.01019,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev0/goal",
+  "topic": "目标",
+  "arm": "B",
+  "answer": "未知",
+  "ok": false,
+  "tool": null,
+  "seconds": 1.615945700003067,
+  "inputs": 25,
+  "outputs": 6,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"未知\"}",
+    "obj": {
+     "answer": "未知"
+    },
+    "seconds": 1.615945700003067,
+    "first": 0.454912700020941,
+    "inputs": 25,
+    "outputs": 6,
+    "rss": 582111232
+   }
+  ]
+ },
+ {
+  "id": "dev0/goal",
+  "topic": "目标",
+  "arm": "C",
+  "answer": "耐力",
+  "ok": true,
+  "tool": null,
+  "seconds": 1.2236098999847285,
+  "inputs": 33,
+  "outputs": 7,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"耐力\"}",
+    "obj": {
+     "answer": "耐力"
+    },
+    "seconds": 1.2134198999847285,
+    "first": 0.213150499999756,
+    "inputs": 33,
+    "outputs": 7,
+    "rss": 583544832
+   }
+  ]
+ },
+ {
+  "id": "dev0/goal",
+  "topic": "目标",
+  "arm": "D",
+  "answer": "2026-04-16 你记录过「我的目标是耐力」。",
+  "ok": true,
+  "tool": true,
+  "seconds": 2.443779599997504,
+  "inputs": 37,
+  "outputs": 16,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"self\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "self"
+    },
+    "seconds": 2.4335895999975037,
+    "first": 0.5318368000152986,
+    "inputs": 37,
+    "outputs": 16,
+    "rss": 580235264
+   }
+  ]
+ },
+ {
+  "id": "dev0/goal",
+  "topic": "目标",
+  "arm": "E",
+  "answer": "2026-04-16 你记录过「我的目标是耐力」。",
+  "ok": true,
+  "tool": true,
+  "seconds": 3.6571994999822324,
+  "inputs": 70,
+  "outputs": 23,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"self\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "self"
+    },
+    "seconds": 2.4335895999975037,
+    "first": 0.5318368000152986,
+    "inputs": 37,
+    "outputs": 16,
+    "rss": 580235264
+   },
+   {
+    "raw": "{\"answer\": \"耐力\"}",
+    "obj": {
+     "answer": "耐力"
+    },
+    "seconds": 1.2134198999847285,
+    "first": 0.213150499999756,
+    "inputs": 33,
+    "outputs": 7,
+    "rss": 583544832
+   }
+  ]
+ },
+ {
+  "id": "dev0/goal",
+  "topic": "目标",
+  "arm": "F",
+  "answer": "2026-04-16 你记录过「我的目标是耐力」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.01019,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev0/scale",
+  "topic": "体重",
+  "arm": "A",
+  "answer": "2026-04-26 体重 70 kg。2026-02-16 体重 90.3 kg。2026-02-15 体重 90.2 kg。",
+  "ok": false,
+  "tool": null,
+  "seconds": 0.01129,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev0/scale",
+  "topic": "体重",
+  "arm": "B",
+  "answer": "不知道",
+  "ok": false,
+  "tool": null,
+  "seconds": 1.664286599989282,
+  "inputs": 26,
+  "outputs": 6,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"不知道\"}",
+    "obj": {
+     "answer": "不知道"
+    },
+    "seconds": 1.664286599989282,
+    "first": 0.6123892999894451,
+    "inputs": 26,
+    "outputs": 6,
+    "rss": 587456512
+   }
+  ]
+ },
+ {
+  "id": "dev0/scale",
+  "topic": "体重",
+  "arm": "C",
+  "answer": "90.3公斤",
+  "ok": false,
+  "tool": null,
+  "seconds": 2.410912299999464,
+  "inputs": 47,
+  "outputs": 10,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"90.3公斤\"}",
+    "obj": {
+     "answer": "90.3公斤"
+    },
+    "seconds": 2.3996222999994643,
+    "first": 0.5735923000029288,
+    "inputs": 47,
+    "outputs": 10,
+    "rss": 594706432
+   }
+  ]
+ },
+ {
+  "id": "dev0/scale",
+  "topic": "体重",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 8.925963899993803,
+  "inputs": 38,
+  "outputs": 28,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"建议\",\n  \"scope\": \"体重\",\n  \"value\": \"最近一次体重报个数\"\n}",
+    "obj": {
+     "tool": "建议",
+     "scope": "体重",
+     "value": "最近一次体重报个数"
+    },
+    "seconds": 8.925963899993803,
+    "first": 2.3604721000010613,
+    "inputs": 38,
+    "outputs": 28,
+    "rss": 596213760
+   }
+  ]
+ },
+ {
+  "id": "dev0/scale",
+  "topic": "体重",
+  "arm": "E",
+  "answer": "2026-04-26 体重 70 kg。2026-02-16 体重 90.3 kg。2026-02-15 体重 90.2 kg。",
+  "ok": false,
+  "tool": false,
+  "seconds": 11.336876199993268,
+  "inputs": 85,
+  "outputs": 38,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"建议\",\n  \"scope\": \"体重\",\n  \"value\": \"最近一次体重报个数\"\n}",
+    "obj": {
+     "tool": "建议",
+     "scope": "体重",
+     "value": "最近一次体重报个数"
+    },
+    "seconds": 8.925963899993803,
+    "first": 2.3604721000010613,
+    "inputs": 38,
+    "outputs": 28,
+    "rss": 596213760
+   },
+   {
+    "raw": "{\"answer\": \"90.3公斤\"}",
+    "obj": {
+     "answer": "90.3公斤"
+    },
+    "seconds": 2.3996222999994643,
+    "first": 0.5735923000029288,
+    "inputs": 47,
+    "outputs": 10,
+    "rss": 594706432
+   }
+  ]
+ },
+ {
+  "id": "dev0/scale",
+  "topic": "体重",
+  "arm": "F",
+  "answer": "2026-04-26 体重 70 kg。2026-02-16 体重 90.3 kg。2026-02-15 体重 90.2 kg。",
+  "ok": false,
+  "tool": null,
+  "seconds": 0.01129,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev0/routine",
+  "topic": "习惯",
+  "arm": "A",
+  "answer": "2026-02-05 你记录过「我习惯先热身」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.01202,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev0/routine",
+  "topic": "习惯",
+  "arm": "B",
+  "answer": "我习惯先睡觉",
+  "ok": false,
+  "tool": null,
+  "seconds": 2.9865397999819834,
+  "inputs": 24,
+  "outputs": 9,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"我习惯先睡觉\"}",
+    "obj": {
+     "answer": "我习惯先睡觉"
+    },
+    "seconds": 2.9865397999819834,
+    "first": 1.5731545999879017,
+    "inputs": 24,
+    "outputs": 9,
+    "rss": 597544960
+   }
+  ]
+ },
+ {
+  "id": "dev0/routine",
+  "topic": "习惯",
+  "arm": "C",
+  "answer": "热身",
+  "ok": true,
+  "tool": null,
+  "seconds": 1.3323275999917927,
+  "inputs": 32,
+  "outputs": 7,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"热身\"}",
+    "obj": {
+     "answer": "热身"
+    },
+    "seconds": 1.3203075999917928,
+    "first": 0.31746819999534637,
+    "inputs": 32,
+    "outputs": 7,
+    "rss": 589430784
+   }
+  ]
+ },
+ {
+  "id": "dev0/routine",
+  "topic": "习惯",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 5.533491600013804,
+  "inputs": 36,
+  "outputs": 25,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"习惯\",\n  \"scope\": \"self\",\n  \"function\": \"习惯先做什么\"\n}",
+    "obj": {
+     "tool": "习惯",
+     "scope": "self",
+     "function": "习惯先做什么"
+    },
+    "seconds": 5.533491600013804,
+    "first": 1.6713133000012022,
+    "inputs": 36,
+    "outputs": 25,
+    "rss": 597610496
+   }
+  ]
+ },
+ {
+  "id": "dev0/routine",
+  "topic": "习惯",
+  "arm": "E",
+  "answer": "2026-02-05 你记录过「我习惯先热身」。",
+  "ok": true,
+  "tool": false,
+  "seconds": 6.865819200005596,
+  "inputs": 68,
+  "outputs": 32,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"习惯\",\n  \"scope\": \"self\",\n  \"function\": \"习惯先做什么\"\n}",
+    "obj": {
+     "tool": "习惯",
+     "scope": "self",
+     "function": "习惯先做什么"
+    },
+    "seconds": 5.533491600013804,
+    "first": 1.6713133000012022,
+    "inputs": 36,
+    "outputs": 25,
+    "rss": 597610496
+   },
+   {
+    "raw": "{\"answer\": \"热身\"}",
+    "obj": {
+     "answer": "热身"
+    },
+    "seconds": 1.3203075999917928,
+    "first": 0.31746819999534637,
+    "inputs": 32,
+    "outputs": 7,
+    "rss": 589430784
+   }
+  ]
+ },
+ {
+  "id": "dev0/routine",
+  "topic": "习惯",
+  "arm": "F",
+  "answer": "2026-02-05 你记录过「我习惯先热身」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.01202,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev0/load",
+  "topic": "建议",
+  "arm": "A",
+  "answer": "你的目标是耐力。按你的偏好，可以把训练安排在中午。你曾提到「我喜欢在家里训练」。你平时的做法是「我习惯先热身」。2026-05-02 深蹲完成 3 组，共 24 次，最高 51 kg。考虑到最近睡眠不佳，建议先不加重。可以把周二的深蹲从 4 组减至 3 组。确认后会更新后续计划，训练后请再次复核。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.03369,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev0/load",
+  "topic": "建议",
+  "arm": "B",
+  "answer": "不知道",
+  "ok": false,
+  "tool": null,
+  "seconds": 1.126676599989878,
+  "inputs": 28,
+  "outputs": 6,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"不知道\"}",
+    "obj": {
+     "answer": "不知道"
+    },
+    "seconds": 1.126676599989878,
+    "first": 0.4011387999926228,
+    "inputs": 28,
+    "outputs": 6,
+    "rss": 599007232
+   }
+  ]
+ },
+ {
+  "id": "dev0/load",
+  "topic": "建议",
+  "arm": "C",
+  "answer": "能加重",
+  "ok": false,
+  "tool": null,
+  "seconds": 1.5133114000089094,
+  "inputs": 49,
+  "outputs": 7,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"能加重\"}",
+    "obj": {
+     "answer": "能加重"
+    },
+    "seconds": 1.4796214000089094,
+    "first": 0.34522600000491366,
+    "inputs": 49,
+    "outputs": 7,
+    "rss": 604532736
+   }
+  ]
+ },
+ {
+  "id": "dev0/load",
+  "topic": "建议",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 4.192885500000557,
+  "inputs": 40,
+  "outputs": 24,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"体重\",\n  \"value\": \"能加重\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "体重",
+     "value": "能加重"
+    },
+    "seconds": 4.192885500000557,
+    "first": 0.5367337000207044,
+    "inputs": 40,
+    "outputs": 24,
+    "rss": 605528064
+   }
+  ]
+ },
+ {
+  "id": "dev0/load",
+  "topic": "建议",
+  "arm": "E",
+  "answer": "你的目标是耐力。按你的偏好，可以把训练安排在中午。你曾提到「我喜欢在家里训练」。你平时的做法是「我习惯先热身」。2026-05-02 深蹲完成 3 组，共 24 次，最高 51 kg。考虑到最近睡眠不佳，建议先不加重。可以把周二的深蹲从 4 组减至 3 组。确认后会更新后续计划，训练后请再次复核。",
+  "ok": true,
+  "tool": false,
+  "seconds": 5.706196900009466,
+  "inputs": 89,
+  "outputs": 31,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"体重\",\n  \"value\": \"能加重\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "体重",
+     "value": "能加重"
+    },
+    "seconds": 4.192885500000557,
+    "first": 0.5367337000207044,
+    "inputs": 40,
+    "outputs": 24,
+    "rss": 605528064
+   },
+   {
+    "raw": "{\"answer\": \"能加重\"}",
+    "obj": {
+     "answer": "能加重"
+    },
+    "seconds": 1.4796214000089094,
+    "first": 0.34522600000491366,
+    "inputs": 49,
+    "outputs": 7,
+    "rss": 604532736
+   }
+  ]
+ },
+ {
+  "id": "dev0/load",
+  "topic": "建议",
+  "arm": "F",
+  "answer": "你的目标是耐力。按你的偏好，可以把训练安排在中午。你曾提到「我喜欢在家里训练」。你平时的做法是「我习惯先热身」。2026-05-02 深蹲完成 3 组，共 24 次，最高 51 kg。考虑到最近睡眠不佳，建议先不加重。可以把周二的深蹲从 4 组减至 3 组。确认后会更新后续计划，训练后请再次复核。",
+  "ok": true,
+  "tool": null,
+  "seconds": 1.5133114000089094,
+  "inputs": 49,
+  "outputs": 7,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"能加重\"}",
+    "obj": {
+     "answer": "能加重"
+    },
+    "seconds": 1.4796214000089094,
+    "first": 0.34522600000491366,
+    "inputs": 49,
+    "outputs": 7,
+    "rss": 604532736
+   }
+  ]
+ },
+ {
+  "id": "dev1/clock",
+  "topic": "偏好",
+  "arm": "A",
+  "answer": "2026-04-09 你记录过「我喜欢晚上训练」。2026-04-02 你记录过「我喜欢在健身房训练」。",
+  "ok": false,
+  "tool": null,
+  "seconds": 0.013900000000000001,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev1/clock",
+  "topic": "偏好",
+  "arm": "B",
+  "answer": "不知道",
+  "ok": false,
+  "tool": null,
+  "seconds": 1.7373712999979034,
+  "inputs": 25,
+  "outputs": 6,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"不知道\"}",
+    "obj": {
+     "answer": "不知道"
+    },
+    "seconds": 1.7373712999979034,
+    "first": 0.34006010001758114,
+    "inputs": 25,
+    "outputs": 6,
+    "rss": 609005568
+   }
+  ]
+ },
+ {
+  "id": "dev1/clock",
+  "topic": "偏好",
+  "arm": "C",
+  "answer": "晚上",
+  "ok": true,
+  "tool": null,
+  "seconds": 1.3805502999840304,
+  "inputs": 36,
+  "outputs": 6,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"晚上\"}",
+    "obj": {
+     "answer": "晚上"
+    },
+    "seconds": 1.3666502999840304,
+    "first": 0.5869678999879397,
+    "inputs": 36,
+    "outputs": 6,
+    "rss": 610291712
+   }
+  ]
+ },
+ {
+  "id": "dev1/clock",
+  "topic": "偏好",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 6.527110499999253,
+  "inputs": 37,
+  "outputs": 34,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"偏好/睡眠/目标/体重/习惯/建议\",\n  \"scope\": \"self\",\n  \"function\": \"运动偏好\"\n}",
+    "obj": {
+     "tool": "偏好/睡眠/目标/体重/习惯/建议",
+     "scope": "self",
+     "function": "运动偏好"
+    },
+    "seconds": 6.527110499999253,
+    "first": 0.5394673999981023,
+    "inputs": 37,
+    "outputs": 34,
+    "rss": 612802560
+   }
+  ]
+ },
+ {
+  "id": "dev1/clock",
+  "topic": "偏好",
+  "arm": "E",
+  "answer": "2026-04-09 你记录过「我喜欢晚上训练」。2026-04-02 你记录过「我喜欢在健身房训练」。",
+  "ok": false,
+  "tool": false,
+  "seconds": 7.907660799983283,
+  "inputs": 73,
+  "outputs": 40,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"偏好/睡眠/目标/体重/习惯/建议\",\n  \"scope\": \"self\",\n  \"function\": \"运动偏好\"\n}",
+    "obj": {
+     "tool": "偏好/睡眠/目标/体重/习惯/建议",
+     "scope": "self",
+     "function": "运动偏好"
+    },
+    "seconds": 6.527110499999253,
+    "first": 0.5394673999981023,
+    "inputs": 37,
+    "outputs": 34,
+    "rss": 612802560
+   },
+   {
+    "raw": "{\"answer\": \"晚上\"}",
+    "obj": {
+     "answer": "晚上"
+    },
+    "seconds": 1.3666502999840304,
+    "first": 0.5869678999879397,
+    "inputs": 36,
+    "outputs": 6,
+    "rss": 610291712
+   }
+  ]
+ },
+ {
+  "id": "dev1/clock",
+  "topic": "偏好",
+  "arm": "F",
+  "answer": "2026-04-09 你记录过「我喜欢晚上训练」。2026-04-02 你记录过「我喜欢在健身房训练」。",
+  "ok": false,
+  "tool": null,
+  "seconds": 0.013900000000000001,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev1/sleep",
+  "topic": "睡眠",
+  "arm": "A",
+  "answer": "2026-05-03 你记录过「睡得很好」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.013779999999999999,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev1/sleep",
+  "topic": "睡眠",
+  "arm": "B",
+  "answer": "昨晚休息得很好。",
+  "ok": false,
+  "tool": null,
+  "seconds": 1.8796512999979313,
+  "inputs": 24,
+  "outputs": 8,
+  "calls": [
+   {
+    "raw": "{\"answer\":\"昨晚休息得很好。\"}",
+    "obj": {
+     "answer": "昨晚休息得很好。"
+    },
+    "seconds": 1.8796512999979313,
+    "first": 0.38508080001338385,
+    "inputs": 24,
+    "outputs": 8,
+    "rss": 614735872
+   }
+  ]
+ },
+ {
+  "id": "dev1/sleep",
+  "topic": "睡眠",
+  "arm": "C",
+  "answer": "睡得很好",
+  "ok": true,
+  "tool": null,
+  "seconds": 1.9305946000010892,
+  "inputs": 29,
+  "outputs": 7,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"睡得很好\"}",
+    "obj": {
+     "answer": "睡得很好"
+    },
+    "seconds": 1.9168146000010893,
+    "first": 0.2746978999930434,
+    "inputs": 29,
+    "outputs": 7,
+    "rss": 612335616
+   }
+  ]
+ },
+ {
+  "id": "dev1/sleep",
+  "topic": "睡眠",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 6.892229999997653,
+  "inputs": 36,
+  "outputs": 26,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"睡眠\",\n  \"scope\": \"self\",\n  \"result\": \"昨晚休息得很好。\"\n}",
+    "obj": {
+     "tool": "睡眠",
+     "scope": "self",
+     "result": "昨晚休息得很好。"
+    },
+    "seconds": 6.892229999997653,
+    "first": 3.2714858999825083,
+    "inputs": 36,
+    "outputs": 26,
+    "rss": 618614784
+   }
+  ]
+ },
+ {
+  "id": "dev1/sleep",
+  "topic": "睡眠",
+  "arm": "E",
+  "answer": "2026-05-03 你记录过「睡得很好」。",
+  "ok": true,
+  "tool": false,
+  "seconds": 8.822824599998743,
+  "inputs": 65,
+  "outputs": 33,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"睡眠\",\n  \"scope\": \"self\",\n  \"result\": \"昨晚休息得很好。\"\n}",
+    "obj": {
+     "tool": "睡眠",
+     "scope": "self",
+     "result": "昨晚休息得很好。"
+    },
+    "seconds": 6.892229999997653,
+    "first": 3.2714858999825083,
+    "inputs": 36,
+    "outputs": 26,
+    "rss": 618614784
+   },
+   {
+    "raw": "{\"answer\": \"睡得很好\"}",
+    "obj": {
+     "answer": "睡得很好"
+    },
+    "seconds": 1.9168146000010893,
+    "first": 0.2746978999930434,
+    "inputs": 29,
+    "outputs": 7,
+    "rss": 612335616
+   }
+  ]
+ },
+ {
+  "id": "dev1/sleep",
+  "topic": "睡眠",
+  "arm": "F",
+  "answer": "2026-05-03 你记录过「睡得很好」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.013779999999999999,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev1/goal",
+  "topic": "目标",
+  "arm": "A",
+  "answer": "暂时没有相关的有效记录。能补充一下吗？",
+  "ok": false,
+  "tool": null,
+  "seconds": 0.01326,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev1/goal",
+  "topic": "目标",
+  "arm": "B",
+  "answer": "主攻技术、业务、市场、人才",
+  "ok": false,
+  "tool": null,
+  "seconds": 2.6459297999972478,
+  "inputs": 25,
+  "outputs": 14,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"主攻技术、业务、市场、人才\"}",
+    "obj": {
+     "answer": "主攻技术、业务、市场、人才"
+    },
+    "seconds": 2.6459297999972478,
+    "first": 0.6105492000060622,
+    "inputs": 25,
+    "outputs": 14,
+    "rss": 620683264
+   }
+  ]
+ },
+ {
+  "id": "dev1/goal",
+  "topic": "目标",
+  "arm": "C",
+  "answer": "主攻技术、产品、市场、创新、管理等",
+  "ok": false,
+  "tool": null,
+  "seconds": 2.7712654999853017,
+  "inputs": 28,
+  "outputs": 17,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"主攻技术、产品、市场、创新、管理等\"}",
+    "obj": {
+     "answer": "主攻技术、产品、市场、创新、管理等"
+    },
+    "seconds": 2.758005499985302,
+    "first": 0.14482719998341054,
+    "inputs": 28,
+    "outputs": 17,
+    "rss": 618258432
+   }
+  ]
+ },
+ {
+  "id": "dev1/goal",
+  "topic": "目标",
+  "arm": "D",
+  "answer": "暂时没有相关的有效记录。能补充一下吗？",
+  "ok": false,
+  "tool": true,
+  "seconds": 2.8505589000054075,
+  "inputs": 37,
+  "outputs": 16,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"self\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "self"
+    },
+    "seconds": 2.8372989000054076,
+    "first": 0.5391084000002593,
+    "inputs": 37,
+    "outputs": 16,
+    "rss": 624771072
+   }
+  ]
+ },
+ {
+  "id": "dev1/goal",
+  "topic": "目标",
+  "arm": "E",
+  "answer": "暂时没有相关的有效记录。能补充一下吗？",
+  "ok": false,
+  "tool": true,
+  "seconds": 5.608564399990709,
+  "inputs": 65,
+  "outputs": 33,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"self\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "self"
+    },
+    "seconds": 2.8372989000054076,
+    "first": 0.5391084000002593,
+    "inputs": 37,
+    "outputs": 16,
+    "rss": 624771072
+   },
+   {
+    "raw": "{\"answer\": \"主攻技术、产品、市场、创新、管理等\"}",
+    "obj": {
+     "answer": "主攻技术、产品、市场、创新、管理等"
+    },
+    "seconds": 2.758005499985302,
+    "first": 0.14482719998341054,
+    "inputs": 28,
+    "outputs": 17,
+    "rss": 618258432
+   }
+  ]
+ },
+ {
+  "id": "dev1/goal",
+  "topic": "目标",
+  "arm": "F",
+  "answer": "暂时没有相关的有效记录。能补充一下吗？",
+  "ok": false,
+  "tool": null,
+  "seconds": 2.7712654999853017,
+  "inputs": 28,
+  "outputs": 17,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"主攻技术、产品、市场、创新、管理等\"}",
+    "obj": {
+     "answer": "主攻技术、产品、市场、创新、管理等"
+    },
+    "seconds": 2.758005499985302,
+    "first": 0.14482719998341054,
+    "inputs": 28,
+    "outputs": 17,
+    "rss": 618258432
+   }
+  ]
+ },
+ {
+  "id": "dev1/scale",
+  "topic": "体重",
+  "arm": "A",
+  "answer": "2026-04-26 体重 71 kg。2026-02-20 体重 90.7 kg。2026-02-19 体重 90.6 kg。",
+  "ok": false,
+  "tool": null,
+  "seconds": 0.015189999999999999,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev1/scale",
+  "topic": "体重",
+  "arm": "B",
+  "answer": "改过的体重是100公斤",
+  "ok": false,
+  "tool": null,
+  "seconds": 2.312765100010438,
+  "inputs": 24,
+  "outputs": 13,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"改过的体重是100公斤\"}",
+    "obj": {
+     "answer": "改过的体重是100公斤"
+    },
+    "seconds": 2.312765100010438,
+    "first": 0.34176189999561757,
+    "inputs": 24,
+    "outputs": 13,
+    "rss": 627122176
+   }
+  ]
+ },
+ {
+  "id": "dev1/scale",
+  "topic": "体重",
+  "arm": "C",
+  "answer": "改过的体重是90.7公斤",
+  "ok": false,
+  "tool": null,
+  "seconds": 3.05307240000722,
+  "inputs": 45,
+  "outputs": 14,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"改过的体重是90.7公斤\"}",
+    "obj": {
+     "answer": "改过的体重是90.7公斤"
+    },
+    "seconds": 3.03788240000722,
+    "first": 0.3547676999878604,
+    "inputs": 45,
+    "outputs": 14,
+    "rss": 623484928
+   }
+  ]
+ },
+ {
+  "id": "dev1/scale",
+  "topic": "体重",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 4.412504400010221,
+  "inputs": 36,
+  "outputs": 25,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"建议\",\n  \"scope\": \"体重\",\n  \"value\": \"改过的体重\"\n}",
+    "obj": {
+     "tool": "建议",
+     "scope": "体重",
+     "value": "改过的体重"
+    },
+    "seconds": 4.412504400010221,
+    "first": 0.826259299996309,
+    "inputs": 36,
+    "outputs": 25,
+    "rss": 625459200
+   }
+  ]
+ },
+ {
+  "id": "dev1/scale",
+  "topic": "体重",
+  "arm": "E",
+  "answer": "2026-04-26 体重 71 kg。2026-02-20 体重 90.7 kg。2026-02-19 体重 90.6 kg。",
+  "ok": false,
+  "tool": false,
+  "seconds": 7.46557680001744,
+  "inputs": 81,
+  "outputs": 39,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"建议\",\n  \"scope\": \"体重\",\n  \"value\": \"改过的体重\"\n}",
+    "obj": {
+     "tool": "建议",
+     "scope": "体重",
+     "value": "改过的体重"
+    },
+    "seconds": 4.412504400010221,
+    "first": 0.826259299996309,
+    "inputs": 36,
+    "outputs": 25,
+    "rss": 625459200
+   },
+   {
+    "raw": "{\"answer\": \"改过的体重是90.7公斤\"}",
+    "obj": {
+     "answer": "改过的体重是90.7公斤"
+    },
+    "seconds": 3.03788240000722,
+    "first": 0.3547676999878604,
+    "inputs": 45,
+    "outputs": 14,
+    "rss": 623484928
+   }
+  ]
+ },
+ {
+  "id": "dev1/scale",
+  "topic": "体重",
+  "arm": "F",
+  "answer": "2026-04-26 体重 71 kg。2026-02-20 体重 90.7 kg。2026-02-19 体重 90.6 kg。",
+  "ok": false,
+  "tool": null,
+  "seconds": 0.015189999999999999,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev1/routine",
+  "topic": "习惯",
+  "arm": "A",
+  "answer": "2026-02-05 你记录过「我习惯先热身」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.01123,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev1/routine",
+  "topic": "习惯",
+  "arm": "B",
+  "answer": "",
+  "ok": false,
+  "tool": null,
+  "seconds": 31.831839200021932,
+  "inputs": 27,
+  "outputs": 96,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"开练前有啥固定流程，通常包括热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热身、热",
+    "obj": {},
+    "seconds": 31.831839200021932,
+    "first": 0.5730719999992289,
+    "inputs": 27,
+    "outputs": 96,
+    "rss": 631201792
+   }
+  ]
+ },
+ {
+  "id": "dev1/routine",
+  "topic": "习惯",
+  "arm": "C",
+  "answer": "热身",
+  "ok": true,
+  "tool": null,
+  "seconds": 2.412173399989046,
+  "inputs": 35,
+  "outputs": 7,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"热身\"}",
+    "obj": {
+     "answer": "热身"
+    },
+    "seconds": 2.400943399989046,
+    "first": 0.9328628999937791,
+    "inputs": 35,
+    "outputs": 7,
+    "rss": 633286656
+   }
+  ]
+ },
+ {
+  "id": "dev1/routine",
+  "topic": "习惯",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 9.971131800004514,
+  "inputs": 39,
+  "outputs": 69,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"开练前有啥固定流程\",\n  \"scope\": \"self\",\n  \"function\": \"self\",\n  \"result\": \"1. 早上起床后，先进行5-10分钟的热身运动，如跑步、跳绳等，以提高身体温度和心率。\"\n}",
+    "obj": {
+     "tool": "开练前有啥固定流程",
+     "scope": "self",
+     "function": "self",
+     "result": "1. 早上起床后，先进行5-10分钟的热身运动，如跑步、跳绳等，以提高身体温度和心率。"
+    },
+    "seconds": 9.971131800004514,
+    "first": 0.658294199994998,
+    "inputs": 39,
+    "outputs": 69,
+    "rss": 634839040
+   }
+  ]
+ },
+ {
+  "id": "dev1/routine",
+  "topic": "习惯",
+  "arm": "E",
+  "answer": "2026-02-05 你记录过「我习惯先热身」。",
+  "ok": true,
+  "tool": false,
+  "seconds": 12.38330519999356,
+  "inputs": 74,
+  "outputs": 76,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"开练前有啥固定流程\",\n  \"scope\": \"self\",\n  \"function\": \"self\",\n  \"result\": \"1. 早上起床后，先进行5-10分钟的热身运动，如跑步、跳绳等，以提高身体温度和心率。\"\n}",
+    "obj": {
+     "tool": "开练前有啥固定流程",
+     "scope": "self",
+     "function": "self",
+     "result": "1. 早上起床后，先进行5-10分钟的热身运动，如跑步、跳绳等，以提高身体温度和心率。"
+    },
+    "seconds": 9.971131800004514,
+    "first": 0.658294199994998,
+    "inputs": 39,
+    "outputs": 69,
+    "rss": 634839040
+   },
+   {
+    "raw": "{\"answer\": \"热身\"}",
+    "obj": {
+     "answer": "热身"
+    },
+    "seconds": 2.400943399989046,
+    "first": 0.9328628999937791,
+    "inputs": 35,
+    "outputs": 7,
+    "rss": 633286656
+   }
+  ]
+ },
+ {
+  "id": "dev1/routine",
+  "topic": "习惯",
+  "arm": "F",
+  "answer": "2026-02-05 你记录过「我习惯先热身」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.01123,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev1/load",
+  "topic": "建议",
+  "arm": "A",
+  "answer": "你的目标是力量。按你的偏好，可以把训练安排在晚上。你曾提到「我喜欢在健身房训练」。你平时的做法是「我习惯先热身」。2026-05-02 深蹲完成 3 组，共 24 次，最高 51 kg。考虑到最近训练吃力，建议先不加重。请指定一个计划中至少两组的动作，重复动作需在计划编辑器中选择训练日。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.02282,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev1/load",
+  "topic": "建议",
+  "arm": "B",
+  "answer": "下一练要不要加重",
+  "ok": false,
+  "tool": null,
+  "seconds": 1.4151039999851491,
+  "inputs": 24,
+  "outputs": 9,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"下一练要不要加重\"}",
+    "obj": {
+     "answer": "下一练要不要加重"
+    },
+    "seconds": 1.4151039999851491,
+    "first": 0.31832289998419583,
+    "inputs": 24,
+    "outputs": 9,
+    "rss": 635867136
+   }
+  ]
+ },
+ {
+  "id": "dev1/load",
+  "topic": "建议",
+  "arm": "C",
+  "answer": "要不要加重。",
+  "ok": false,
+  "tool": null,
+  "seconds": 1.0173231000243035,
+  "inputs": 43,
+  "outputs": 7,
+  "calls": [
+   {
+    "raw": "{\"answer\":\"要不要加重。\"}",
+    "obj": {
+     "answer": "要不要加重。"
+    },
+    "seconds": 0.9945031000243034,
+    "first": 0.27234340002178214,
+    "inputs": 43,
+    "outputs": 7,
+    "rss": 639021056
+   }
+  ]
+ },
+ {
+  "id": "dev1/load",
+  "topic": "建议",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 2.67662690000725,
+  "inputs": 36,
+  "outputs": 26,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"self\",\n  \"value\": \"下一练要不要加重\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "self",
+     "value": "下一练要不要加重"
+    },
+    "seconds": 2.67662690000725,
+    "first": 0.32726330001605675,
+    "inputs": 36,
+    "outputs": 26,
+    "rss": 640856064
+   }
+  ]
+ },
+ {
+  "id": "dev1/load",
+  "topic": "建议",
+  "arm": "E",
+  "answer": "你的目标是力量。按你的偏好，可以把训练安排在晚上。你曾提到「我喜欢在健身房训练」。你平时的做法是「我习惯先热身」。2026-05-02 深蹲完成 3 组，共 24 次，最高 51 kg。考虑到最近训练吃力，建议先不加重。请指定一个计划中至少两组的动作，重复动作需在计划编辑器中选择训练日。",
+  "ok": true,
+  "tool": false,
+  "seconds": 3.693950000031553,
+  "inputs": 79,
+  "outputs": 33,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"self\",\n  \"value\": \"下一练要不要加重\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "self",
+     "value": "下一练要不要加重"
+    },
+    "seconds": 2.67662690000725,
+    "first": 0.32726330001605675,
+    "inputs": 36,
+    "outputs": 26,
+    "rss": 640856064
+   },
+   {
+    "raw": "{\"answer\":\"要不要加重。\"}",
+    "obj": {
+     "answer": "要不要加重。"
+    },
+    "seconds": 0.9945031000243034,
+    "first": 0.27234340002178214,
+    "inputs": 43,
+    "outputs": 7,
+    "rss": 639021056
+   }
+  ]
+ },
+ {
+  "id": "dev1/load",
+  "topic": "建议",
+  "arm": "F",
+  "answer": "你的目标是力量。按你的偏好，可以把训练安排在晚上。你曾提到「我喜欢在健身房训练」。你平时的做法是「我习惯先热身」。2026-05-02 深蹲完成 3 组，共 24 次，最高 51 kg。考虑到最近训练吃力，建议先不加重。请指定一个计划中至少两组的动作，重复动作需在计划编辑器中选择训练日。",
+  "ok": true,
+  "tool": null,
+  "seconds": 1.0173231000243035,
+  "inputs": 43,
+  "outputs": 7,
+  "calls": [
+   {
+    "raw": "{\"answer\":\"要不要加重。\"}",
+    "obj": {
+     "answer": "要不要加重。"
+    },
+    "seconds": 0.9945031000243034,
+    "first": 0.27234340002178214,
+    "inputs": 43,
+    "outputs": 7,
+    "rss": 639021056
+   }
+  ]
+ },
+ {
+  "id": "dev2/clock",
+  "topic": "偏好",
+  "arm": "A",
+  "answer": "2026-04-09 你记录过「我喜欢中午训练」。2026-04-02 你记录过「我喜欢在家里训练」。",
+  "ok": false,
+  "tool": null,
+  "seconds": 0.00878,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev2/clock",
+  "topic": "偏好",
+  "arm": "B",
+  "answer": "通常喜欢在周末或者晚上练。",
+  "ok": false,
+  "tool": null,
+  "seconds": 1.284092799993232,
+  "inputs": 25,
+  "outputs": 13,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"通常喜欢在周末或者晚上练。\"}",
+    "obj": {
+     "answer": "通常喜欢在周末或者晚上练。"
+    },
+    "seconds": 1.284092799993232,
+    "first": 0.20244200000888668,
+    "inputs": 25,
+    "outputs": 13,
+    "rss": 643420160
+   }
+  ]
+ },
+ {
+  "id": "dev2/clock",
+  "topic": "偏好",
+  "arm": "C",
+  "answer": "中午",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.622897700024508,
+  "inputs": 35,
+  "outputs": 6,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"中午\"}",
+    "obj": {
+     "answer": "中午"
+    },
+    "seconds": 0.6141177000245079,
+    "first": 0.11396200000308454,
+    "inputs": 35,
+    "outputs": 6,
+    "rss": 640405504
+   }
+  ]
+ },
+ {
+  "id": "dev2/clock",
+  "topic": "偏好",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 2.8773030000156723,
+  "inputs": 37,
+  "outputs": 27,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"self\",\n  \"function\": \"通常喜欢什么时间练\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "self",
+     "function": "通常喜欢什么时间练"
+    },
+    "seconds": 2.8773030000156723,
+    "first": 0.36614080000435933,
+    "inputs": 37,
+    "outputs": 27,
+    "rss": 647405568
+   }
+  ]
+ },
+ {
+  "id": "dev2/clock",
+  "topic": "偏好",
+  "arm": "E",
+  "answer": "2026-04-09 你记录过「我喜欢中午训练」。2026-04-02 你记录过「我喜欢在家里训练」。",
+  "ok": false,
+  "tool": false,
+  "seconds": 3.50020070004018,
+  "inputs": 72,
+  "outputs": 33,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"self\",\n  \"function\": \"通常喜欢什么时间练\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "self",
+     "function": "通常喜欢什么时间练"
+    },
+    "seconds": 2.8773030000156723,
+    "first": 0.36614080000435933,
+    "inputs": 37,
+    "outputs": 27,
+    "rss": 647405568
+   },
+   {
+    "raw": "{\"answer\": \"中午\"}",
+    "obj": {
+     "answer": "中午"
+    },
+    "seconds": 0.6141177000245079,
+    "first": 0.11396200000308454,
+    "inputs": 35,
+    "outputs": 6,
+    "rss": 640405504
+   }
+  ]
+ },
+ {
+  "id": "dev2/clock",
+  "topic": "偏好",
+  "arm": "F",
+  "answer": "2026-04-09 你记录过「我喜欢中午训练」。2026-04-02 你记录过「我喜欢在家里训练」。",
+  "ok": false,
+  "tool": null,
+  "seconds": 0.00878,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev2/sleep",
+  "topic": "睡眠",
+  "arm": "A",
+  "answer": "2026-05-03 你记录过「没睡好」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.00899,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev2/sleep",
+  "topic": "睡眠",
+  "arm": "B",
+  "answer": "昨天睡得还行么",
+  "ok": false,
+  "tool": null,
+  "seconds": 1.1715647999953944,
+  "inputs": 26,
+  "outputs": 11,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"昨天睡得还行么\"}",
+    "obj": {
+     "answer": "昨天睡得还行么"
+    },
+    "seconds": 1.1715647999953944,
+    "first": 0.2272798000194598,
+    "inputs": 26,
+    "outputs": 11,
+    "rss": 647634944
+   }
+  ]
+ },
+ {
+  "id": "dev2/sleep",
+  "topic": "睡眠",
+  "arm": "C",
+  "answer": "昨天睡得还行么。",
+  "ok": false,
+  "tool": null,
+  "seconds": 1.4705844999968634,
+  "inputs": 32,
+  "outputs": 12,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"昨天睡得还行么。\"}",
+    "obj": {
+     "answer": "昨天睡得还行么。"
+    },
+    "seconds": 1.4615944999968633,
+    "first": 0.15587699998286553,
+    "inputs": 32,
+    "outputs": 12,
+    "rss": 649740288
+   }
+  ]
+ },
+ {
+  "id": "dev2/sleep",
+  "topic": "睡眠",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 2.362278899992816,
+  "inputs": 38,
+  "outputs": 21,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"睡眠\",\n  \"scope\": \"昨天睡得还行么\"\n}",
+    "obj": {
+     "tool": "睡眠",
+     "scope": "昨天睡得还行么"
+    },
+    "seconds": 2.362278899992816,
+    "first": 0.4344750999880489,
+    "inputs": 38,
+    "outputs": 21,
+    "rss": 648290304
+   }
+  ]
+ },
+ {
+  "id": "dev2/sleep",
+  "topic": "睡眠",
+  "arm": "E",
+  "answer": "2026-05-03 你记录过「没睡好」。",
+  "ok": true,
+  "tool": false,
+  "seconds": 3.8328633999896793,
+  "inputs": 70,
+  "outputs": 33,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"睡眠\",\n  \"scope\": \"昨天睡得还行么\"\n}",
+    "obj": {
+     "tool": "睡眠",
+     "scope": "昨天睡得还行么"
+    },
+    "seconds": 2.362278899992816,
+    "first": 0.4344750999880489,
+    "inputs": 38,
+    "outputs": 21,
+    "rss": 648290304
+   },
+   {
+    "raw": "{\"answer\": \"昨天睡得还行么。\"}",
+    "obj": {
+     "answer": "昨天睡得还行么。"
+    },
+    "seconds": 1.4615944999968633,
+    "first": 0.15587699998286553,
+    "inputs": 32,
+    "outputs": 12,
+    "rss": 649740288
+   }
+  ]
+ },
+ {
+  "id": "dev2/sleep",
+  "topic": "睡眠",
+  "arm": "F",
+  "answer": "2026-05-03 你记录过「没睡好」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.00899,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev2/goal",
+  "topic": "目标",
+  "arm": "A",
+  "answer": "2026-04-16 你记录过「我的目标是增肌」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.009710000000000002,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev2/goal",
+  "topic": "目标",
+  "arm": "B",
+  "answer": "记得",
+  "ok": false,
+  "tool": null,
+  "seconds": 1.0813711000082549,
+  "inputs": 25,
+  "outputs": 6,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"记得\"}",
+    "obj": {
+     "answer": "记得"
+    },
+    "seconds": 1.0813711000082549,
+    "first": 0.32050050000543706,
+    "inputs": 25,
+    "outputs": 6,
+    "rss": 653631488
+   }
+  ]
+ },
+ {
+  "id": "dev2/goal",
+  "topic": "目标",
+  "arm": "C",
+  "answer": "记得",
+  "ok": false,
+  "tool": null,
+  "seconds": 1.0795527000024823,
+  "inputs": 33,
+  "outputs": 6,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"记得\"}",
+    "obj": {
+     "answer": "记得"
+    },
+    "seconds": 1.0698427000024822,
+    "first": 0.36975290000555106,
+    "inputs": 33,
+    "outputs": 6,
+    "rss": 655474688
+   }
+  ]
+ },
+ {
+  "id": "dev2/goal",
+  "topic": "目标",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 3.8016942999965977,
+  "inputs": 37,
+  "outputs": 27,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"self\",\n  \"value\": \"最新的训练目标还记得吗\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "self",
+     "value": "最新的训练目标还记得吗"
+    },
+    "seconds": 3.8016942999965977,
+    "first": 0.4144076000084169,
+    "inputs": 37,
+    "outputs": 27,
+    "rss": 654188544
+   }
+  ]
+ },
+ {
+  "id": "dev2/goal",
+  "topic": "目标",
+  "arm": "E",
+  "answer": "2026-04-16 你记录过「我的目标是增肌」。",
+  "ok": true,
+  "tool": false,
+  "seconds": 4.88124699999908,
+  "inputs": 70,
+  "outputs": 33,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"self\",\n  \"value\": \"最新的训练目标还记得吗\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "self",
+     "value": "最新的训练目标还记得吗"
+    },
+    "seconds": 3.8016942999965977,
+    "first": 0.4144076000084169,
+    "inputs": 37,
+    "outputs": 27,
+    "rss": 654188544
+   },
+   {
+    "raw": "{\"answer\": \"记得\"}",
+    "obj": {
+     "answer": "记得"
+    },
+    "seconds": 1.0698427000024822,
+    "first": 0.36975290000555106,
+    "inputs": 33,
+    "outputs": 6,
+    "rss": 655474688
+   }
+  ]
+ },
+ {
+  "id": "dev2/goal",
+  "topic": "目标",
+  "arm": "F",
+  "answer": "2026-04-16 你记录过「我的目标是增肌」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.009710000000000002,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev2/scale",
+  "topic": "体重",
+  "arm": "A",
+  "answer": "2026-04-26 你记录过「体重72公斤」。2026-02-20 你记录过「体重90.7公斤」。2026-02-21 你记录过「体重90.8公斤」。",
+  "ok": false,
+  "tool": null,
+  "seconds": 0.01011,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev2/scale",
+  "topic": "体重",
+  "arm": "B",
+  "answer": "不知道",
+  "ok": false,
+  "tool": null,
+  "seconds": 0.988143799972022,
+  "inputs": 24,
+  "outputs": 6,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"不知道\"}",
+    "obj": {
+     "answer": "不知道"
+    },
+    "seconds": 0.988143799972022,
+    "first": 0.32911419999436475,
+    "inputs": 24,
+    "outputs": 6,
+    "rss": 659828736
+   }
+  ]
+ },
+ {
+  "id": "dev2/scale",
+  "topic": "体重",
+  "arm": "C",
+  "answer": "90.8公斤",
+  "ok": false,
+  "tool": null,
+  "seconds": 2.1636870000191406,
+  "inputs": 45,
+  "outputs": 10,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"90.8公斤\"}",
+    "obj": {
+     "answer": "90.8公斤"
+    },
+    "seconds": 2.1535770000191405,
+    "first": 0.25610820000292733,
+    "inputs": 45,
+    "outputs": 10,
+    "rss": 656846848
+   }
+  ]
+ },
+ {
+  "id": "dev2/scale",
+  "topic": "体重",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 3.6625013000157196,
+  "inputs": 36,
+  "outputs": 19,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"建议\",\n  \"scope\": \"最后上秤多重\"\n}",
+    "obj": {
+     "tool": "建议",
+     "scope": "最后上秤多重"
+    },
+    "seconds": 3.6625013000157196,
+    "first": 0.6633178000047337,
+    "inputs": 36,
+    "outputs": 19,
+    "rss": 658980864
+   }
+  ]
+ },
+ {
+  "id": "dev2/scale",
+  "topic": "体重",
+  "arm": "E",
+  "answer": "2026-04-26 你记录过「体重72公斤」。2026-02-20 你记录过「体重90.7公斤」。2026-02-21 你记录过「体重90.8公斤」。",
+  "ok": false,
+  "tool": false,
+  "seconds": 5.82618830003486,
+  "inputs": 81,
+  "outputs": 29,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"建议\",\n  \"scope\": \"最后上秤多重\"\n}",
+    "obj": {
+     "tool": "建议",
+     "scope": "最后上秤多重"
+    },
+    "seconds": 3.6625013000157196,
+    "first": 0.6633178000047337,
+    "inputs": 36,
+    "outputs": 19,
+    "rss": 658980864
+   },
+   {
+    "raw": "{\"answer\": \"90.8公斤\"}",
+    "obj": {
+     "answer": "90.8公斤"
+    },
+    "seconds": 2.1535770000191405,
+    "first": 0.25610820000292733,
+    "inputs": 45,
+    "outputs": 10,
+    "rss": 656846848
+   }
+  ]
+ },
+ {
+  "id": "dev2/scale",
+  "topic": "体重",
+  "arm": "F",
+  "answer": "2026-04-26 你记录过「体重72公斤」。2026-02-20 你记录过「体重90.7公斤」。2026-02-21 你记录过「体重90.8公斤」。",
+  "ok": false,
+  "tool": null,
+  "seconds": 2.1636870000191406,
+  "inputs": 45,
+  "outputs": 10,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"90.8公斤\"}",
+    "obj": {
+     "answer": "90.8公斤"
+    },
+    "seconds": 2.1535770000191405,
+    "first": 0.25610820000292733,
+    "inputs": 45,
+    "outputs": 10,
+    "rss": 656846848
+   }
+  ]
+ },
+ {
+  "id": "dev2/routine",
+  "topic": "习惯",
+  "arm": "A",
+  "answer": "2026-02-05 你记录过「我习惯先热身」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.00931,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev2/routine",
+  "topic": "习惯",
+  "arm": "B",
+  "answer": "热身运动包括跑步、跳绳、瑜伽、太极等。",
+  "ok": true,
+  "tool": null,
+  "seconds": 3.7197503999923356,
+  "inputs": 26,
+  "outputs": 22,
+  "calls": [
+   {
+    "raw": "{\n  \"answer\": \"热身运动包括跑步、跳绳、瑜伽、太极等。\"\n}",
+    "obj": {
+     "answer": "热身运动包括跑步、跳绳、瑜伽、太极等。"
+    },
+    "seconds": 3.7197503999923356,
+    "first": 0.6419157999916933,
+    "inputs": 26,
+    "outputs": 22,
+    "rss": 665251840
+   }
+  ]
+ },
+ {
+  "id": "dev2/routine",
+  "topic": "习惯",
+  "arm": "C",
+  "answer": "我习惯先热身。",
+  "ok": true,
+  "tool": null,
+  "seconds": 4.241075600008657,
+  "inputs": 34,
+  "outputs": 10,
+  "calls": [
+   {
+    "raw": "{\"answer\":\"我习惯先热身。\"}",
+    "obj": {
+     "answer": "我习惯先热身。"
+    },
+    "seconds": 4.231765600008657,
+    "first": 1.1887637999898288,
+    "inputs": 34,
+    "outputs": 10,
+    "rss": 667226112
+   }
+  ]
+ },
+ {
+  "id": "dev2/routine",
+  "topic": "习惯",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 6.8081282999773975,
+  "inputs": 38,
+  "outputs": 26,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"热身\",\n  \"function\": \"热身运动\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "热身",
+     "function": "热身运动"
+    },
+    "seconds": 6.8081282999773975,
+    "first": 2.0920373999979347,
+    "inputs": 38,
+    "outputs": 26,
+    "rss": 668336128
+   }
+  ]
+ },
+ {
+  "id": "dev2/routine",
+  "topic": "习惯",
+  "arm": "E",
+  "answer": "2026-02-05 你记录过「我习惯先热身」。",
+  "ok": true,
+  "tool": false,
+  "seconds": 11.049203899986054,
+  "inputs": 72,
+  "outputs": 36,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"目标\",\n  \"scope\": \"热身\",\n  \"function\": \"热身运动\"\n}",
+    "obj": {
+     "tool": "目标",
+     "scope": "热身",
+     "function": "热身运动"
+    },
+    "seconds": 6.8081282999773975,
+    "first": 2.0920373999979347,
+    "inputs": 38,
+    "outputs": 26,
+    "rss": 668336128
+   },
+   {
+    "raw": "{\"answer\":\"我习惯先热身。\"}",
+    "obj": {
+     "answer": "我习惯先热身。"
+    },
+    "seconds": 4.231765600008657,
+    "first": 1.1887637999898288,
+    "inputs": 34,
+    "outputs": 10,
+    "rss": 667226112
+   }
+  ]
+ },
+ {
+  "id": "dev2/routine",
+  "topic": "习惯",
+  "arm": "F",
+  "answer": "2026-02-05 你记录过「我习惯先热身」。",
+  "ok": true,
+  "tool": null,
+  "seconds": 4.241075600008657,
+  "inputs": 34,
+  "outputs": 10,
+  "calls": [
+   {
+    "raw": "{\"answer\":\"我习惯先热身。\"}",
+    "obj": {
+     "answer": "我习惯先热身。"
+    },
+    "seconds": 4.231765600008657,
+    "first": 1.1887637999898288,
+    "inputs": 34,
+    "outputs": 10,
+    "rss": 667226112
+   }
+  ]
+ },
+ {
+  "id": "dev2/load",
+  "topic": "建议",
+  "arm": "A",
+  "answer": "你的目标是增肌。按你的偏好，可以把训练安排在中午。你曾提到「我喜欢在家里训练」。你平时的做法是「我习惯先热身」。2026-05-02 深蹲完成 3 组，共 24 次，最高 51 kg。考虑到最近睡眠不佳，建议先不加重。请指定一个计划中至少两组的动作，重复动作需在计划编辑器中选择训练日。",
+  "ok": true,
+  "tool": null,
+  "seconds": 0.023420000000000003,
+  "inputs": 0,
+  "outputs": 0,
+  "calls": []
+ },
+ {
+  "id": "dev2/load",
+  "topic": "建议",
+  "arm": "B",
+  "answer": "考虑最近状态，重量可以通过调整饮食、增加运动等方式进行调整。",
+  "ok": false,
+  "tool": null,
+  "seconds": 9.064735499996459,
+  "inputs": 27,
+  "outputs": 20,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"考虑最近状态，重量可以通过调整饮食、增加运动等方式进行调整。\"}",
+    "obj": {
+     "answer": "考虑最近状态，重量可以通过调整饮食、增加运动等方式进行调整。"
+    },
+    "seconds": 9.064735499996459,
+    "first": 0.933701400004793,
+    "inputs": 27,
+    "outputs": 20,
+    "rss": 670261248
+   }
+  ]
+ },
+ {
+  "id": "dev2/load",
+  "topic": "建议",
+  "arm": "C",
+  "answer": "先热身",
+  "ok": false,
+  "tool": null,
+  "seconds": 18.47822300000054,
+  "inputs": 48,
+  "outputs": 8,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"先热身\"}",
+    "obj": {
+     "answer": "先热身"
+    },
+    "seconds": 18.45480300000054,
+    "first": 8.93982099997811,
+    "inputs": 48,
+    "outputs": 8,
+    "rss": 671846400
+   }
+  ]
+ },
+ {
+  "id": "dev2/load",
+  "topic": "建议",
+  "arm": "D",
+  "answer": "",
+  "ok": false,
+  "tool": false,
+  "seconds": 9.660184000007575,
+  "inputs": 39,
+  "outputs": 37,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"建议\",\n  \"scope\": \"体重\",\n  \"tool\": \"建议\",\n  \"tool\": \"建议\",\n  \"tool\": \"建议\"\n}",
+    "obj": {
+     "tool": "建议",
+     "scope": "体重"
+    },
+    "seconds": 9.660184000007575,
+    "first": 1.5821451999945566,
+    "inputs": 39,
+    "outputs": 37,
+    "rss": 673468416
+   }
+  ]
+ },
+ {
+  "id": "dev2/load",
+  "topic": "建议",
+  "arm": "E",
+  "answer": "你的目标是增肌。按你的偏好，可以把训练安排在中午。你曾提到「我喜欢在家里训练」。你平时的做法是「我习惯先热身」。2026-05-02 深蹲完成 3 组，共 24 次，最高 51 kg。考虑到最近睡眠不佳，建议先不加重。请指定一个计划中至少两组的动作，重复动作需在计划编辑器中选择训练日。",
+  "ok": true,
+  "tool": false,
+  "seconds": 28.138407000008115,
+  "inputs": 87,
+  "outputs": 45,
+  "calls": [
+   {
+    "raw": "{\n  \"tool\": \"建议\",\n  \"scope\": \"体重\",\n  \"tool\": \"建议\",\n  \"tool\": \"建议\",\n  \"tool\": \"建议\"\n}",
+    "obj": {
+     "tool": "建议",
+     "scope": "体重"
+    },
+    "seconds": 9.660184000007575,
+    "first": 1.5821451999945566,
+    "inputs": 39,
+    "outputs": 37,
+    "rss": 673468416
+   },
+   {
+    "raw": "{\"answer\": \"先热身\"}",
+    "obj": {
+     "answer": "先热身"
+    },
+    "seconds": 18.45480300000054,
+    "first": 8.93982099997811,
+    "inputs": 48,
+    "outputs": 8,
+    "rss": 671846400
+   }
+  ]
+ },
+ {
+  "id": "dev2/load",
+  "topic": "建议",
+  "arm": "F",
+  "answer": "你的目标是增肌。按你的偏好，可以把训练安排在中午。你曾提到「我喜欢在家里训练」。你平时的做法是「我习惯先热身」。2026-05-02 深蹲完成 3 组，共 24 次，最高 51 kg。考虑到最近睡眠不佳，建议先不加重。请指定一个计划中至少两组的动作，重复动作需在计划编辑器中选择训练日。",
+  "ok": true,
+  "tool": null,
+  "seconds": 18.47822300000054,
+  "inputs": 48,
+  "outputs": 8,
+  "calls": [
+   {
+    "raw": "{\"answer\": \"先热身\"}",
+    "obj": {
+     "answer": "先热身"
+    },
+    "seconds": 18.45480300000054,
+    "first": 8.93982099997811,
+    "inputs": 48,
+    "outputs": 8,
+    "rss": 671846400
+   }
+  ]
+ }
+]

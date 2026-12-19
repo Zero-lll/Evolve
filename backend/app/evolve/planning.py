@@ -99,6 +99,35 @@ async def advise(
             lines.append(f"按你的偏好，可以把训练安排在{when[0]}。")
         else:
             lines.append(f"你曾提到「{preference}」。")
+    from app.evolve.patterns import review
+
+    learned = (await review(db, uid))["learning"]["items"]
+    avoid_sets = False
+    for item in learned:
+        if item["status"] != "accept":
+            continue
+        kind = item["kind"]
+        choice = item["choice"]
+        if kind == "time":
+            lines.append(f"按你确认的时段，优先考虑{choice}训练。")
+        elif kind == "sets" and choice == "保留":
+            avoid_sets = True
+        elif kind == "order" and choice == "采纳":
+            lines.append("你倾向先调整动作顺序，可以先讨论顺序。")
+        elif kind == "duration" and choice == "保留":
+            lines.append("按你的选择，先不延长训练时间。")
+        elif (
+            kind in ("morning", "evening")
+            and choice == "保留"
+            and not any(x.value_data["topic"] == "preference" for x in selected)
+        ):
+            lines.append(
+                "你之前希望避开"
+                + ("早练" if kind == "morning" else "晚练")
+                + "，这次还需要避开吗？"
+            )
+        elif kind == "swap" and choice == "采纳":
+            lines.append("想换动作的话，请告诉我具体动作和原因。")
     if "routine" in facts:
         lines.append(f"你平时的做法是「{facts['routine'].value_data['evidence']}」。")
     if "state" in facts:
@@ -187,6 +216,9 @@ async def advise(
     if hard:
         reasons.append("训练吃力")
     lines.append("考虑到最近" + "、".join(reasons) + "，建议先不加重。")
+    if avoid_sets and not propose:
+        lines.append("你确认过倾向保留组数，这次先不提减组。")
+        return {**result, "action": "answer", "reply": "".join(lines)}
     if not plan or not profile or not profile.onboarding_completed:
         lines.append("请先完善健康档案并设置活动计划，之后才能生成调整提案。")
         return {**result, "reply": "".join(lines), "action": "clarify"}

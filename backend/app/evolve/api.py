@@ -16,7 +16,14 @@ from app.evolve import inference, memory
 from app.evolve.coach import coach
 from app.evolve.dashboard import read_dashboard
 from app.evolve.events import track
-from app.evolve.schemas import Capture, Decision, Question, StartVoice, WeeklyRequest
+from app.evolve.schemas import (
+    Capture,
+    Decision,
+    LearningFeedback,
+    Question,
+    StartVoice,
+    WeeklyRequest,
+)
 from app.models.user import User
 from app.services.plan_management_proposals import PlanProposalError
 
@@ -133,6 +140,14 @@ async def insights(user: Account, db: DB, about: bool = False):
     track(db, user.id, "profile_view" if about else "report_view")
     await db.commit()
     return data
+
+
+@router.post("/learning")
+async def learn(body: LearningFeedback, user: Account, db: DB):
+    from app.evolve.learning import feedback
+
+    await feedback(db, user.id, body)
+    return {"ok": True}
 
 
 @router.post("/weekly")

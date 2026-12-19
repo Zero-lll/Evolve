@@ -132,8 +132,6 @@ async def review(db, uid):
         )
         sessions[s.id] = s
         proofs.add(s.id)
-        if d >= end:
-            continue
         # Manual entries do not tell us the actual time of exercise.
         if (
             s.plan_id
@@ -142,6 +140,8 @@ async def review(db, uid):
         ):
             h = s.started_at.astimezone(TRAINING_TIMEZONE).hour
             timed[s.id] = "上午" if h < 12 else ("下午" if h < 18 else "晚上")
+        if d >= end:
+            continue
         if plan and s.plan_id == plan.id and s.day_of_week in schedule:
             key = (d - timedelta(days=d.weekday()), s.day_of_week)
             did[key].add(x.exercise_id)
@@ -290,6 +290,25 @@ async def review(db, uid):
         "rejected": counts["reject"],
         "observed": len(set(followups)),
     }
+    from app.evolve.learning import build
+
+    observations = [
+        (sessions[k].started_at.astimezone(TRAINING_TIMEZONE), k, v)
+        for k, v in timed.items()
+    ]
+    learning = await build(db, uid, moment, observations, decisions, followups, profile)
+    report["learning"] = learning
+    if not learning["enabled"]:
+        insights = []
+    elif timed:
+        insights = [x for x in insights if "真实开始时间" not in x]
+    for item in learning["items"]:
+        if (
+            item["kind"] == "weekly"
+            and item["status"] == "accept"
+            and item["choice"] == "保留"
+        ):
+            report["suggested"] = None
     report["patterns"] = insights
     report["profile"] = profile[:32]
     report["timeline"] = sorted(timeline, key=lambda x: x["date"], reverse=True)[:60]
