@@ -417,7 +417,9 @@ async def schedule(db, uid):
         "preferred": pref,
         "weekly": review["suggested"],
     }
-    result["candidates"] = candidates.build(result, validate, digest)
+    result["candidates"] = candidates.build(
+        {**result, "events": events}, validate, digest
+    )
     await rhythm.suggest(
         db, uid, result, events, counts, history, log, validate, digest, moment
     )
@@ -503,6 +505,8 @@ async def apply(db, uid, body, *, automatic=None, permission_revision=None):
         kind = chosen["action_type"]
         reason = "根据近期记录尝试调期" if kind == "RHYTHM" else chosen["reason"]
         proof = list(chosen["evidence_ids"])
+        if automatic and kind == "RESCHEDULE" and len(changes) >= 3:
+            raise HTTPException(409, "多日重排需要本人确认。")
         if automatic and kind == "RHYTHM":
             raise HTTPException(409, "规律调期需要本人确认。")
         if a == "pass_rhythm":

@@ -22,11 +22,22 @@ def eligible(s, ids):
             e["event_type"] in {"correction", "workout_intention"}
             or e["structured_fields"].get("no_adjust")
             or e["structured_fields"].get("uncertain")
+            or e["structured_fields"].get("tentative")
         )
         for e in events
     ):
         return []
     days = {d["date"]: d for d in s["week"]}
+    # Do not silently pick a lower-ranked reduction instead of a proposed rotation.
+    for day in days:
+        first = next((c for c in s["candidates"] if c["day"] == day), None)
+        if (
+            first
+            and first["action_type"] == "RESCHEDULE"
+            and len(first["affected_dates"]) >= 3
+            and fresh.intersection(first["evidence_ids"])
+        ):
+            return []
     options = []
     for c in s["candidates"]:
         kind = c["action_type"]
@@ -38,6 +49,9 @@ def eligible(s, ids):
             "RESCHEDULE",
             "REORDER",
         }:
+            continue
+        # Cross-day rotations and chains always require a manual review.
+        if kind == "RESCHEDULE" and len(c["affected_dates"]) >= 3:
             continue
         relevant = bool(fresh.intersection(c["evidence_ids"]))
         if any(

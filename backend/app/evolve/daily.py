@@ -47,6 +47,13 @@ def recommend(base, state, *, done=False, locked=False, version=2):
             items=items,
         )
 
+    if state.get("schedule_constraint", {}).get("value", {}).get("uncertain"):
+        return suggest(
+            "schedule_constraint",
+            "ask",
+            "这天的时间还没确定，要等你确认再调整吗？",
+            base,
+        )
     if "workout_skip" in state:
         return suggest(
             "workout_skip", "rest", "你说这次没练，保留休息，不叠加到明天。", []

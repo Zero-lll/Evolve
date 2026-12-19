@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from fastapi import HTTPException
 
 from app.evolve.daily import duration, fit
+from app.evolve.reorder import rotation
 from app.services.training_lifecycle import TRAINING_TIMEZONE
 
 
@@ -35,18 +36,41 @@ def build(snapshot, validate, digest):
         for e in events
     ):
         return []
-    free_days = {
-        e["effective_from"].astimezone(TRAINING_TIMEZONE).date().isoformat()
-        for e in events
-        if e["event_type"] == "available_time"
-        and e["structured_fields"].get("minutes") is None
-        or e["event_type"] == "schedule_constraint"
-        and e["structured_fields"].get("value") == "free"
-    }
+    from app.evolve.state import project
+
+    current = {k: project(events, date.fromisoformat(k)) for k in days}
+    free_days = set()
+    uncertain = set()
+    busy = set()
+    tired = set()
+    availability = {}
+    for when, signals in current.items():
+        constraint = signals.get("schedule_constraint", {}).get("value", {})
+        time = signals.get("available_time")
+        if time:
+            availability[when] = time["correct"]
+            if time["value"]["minutes"] != 0:
+                free_days.add(when)
+        if constraint.get("uncertain") or (time and time["value"].get("tentative")):
+            uncertain.add(when)
+        if constraint.get("value") == "free":
+            free_days.add(when)
+        if constraint.get("value") == "busy" and (
+            not time or time["updated"] < signals["schedule_constraint"]["updated"]
+        ):
+            busy.add(when)
+            free_days.discard(when)
+        if any(
+            signals.get(t, {}).get("value", {}).get("state") == v
+            for t, v in (("subjective_fatigue", "hard"), ("sleep", "poor"))
+        ):
+            tired.add(when)
+    excluded = uncertain | busy
     conflicts = [
         z
         for z, b in days.items()
-        if b["cap"] is not None
+        if z not in uncertain
+        and b["cap"] is not None
         and duration(b["items"]) > b["cap"]
         and not b["locked"]
         and not b["done"]
@@ -65,6 +89,13 @@ def build(snapshot, validate, digest):
         ]
 
         def add(kind, changes, reason, proof=None, priority=0, *, k=k, p=p):
+            if uncertain.intersection(changes):
+                return
+            if any(
+                t in excluded and items and items != days[t]["items"]
+                for t, items in changes.items()
+            ):
+                return
             if any(days[t]["override"] for t in changes):
                 return
             if any(
@@ -82,6 +113,9 @@ def build(snapshot, validate, digest):
             original = {z: days[z]["items"] for z in keys}
             after = changes or original
             rank = priority + min(2, decisions.count(kind)) - len(keys)
+            evidence = list(proof if proof is not None else p["evidence"])
+            if kind in ("RESCHEDULE", "SWAP", "POSTPONE"):
+                evidence.extend(availability[z] for z in keys if z in availability)
             result = {
                 "day": k,
                 "action_type": kind,
@@ -89,7 +123,7 @@ def build(snapshot, validate, digest):
                 "original_plan": original,
                 "proposed_plan": after,
                 "reason": reason,
-                "evidence_ids": proof if proof is not None else p["evidence"],
+                "evidence_ids": list(dict.fromkeys(evidence)),
                 "constraints": {z: days[z]["cap"] for z in keys},
                 "requires_confirmation": True,
                 "expiration_time": limit,
@@ -99,12 +133,34 @@ def build(snapshot, validate, digest):
             if not any(r["id"] == result["id"] for r in results):
                 results.append(result)
 
+        if k in uncertain:
+            add(
+                "ASK",
+                {},
+                "这天时间还不确定，确认后再调整吗？",
+                [
+                    e["event_id"]
+                    for e in scoped
+                    if e["structured_fields"].get("uncertain")
+                ],
+                25,
+            )
+            continue
         if len(conflicts) > 1 and k == conflicts[0]:
-            batch = conflicts[:3]
+            batch = conflicts
             proposed = {z: days[z]["proposal"]["items"] for z in batch}
             proof = list(
                 dict.fromkeys(i for z in batch for i in days[z]["proposal"]["evidence"])
             )
+            rotated = rotation(days, conflicts, excluded | tired, validate)
+            if rotated:
+                add(
+                    "RESCHEDULE",
+                    rotated,
+                    "错开限时日，保留全部动作和组数。请核对各天安排。",
+                    proof,
+                    24,
+                )
             add(
                 "SHORTEN" if all(proposed.values()) else "RESCHEDULE",
                 proposed,
@@ -143,7 +199,7 @@ def build(snapshot, validate, digest):
                     "SHORTEN" if cap is not None else "REDUCE",
                     {k: p["items"]},
                     p["reason"],
-                    priority=10,
+                    priority=16 if k in tired else 10,
                 )
             if skip or p["action"] == "ask" or cap is not None:
                 add(
@@ -153,7 +209,13 @@ def build(snapshot, validate, digest):
                     priority=5,
                 )
                 for z, b in days.items():
-                    if z <= k or b["done"] or b["locked"] or b["override"]:
+                    if (
+                        z in excluded
+                        or z <= k
+                        or b["done"]
+                        or b["locked"]
+                        or b["override"]
+                    ):
                         continue
                     if not b["items"]:
                         add(
@@ -181,8 +243,6 @@ def build(snapshot, validate, digest):
         for e in scoped:
             f = e["structured_fields"]
             proof = [e["event_id"]]
-            if f.get("uncertain") and items:
-                add("ASK", {}, "这天时间还不确定，要等你确定后再安排吗？", proof, 12)
             if e["event_type"] == "schedule_constraint" and f.get("window"):
                 add(
                     "ASK",

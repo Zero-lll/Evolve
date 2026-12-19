@@ -72,14 +72,18 @@ def signals(text, today, names=()):
         )
     if "动力" in s:
         add("motivation", s, {"value": "low" if "没动力" in s else "unknown"})
+    current = re.split("明天|后天|过两天|两天后", s)[0].rstrip(",")
+    current = current.split("今天")[-1] if "今天" in current else current
     if (
         re.search(
-            "健身没去成|没能去健身房|没去成健身房|没练|没去健身|没有训练|没去训练|没去健身房|今天休息了",
-            s,
+            "没去成|没训练|去不了|没法去训练|取消训练|临时取消$|临时取消[,。]|不能练|不去了|不练了|健身没去成|没能去健身房|没去成健身房|没练|没去健身|没有训练|没去训练|没去健身房|休息了",
+            current,
         )
         and not done
+        and not re.search("没练[腿胸背肩](?!,明天)", s)
         and not re.search(
-            "没练[腿胸背肩](?!,明天)|明天没练|还没练|没练完|没有训练计划", s
+            "昨天|前天|上周|天前|不是|差点|如果|假如|要是|还没练|没练完|没有训练计划",
+            current,
         )
     ):
         add(
@@ -107,7 +111,9 @@ def signals(text, today, names=()):
         )
     if re.search("恢复好了|恢复不错|练完.*感觉.*好|练完特别舒服|缓过来", s):
         add("recovery_feedback", text, {"value": "feeling_good"}, ttl=2)
-    if re.search("好累|累坏|累死|太累|很累|疲惫|疲劳", s) and not re.search(
+    if "没睡好" in s and not re.search("不是|昨天|前天|上周", s):
+        add("sleep", "没睡好", {"state": "poor"}, ttl=2)
+    if re.search("挺累|累得|好累|累坏|累死|太累|很累|疲惫|疲劳", s) and not re.search(
         "不累|不太累|没有?很累|不疲劳|没那么累|不算|不怎么累", s
     ):
         motion = next((n for n in names if n in s), None)
@@ -118,95 +124,16 @@ def signals(text, today, names=()):
             ttl=2,
         )
     if re.search(
-        "不用调整|别调整|不改计划|不要调整|不要改计划|不用改|先别改|只是聊聊", s
+        "不用调整|别动计划|不需要改计划|照旧|别调整|不改计划|不要调整|不要改计划|不用改|先别改|只是聊聊",
+        s,
     ):
         return [_event("free_note", today, text, {"no_adjust": True}, ttl=1)]
     for phrase, request in [("调换动作顺序", "reorder"), ("换个动作", "substitute")]:
         if phrase in s:
             add("schedule_constraint", text, {"request": request})
-    day = today
-    from app.evolve.extraction import _number
+    from app.evolve.availability import parse
 
-    s = re.sub(r"周([1-7])", lambda m: "周" + "一二三四五六日"[int(m[1]) - 1], s)
-    s = re.sub(r"[一二两三四五六七八九十百]+(?=分钟)", _number, s)
-    s = (
-        s.replace("明晚", "明天晚上")
-        .replace("明早", "明天早上")
-        .replace("一刻钟", "15分钟")
-        .replace("过两天", "后天")
-        .replace("过2天", "后天")
-        .replace("半个钟头", "半小时")
-        .replace("半钟头", "半小时")
-    )
-    for clause in re.split(r"[,。!;]|(?=明天|后天|今天)", s):
-        if not clause:
-            continue
-        if clause.startswith(("今天", "明天", "后天")):
-            day = today + timedelta(days={"今天": 0, "明天": 1, "后天": 2}[clause[:2]])
-        if re.search("明天|后天", clause) and re.search(
-            "看情况|还不确定|说不准", clause
-        ):
-            add("schedule_constraint", clause, {"uncertain": True}, day)
-            continue
-        if match := re.match("周([一二三四五六日天])", clause):
-            day = today + timedelta(
-                days=(
-                    "一二三四五六日".index(match[1].replace("天", "日"))
-                    - today.weekday()
-                )
-                % 7
-            )
-        if "周末比较空" in clause:
-            for i in range(7):
-                free = today + timedelta(days=i)
-                if free.weekday() >= 5 and free > day:
-                    add("schedule_constraint", clause, {"value": "free"}, free)
-        if re.search("只有(上午|下午|晚上)有时间", clause):
-            add(
-                "schedule_constraint",
-                clause,
-                {"window": clause.split("只有")[1][:2]},
-                day,
-            )
-        elif re.search("开会|加班|实验.*忙|出差|忙不过来", clause):
-            add("schedule_constraint", clause, {"value": "busy"}, day)
-        minutes = re.search(r"半个?小时|(\d+)(?:分钟|分钟?左右|小时)", clause)
-        if (
-            minutes
-            and not re.search(
-                "睡|休息|跑了|练了|做了|已经|昨天|用了|不止|不只|不是|至少|超过了",
-                clause,
-            )
-            and re.search(
-                "只|最多|顶多|至多|能练|限时|时间|腾出|挤出|抽得出|抽出|有|剩", clause
-            )
-        ):
-            n = (
-                30
-                if minutes[0].startswith("半")
-                else int(minutes[1]) * (60 if "小时" in minutes[0] else 1)
-            )
-            if 0 <= n <= 1440:
-                add("available_time", clause, {"minutes": n}, day)
-        elif (
-            re.search(
-                "可以正常练|照常训练|能正常练|有时间|有空|没有?时间|没有?空", clause
-            )
-            and not re.search("只有(上午|下午|晚上)", clause)
-            and not any(
-                x["topic"] == "available_time" and x["date"] == str(day) for x in items
-            )
-        ):
-            add(
-                "available_time",
-                clause,
-                {"minutes": 0 if re.search("没有?时间|没有?空", clause) else None},
-                day,
-            )
-    if re.search("说错|更正|改口", s) and any(
-        x["topic"] == "available_time" for x in items
-    ):
-        add("correction", text, {"value": "availability"}, day)
+    parse(s, today, add)
     return items
 
 
@@ -345,9 +272,16 @@ async def enrich(
         return extra, [], None
     if not extra:
         return None
-    if re.search(
-        "昨天|前天|上周|天前|不是|不确定|取消|下周|不打算", s
-    ) and not re.search("说错|更正", s):
+    explicit = any(
+        x["topic"] == "correction" or x["fields"].get("uncertain") for x in extra
+    )
+    if re.search("昨天|前天|上周|天前|下周|不打算", s) and not re.search(
+        "说错|更正", s
+    ):
+        return None
+    if re.search("不是|不确定|取消", s) and not (
+        explicit or any(x["topic"] == "workout_skip" for x in extra)
+    ):
         return None
     if (
         any(x["topic"] == "workout" for x in events)

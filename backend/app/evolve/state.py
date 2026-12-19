@@ -46,6 +46,15 @@ def project(events, day):
             "age": age,
             "correct": x["event_id"],
         }
+    constraint = state.get("schedule_constraint")
+    time = state.get("available_time")
+    if (
+        constraint
+        and time
+        and constraint["updated"] < time["updated"]
+        and constraint["value"].get("uncertain")
+    ):
+        del state["schedule_constraint"]
     return state
 
 
