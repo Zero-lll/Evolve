@@ -1,0 +1,49 @@
+{
+ "arm": "E",
+ "id": "held0-8",
+ "trace": [
+  {
+   "id": "0d825159bf504ab19d8f41edbb3585eb",
+   "model": "deepseek-v4.1-flash-1214",
+   "task": "规划",
+   "prompt": "evolve-3.1.3",
+   "status": "ok",
+   "mode": "api",
+   "reserved": 8935,
+   "http": 200,
+   "served": "deepseek-v4.1-flash-1214",
+   "inputs": 370,
+   "outputs": 56,
+   "cached": 0,
+   "estimated_micro_cny": 2197,
+   "reasoning": 0,
+   "ms": 3143.7,
+   "tool": "read_self",
+   "focus": "schedule",
+   "memories": 1,
+   "options": 12
+  },
+  {
+   "id": "7734d4316bb64a9a942fa1c6365a03f1",
+   "model": "deepseek-v4.1-flash-1214",
+   "task": "规划",
+   "prompt": "evolve-3.1.3",
+   "status": "invalid_output",
+   "mode": "api",
+   "reserved": 17861,
+   "http": 200,
+   "served": "deepseek-v4.1-flash-1214",
+   "inputs": 576,
+   "outputs": 93,
+   "cached": 0,
+   "estimated_micro_cny": 3505,
+   "reasoning": 0,
+   "ms": 2840.1
+  }
+ ],
+ "action": null,
+ "offset": null,
+ "action_ok": false,
+ "feasible_candidate": false,
+ "answer": null
+}

@@ -1,0 +1,83 @@
+{
+  "status": {
+    "plain": true,
+    "json": true,
+    "tool": false
+  },
+  "trace": [
+    {
+      "id": "63744b079e3742f4a21a254959c42e06",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "plain",
+      "prompt": "evolve-3.1.2",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 5353,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 10,
+      "outputs": 7,
+      "cached": 0,
+      "estimated_micro_cny": 140,
+      "reasoning": 0,
+      "ms": 4110.1
+    },
+    {
+      "id": "592a82ef856146bba85fea185bdf7160",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "json",
+      "prompt": "evolve-3.1.2",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 5576,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 15,
+      "outputs": 6,
+      "cached": 0,
+      "estimated_micro_cny": 144,
+      "reasoning": 0,
+      "ms": 2091.5
+    },
+    {
+      "id": "94eb3ac1a90f4f88ad58b187b0fa4e1d",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.2",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8541,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 350,
+      "outputs": 55,
+      "cached": 0,
+      "estimated_micro_cny": 2108,
+      "reasoning": 0,
+      "ms": 2515.7,
+      "tool": "read_self",
+      "focus": "history",
+      "memories": 0,
+      "options": 1
+    },
+    {
+      "id": "17cef1f886554f2f817fce373d7719c3",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.2",
+      "status": "invalid_output",
+      "mode": "api",
+      "reserved": 14740,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 294,
+      "outputs": 84,
+      "cached": 0,
+      "estimated_micro_cny": 2324,
+      "reasoning": 0,
+      "ms": 2865.5
+    }
+  ],
+  "provider": "CloseAI",
+  "mode": "experimental_llm"
+}

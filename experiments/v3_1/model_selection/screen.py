@@ -20,7 +20,7 @@ async def run():
     ):
         raise ValueError("fixture changed")
     data = json.loads(raw)[:20]
-    path = ROOT / "results/screen.json"
+    path = ROOT / ("results/screen-" + agent31.MODEL + ".json")
     rows = json.loads(path.read_text("utf8"))["rows"] if path.exists() else []
     for q in data[len(rows) :]:
         assert q["source"] == "v3_synthetic"
@@ -53,6 +53,7 @@ async def run():
                 id=q["id"],
                 trace=trace,
                 status=bool(result),
+                output=result.model_dump() if result else None,
                 intent=result.intent if result else None,
                 expected=q["gold"]["intent"],
                 precision=hit / len(a) if a else int(not b and result is not None),

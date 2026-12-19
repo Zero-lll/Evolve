@@ -20,7 +20,7 @@ from app.evolve.provider import Ledger
 ROOT = Path(__file__).resolve().parents[3]
 PRIVATE = ROOT / ".venv"
 BASE = "https://api.openai-proxy.org/v1"
-PROMPT = "evolve-3.1.1"
+PROMPT = "evolve-3.1.3"
 ZONE = timezone(timedelta(hours=8))
 
 
@@ -98,7 +98,7 @@ def fee(price, inp, out, cache=0):
 
 
 def settings_for(model):
-    if model not in {"deepseek-v4.1-flash", "deepseek-v4.1-flash-1214"}:
+    if model not in {"deepseek-v4.1-flash-1017", "deepseek-v4.1-flash-1214"}:
         raise ValueError()
     env = config()
     if (
@@ -147,7 +147,7 @@ async def chat(
     try:
         env, price, ledger = settings_for(model)
         if not transport and phase != "probe":
-            passed = PRIVATE / "closeai-probed"
+            passed = PRIVATE / ("closeai-probed-" + model)
             if not passed.exists() or passed.read_text("utf8") != gate_id(model, price):
                 meta["status"] = "probe_required"
                 return
@@ -200,6 +200,12 @@ async def chat(
             ledger.settle(rid, None, None, None, meta["status"])
             return
         data = resp.json()
+        if data.get("model") in (
+            "deepseek-v4.1-flash",
+            "deepseek-v4.1-flash-1017",
+            "deepseek-v4.1-flash-1214",
+        ):
+            meta["served"] = data["model"]
         u = data["usage"]
         inp, out = int(u["prompt_tokens"]), int(u["completion_tokens"])
         cache = int(

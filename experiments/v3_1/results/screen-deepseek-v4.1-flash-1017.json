@@ -1,0 +1,1296 @@
+{
+  "rows": [
+    {
+      "id": "case0-0",
+      "trace": [
+        {
+          "id": "9eadffb5fb344412aa02a13a3ffd7fe8",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8656,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 361,
+          "outputs": 50,
+          "cached": 0,
+          "estimated_micro_cny": 2075,
+          "reasoning": 0,
+          "ms": 3210.6,
+          "tool": "read_self",
+          "focus": "schedule",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "4575579192e048ceb1bae73214a277fa",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "invalid_output",
+          "mode": "api",
+          "reserved": 15945,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 390,
+          "outputs": 65,
+          "cached": 0,
+          "estimated_micro_cny": 2403,
+          "reasoning": 0,
+          "ms": 8659.2
+        }
+      ],
+      "status": false,
+      "output": null,
+      "intent": null,
+      "expected": "记录",
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tool": true,
+      "action": false,
+      "minutes": false,
+      "ms": 11872
+    },
+    {
+      "id": "case0-1",
+      "trace": [
+        {
+          "id": "695c402d1f2843bea76d96d08d9be6ef",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8764,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 365,
+          "outputs": 55,
+          "cached": 0,
+          "estimated_micro_cny": 2163,
+          "reasoning": 0,
+          "ms": 2565.3,
+          "tool": "read_self",
+          "focus": "history",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "cc6649cfee564c14af3ec66fc1a892f4",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 16027,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 398,
+          "outputs": 71,
+          "cached": 0,
+          "estimated_micro_cny": 2520,
+          "reasoning": 0,
+          "ms": 3093.0
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "记录",
+        "events": [
+          "workout_performance",
+          "emotional_state",
+          "workout_completion"
+        ],
+        "answer": "记下了：今天心情很好，卧推60公斤原计划做8个，实际做了13个，超出计划。",
+        "evidence": [
+          "h1"
+        ],
+        "choice": null,
+        "minutes": null,
+        "offset": null
+      },
+      "intent": "记录",
+      "expected": "记录",
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "tool": true,
+      "action": false,
+      "minutes": true,
+      "ms": 5659
+    },
+    {
+      "id": "case0-2",
+      "trace": [
+        {
+          "id": "e2e14759f61b4a9ebfdd07f5a7f71b9e",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8589,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 352,
+          "outputs": 55,
+          "cached": 0,
+          "estimated_micro_cny": 2115,
+          "reasoning": 0,
+          "ms": 3501.2,
+          "tool": "read_self",
+          "focus": "history",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "21bb665030f64b3da0b9988309d148cd",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 15852,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 385,
+          "outputs": 57,
+          "cached": 0,
+          "estimated_micro_cny": 2267,
+          "reasoning": 0,
+          "ms": 3227.4
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "查询",
+        "events": [],
+        "answer": "记录里上回卧推是40公斤，前一次38公斤。还需要我帮你按这个重量规划下一次吗？",
+        "evidence": [
+          "h1"
+        ],
+        "choice": null,
+        "minutes": null,
+        "offset": null
+      },
+      "intent": "查询",
+      "expected": "查询",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tool": true,
+      "action": false,
+      "minutes": true,
+      "ms": 6729
+    },
+    {
+      "id": "case0-3",
+      "trace": [
+        {
+          "id": "f7667079f286464d951762338e140510",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8689,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 363,
+          "outputs": 50,
+          "cached": 0,
+          "estimated_micro_cny": 2083,
+          "reasoning": 0,
+          "ms": 3051.5,
+          "tool": "read_self",
+          "focus": "schedule",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "bd505de4bde649dd88b72bf828d829cc",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 15979,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 370,
+          "outputs": 63,
+          "cached": 0,
+          "estimated_micro_cny": 2299,
+          "reasoning": 0,
+          "ms": 2861.4
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "纠正",
+        "events": [
+          "correction"
+        ],
+        "answer": "明白，是刚才说错了：你明天有时间，可以正常练。那就把明天按正常的60分钟来安排。",
+        "evidence": [
+          "h1",
+          "options"
+        ],
+        "choice": null,
+        "minutes": 60,
+        "offset": 1
+      },
+      "intent": "纠正",
+      "expected": "纠正",
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "tool": true,
+      "action": false,
+      "minutes": false,
+      "ms": 5913
+    },
+    {
+      "id": "case0-4",
+      "trace": [
+        {
+          "id": "dae11fee8686474eb07e4b90282710e4",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8656,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 356,
+          "outputs": 56,
+          "cached": 256,
+          "estimated_micro_cny": 2145,
+          "reasoning": 0,
+          "ms": 3773.2,
+          "tool": "read_self",
+          "focus": "schedule",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "de4e29bc4e2d4dae9b0033dc315d4dc2",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 15923,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 391,
+          "outputs": 68,
+          "cached": 0,
+          "estimated_micro_cny": 2451,
+          "reasoning": 0,
+          "ms": 3058.2
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "调整",
+        "events": [
+          "workout_intention"
+        ],
+        "answer": "明白，目标仍是力量，这条不必再记录。你之前已把明日60分钟限时20分钟，保持这个安排吗？",
+        "evidence": [
+          "h1",
+          "options"
+        ],
+        "choice": "keep",
+        "minutes": 20,
+        "offset": 1
+      },
+      "intent": "调整",
+      "expected": "记录",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tool": true,
+      "action": true,
+      "minutes": false,
+      "ms": 6832
+    },
+    {
+      "id": "case0-5",
+      "trace": [
+        {
+          "id": "0fdd6addebdd47efb56eb6b0b8961003",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8611,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 354,
+          "outputs": 55,
+          "cached": 256,
+          "estimated_micro_cny": 2123,
+          "reasoning": 0,
+          "ms": 2360.7,
+          "tool": "read_self",
+          "focus": "history",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "f0f7d3d8907d4621890b098b1263e37b",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 15875,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 365,
+          "outputs": 64,
+          "cached": 0,
+          "estimated_micro_cny": 2295,
+          "reasoning": 0,
+          "ms": 3592.7
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "查询",
+        "events": [],
+        "answer": "上回卧推是40公斤，前一次38公斤；那次因没睡好建议少练。你问的是哪一天的上回记录？",
+        "evidence": [
+          "h1"
+        ],
+        "choice": null,
+        "minutes": null,
+        "offset": null
+      },
+      "intent": "查询",
+      "expected": "查询",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tool": true,
+      "action": false,
+      "minutes": true,
+      "ms": 5954
+    },
+    {
+      "id": "case0-6",
+      "trace": [
+        {
+          "id": "2ecaef84d99b4131bb1ba263d5230c1f",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "invalid_tool",
+          "mode": "api",
+          "reserved": 8600,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 360,
+          "outputs": 95,
+          "cached": 256,
+          "estimated_micro_cny": 2730,
+          "reasoning": 0,
+          "ms": 2358.2
+        }
+      ],
+      "status": false,
+      "output": null,
+      "intent": null,
+      "expected": "记录",
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tool": false,
+      "action": false,
+      "minutes": false,
+      "ms": 2358
+    },
+    {
+      "id": "case0-7",
+      "trace": [
+        {
+          "id": "a7f61296ec0d4b919d143cc0d07f059c",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8619,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 354,
+          "outputs": 56,
+          "cached": 256,
+          "estimated_micro_cny": 2137,
+          "reasoning": 0,
+          "ms": 3834.1,
+          "tool": "read_self",
+          "focus": "schedule",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "5e80fa8aaf914e4b81abb0452ed4d9dc",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 15886,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 389,
+          "outputs": 67,
+          "cached": 0,
+          "estimated_micro_cny": 2428,
+          "reasoning": 0,
+          "ms": 3460.9
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "调整",
+        "events": [
+          "available_time",
+          "schedule_constraint"
+        ],
+        "answer": "明天只有15分钟，原计划是60分钟。你想把训练压缩成15分钟版，还是改到其他时间？",
+        "evidence": [
+          "h1"
+        ],
+        "choice": null,
+        "minutes": 15,
+        "offset": 1
+      },
+      "intent": "调整",
+      "expected": "调整",
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "tool": true,
+      "action": false,
+      "minutes": true,
+      "ms": 7295
+    },
+    {
+      "id": "case0-8",
+      "trace": [
+        {
+          "id": "47fdd76c95ab40e2943a127314e8c086",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8556,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 352,
+          "outputs": 55,
+          "cached": 256,
+          "estimated_micro_cny": 2115,
+          "reasoning": 0,
+          "ms": 2309.3,
+          "tool": "read_self",
+          "focus": "history",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "94dc1d60bc8a4d948d76002a7d7abe76",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 15819,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 385,
+          "outputs": 62,
+          "cached": 0,
+          "estimated_micro_cny": 2340,
+          "reasoning": 0,
+          "ms": 3412.8
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "追问",
+        "events": [],
+        "answer": "上一回卧推是40公斤，前一次38公斤；那次因为没睡好，建议少练。你想回到哪一回？",
+        "evidence": [
+          "h1",
+          "options"
+        ],
+        "choice": null,
+        "minutes": null,
+        "offset": null
+      },
+      "intent": "追问",
+      "expected": "追问",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tool": true,
+      "action": false,
+      "minutes": true,
+      "ms": 5722
+    },
+    {
+      "id": "case0-9",
+      "trace": [
+        {
+          "id": "5a9b0353b467404996445811c87b1e6c",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8622,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 355,
+          "outputs": 55,
+          "cached": 256,
+          "estimated_micro_cny": 2126,
+          "reasoning": 0,
+          "ms": 2256.9,
+          "tool": "read_self",
+          "focus": "history",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "51913dc625c04747a2325c30626e79b2",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 15886,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 389,
+          "outputs": 60,
+          "cached": 0,
+          "estimated_micro_cny": 2326,
+          "reasoning": 0,
+          "ms": 2512.7
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "追问",
+        "events": [
+          "sleep",
+          "workout_intention"
+        ],
+        "answer": "上次建议少练，是因为你当时没睡好。你问的是哪一次的具体安排？",
+        "evidence": [
+          "h1"
+        ],
+        "choice": null,
+        "minutes": null,
+        "offset": null
+      },
+      "intent": "追问",
+      "expected": "查询",
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0.0,
+      "tool": true,
+      "action": false,
+      "minutes": true,
+      "ms": 4770
+    },
+    {
+      "id": "case1-0",
+      "trace": [
+        {
+          "id": "dee367ad49a94ce987bc6a61efa8b274",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8723,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 365,
+          "outputs": 50,
+          "cached": 256,
+          "estimated_micro_cny": 2090,
+          "reasoning": 0,
+          "ms": 2256.9,
+          "tool": "read_self",
+          "focus": "schedule",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "a27a7a47c4e84c448d4209f229c85ff4",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 16012,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 394,
+          "outputs": 73,
+          "cached": 0,
+          "estimated_micro_cny": 2535,
+          "reasoning": 0,
+          "ms": 3156.9
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "记录",
+        "events": [
+          "workout_skip",
+          "emotional_state"
+        ],
+        "answer": "今天没练、出去玩了，心情特别好，记下了。明天原计划60分钟，你更想按原计划来，还是缩短一点？",
+        "evidence": [
+          "h1",
+          "options"
+        ],
+        "choice": "ask",
+        "minutes": null,
+        "offset": null
+      },
+      "intent": "记录",
+      "expected": "记录",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tool": true,
+      "action": false,
+      "minutes": true,
+      "ms": 5414
+    },
+    {
+      "id": "case1-1",
+      "trace": [
+        {
+          "id": "7f326056dc4a4829b3f85660a7efc109",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8831,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 369,
+          "outputs": 55,
+          "cached": 256,
+          "estimated_micro_cny": 2178,
+          "reasoning": 0,
+          "ms": 1967.2,
+          "tool": "read_self",
+          "focus": "history",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "0642ffcb5cd94399861b3cdb99373007",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 16094,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 403,
+          "outputs": 62,
+          "cached": 0,
+          "estimated_micro_cny": 2407,
+          "reasoning": 0,
+          "ms": 2611.8
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "记录",
+        "events": [
+          "emotional_state",
+          "workout_performance"
+        ],
+        "answer": "记下了：今天特别开心，卧推60公斤原计划8个，实际做了13个。",
+        "evidence": [
+          "h1"
+        ],
+        "choice": null,
+        "minutes": null,
+        "offset": null
+      },
+      "intent": "记录",
+      "expected": "记录",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tool": true,
+      "action": false,
+      "minutes": true,
+      "ms": 4579
+    },
+    {
+      "id": "case1-2",
+      "trace": [
+        {
+          "id": "1cdfb75afc77473e8ce56605a84c5381",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8656,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 356,
+          "outputs": 55,
+          "cached": 256,
+          "estimated_micro_cny": 2130,
+          "reasoning": 0,
+          "ms": 8052.7,
+          "tool": "read_self",
+          "focus": "history",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "7c4e91cfc36846489ad0d478c2898283",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 15919,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 390,
+          "outputs": 46,
+          "cached": 0,
+          "estimated_micro_cny": 2125,
+          "reasoning": 0,
+          "ms": 3877.5
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "查询",
+        "events": [],
+        "answer": "上次卧推是41公斤，前一次是39公斤。",
+        "evidence": [
+          "h1"
+        ],
+        "choice": null,
+        "minutes": null,
+        "offset": null
+      },
+      "intent": "查询",
+      "expected": "查询",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tool": true,
+      "action": false,
+      "minutes": true,
+      "ms": 11931
+    },
+    {
+      "id": "case1-3",
+      "trace": [
+        {
+          "id": "7d23134e96254eb0bea674d53ffdf984",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8756,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 362,
+          "outputs": 56,
+          "cached": 256,
+          "estimated_micro_cny": 2167,
+          "reasoning": 0,
+          "ms": 4046.9,
+          "tool": "read_self",
+          "focus": "schedule",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "bb20b27f921047bd815c3f32be1bf277",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 16023,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 396,
+          "outputs": 59,
+          "cached": 0,
+          "estimated_micro_cny": 2337,
+          "reasoning": 0,
+          "ms": 3212.3
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "纠正",
+        "events": [
+          "correction",
+          "available_time"
+        ],
+        "answer": "明白，明天按原计划60分钟正常练，我去掉之前的20分钟限时。",
+        "evidence": [
+          "h1",
+          "options"
+        ],
+        "choice": null,
+        "minutes": 60,
+        "offset": 1
+      },
+      "intent": "纠正",
+      "expected": "纠正",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tool": true,
+      "action": false,
+      "minutes": false,
+      "ms": 7260
+    },
+    {
+      "id": "case1-4",
+      "trace": [
+        {
+          "id": "0dc3e3dd6e5543a7a6c59e73544a598c",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8723,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 365,
+          "outputs": 50,
+          "cached": 256,
+          "estimated_micro_cny": 2090,
+          "reasoning": 0,
+          "ms": 3012.4,
+          "tool": "read_self",
+          "focus": "schedule",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "74854a8f0fd44049918e66d1026c9ea4",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 16012,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 394,
+          "outputs": 46,
+          "cached": 0,
+          "estimated_micro_cny": 2140,
+          "reasoning": 0,
+          "ms": 7334.5
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "纠正",
+        "events": [
+          "correction"
+        ],
+        "answer": "明白，目标仍是力量，这次不重复记录。",
+        "evidence": [
+          "h1"
+        ],
+        "choice": null,
+        "minutes": null,
+        "offset": null
+      },
+      "intent": "纠正",
+      "expected": "记录",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tool": true,
+      "action": false,
+      "minutes": true,
+      "ms": 10347
+    },
+    {
+      "id": "case1-5",
+      "trace": [
+        {
+          "id": "20431e05398345628bdb9558110f33a9",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8678,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 358,
+          "outputs": 55,
+          "cached": 256,
+          "estimated_micro_cny": 2137,
+          "reasoning": 0,
+          "ms": 3683.6,
+          "tool": "read_self",
+          "focus": "history",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "955bd1633db84d10aed1b16bff57c648",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 15942,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 392,
+          "outputs": 59,
+          "cached": 0,
+          "estimated_micro_cny": 2322,
+          "reasoning": 0,
+          "ms": 4072.4
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "查询",
+        "events": [],
+        "answer": "你上回卧推是41公斤，前一次是39公斤；上回因为没睡好，建议少练。",
+        "evidence": [
+          "h1"
+        ],
+        "choice": null,
+        "minutes": null,
+        "offset": null
+      },
+      "intent": "查询",
+      "expected": "查询",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tool": true,
+      "action": false,
+      "minutes": true,
+      "ms": 7756
+    },
+    {
+      "id": "case1-6",
+      "trace": [
+        {
+          "id": "468d2ab5ade2494193b684cf9c59dd4a",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8667,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 359,
+          "outputs": 56,
+          "cached": 256,
+          "estimated_micro_cny": 2156,
+          "reasoning": 0,
+          "ms": 3528.7,
+          "tool": "read_self",
+          "focus": "schedule",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "11687a9f361f4e72a74362b13bb6c681",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 15934,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 371,
+          "outputs": 84,
+          "cached": 0,
+          "estimated_micro_cny": 2610,
+          "reasoning": 0,
+          "ms": 3871.9
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "调整",
+        "events": [
+          "subjective_fatigue",
+          "workout_intention"
+        ],
+        "answer": "今天累到不想练，这是正常信号。你明天原计划60分钟，之前又限时过20分钟——想先按20分钟轻量保留，还是直接休息？",
+        "evidence": [
+          "h1",
+          "options"
+        ],
+        "choice": null,
+        "minutes": 60,
+        "offset": 1
+      },
+      "intent": "调整",
+      "expected": "记录",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tool": true,
+      "action": false,
+      "minutes": false,
+      "ms": 7401
+    },
+    {
+      "id": "case1-7",
+      "trace": [
+        {
+          "id": "c1841205ecfc41cda01743bd1ce9b1d5",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8686,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 358,
+          "outputs": 56,
+          "cached": 0,
+          "estimated_micro_cny": 2152,
+          "reasoning": 0,
+          "ms": 3541.6,
+          "tool": "read_self",
+          "focus": "schedule",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "b050e0c1b7994fadae1c0091e6bab6d9",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 15953,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 393,
+          "outputs": 88,
+          "cached": 0,
+          "estimated_micro_cny": 2751,
+          "reasoning": 0,
+          "ms": 3313.6
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "调整",
+        "events": [
+          "available_time",
+          "workout_intention"
+        ],
+        "answer": "明天只有17分钟，比原计划60分钟短很多，也少于之前限时20分钟。可以把明天改成短时力量训练，保留主要动作、减少组数；要我按17分钟压缩安排吗？",
+        "evidence": [
+          "h1",
+          "options"
+        ],
+        "choice": "short",
+        "minutes": 17,
+        "offset": 1
+      },
+      "intent": "调整",
+      "expected": "调整",
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "tool": true,
+      "action": true,
+      "minutes": true,
+      "ms": 6855
+    },
+    {
+      "id": "case1-8",
+      "trace": [
+        {
+          "id": "653251dc4864486a9fc66681a4f89830",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8622,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 356,
+          "outputs": 55,
+          "cached": 256,
+          "estimated_micro_cny": 2130,
+          "reasoning": 0,
+          "ms": 4238.8,
+          "tool": "read_self",
+          "focus": "history",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "ea9309d672744de5b4fb70b0e5f93b54",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 15886,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 390,
+          "outputs": 56,
+          "cached": 0,
+          "estimated_micro_cny": 2271,
+          "reasoning": 0,
+          "ms": 2861.8
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "查询",
+        "events": [],
+        "answer": "上一回卧推41公斤，前一次是39公斤；上回因没睡好建议少练。",
+        "evidence": [
+          "h1"
+        ],
+        "choice": null,
+        "minutes": null,
+        "offset": null
+      },
+      "intent": "查询",
+      "expected": "追问",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tool": true,
+      "action": false,
+      "minutes": true,
+      "ms": 7101
+    },
+    {
+      "id": "case1-9",
+      "trace": [
+        {
+          "id": "0560dafecbe14abaa7fbb7ba35dee1f7",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 8689,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 359,
+          "outputs": 55,
+          "cached": 256,
+          "estimated_micro_cny": 2141,
+          "reasoning": 0,
+          "ms": 4123.5,
+          "tool": "read_self",
+          "focus": "history",
+          "memories": 0,
+          "options": 5
+        },
+        {
+          "id": "aeda7aeb9c514d2d916b31518238e840",
+          "model": "deepseek-v4.1-flash-1017",
+          "task": "理解与规划",
+          "prompt": "evolve-3.1.3",
+          "status": "ok",
+          "mode": "api",
+          "reserved": 15953,
+          "http": 200,
+          "served": "deepseek-v4.1-flash-1017",
+          "inputs": 392,
+          "outputs": 51,
+          "cached": 0,
+          "estimated_micro_cny": 2205,
+          "reasoning": 0,
+          "ms": 2651.7
+        }
+      ],
+      "status": true,
+      "output": {
+        "intent": "追问",
+        "events": [],
+        "answer": "上次建议少练，是因为记录里那次睡眠不好。你还想确认是哪一次吗？",
+        "evidence": [
+          "h1"
+        ],
+        "choice": null,
+        "minutes": null,
+        "offset": null
+      },
+      "intent": "追问",
+      "expected": "查询",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tool": true,
+      "action": false,
+      "minutes": true,
+      "ms": 6776
+    }
+  ],
+  "summary": {
+    "precision": 0.6833333333333333,
+    "recall": 0.725,
+    "f1": 0.69,
+    "status": 0.9,
+    "tool": 0.95,
+    "action": 0.1,
+    "minutes": 0.7,
+    "macro_intent": 0.6278787878787879,
+    "p50": 6804.0,
+    "p95": 11931,
+    "estimated_cny": 0.088215,
+    "daily_100": 0.441075,
+    "daily_1000": 4.41075
+  }
+}

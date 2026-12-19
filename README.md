@@ -6,7 +6,7 @@
   一个有长期记忆的 AI 私人教练。记住你练了什么，也记住你为什么停下来。
 </p>
 
-**V3.1 · 给你几个可选安排**　临时没空时，可以对比精简、休息或延期。已确认的安排在你纠正时间后会先询问是否恢复。商业模型仅完成账户核验与接口开发，当前体验使用本地规划。
+**V3.1 · 给你几个可选安排**　临时没空时，可以对比精简、休息或延期。已确认的安排在你纠正时间后会先询问是否恢复。已用 CloseAI 的两个 DeepSeek Flash 版本完成合成数据同题测试，并用 1214 验证 H5。默认关闭外部调用，当前体验使用本地规划。
 
 [页面验收](docs/v3_1/07_product_acceptance.md) · [多日规划](docs/v3_1/03_planning_agent.md) · [独立评测](docs/v3_1/04_dynamic_planning_evaluation.md) · [DeepSeek 接入状态](docs/v3_1/01_commercial_model_selection.md)
 
@@ -14,7 +14,7 @@
 
 [本机体验](docs/v3/01_product_definition.md) · [七天回放](docs/v3/week.html) · [计划引擎](docs/v3/05_adaptive_planning.md) · [架构](docs/v3/06_agent_architecture.md) · [个人试用](docs/v3/09_personal_trial.md) · [验收与限制](docs/v3/07_evaluation_results.md)
 
-本地规则版本在 192 个冻结合成决策点通过 176 个。商业模型仅完成适配和模拟验证，尚无付费对照结果。[模型选型](docs/v3/02_model_selection.md) · [原始记录](experiments/v3/results/)
+本地规则版本在 192 个冻结合成决策点通过 176 个。该历史版本仅做过模拟验证。[模型选型](docs/v3/02_model_selection.md) · [原始记录](experiments/v3/results/)
 
 **V2.1 · 由你确认的行为偏好**　如果最近几次训练都在晚上，教练会先问你是否喜欢晚练。采纳后，下一练建议才会优先考虑晚上。之后告诉它「我现在喜欢早上练」，新偏好就会优先。
 

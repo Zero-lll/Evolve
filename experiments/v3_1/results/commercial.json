@@ -1,0 +1,83 @@
+{
+  "totals": {
+    "inputs": 78983,
+    "outputs": 12512,
+    "cached": 6144,
+    "reserved": 2556376,
+    "estimated_micro_cny": 477077,
+    "requests": 202,
+    "http200": 202,
+    "list_usd": 0.03804,
+    "reference_cny": 0.2551,
+    "probe_reserve": 263037
+  },
+  "screen": {
+    "1017": {
+      "precision": 0.6833333333333333,
+      "recall": 0.725,
+      "f1": 0.69,
+      "status": 0.9,
+      "tool": 0.95,
+      "action": 0.1,
+      "minutes": 0.7,
+      "macro_intent": 0.6278787878787879,
+      "p50": 6804.0,
+      "p95": 11931,
+      "estimated_cny": 0.088215,
+      "daily_100": 0.441075,
+      "daily_1000": 4.41075
+    },
+    "1214": {
+      "precision": 0.5333333333333333,
+      "recall": 0.6,
+      "f1": 0.5566666666666666,
+      "status": 0.9,
+      "tool": 1,
+      "action": 0.15,
+      "minutes": 0.9,
+      "macro_intent": 0.6278787878787879,
+      "p50": 6111.5,
+      "p95": 11691,
+      "estimated_cny": 0.090128,
+      "daily_100": 0.45064000000000004,
+      "daily_1000": 4.5064
+    }
+  },
+  "paired": {
+    "B": {
+      "n": 10,
+      "match": 3,
+      "candidate_or_keep": 5,
+      "parsed": 10,
+      "median_ms": 3583.4
+    },
+    "C": {
+      "n": 10,
+      "match": 2,
+      "candidate_or_keep": 6,
+      "parsed": 10,
+      "median_ms": 3981.75
+    },
+    "D": {
+      "n": 10,
+      "match": 3,
+      "candidate_or_keep": 6,
+      "parsed": 10,
+      "median_ms": 3381.35
+    },
+    "E": {
+      "n": 10,
+      "match": 1,
+      "candidate_or_keep": 3,
+      "parsed": 3,
+      "median_ms": 6391.650000000001
+    },
+    "F": {
+      "n": 10,
+      "match": 2,
+      "candidate_or_keep": 4,
+      "parsed": 5,
+      "median_ms": 6807.7
+    }
+  }
+}

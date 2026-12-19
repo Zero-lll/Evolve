@@ -1,0 +1,28 @@
+{
+ "arm": "B",
+ "id": "held0-4",
+ "trace": [
+  {
+   "id": "c0471e64d9864a5eb870cb34c0586077",
+   "model": "deepseek-v4.1-flash-1214",
+   "task": "规划",
+   "prompt": "evolve-3.1.3",
+   "status": "ok",
+   "mode": "api",
+   "reserved": 16165,
+   "http": 200,
+   "served": "deepseek-v4.1-flash-1214",
+   "inputs": 470,
+   "outputs": 70,
+   "cached": 0,
+   "estimated_micro_cny": 2774,
+   "reasoning": 0,
+   "ms": 3911.9
+  }
+ ],
+ "action": "REST",
+ "offset": 0,
+ "action_ok": false,
+ "feasible_candidate": true,
+ "answer": "选REST，目标日今天（offset为0）。你今天忙着实习且明确不想动，先休息，不等于已取消计划。"
+}

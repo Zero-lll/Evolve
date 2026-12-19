@@ -204,3 +204,42 @@ async def test_price_and_probe_required(monkeypatch, tmp_path):
     (tmp_path / "closeai-models.json").write_text(json.dumps([agent31.MODEL]))
     await closeai.chat(agent31.MODEL, "plan", [], trace, phase="integrated")
     assert trace[-1]["status"] == "probe_required" and not trace[-1]["id"]
+
+
+@pytest.mark.parametrize(
+    "answer,passed",
+    [
+        ("卧推最近记录是59公斤。", True),
+        ("卧推最近记录是159公斤。", False),
+        ("因为没睡好安排了休息。", False),
+    ],
+)
+async def test_reading_guard(monkeypatch, answer, passed):
+    async def fake(model, task, messages, trace, **kwargs):
+        trace.append({"status": "ok", "outputs": 1})
+        if kwargs.get("tools"):
+            return {
+                "tool_calls": [
+                    {
+                        "id": "t",
+                        "function": {
+                            "name": "read_self",
+                            "arguments": json.dumps(
+                                {"scope": "self", "focus": "weekly"}
+                            ),
+                        },
+                    }
+                ]
+            }
+        return {"content": json.dumps({"answer": answer, "evidence": ["performance"]})}
+
+    monkeypatch.setattr(closeai, "chat", fake)
+
+    async def read(focus):
+        return {"options": {}, "performance": [{"latest_kg": 59.0}]}
+
+    trace = []
+    result = await agent31.run_turn(
+        "复盘", "看看过去四周", read, trace, phase="integrated"
+    )
+    assert bool(result) == passed

@@ -1,0 +1,28 @@
+{
+ "arm": "B",
+ "id": "held0-9",
+ "trace": [
+  {
+   "id": "8e477348e8ee467782939eb3cefda4fa",
+   "model": "deepseek-v4.1-flash-1214",
+   "task": "规划",
+   "prompt": "evolve-3.1.3",
+   "status": "ok",
+   "mode": "api",
+   "reserved": 16131,
+   "http": 200,
+   "served": "deepseek-v4.1-flash-1214",
+   "inputs": 469,
+   "outputs": 53,
+   "cached": 0,
+   "estimated_micro_cny": 2521,
+   "reasoning": 0,
+   "ms": 2928.1
+  }
+ ],
+ "action": "POSTPONE",
+ "offset": 1,
+ "action_ok": false,
+ "feasible_candidate": false,
+ "answer": "明天已有标记待确认的安排，建议顺延而非直接取消。"
+}

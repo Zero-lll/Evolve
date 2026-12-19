@@ -50,7 +50,7 @@ async def main():
         )
     if status.get("tool") and all(status.values()):
         _, price, _ = closeai.settings_for(agent31.MODEL)
-        (closeai.PRIVATE / "closeai-probed").write_text(
+        (closeai.PRIVATE / ("closeai-probed-" + agent31.MODEL)).write_text(
             closeai.gate_id(agent31.MODEL, price), "utf8"
         )
     result = dict(

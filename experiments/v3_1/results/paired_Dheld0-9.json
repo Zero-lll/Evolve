@@ -1,0 +1,28 @@
+{
+ "arm": "D",
+ "id": "held0-9",
+ "trace": [
+  {
+   "id": "b99e80d155d84e1d97adb42159cb2726",
+   "model": "deepseek-v4.1-flash-1214",
+   "task": "规划",
+   "prompt": "evolve-3.1.3",
+   "status": "ok",
+   "mode": "api",
+   "reserved": 16451,
+   "http": 200,
+   "served": "deepseek-v4.1-flash-1214",
+   "inputs": 496,
+   "outputs": 77,
+   "cached": 0,
+   "estimated_micro_cny": 2973,
+   "reasoning": 0,
+   "ms": 3977.3
+  }
+ ],
+ "action": "RESCHEDULE",
+ "offset": 2,
+ "action_ok": false,
+ "feasible_candidate": false,
+ "answer": "明天没时间，可选 RESCHEDULE 改约；目标日建议看 0 天的 7 月 12 日。"
+}

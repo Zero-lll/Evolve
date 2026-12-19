@@ -21,7 +21,10 @@ async def evaluate(q, arm):
     }.get(q["prior"], "无额外记录")
     info = {
         "today": q["date"],
-        "plan": [[d["date"], d["minutes"], d["done"], d["locked"]] for d in week],
+        "plan": [
+            [d["date"], daily.duration(d["items"]), d["done"], d["locked"]]
+            for d in week
+        ],
     }
     if arm != "B":
         info["memory"] = history
@@ -102,6 +105,10 @@ async def main():
         raise ValueError()
     for q in json.loads(raw)[:10]:
         for arm in "BCDEF":
+            if "--part1" in sys.argv and arm not in "BCE":
+                continue
+            if "--part2" in sys.argv and arm not in "DF":
+                continue
             path = ROOT / "results" / ("paired_" + arm + q["id"] + ".json")
             if path.exists():
                 continue
