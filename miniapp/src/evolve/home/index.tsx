@@ -3,13 +3,14 @@ import { Button, Image, Text, View } from '@tarojs/components'
 import Taro, { useDidHide, useDidShow } from '@tarojs/taro'
 import { isAuthenticated } from '../../core/storage'
 import { errorMessage } from '../../core/request'
-import { evolveApi, type Dashboard, type Memory } from '../api'
+import { evolveApi, type Dashboard, type Memory, type Roll } from '../api'
 import { icon, paintings, tracks } from './assets'
 import { media, nextPainting, useAmbience } from './ambience'
 import Capture from '../capture/Capture'
 import { Coach } from '../coach/Coach'
 import { Growth } from '../growth/Growth'
 import { MemoryList } from '../memory/MemoryList'
+import { Rolling } from '../plans/Rolling'
 import { Plan } from '../plans/Plan'
 import { day, tab } from '../navigation'
 import './index.scss'
@@ -26,7 +27,9 @@ export default function EvolveHome() {
   const [visible,setVisible] = useState(false)
   const [state,setState] = useState<Dashboard>()
   const [error,setError] = useState('')
-  const [capture,setCapture] = useState<{voice:boolean; old?: Memory}>()
+  const [capture,setCapture] = useState<{voice:boolean; old?: Memory; initial?:string}>()
+  const [roll,setRoll]=useState<Roll>()
+  const [initialDay,setInitialDay]=useState(0)
   const [revision,setRevision] = useState(0)
   const seq = useRef(0)
   const music = useAmbience(visible && !capture)
@@ -34,9 +37,10 @@ export default function EvolveHome() {
   async function refresh() {
     const id = ++seq.current
     try {
-      const data = await evolveApi.dashboard()
+      const [data,week] = await Promise.all([evolveApi.dashboard(),evolveApi.rolling().catch(()=>undefined)])
       if (id === seq.current) {
         setState(data)
+        setRoll(week)
         setError('')
       }
     } catch (e) {
@@ -57,6 +61,7 @@ export default function EvolveHome() {
   const today = state?.exercises.some(x => x.day === state.weekday)
   const date = state ? state.today.slice(5).replace('-', '/') + ' · ' + day[state.weekday] : ''
   const enter = (target: keyof typeof titles) => {
+    setInitialDay(0)
     setPage(target)
     void Taro.pageScrollTo({scrollTop:0,duration:0})
   }
@@ -80,7 +85,7 @@ export default function EvolveHome() {
       <View className='ev-pair'>
         {(['today','overview'] as const).map(key => <Button key={key} onClick={() => enter(key)}>
           <View><Text>{titles[key]}</Text><Text className='ev-tag'>{!state ? '…' : key === 'today'
-            ? !state.plan ? '自由安排' : today ? state.plan : '休息日'
+            ? roll && state.plan ? (roll.week[0].done?'已记录':roll.week[0].items.length?roll.week[0].items[0].name+' · '+roll.week[0].minutes+'分'+(roll.week[0].override?' 已调':''):'休息日') : !state.plan ? '自由安排' : today ? state.plan : '休息日'
             : state.plan ? state.duration_weeks + ' 周 · 每周 ' + state.days_per_week + ' 练' : '暂无计划'}</Text></View>
           <Image src={icon('right')} />
         </Button>)}
@@ -91,9 +96,10 @@ export default function EvolveHome() {
     </View>
   )
   return <View className='ev ev-panel' style={safeStyle}>
-    {capture ? <Capture voice={capture.voice} old={capture.old} close={(saved,feedback) => {
+    {capture ? <Capture initial={capture.initial} voice={capture.voice} old={capture.old} close={(saved,feedback) => {
       setCapture(undefined)
       if (saved) {
+        if(!capture.old) { setPage('today'); setInitialDay(1); setRoll(undefined) }
         void refresh()
         Taro.showToast({title:feedback || '已记下',icon:'none',duration:2100})
       }
@@ -104,7 +110,9 @@ export default function EvolveHome() {
         <Button onClick={() => setCapture({voice:false})}>记一笔</Button>
       </View>
       {error && <Button onClick={refresh}>{error} · 重试</Button>}
-      {state && (page === 'today' || page === 'overview') && <Plan state={state} today={page === 'today'} />}
+      {page==='today' && roll && <Rolling key={revision+'-'+initialDay} data={roll} initial={initialDay} update={setRoll}
+        growth={()=>enter('growth')} record={initial=>setCapture({voice:false,initial})} />}
+      {state && (page === 'today' && !roll || page === 'overview') && <Plan state={state} today={page === 'today'} />}
       {state && page === 'coach' && <Coach key={revision} state={state} refresh={refresh} />}
       {page === 'growth' && <Growth key={revision} />}
       {page === 'memory' && <MemoryList key={revision} edit={old => setCapture({voice:false,old})} refresh={refresh} />}

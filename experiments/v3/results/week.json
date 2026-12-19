@@ -1,0 +1,573 @@
+[
+ {
+  "title": "正常训练",
+  "text": "今天卧推55公斤3组每组8次",
+  "date": "2026-05-04",
+  "signals": [
+   "workout"
+  ],
+  "action": null,
+  "week": [
+   {
+    "date": "2026-05-04",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": true,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-05",
+    "theme": "深蹲",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-06",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-07",
+    "theme": "深蹲",
+    "minutes": 37,
+    "original": 37,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 37
+   },
+   {
+    "date": "2026-05-08",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-09",
+    "theme": "休息",
+    "minutes": 0,
+    "original": 0,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 0
+   },
+   {
+    "date": "2026-05-10",
+    "theme": "休息",
+    "minutes": 0,
+    "original": 0,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 0
+   }
+  ]
+ },
+ {
+  "title": "超额完成",
+  "text": "今天特别开心，卧推60公斤本来打算做8个，最后做了13个。",
+  "date": "2026-05-05",
+  "signals": [
+   "emotional_state",
+   "workout_performance"
+  ],
+  "action": null,
+  "week": [
+   {
+    "date": "2026-05-05",
+    "theme": "深蹲",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-06",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-07",
+    "theme": "深蹲",
+    "minutes": 37,
+    "original": 37,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 37
+   },
+   {
+    "date": "2026-05-08",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-09",
+    "theme": "休息",
+    "minutes": 0,
+    "original": 0,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 0
+   },
+   {
+    "date": "2026-05-10",
+    "theme": "休息",
+    "minutes": 0,
+    "original": 0,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 0
+   },
+   {
+    "date": "2026-05-11",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   }
+  ]
+ },
+ {
+  "title": "临时加班",
+  "text": "明天要加班，只有20分钟",
+  "date": "2026-05-06",
+  "signals": [
+   "schedule_constraint",
+   "available_time"
+  ],
+  "action": "accept",
+  "week": [
+   {
+    "date": "2026-05-06",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-07",
+    "theme": "深蹲",
+    "minutes": 17,
+    "original": 37,
+    "done": false,
+    "adjusted": true,
+    "reason": "这天只有 20 分钟，按原顺序保留能完成的内容。",
+    "estimate": 17
+   },
+   {
+    "date": "2026-05-08",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-09",
+    "theme": "休息",
+    "minutes": 0,
+    "original": 0,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 0
+   },
+   {
+    "date": "2026-05-10",
+    "theme": "休息",
+    "minutes": 0,
+    "original": 0,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 0
+   },
+   {
+    "date": "2026-05-11",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-12",
+    "theme": "深蹲",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   }
+  ]
+ },
+ {
+  "title": "照精简方案训练",
+  "text": "今天深蹲40公斤3组每组8次",
+  "date": "2026-05-07",
+  "signals": [
+   "workout"
+  ],
+  "action": null,
+  "week": [
+   {
+    "date": "2026-05-07",
+    "theme": "深蹲",
+    "minutes": 17,
+    "original": 37,
+    "done": true,
+    "adjusted": true,
+    "reason": "这天只有 20 分钟，按原顺序保留能完成的内容。",
+    "estimate": 17
+   },
+   {
+    "date": "2026-05-08",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-09",
+    "theme": "休息",
+    "minutes": 0,
+    "original": 0,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 0
+   },
+   {
+    "date": "2026-05-10",
+    "theme": "休息",
+    "minutes": 0,
+    "original": 0,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 0
+   },
+   {
+    "date": "2026-05-11",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-12",
+    "theme": "深蹲",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-13",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   }
+  ]
+ },
+ {
+  "title": "临时取消",
+  "text": "今天没去健身，明天有时间。",
+  "date": "2026-05-08",
+  "signals": [
+   "workout_skip",
+   "available_time"
+  ],
+  "action": "move",
+  "week": [
+   {
+    "date": "2026-05-08",
+    "theme": "休息",
+    "minutes": 0,
+    "original": 15,
+    "done": false,
+    "adjusted": true,
+    "reason": "延期",
+    "estimate": 0
+   },
+   {
+    "date": "2026-05-09",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 0,
+    "done": false,
+    "adjusted": true,
+    "reason": "延期",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-10",
+    "theme": "休息",
+    "minutes": 0,
+    "original": 0,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 0
+   },
+   {
+    "date": "2026-05-11",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-12",
+    "theme": "深蹲",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-13",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-14",
+    "theme": "深蹲",
+    "minutes": 37,
+    "original": 37,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 37
+   }
+  ]
+ },
+ {
+  "title": "状态恢复",
+  "text": "今天恢复好了，卧推55公斤3组每组8次",
+  "date": "2026-05-09",
+  "signals": [
+   "workout",
+   "recovery_feedback"
+  ],
+  "action": null,
+  "week": [
+   {
+    "date": "2026-05-09",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 0,
+    "done": true,
+    "adjusted": true,
+    "reason": "延期",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-10",
+    "theme": "休息",
+    "minutes": 0,
+    "original": 0,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 0
+   },
+   {
+    "date": "2026-05-11",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-12",
+    "theme": "深蹲",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-13",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-14",
+    "theme": "深蹲",
+    "minutes": 37,
+    "original": 37,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 37
+   },
+   {
+    "date": "2026-05-15",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   }
+  ]
+ },
+ {
+  "title": "下周预览",
+  "text": "今天好累啊",
+  "date": "2026-05-10",
+  "signals": [
+   "effort"
+  ],
+  "action": null,
+  "week": [
+   {
+    "date": "2026-05-10",
+    "theme": "休息",
+    "minutes": 0,
+    "original": 0,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 0
+   },
+   {
+    "date": "2026-05-11",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "近期反馈吃力或睡眠不足，只精简这次。",
+    "estimate": 13
+   },
+   {
+    "date": "2026-05-12",
+    "theme": "深蹲",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-13",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-14",
+    "theme": "深蹲",
+    "minutes": 37,
+    "original": 37,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 37
+   },
+   {
+    "date": "2026-05-15",
+    "theme": "卧推",
+    "minutes": 15,
+    "original": 15,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 15
+   },
+   {
+    "date": "2026-05-16",
+    "theme": "休息",
+    "minutes": 0,
+    "original": 0,
+    "done": false,
+    "adjusted": false,
+    "reason": "",
+    "estimate": 0
+   }
+  ]
+ }
+]

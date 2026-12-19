@@ -1,0 +1,117 @@
+import { useState } from 'react'
+import { Button, Text, View, Input } from '@tarojs/components'
+import Taro from '@tarojs/taro'
+import { errorMessage } from '../../core/request'
+import { evolveApi, type Roll, type ExerciseLine } from '../api'
+import { openPage, tab } from '../navigation'
+
+function lines(list: ExerciseLine[]) {
+  return list.map(x=>x.name+' '+(x.weight==null?'':x.weight+'kg · ')+x.sets+' 组 × '+x.reps).join('，') || '休息'
+}
+
+export function Rolling({data,initial,update,record,growth}:{
+  data: Roll; initial:number; update:(w:Roll)=>void;record:(text:string)=>void;growth:()=>void
+}) {
+  const [index,pick]=useState(initial)
+  const [edit,toggle]=useState(false)
+  const [log,history]=useState(false)
+  const [pending,setPending]=useState(false)
+  const [message,hint]=useState('')
+  const [minutes,setMinutes]=useState('20')
+  const [running,start]=useState(false)
+  const [trial,showTrial]=useState(false)
+  const d=data.week[index]
+  const proposal=d.proposal
+  async function change(action:string,target?:string,limit?:number) {
+    if(pending) return
+    setPending(true)
+    hint('')
+    try {
+      const result=await evolveApi.change({day:d.date,action,target,limit,revision:data.revision,request_id:Date.now()+'_'+Math.random().toString(36).slice(2)})
+      update(result)
+      toggle(false)
+      start(action==='start')
+      if(action==='bad_plan'||action==='bad_memory')hint('已记入试用报告')
+    } catch(e) {
+      hint(errorMessage(e,'暂时无法调整'))
+      try { update(await evolveApi.rolling()) } catch {}
+    } finally {setPending(false)}
+  }
+  async function exportTrial() {
+    try {
+      const report=await evolveApi.trial()
+      await Taro.setClipboardData({data:JSON.stringify(report,null,2)})
+      hint('脱敏统计已复制，不含训练原文')
+    } catch {hint('复制失败，请检查剪贴板权限')}
+  }
+  const button=(label:string,action:string,target?:string,limit?:number)=>
+    <Button key={action+(target||'')} disabled={pending} className='ev-link' onClick={()=>change(action,target,limit)}>{label}</Button>
+  return <>
+    <View className='ev-days ev-dates'>{data.week.map((x,i)=>
+      <Button key={x.date} className={i===index?'kept':''} onClick={()=>{pick(i);toggle(false);start(false);hint('')}}>
+        {i===0?'今天':i===1?'明天':x.date.slice(8)}<Text>{x.done?'完成':x.locked?'锁定':x.proposal.action!=='keep'?'待定':x.override?'已调':x.items.length?'训练':'休息'}</Text>
+      </Button>)}</View>
+    <View className='ev-item'>
+      <Text className='ev-hint'>{d.date} · {d.done?'已有完成记录':d.override?'已确认调整':'原计划'} {data.preferred?' · 偏好'+data.preferred:''}</Text>
+      <Text className='ev-heading'>{d.theme}{d.minutes?' · 约 '+d.minutes+' 分钟':''}</Text>
+      {d.items.map((x,i)=><Text className='ev-line' key={i}>{lines([x])} · 休息 {x.rest} 秒</Text>)}
+      {d.why && <Text className='ev-hint'>{d.why} · 原安排 {lines(d.base)}</Text>}
+      {data.blocked && <Text className='ev-warning'>请先核对训练限制和近期反馈，暂不开始或调整训练。</Text>}
+      {d.cap!=null && <Text className='ev-hint'>可用时间 {d.cap} 分钟</Text>}
+      {proposal.action!=='keep' && <>
+        <Text className='ev-line'>{proposal.reason}</Text>
+        {d.sources.map((s,i)=><Text key={i} className='ev-hint'>依据 · {s}</Text>)}
+        {proposal.action!=='ask' && <>
+          <Text className='ev-heading'>建议 · {d.estimate?d.estimate+' 分钟':'休息'}</Text>
+          <Text>{lines(proposal.items)}</Text>
+          <Button disabled={pending} className='ev-primary' onClick={()=>change('accept')}>接受这次调整</Button>
+        </>}
+        {button('保持原计划','keep')}
+      </>}
+      {!data.blocked && !d.done && <>
+        {index===0 && d.items.length>0 && !running && button('开始训练','start')}
+        {running && <View className='ev-claim'>
+          <Text>按自己的节奏来，完成后说说实际组数和次数。</Text>
+          <Button className='ev-primary' onClick={()=>record(d.items.map(x=>x.name).join('，'))}>记录实际训练</Button>
+        </View>}
+        {button(d.locked?'解锁这天':'锁定这天',d.locked?'unlock':'lock')}
+        {!d.locked && <Button className='ev-link' onClick={()=>toggle(!edit)}>{edit?'收起':'临时修改 ›'}</Button>}
+        {edit && !d.locked && <>
+          {d.items.length>0 && <>
+            <Input className='ev-hint' type='number' value={minutes} onInput={e=>setMinutes(e.detail.value)}/>
+            {button('精简至 '+minutes+' 分钟','short',undefined,Number(minutes))}
+            {button('这次休息','rest')}
+            {d.items.length>1 && button('反转动作顺序','reverse')}
+            {data.week.map((x,i)=>i!==index&&!x.locked&&!x.done&&(x.items.length?
+              <View key={x.date}>{button('与 '+x.date.slice(5)+' 调换训练日','swap',x.date)}
+              {button('首项改为 '+x.items[0].name,'replace',x.date)}</View>
+              :i>index&&button('延期至 '+x.date.slice(5),'move',x.date)))}
+          </>}
+          {data.history.some(h=>h.undoable&&h.id===d.override)&&button('撤销上次调整','undo')}
+        </>}
+      </>}
+      {message && <Text className='ev-warning'>{message}</Text>}
+    </View>
+    <View className='ev-item'>
+      <Text className='ev-hint'>明天 · {data.tomorrow.theme} {data.tomorrow.proposal.action!=='keep'?' · 有建议待确认':''}</Text>
+      <Text>下次训练 · {data.next_training ? data.next_training.date.slice(5)+' '+data.next_training.theme:'七天内暂无安排'}</Text>
+      {data.weekly && <Button className='ev-link' onClick={growth}>查看每周 {data.weekly} 练的长期建议 ›</Button>}
+      {data.follow && <><Text>{data.follow}</Text><Button className='ev-link' onClick={()=>record('')}>说说近况</Button>{button('今天先不问','dismiss')}</>}
+      {button(data.muted?'开启追问':'关闭追问',data.muted?'resume':'mute')}
+      <Button className='ev-link' onClick={()=>history(!log)}>计划变化记录 {log?'−':'+'}</Button>
+      {log && (data.history.length ? data.history.map(x=><View key={x.id} className='ev-claim'>
+        <Text>{x.at.slice(0,10)} · {x.reason}</Text>
+        {x.days.map(k=><Text key={k} className='ev-hint'>{k.slice(5)} · {lines(x.before[k])} → {lines(x.after[k])}</Text>)}
+        <Text className='ev-hint'>{x.valid?'已确认':'已撤销或依据失效'} · {x.executed?'当天有训练':'尚无训练记录'} · {x.undoable?'可撤销':'不可撤销'}</Text>
+      </View>):<Text className='ev-hint'>还没有临时调整。</Text>)}
+      <Button className='ev-link' onClick={()=>showTrial(!trial)}>个人试用与反馈 ›</Button>
+      {trial && <>
+        <Text className='ev-hint'>使用独立个人账号，先在档案设置目标、限制与器械，再建立计划。常用时间和训练历史可以用「记一笔」补充。</Text>
+        <Button className='ev-link' onClick={()=>tab('me')}>个人档案</Button>
+        <Button className='ev-link' onClick={()=>openPage('plan-builder')}>创建总计划</Button>
+        {data.trial?<>{button('反馈一次不合理调整','bad_plan')}{button('反馈一次记忆错误','bad_memory')}
+          <Button className='ev-link' onClick={exportTrial}>复制脱敏试用报告</Button></>:button('开启 14 天个人试用','trial')}
+      </>}
+    </View>
+  </>
+}

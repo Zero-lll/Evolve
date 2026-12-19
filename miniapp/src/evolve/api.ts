@@ -72,7 +72,22 @@ export type Insights = {
   decisions: { accepted: number; rejected: number; observed: number }
 }
 
+export type ExerciseLine = { id:string; name:string; sets:number; reps:string; rest:number; weight:number|null }
+type Daily = {
+  date:string; theme:string; cap:number|null; minutes:number; items:ExerciseLine[]; base:ExerciseLine[]
+  done:boolean; locked:boolean; override:string|null; why:string; estimate:number; sources:string[]
+  proposal:{action:string;reason:string;items:ExerciseLine[]}
+}
+export type Roll = {
+  revision:string; week:Daily[]; tomorrow:Daily; next_training:Daily|null; muted:boolean; trial:boolean
+  blocked:boolean; follow:string|null; preferred:string|null; weekly:number|null
+  history:Array<{id:string;date:string;days:string[];at:string;reason:string;valid:boolean;executed:boolean;undoable:boolean;before:Record<string,ExerciseLine[]>;after:Record<string,ExerciseLine[]>}>
+}
 export const evolveApi = {
+  rolling: () => apiRequest<Roll>('/evolve/rolling'),
+  trial: () => apiRequest<Record<string,unknown>>('/evolve/trial'),
+  change: (data:{day:string;action:string;target?:string;limit?:number;revision:string;request_id:string}) =>
+    apiRequest<Roll>('/evolve/rolling',{method:'POST',data}),
   learn: (action:string,kind?:string,version?:string,choice?:string) =>
     apiRequest<{ok:boolean}>('/evolve/learning',{method:'POST',data:{action,kind:kind?.startsWith('swap_')?'swap':kind,version,choice,movement:kind?.startsWith('swap_')?kind:undefined}}),
   insights: (about=false) => apiRequest<Insights>('/evolve/insights',{query:{about}}),
