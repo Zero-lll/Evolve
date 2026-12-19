@@ -14,7 +14,7 @@ services:
       timeout: 4s
       retries: 15
   evolve-coach:
-    image: evolve-coach:2.0.0
+    image: evolve-coach:3.2.0
     pull_policy: never
     depends_on:
       db:
@@ -26,10 +26,13 @@ services:
       EVOLVE_ANALYTICS: "false"
       EVOLVE_PLAN_PROPOSALS: "true"
       AGENT_ASYNC_WORKER_ENABLED: "false"
+      EVOLVE_MODE: "offline"
       WEB_CONCURRENCY: "1"
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
+      - private_state:/.venv
       - ${EVOLVE_MODELS_DIR:-../../.venv/models}:/models:ro
 volumes:
   data:
+  private_state:

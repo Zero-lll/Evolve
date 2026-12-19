@@ -1,0 +1,8 @@
+{
+  "checked_runtime_files": 211,
+  "evolve-coach-3.2.0.tar": {
+    "bytes": 567685120,
+    "sha256": "3231ef84efbd0ed2a6bce69eeefdbb44c946517db562bb9f684fa20079593b68"
+  },
+  "docker_engine_tested": false
+}

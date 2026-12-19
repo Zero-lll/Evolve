@@ -15,8 +15,8 @@ from base import base, digest, work
 here = Path(__file__).resolve().parent
 lock = here / "requirements-linux.lock"
 site = work / ("packages-" + digest(lock)[7:19])
-target = here / "evolve-coach-2.0.0.tar"
-tag = "evolve-coach:2.0.0"
+target = here / "evolve-coach-3.2.0.tar"
+tag = "evolve-coach:3.2.0"
 
 
 def dependencies():
@@ -95,6 +95,11 @@ def application():
                 "usr/local/lib/python3.13/site-packages/" + rel.as_posix(),
                 filter=normalize,
             )
+        state = tarfile.TarInfo(".venv/")
+        state.type = tarfile.DIRTYPE
+        state.uid = state.gid = 10001
+        state.mode = 0o700
+        layer.addfile(state)
         for name in sorted(filter(None, files)):
             file = Path(name)
             if file.is_symlink() or file.suffix not in (
@@ -146,7 +151,7 @@ def build():
         "PYTHONDONTWRITEBYTECODE=1",
         "EVOLVE_MODELS=/models",
     ]
-    config["history"].append({"created_by": "Evolve 2.0.0 / Linux wheels + backend"})
+    config["history"].append({"created_by": "Evolve 3.2.0 / Linux wheels + backend"})
 
     def key(sha):
         return "blobs/sha256/" + sha[7:]

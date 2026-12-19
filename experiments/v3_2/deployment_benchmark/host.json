@@ -1,0 +1,23 @@
+{
+  "container": false,
+  "fixture": "synthetic",
+  "concurrency": 4,
+  "embedding_dim": 512,
+  "encoder_ms": 532,
+  "asr_load_ms": 2656,
+  "vector": "0.8.6",
+  "distance": 0.0,
+  "migration": "0034",
+  "/health": {
+    "ok": 24,
+    "n": 24,
+    "p50": 6.470000000000001,
+    "p95": 46.18
+  },
+  "/ready": {
+    "ok": 24,
+    "n": 24,
+    "p50": 11.985,
+    "p95": 221.94
+  }
+}

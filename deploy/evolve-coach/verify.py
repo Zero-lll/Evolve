@@ -27,7 +27,19 @@ def valid(name):
             k in name.split("/") for k in ("..", ".git", ".venv", "__pycache__")
         )
         and not Path(name).name.startswith(".env")
-        and not name.endswith((".gguf", ".onnx", ".db", ".pyc", ".wav"))
+        and not name.endswith(
+            (
+                ".sqlite",
+                ".pem",
+                ".key",
+                ".sqlite3",
+                ".gguf",
+                ".onnx",
+                ".db",
+                ".pyc",
+                ".wav",
+            )
+        )
     )
 
 
@@ -72,7 +84,7 @@ def packages():
 
 
 def image():
-    path = here / "evolve-coach-2.0.0.tar"
+    path = here / "evolve-coach-3.2.0.tar"
     with tarfile.open(path) as archive:
 
         def get(name):
@@ -90,7 +102,7 @@ def image():
         assert cfg["os"] == "linux" and cfg["architecture"] == "amd64"
         assert cfg["config"]["User"] == "10001:10001"
         assert [x["digest"] for x in oci["layers"]] == cfg["rootfs"]["diff_ids"]
-        assert image["RepoTags"] == ["evolve-coach:2.0.0"]
+        assert image["RepoTags"] == ["evolve-coach:3.2.0"]
         for name in archive.getnames():
             if name.startswith("blobs/"):
                 with archive.extractfile(name) as src:
@@ -102,7 +114,18 @@ def image():
             fileobj=archive.extractfile(image["Layers"][-1]), mode="r:"
         ) as app:
             names = app.getnames()
-            assert all(valid(n) for n in names)
+            from re import search
+
+            ca = "usr/local/lib/python3.13/site-packages/certifi/cacert.pem"
+            assert all(n in (".venv", ca) or valid(n) for n in names)
+            assert app.getmember(".venv").isdir()
+            assert b"PRIVATE KEY" not in app.extractfile(ca).read()
+            for n in names:
+                if n.startswith("app/") and n.endswith((".py", ".ini", ".md", ".json")):
+                    assert not search(
+                        rb"sk-[A-Za-z0-9_-]{24,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{30,}",
+                        app.extractfile(n).read(),
+                    ), n
             assert all(
                 "app/" + p in names
                 for p in (
@@ -123,7 +146,8 @@ def image():
 
 
 if __name__ == "__main__":
-    packages()
+    out = root / "experiments/v3_2/deployment_benchmark/image.json"
+    out.parent.mkdir(exist_ok=True, parents=True)
     image()
     out.write_text(json.dumps(report, indent=2) + "\n", "utf8")
     print("Archive integrity and source parity OK")

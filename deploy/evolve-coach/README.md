@@ -1,3 +1,7 @@
+## V3.2 增量包
+
+当前构建脚本生成 evolve-coach-3.2.0.tar。请按[运行与回退](../../docs/v3_2/07_deployment_runbook.md)在独立项目名下运行，新版校验器默认只验镜像。下文保留旧版本历史说明。
+
 # evolve-coach 独立部署包
 
 本次交付为本地 Linux amd64 镜像归档和源码包，未发布。Windows 开发机无可用 Docker 守护进程。归档已做内容校验，尚待实际 docker load、容器启动、容器重启及 CloudBase 联调。[文件大小、校验值及 Git 版本](../../experiments/results/artifacts.json)对应本机交付物，二进制包不提交 Git。
