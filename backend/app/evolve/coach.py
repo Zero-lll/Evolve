@@ -59,6 +59,34 @@ async def coach(
         return {**result, "reply": SAFETY, "action": "safe_stop"}
     if re.search("不要调整|不调整|别改|不改|取消|保持原计划|维持原计划", question):
         return {**result, "reply": "保留原计划，不生成新提案。", "action": "answer"}
+    if (
+        not propose
+        and re.search("周几|星期几|礼拜几|哪几天", question)
+        and re.search("一般|通常|习惯|经常|常在|常练", question)
+        and re.search("训练|健身|运动|练", question)
+        and not re.search(
+            "计划|安排|建议|应该|下周|休息|没练|不练|没训练|不训练|跳过|缺席|请假",
+            question,
+        )
+    ):
+        from app.evolve.patterns import review
+
+        sources = []
+        report = await review(db, uid, weekday_sources=sources)
+        learning = report["learning"]
+        reply = learning.get(
+            "weekday_summary",
+            "过去四个完整周，训练日还没有明显规律。同一个星期几至少练过三周，我才会把它算作常练日。",
+        )
+        if not learning["enabled"]:
+            reply = "行为学习已关闭，暂不推断常练的日期。"
+        return {
+            **result,
+            "action": "answer",
+            "reply": reply,
+            "mode": "weekday_summary",
+            "weekday_sources": sources,
+        }
     if re.search("没什么进步|没有进步|停滞|推不动|卡住了", question) and not propose:
         from app.evolve.history import named_movement
         from app.evolve.patterns import review

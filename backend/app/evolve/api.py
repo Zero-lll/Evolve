@@ -138,6 +138,7 @@ async def ask(body: Question, user: Account, db: DB):
         )
         if (
             not body.propose
+            and result.get("mode") != "weekday_summary"
             and result["action"] not in ("safe_stop", "refuse")
             and not result.get("proposal")
         ):
@@ -146,6 +147,7 @@ async def ask(body: Question, user: Account, db: DB):
                 result["assistant"] = info
                 if info["output"]:
                     result["reply"] = info["output"]["answer"]
+        result.pop("weekday_sources", None)
         return result
     except PlanProposalError as exc:
         raise HTTPException(exc.status_code, exc.message) from exc

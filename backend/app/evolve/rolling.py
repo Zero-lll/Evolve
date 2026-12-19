@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from datetime import date, timedelta
 from typing import Literal
 
@@ -105,6 +106,75 @@ def validate(days, changes, *, restore_base=False):
                     raise HTTPException(409, "相邻两天有重复动作，请另选日期。")
 
 
+def check_in(events, today):
+    at = memory.start_of(str(today))
+    yesterday = at - timedelta(days=1)
+    fatigue = performance = False
+    for event in events:
+        kind = event["event_type"]
+        fields = event["structured_fields"]
+        when = event["effective_from"]
+        if (
+            when < yesterday
+            or when > at
+            or (event["effective_until"] and event["effective_until"] <= at)
+        ):
+            continue
+        if kind == "recovery_feedback" or fields.get("no_adjust"):
+            return None
+        if when == at:
+            if kind in {
+                "subjective_fatigue",
+                "energy",
+                "workout_intention",
+                "workout_skip",
+                "workout_performance",
+                "emotional_state",
+                "motivation",
+            }:
+                return None
+        elif kind == "subjective_fatigue" and fields.get("state") == "hard":
+            fatigue = True
+        elif kind == "workout_performance" and fields.get("delta", 0) > 0:
+            performance = True
+    if fatigue:
+        return "昨天你说有些累，今天感觉怎么样？"
+    if performance:
+        return "昨天多做了几次，今天感觉怎么样？"
+    return None
+
+
+def preferred_time(events, today, learning):
+    """Only surface a current, unambiguous time label on the plan."""
+    at = memory.start_of(str(today))
+    latest = max(
+        (
+            e
+            for e in events
+            if e["event_type"] == "preference"
+            and e["effective_from"] <= at
+            and (not e["effective_until"] or e["effective_until"] > at)
+            and re.search("早上|上午|中午|下午|晚上|夜间|清晨|傍晚", e["original_text"])
+        ),
+        key=lambda e: (e["effective_from"], e["reported_at"]),
+        default=None,
+    )
+    if latest:
+        match = re.fullmatch(
+            r"(?:我)?(?:现在)?(?:更)?(?:一般都|通常|喜欢|习惯|偏好|倾向|爱)?(?:都会|会|都)?(?:在)?(早上|上午|中午|下午|晚上|夜间|清晨|傍晚)(?:去|开始)?(?:训练|练|运动|健身|跑步)?[。！!]?",
+            latest["original_text"],
+        )
+        return match[1] if match else None
+    return next(
+        (
+            p["choice"]
+            for p in learning["items"]
+            if p["kind"] == "time" and p["status"] == "accept"
+        ),
+        None,
+    )
+
+
 async def schedule(db, uid):
     today = training_today()
     moment = memory.now()
@@ -168,7 +238,7 @@ async def schedule(db, uid):
     counts, running = await execution.observations(db, uid, today)
     actual = {day: min(sessions) for day, sessions in counts.items()}
     running_day = str(running.trained_at) if running else None
-    review = await patterns.review(db, uid)
+    review = await patterns.review(db, uid, snapshot=(today, moment, plan, rows))
     events, state = summarize(rows, today, review, l1, actual)
     log = await records(db, uid)
     missing = {
@@ -296,46 +366,18 @@ async def schedule(db, uid):
         d["restore"] = any(
             h["undoable"] and h["stale"] and h["id"] == d["override"] for h in history
         )
+    current = days[str(today)]
     follow = None
-    if not muted and str(today) not in dismiss:
-        for e in events:
-            if (
-                e["event_type"] == "subjective_fatigue"
-                and e["structured_fields"].get("state") == "hard"
-                and e["effective_from"]
-                == memory.start_of(str(today - timedelta(days=1)))
-            ):
-                follow = "昨天你说有些累，今天感觉怎么样？"
-                break
-            if (
-                e["event_type"] == "workout_performance"
-                and e["structured_fields"].get("delta", 0) > 0
-                and e["effective_from"]
-                == memory.start_of(str(today - timedelta(days=1)))
-            ):
-                follow = "上次多做了几次，今天这个动作感觉如何？"
-                break
-    preferred = next(
-        (
-            e["original_text"]
-            for e in events
-            if e["event_type"] == "preference"
-            and any(
-                k in e["original_text"]
-                for k in ("早上", "中午", "上午", "下午", "晚上")
-            )
-            and not any(k in e["original_text"] for k in ("不喜欢", "不爱", "不想"))
-        ),
-        None,
-    )
-    pref = preferred or next(
-        (
-            p["choice"]
-            for p in review["learning"]["items"]
-            if p["kind"] == "time" and p["status"] == "accept"
-        ),
-        None,
-    )
+    if not (
+        muted
+        or str(today) in dismiss
+        or blocked
+        or running
+        or current["locked"]
+        or current["done"]
+    ):
+        follow = check_in(events, today)
+    pref = preferred_time(events, today, review["learning"])
     version = digest(
         [
             uid,

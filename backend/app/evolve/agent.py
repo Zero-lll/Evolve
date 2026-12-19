@@ -52,6 +52,7 @@ async def private_turn(db, run, message):
         + [x["id"] for x in answer["journal"]]
     )
     keys += answer.get("review", {}).get("source_ids", [])
+    keys += answer.pop("weekday_sources", [])
     meta = {"evolve_private": True, "evidence_ids": list(dict.fromkeys(keys))}
     if answer["history"]:
         meta["training_reference"] = {

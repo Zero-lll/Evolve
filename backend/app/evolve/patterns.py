@@ -64,18 +64,40 @@ def summary(report):
     return label
 
 
-async def review(db, uid):
-    today = training_today()
-    moment = now()
+async def review(db, uid, *, snapshot=None, weekday_sources=None):
+    if snapshot is None:
+        today = training_today()
+        moment = now()
+        plan = await db.scalar(
+            select(WorkoutPlan).where(
+                WorkoutPlan.user_id == uid,
+                WorkoutPlan.is_active,
+                WorkoutPlan.hidden_at.is_(None),
+            )
+        )
+        memories = list(
+            await db.scalars(
+                select(Memory)
+                .where(
+                    *owned(uid),
+                    Memory.confirmed_at <= moment,
+                    Memory.occurred_at <= moment,
+                )
+                .order_by(Memory.occurred_at.desc(), Memory.confirmed_at.desc())
+            )
+        )
+    else:
+        # Rolling already loaded owner-scoped active memories through next week.
+        today, moment, plan, rows = snapshot
+        if (plan and plan.user_id != uid) or any(r.user_id != uid for r in rows):
+            raise ValueError("Mismatched review owner")
+        memories = sorted(
+            (r for r in rows if r.occurred_at <= moment),
+            key=lambda r: (r.occurred_at, r.confirmed_at),
+            reverse=True,
+        )
     end = today - timedelta(days=today.weekday())
     start = end - timedelta(days=28)
-    plan = await db.scalar(
-        select(WorkoutPlan).where(
-            WorkoutPlan.user_id == uid,
-            WorkoutPlan.is_active,
-            WorkoutPlan.hidden_at.is_(None),
-        )
-    )
     schedule = defaultdict(set)
     if plan:
         for ex in await db.scalars(
@@ -209,13 +231,6 @@ async def review(db, uid):
         if len(weights) >= 2
         else None
     )
-    memories = list(
-        await db.scalars(
-            select(Memory)
-            .where(*owned(uid), Memory.occurred_at <= moment)
-            .order_by(Memory.occurred_at.desc(), Memory.confirmed_at.desc())
-        )
-    )
     counts = Counter()
     sleep = {}
     decisions = []
@@ -320,7 +335,18 @@ async def review(db, uid):
             for eid, name in names
         }
     learning = await build(
-        db, uid, moment, observations, decisions, followups, profile, movement_names
+        db,
+        uid,
+        moment,
+        observations,
+        decisions,
+        followups,
+        profile,
+        movement_names,
+        closed_sessions=[
+            (s.id, s.trained_at) for s in sessions.values() if s.trained_at < end
+        ],
+        weekday_sources=weekday_sources,
     )
     # Compare equal, completed weeks around a confirmed weekly change. Count actual days, not clicks.
     outcomes = []
@@ -364,6 +390,8 @@ async def review(db, uid):
             and item["choice"] == "保留"
         ):
             report["suggested"] = None
+    if learning.get("weekday_summary"):
+        insights.append(learning["weekday_summary"])
     report["patterns"] = insights
     report["profile"] = profile[:32]
     report["timeline"] = sorted(timeline, key=lambda x: x["date"], reverse=True)[:60]

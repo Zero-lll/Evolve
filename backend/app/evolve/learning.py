@@ -10,7 +10,7 @@ from fastapi import HTTPException
 from sqlalchemy import delete, select
 
 from app.evolve.events import Metric, track
-from app.evolve.memory import now
+from app.evolve.memory import now, start_of
 from app.models.agent import AgentProposal
 from app.services.training_lifecycle import lock_training_user
 
@@ -81,7 +81,19 @@ def inference(uid, kind, samples, moment):
     )
 
 
-async def build(db, uid, moment, times, decisions, followups, profile, movements):
+async def build(
+    db,
+    uid,
+    moment,
+    times,
+    decisions,
+    followups,
+    profile,
+    movements,
+    *,
+    closed_sessions=(),
+    weekday_sources=None,
+):
     events = list(
         await db.scalars(
             select(Metric)
@@ -155,11 +167,28 @@ async def build(db, uid, moment, times, decisions, followups, profile, movements
             item["status"] = "explicit"
         item["executed"] = len(set(item["support"]) & set(followups))
         items.append(item)
-    return (
-        {"enabled": True, "items": items, "movements": movements}
-        if movements
-        else {"enabled": True, "items": items}
-    )
+    result = {"enabled": True, "items": items}
+    if movements:
+        result["movements"] = movements
+    reset = next((x.at for x in events if x.action == "on"), None)
+    dates = {
+        key: d
+        for key, d in closed_sessions
+        if reset is None or start_of(str(d)) >= reset
+    }
+    if weekday_sources is not None:
+        weekday_sources.extend(dates)
+    counts = Counter(d.weekday() for d in set(dates.values()))
+    labels = [
+        f"周{'一二三四五六日'[i]}（{counts[i]}/4 周）"
+        for i in range(7)
+        if counts[i] >= 3
+    ]
+    if labels:
+        result["weekday_summary"] = "过去四个完整周，你常在这些日子训练。 " + "、".join(
+            labels
+        )
+    return result
 
 
 async def feedback(db, uid, body):

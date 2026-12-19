@@ -199,10 +199,11 @@ async def test_provider_blocks_untrusted_tools_and_budget(tmp_path):
 async def test_multiple_days_and_deleted_constraint(client, account, db_session):
     await configure(db_session, account)
     await capture(client, "昨天很累")
+    assert (await week(client))["follow"]
     await capture(client, "今天很累")
     s = await week(client)
     assert "连续" in s["week"][0]["proposal"]["reason"]
-    assert s["follow"]
+    assert not s["follow"]
     await client.post(ROOT + "/rolling", json=request(s, "mute"))
     assert not (await week(client))["follow"]
     (mid,) = await capture(client, "今天只有20分钟")
