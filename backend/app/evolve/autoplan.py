@@ -90,7 +90,7 @@ async def adjust(db, uid, pid, ids, selection):
     s, info = selection if selection else (await rolling.schedule(db, uid), None)
     from app.evolve import ranking
 
-    options = ranking.automatic(s, eligible(s, ids))
+    options = [c for c in eligible(s, ids) if ranking.compatible(s, c)]
     if not options:
         return
     paused = set(s.get("paused_actions", []))

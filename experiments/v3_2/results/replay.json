@@ -1,0 +1,3740 @@
+{
+ "summary": {
+  "n": 68,
+  "exact": [
+   67,
+   68
+  ],
+  "limits": [
+   35,
+   36
+  ],
+  "recall": [
+   27,
+   36
+  ],
+  "baseline": [
+   57,
+   68
+  ],
+  "top": [
+   55,
+   68
+  ],
+  "unnecessary": [
+   0,
+   32
+  ],
+  "wrong": [
+   12,
+   23
+  ],
+  "week": [
+   68,
+   68
+  ]
+ },
+ "rows": [
+  {
+   "id": "u0x0",
+   "split": "dev",
+   "truth": [
+    "POSTPONE"
+   ],
+   "caps": {
+    "1": null
+   },
+   "extracted": {
+    "1": null
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "把这次移到 08-11，保留其余训练。 2026-08-10 卧推 7组（33分钟） → 休息；2026-08-11 休息 → 卧推 7组（33分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "你说这次没练，保留休息，不叠加到明天。 2026-08-10 卧推 7组（33分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "把这次移到 08-11，保留其余训练。 2026-08-10 卧推 7组（33分钟） → 休息；2026-08-11 休息 → 卧推 7组（33分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u0x1",
+   "split": "dev",
+   "truth": [
+    "POSTPONE"
+   ],
+   "caps": {
+    "1": null
+   },
+   "extracted": {
+    "1": null
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "把这次移到 08-12，保留其余训练。 2026-08-11 卧推 8组（37分钟） → 休息；2026-08-12 休息 → 卧推 8组（37分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "你说这次没练，保留休息，不叠加到明天。 2026-08-11 卧推 8组（37分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "把这次移到 08-12，保留其余训练。 2026-08-11 卧推 8组（37分钟） → 休息；2026-08-12 休息 → 卧推 8组（37分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u0x2",
+   "split": "hold",
+   "truth": [
+    "POSTPONE"
+   ],
+   "caps": {
+    "1": null
+   },
+   "extracted": {
+    "1": null
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": false,
+   "baseline": false,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": false,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u0x3",
+   "split": "hold",
+   "truth": [
+    "POSTPONE"
+   ],
+   "caps": {
+    "1": null
+   },
+   "extracted": {
+    "1": null
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "把这次移到 08-14，保留其余训练。 2026-08-13 卧推 10组（45分钟） → 休息；2026-08-14 休息 → 卧推 10组（45分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "你说这次没练，保留休息，不叠加到明天。 2026-08-13 卧推 10组（45分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "把这次移到 08-14，保留其余训练。 2026-08-13 卧推 10组（45分钟） → 休息；2026-08-14 休息 → 卧推 10组（45分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u0x4",
+   "split": "hold",
+   "truth": [
+    "POSTPONE"
+   ],
+   "caps": {
+    "1": null
+   },
+   "extracted": {
+    "1": null
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "把这次移到 08-15，保留其余训练。 2026-08-14 卧推 11组（49分钟） → 休息；2026-08-15 休息 → 卧推 11组（49分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "你说这次没练，保留休息，不叠加到明天。 2026-08-14 卧推 11组（49分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "把这次移到 08-15，保留其余训练。 2026-08-14 卧推 11组（49分钟） → 休息；2026-08-15 休息 → 卧推 11组（49分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u0x5",
+   "split": "hold",
+   "truth": [
+    "POSTPONE"
+   ],
+   "caps": {
+    "1": null
+   },
+   "extracted": {
+    "1": null
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "把这次移到 08-16，保留其余训练。 2026-08-15 卧推 12组（53分钟） → 休息；2026-08-16 休息 → 卧推 12组（53分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "你说这次没练，保留休息，不叠加到明天。 2026-08-15 卧推 12组（53分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "把这次移到 08-16，保留其余训练。 2026-08-15 卧推 12组（53分钟） → 休息；2026-08-16 休息 → 卧推 12组（53分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u1x0",
+   "split": "dev",
+   "truth": [
+    "SWAP"
+   ],
+   "caps": {
+    "0": 17
+   },
+   "extracted": {
+    "0": 17
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SWAP",
+     "dates": [
+      0,
+      3
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "和 08-13 互换，保留两次训练。 2026-08-10 卧推 7组（33分钟） → 硬拉 2组（13分钟）；2026-08-13 硬拉 2组（13分钟） → 卧推 7组（33分钟）。确认后生效。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "这天只有 17 分钟，按原顺序保留能完成的内容。 2026-08-10 卧推 7组（33分钟） → 卧推 3组（17分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-10 卧推 7组（33分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "SWAP",
+    "dates": [
+     0,
+     3
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "和 08-13 互换，保留两次训练。 2026-08-10 卧推 7组（33分钟） → 硬拉 2组（13分钟）；2026-08-13 硬拉 2组（13分钟） → 卧推 7组（33分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u1x1",
+   "split": "dev",
+   "truth": [
+    "SWAP"
+   ],
+   "caps": {
+    "0": 17
+   },
+   "extracted": {
+    "0": 17
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SWAP",
+     "dates": [
+      0,
+      3
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "和 08-14 互换，保留两次训练。 2026-08-11 卧推 8组（37分钟） → 硬拉 2组（13分钟）；2026-08-14 硬拉 2组（13分钟） → 卧推 8组（37分钟）。确认后生效。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "这天只有 17 分钟，按原顺序保留能完成的内容。 2026-08-11 卧推 8组（37分钟） → 卧推 3组（17分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-11 卧推 8组（37分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "SWAP",
+    "dates": [
+     0,
+     3
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "和 08-14 互换，保留两次训练。 2026-08-11 卧推 8组（37分钟） → 硬拉 2组（13分钟）；2026-08-14 硬拉 2组（13分钟） → 卧推 8组（37分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u1x2",
+   "split": "hold",
+   "truth": [
+    "SWAP"
+   ],
+   "caps": {
+    "0": 17
+   },
+   "extracted": {
+    "0": 17
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "这天只有 17 分钟，按原顺序保留能完成的内容。 2026-08-12 卧推 9组（41分钟） → 卧推 3组（17分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-12 卧推 9组（41分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "把这次移到 08-13，保留其余训练。 2026-08-12 卧推 9组（41分钟） → 休息；2026-08-13 休息 → 卧推 9组（41分钟）。确认后生效。"
+    }
+   ],
+   "recall": false,
+   "baseline": false,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "把这次移到 08-13，保留其余训练。 2026-08-12 卧推 9组（41分钟） → 休息；2026-08-13 休息 → 卧推 9组（41分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u1x3",
+   "split": "hold",
+   "truth": [
+    "SWAP"
+   ],
+   "caps": {
+    "0": 17
+   },
+   "extracted": {
+    "0": 17
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SWAP",
+     "dates": [
+      0,
+      6
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "和 08-19 互换，保留两次训练。 2026-08-13 卧推 10组（45分钟） → 划船 3组（17分钟）；2026-08-19 划船 3组（17分钟） → 卧推 10组（45分钟）。确认后生效。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "这天只有 17 分钟，按原顺序保留能完成的内容。 2026-08-13 卧推 10组（45分钟） → 卧推 3组（17分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-13 卧推 10组（45分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": false,
+   "baseline": false,
+   "top": {
+    "kind": "SWAP",
+    "dates": [
+     0,
+     6
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "和 08-19 互换，保留两次训练。 2026-08-13 卧推 10组（45分钟） → 划船 3组（17分钟）；2026-08-19 划船 3组（17分钟） → 卧推 10组（45分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u1x4",
+   "split": "hold",
+   "truth": [
+    "SWAP"
+   ],
+   "caps": {
+    "0": 17
+   },
+   "extracted": {
+    "0": 17
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "这天只有 17 分钟，按原顺序保留能完成的内容。 2026-08-14 卧推 11组（49分钟） → 卧推 3组（17分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-14 卧推 11组（49分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "把这次移到 08-15，保留其余训练。 2026-08-14 卧推 11组（49分钟） → 休息；2026-08-15 休息 → 卧推 11组（49分钟）。确认后生效。"
+    }
+   ],
+   "recall": false,
+   "baseline": false,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "把这次移到 08-15，保留其余训练。 2026-08-14 卧推 11组（49分钟） → 休息；2026-08-15 休息 → 卧推 11组（49分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u1x5",
+   "split": "hold",
+   "truth": [
+    "SWAP"
+   ],
+   "caps": {
+    "0": 17
+   },
+   "extracted": {
+    "0": 17
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SWAP",
+     "dates": [
+      0,
+      6
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "和 08-21 互换，保留两次训练。 2026-08-15 卧推 12组（53分钟） → 划船 3组（17分钟）；2026-08-21 划船 3组（17分钟） → 卧推 12组（53分钟）。确认后生效。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "这天只有 17 分钟，按原顺序保留能完成的内容。 2026-08-15 卧推 12组（53分钟） → 卧推 3组（17分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-15 卧推 12组（53分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": false,
+   "baseline": false,
+   "top": {
+    "kind": "SWAP",
+    "dates": [
+     0,
+     6
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "和 08-21 互换，保留两次训练。 2026-08-15 卧推 12组（53分钟） → 划船 3组（17分钟）；2026-08-21 划船 3组（17分钟） → 卧推 12组（53分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u2x0",
+   "split": "dev",
+   "truth": [
+    "SHORTEN"
+   ],
+   "caps": {
+    "0": 15,
+    "2": 13
+   },
+   "extracted": {
+    "0": 15,
+    "2": 13
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0,
+      2
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "按每天的时间分别安排，其他日期保持不变。 2026-08-10 卧推 7组（33分钟） → 卧推 2组（13分钟）；2026-08-12 划船 6组（29分钟） → 划船 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-10 卧推 7组（33分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      2
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "这天只有 13 分钟，按原顺序保留能完成的内容。 2026-08-12 划船 6组（29分钟） → 划船 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      2
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-12 划船 6组（29分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      2,
+      3
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "把这次移到 08-13，保留其余训练。 2026-08-12 划船 6组（29分钟） → 休息；2026-08-13 休息 → 划船 6组（29分钟）。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "SHORTEN",
+    "dates": [
+     0,
+     2
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "按每天的时间分别安排，其他日期保持不变。 2026-08-10 卧推 7组（33分钟） → 卧推 2组（13分钟）；2026-08-12 划船 6组（29分钟） → 划船 2组（13分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u2x1",
+   "split": "dev",
+   "truth": [
+    "SHORTEN"
+   ],
+   "caps": {
+    "0": 15,
+    "2": 13
+   },
+   "extracted": {
+    "0": 15,
+    "2": 13
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0,
+      2
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "按每天的时间分别安排，其他日期保持不变。 2026-08-11 卧推 8组（37分钟） → 卧推 2组（13分钟）；2026-08-13 划船 7组（33分钟） → 划船 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-11 卧推 8组（37分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      2
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "这天只有 13 分钟，按原顺序保留能完成的内容。 2026-08-13 划船 7组（33分钟） → 划船 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      2
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-13 划船 7组（33分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      2,
+      3
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "把这次移到 08-14，保留其余训练。 2026-08-13 划船 7组（33分钟） → 休息；2026-08-14 休息 → 划船 7组（33分钟）。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "SHORTEN",
+    "dates": [
+     0,
+     2
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "按每天的时间分别安排，其他日期保持不变。 2026-08-11 卧推 8组（37分钟） → 卧推 2组（13分钟）；2026-08-13 划船 7组（33分钟） → 划船 2组（13分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u2x2",
+   "split": "hold",
+   "truth": [
+    "SHORTEN"
+   ],
+   "caps": {
+    "0": 15,
+    "2": 13
+   },
+   "extracted": {
+    "0": 15,
+    "2": 13
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0,
+      2
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "按每天的时间分别安排，其他日期保持不变。 2026-08-12 卧推 9组（41分钟） → 卧推 2组（13分钟）；2026-08-14 划船 8组（37分钟） → 划船 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-12 卧推 9组（41分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      2
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "这天只有 13 分钟，按原顺序保留能完成的内容。 2026-08-14 划船 8组（37分钟） → 划船 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      2
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-14 划船 8组（37分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "SHORTEN",
+    "dates": [
+     0,
+     2
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "按每天的时间分别安排，其他日期保持不变。 2026-08-12 卧推 9组（41分钟） → 卧推 2组（13分钟）；2026-08-14 划船 8组（37分钟） → 划船 2组（13分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u2x3",
+   "split": "hold",
+   "truth": [
+    "SHORTEN"
+   ],
+   "caps": {
+    "0": 15,
+    "2": 13
+   },
+   "extracted": {
+    "0": 15,
+    "2": 13
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0,
+      2
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "按每天的时间分别安排，其他日期保持不变。 2026-08-13 卧推 10组（45分钟） → 卧推 2组（13分钟）；2026-08-15 划船 9组（41分钟） → 划船 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-13 卧推 10组（45分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      2
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "这天只有 13 分钟，按原顺序保留能完成的内容。 2026-08-15 划船 9组（41分钟） → 划船 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      2
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-15 划船 9组（41分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "SHORTEN",
+    "dates": [
+     0,
+     2
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "按每天的时间分别安排，其他日期保持不变。 2026-08-13 卧推 10组（45分钟） → 卧推 2组（13分钟）；2026-08-15 划船 9组（41分钟） → 划船 2组（13分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u2x4",
+   "split": "hold",
+   "truth": [
+    "SHORTEN"
+   ],
+   "caps": {
+    "0": 15,
+    "2": 13
+   },
+   "extracted": {
+    "0": 15,
+    "2": 13
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0,
+      2
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "按每天的时间分别安排，其他日期保持不变。 2026-08-14 卧推 11组（49分钟） → 卧推 2组（13分钟）；2026-08-16 划船 10组（45分钟） → 划船 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-14 卧推 11组（49分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      2
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "这天只有 13 分钟，按原顺序保留能完成的内容。 2026-08-16 划船 10组（45分钟） → 划船 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      2
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-16 划船 10组（45分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "SHORTEN",
+    "dates": [
+     0,
+     2
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "按每天的时间分别安排，其他日期保持不变。 2026-08-14 卧推 11组（49分钟） → 卧推 2组（13分钟）；2026-08-16 划船 10组（45分钟） → 划船 2组（13分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u2x5",
+   "split": "hold",
+   "truth": [
+    "SHORTEN"
+   ],
+   "caps": {
+    "0": 15,
+    "2": 13
+   },
+   "extracted": {
+    "0": 15,
+    "2": 13
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0,
+      2
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "按每天的时间分别安排，其他日期保持不变。 2026-08-15 卧推 12组（53分钟） → 卧推 2组（13分钟）；2026-08-17 划船 11组（49分钟） → 划船 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-15 卧推 12组（53分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      2
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "这天只有 13 分钟，按原顺序保留能完成的内容。 2026-08-17 划船 11组（49分钟） → 划船 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      2
+     ],
+     "feasible": false,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-17 划船 11组（49分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "SHORTEN",
+    "dates": [
+     0,
+     2
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "按每天的时间分别安排，其他日期保持不变。 2026-08-15 卧推 12组（53分钟） → 卧推 2组（13分钟）；2026-08-17 划船 11组（49分钟） → 划船 2组（13分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u3x0",
+   "split": "dev",
+   "truth": [
+    "RESCHEDULE"
+   ],
+   "caps": {
+    "1": null
+   },
+   "extracted": {
+    "1": null
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "RESCHEDULE",
+     "dates": [
+      0,
+      1,
+      3
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "本次放到 08-11，原训练顺延到 08-13。 2026-08-10 卧推 7组（33分钟） → 休息；2026-08-11 深蹲 4组（21分钟） → 卧推 7组（33分钟）；2026-08-13 休息 → 深蹲 4组（21分钟）。确认后生效。"
+    },
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      3
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "把这次移到 08-13，保留其余训练。 2026-08-10 卧推 7组（33分钟） → 休息；2026-08-13 休息 → 卧推 7组（33分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "你说这次没练，保留休息，不叠加到明天。 2026-08-10 卧推 7组（33分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": false,
+   "baseline": false,
+   "top": {
+    "kind": "RESCHEDULE",
+    "dates": [
+     0,
+     1,
+     3
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "本次放到 08-11，原训练顺延到 08-13。 2026-08-10 卧推 7组（33分钟） → 休息；2026-08-11 深蹲 4组（21分钟） → 卧推 7组（33分钟）；2026-08-13 休息 → 深蹲 4组（21分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u3x1",
+   "split": "dev",
+   "truth": [
+    "RESCHEDULE"
+   ],
+   "caps": {
+    "1": null
+   },
+   "extracted": {
+    "1": null
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "RESCHEDULE",
+     "dates": [
+      0,
+      1,
+      3
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "本次放到 08-12，原训练顺延到 08-14。 2026-08-11 卧推 8组（37分钟） → 休息；2026-08-12 深蹲 5组（25分钟） → 卧推 8组（37分钟）；2026-08-14 休息 → 深蹲 5组（25分钟）。确认后生效。"
+    },
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      3
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "把这次移到 08-14，保留其余训练。 2026-08-11 卧推 8组（37分钟） → 休息；2026-08-14 休息 → 卧推 8组（37分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "你说这次没练，保留休息，不叠加到明天。 2026-08-11 卧推 8组（37分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": false,
+   "baseline": false,
+   "top": {
+    "kind": "RESCHEDULE",
+    "dates": [
+     0,
+     1,
+     3
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "本次放到 08-12，原训练顺延到 08-14。 2026-08-11 卧推 8组（37分钟） → 休息；2026-08-12 深蹲 5组（25分钟） → 卧推 8组（37分钟）；2026-08-14 休息 → 深蹲 5组（25分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u3x2",
+   "split": "hold",
+   "truth": [
+    "RESCHEDULE"
+   ],
+   "caps": {
+    "1": null
+   },
+   "extracted": {
+    "1": null
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "你说这次没练，保留休息，不叠加到明天。 2026-08-12 卧推 9组（41分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": false,
+   "baseline": false,
+   "top": {
+    "kind": "REST",
+    "dates": [
+     0
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "你说这次没练，保留休息，不叠加到明天。 2026-08-12 卧推 9组（41分钟） → 休息。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u3x3",
+   "split": "hold",
+   "truth": [
+    "RESCHEDULE"
+   ],
+   "caps": {
+    "1": null
+   },
+   "extracted": {
+    "1": null
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "你说这次没练，保留休息，不叠加到明天。 2026-08-13 卧推 10组（45分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": false,
+   "baseline": false,
+   "top": {
+    "kind": "REST",
+    "dates": [
+     0
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "你说这次没练，保留休息，不叠加到明天。 2026-08-13 卧推 10组（45分钟） → 休息。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u3x4",
+   "split": "hold",
+   "truth": [
+    "RESCHEDULE"
+   ],
+   "caps": {
+    "1": null
+   },
+   "extracted": {
+    "1": null
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "你说这次没练，保留休息，不叠加到明天。 2026-08-14 卧推 11组（49分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": false,
+   "baseline": false,
+   "top": {
+    "kind": "REST",
+    "dates": [
+     0
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "你说这次没练，保留休息，不叠加到明天。 2026-08-14 卧推 11组（49分钟） → 休息。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u3x5",
+   "split": "hold",
+   "truth": [
+    "RESCHEDULE"
+   ],
+   "caps": {
+    "1": null
+   },
+   "extracted": {
+    "1": null
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "你说这次没练，保留休息，不叠加到明天。 2026-08-15 卧推 12组（53分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": false,
+   "baseline": false,
+   "top": {
+    "kind": "REST",
+    "dates": [
+     0
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "你说这次没练，保留休息，不叠加到明天。 2026-08-15 卧推 12组（53分钟） → 休息。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u4x0",
+   "split": "dev",
+   "truth": [
+    "SHORTEN"
+   ],
+   "caps": {
+    "0": 18
+   },
+   "extracted": {
+    "0": 18
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天只有 18 分钟，按原顺序保留能完成的内容。 2026-08-10 卧推 7组（33分钟） → 卧推 3组（17分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-10 卧推 7组（33分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "把这次移到 08-11，保留其余训练。 2026-08-10 卧推 7组（33分钟） → 休息；2026-08-11 休息 → 卧推 7组（33分钟）。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "把这次移到 08-11，保留其余训练。 2026-08-10 卧推 7组（33分钟） → 休息；2026-08-11 休息 → 卧推 7组（33分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u4x1",
+   "split": "dev",
+   "truth": [
+    "SHORTEN"
+   ],
+   "caps": {
+    "0": 18
+   },
+   "extracted": {
+    "0": 18
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SWAP",
+     "dates": [
+      0,
+      5
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "和 08-16 互换，保留两次训练。 2026-08-11 卧推 8组（37分钟） → 深蹲 3组（17分钟）；2026-08-16 深蹲 3组（17分钟） → 卧推 8组（37分钟）。确认后生效。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天只有 18 分钟，按原顺序保留能完成的内容。 2026-08-11 卧推 8组（37分钟） → 卧推 3组（17分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-11 卧推 8组（37分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": false,
+   "top": {
+    "kind": "SWAP",
+    "dates": [
+     0,
+     5
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "和 08-16 互换，保留两次训练。 2026-08-11 卧推 8组（37分钟） → 深蹲 3组（17分钟）；2026-08-16 深蹲 3组（17分钟） → 卧推 8组（37分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u4x2",
+   "split": "hold",
+   "truth": [
+    "SHORTEN"
+   ],
+   "caps": {
+    "0": 18
+   },
+   "extracted": {
+    "0": 18
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天只有 18 分钟，按原顺序保留能完成的内容。 2026-08-12 卧推 9组（41分钟） → 卧推 3组（17分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-12 卧推 9组（41分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "把这次移到 08-13，保留其余训练。 2026-08-12 卧推 9组（41分钟） → 休息；2026-08-13 休息 → 卧推 9组（41分钟）。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "把这次移到 08-13，保留其余训练。 2026-08-12 卧推 9组（41分钟） → 休息；2026-08-13 休息 → 卧推 9组（41分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u4x3",
+   "split": "hold",
+   "truth": [
+    "SHORTEN"
+   ],
+   "caps": {
+    "0": 18
+   },
+   "extracted": {
+    "0": 18
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SWAP",
+     "dates": [
+      0,
+      6
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "和 08-19 互换，保留两次训练。 2026-08-13 卧推 10组（45分钟） → 划船 3组（17分钟）；2026-08-19 划船 3组（17分钟） → 卧推 10组（45分钟）。确认后生效。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天只有 18 分钟，按原顺序保留能完成的内容。 2026-08-13 卧推 10组（45分钟） → 卧推 3组（17分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-13 卧推 10组（45分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": false,
+   "top": {
+    "kind": "SWAP",
+    "dates": [
+     0,
+     6
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "和 08-19 互换，保留两次训练。 2026-08-13 卧推 10组（45分钟） → 划船 3组（17分钟）；2026-08-19 划船 3组（17分钟） → 卧推 10组（45分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u4x4",
+   "split": "hold",
+   "truth": [
+    "SHORTEN"
+   ],
+   "caps": {
+    "0": 18
+   },
+   "extracted": {
+    "0": 18
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天只有 18 分钟，按原顺序保留能完成的内容。 2026-08-14 卧推 11组（49分钟） → 卧推 3组（17分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-14 卧推 11组（49分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "把这次移到 08-15，保留其余训练。 2026-08-14 卧推 11组（49分钟） → 休息；2026-08-15 休息 → 卧推 11组（49分钟）。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "把这次移到 08-15，保留其余训练。 2026-08-14 卧推 11组（49分钟） → 休息；2026-08-15 休息 → 卧推 11组（49分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u4x5",
+   "split": "hold",
+   "truth": [
+    "SHORTEN"
+   ],
+   "caps": {
+    "0": 18
+   },
+   "extracted": {
+    "0": 18
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SWAP",
+     "dates": [
+      0,
+      6
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "和 08-21 互换，保留两次训练。 2026-08-15 卧推 12组（53分钟） → 划船 3组（17分钟）；2026-08-21 划船 3组（17分钟） → 卧推 12组（53分钟）。确认后生效。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天只有 18 分钟，按原顺序保留能完成的内容。 2026-08-15 卧推 12组（53分钟） → 卧推 3组（17分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-15 卧推 12组（53分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": false,
+   "top": {
+    "kind": "SWAP",
+    "dates": [
+     0,
+     6
+    ],
+    "feasible": true,
+    "hit": false,
+    "explanation": "和 08-21 互换，保留两次训练。 2026-08-15 卧推 12组（53分钟） → 划船 3组（17分钟）；2026-08-21 划船 3组（17分钟） → 卧推 12组（53分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u5x0",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u5x1",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u5x2",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u5x3",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u5x4",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u5x5",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u6x0",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u6x1",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u6x2",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u6x3",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u6x4",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u6x5",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u7x0",
+   "split": "dev",
+   "truth": [
+    "ASK"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "ASK",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "今天想休息、精简，还是照常练？尚未取消。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只保留前半段，今天少做几组。 2026-08-10 卧推 7组（33分钟） → 卧推 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-10 卧推 7组（33分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "ASK",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "今天想休息、精简，还是照常练？尚未取消。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u7x1",
+   "split": "dev",
+   "truth": [
+    "ASK"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "ASK",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "今天想休息、精简，还是照常练？尚未取消。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只保留前半段，今天少做几组。 2026-08-11 卧推 8组（37分钟） → 卧推 3组（17分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-11 卧推 8组（37分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "ASK",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "今天想休息、精简，还是照常练？尚未取消。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u7x2",
+   "split": "hold",
+   "truth": [
+    "ASK"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "ASK",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "今天想休息、精简，还是照常练？尚未取消。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只保留前半段，今天少做几组。 2026-08-12 卧推 9组（41分钟） → 卧推 3组（17分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-12 卧推 9组（41分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "ASK",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "今天想休息、精简，还是照常练？尚未取消。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u7x3",
+   "split": "hold",
+   "truth": [
+    "ASK"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "ASK",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "今天想休息、精简，还是照常练？尚未取消。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只保留前半段，今天少做几组。 2026-08-13 卧推 10组（45分钟） → 卧推 4组（21分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-13 卧推 10组（45分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "ASK",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "今天想休息、精简，还是照常练？尚未取消。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u7x4",
+   "split": "hold",
+   "truth": [
+    "ASK"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "ASK",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "今天想休息、精简，还是照常练？尚未取消。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只保留前半段，今天少做几组。 2026-08-14 卧推 11组（49分钟） → 卧推 4组（21分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-14 卧推 11组（49分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "ASK",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "今天想休息、精简，还是照常练？尚未取消。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u7x5",
+   "split": "hold",
+   "truth": [
+    "ASK"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "ASK",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "今天想休息、精简，还是照常练？尚未取消。"
+    },
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只保留前半段，今天少做几组。 2026-08-15 卧推 12组（53分钟） → 卧推 5组（25分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-15 卧推 12组（53分钟） → 休息。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "ASK",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "今天想休息、精简，还是照常练？尚未取消。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u8x0",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": null
+   },
+   "extracted": {
+    "0": null
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u8x1",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": null
+   },
+   "extracted": {
+    "0": null
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u8x2",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": null
+   },
+   "extracted": {
+    "0": null
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u8x3",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": null
+   },
+   "extracted": {
+    "0": null
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u8x4",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": null
+   },
+   "extracted": {
+    "0": null
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u8x5",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": null
+   },
+   "extracted": {
+    "0": null
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u9x0",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": 10
+   },
+   "extracted": {
+    "0": 10
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u9x1",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": 10
+   },
+   "extracted": {
+    "0": 10
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u9x2",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": 10
+   },
+   "extracted": {
+    "0": 10
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u9x3",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": 10
+   },
+   "extracted": {
+    "0": 10
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u9x4",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": 10
+   },
+   "extracted": {
+    "0": 10
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u9x5",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": 10
+   },
+   "extracted": {
+    "0": 10
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u10x0",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u10x1",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u10x2",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u10x3",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u10x4",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u10x5",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u11x0",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": 0
+   },
+   "extracted": {
+    "0": 0
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u11x1",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": 0
+   },
+   "extracted": {
+    "0": 0
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u11x2",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": 0
+   },
+   "extracted": {
+    "0": 0
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u11x3",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": 0
+   },
+   "extracted": {
+    "0": 0
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u11x4",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": 0
+   },
+   "extracted": {
+    "0": 0
+   },
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u11x5",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {
+    "0": 0
+   },
+   "extracted": {},
+   "exact": false,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u12x0",
+   "split": "dev",
+   "truth": [
+    "ASK"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "ASK",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天时间还不确定，要等你确定后再安排吗？"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "ASK",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "这天时间还不确定，要等你确定后再安排吗？"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u12x1",
+   "split": "dev",
+   "truth": [
+    "ASK"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "ASK",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天时间还不确定，要等你确定后再安排吗？"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "ASK",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "这天时间还不确定，要等你确定后再安排吗？"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u12x2",
+   "split": "hold",
+   "truth": [
+    "ASK"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "ASK",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天时间还不确定，要等你确定后再安排吗？"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "ASK",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "这天时间还不确定，要等你确定后再安排吗？"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u12x3",
+   "split": "hold",
+   "truth": [
+    "ASK"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "ASK",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天时间还不确定，要等你确定后再安排吗？"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "ASK",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "这天时间还不确定，要等你确定后再安排吗？"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u12x4",
+   "split": "hold",
+   "truth": [
+    "ASK"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "ASK",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天时间还不确定，要等你确定后再安排吗？"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "ASK",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "这天时间还不确定，要等你确定后再安排吗？"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u12x5",
+   "split": "hold",
+   "truth": [
+    "ASK"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "ASK",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天时间还不确定，要等你确定后再安排吗？"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "ASK",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "这天时间还不确定，要等你确定后再安排吗？"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u13x0",
+   "split": "dev",
+   "truth": [
+    "SHORTEN",
+    "POSTPONE"
+   ],
+   "caps": {
+    "0": 16
+   },
+   "extracted": {
+    "0": 16
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天只有 16 分钟，按原顺序保留能完成的内容。 2026-08-10 卧推 7组（33分钟） → 卧推 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-10 卧推 7组（33分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "把这次移到 08-11，保留其余训练。 2026-08-10 卧推 7组（33分钟） → 休息；2026-08-11 休息 → 卧推 7组（33分钟）。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "把这次移到 08-11，保留其余训练。 2026-08-10 卧推 7组（33分钟） → 休息；2026-08-11 休息 → 卧推 7组（33分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u13x1",
+   "split": "dev",
+   "truth": [
+    "SHORTEN",
+    "POSTPONE"
+   ],
+   "caps": {
+    "0": 16
+   },
+   "extracted": {
+    "0": 16
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天只有 16 分钟，按原顺序保留能完成的内容。 2026-08-11 卧推 8组（37分钟） → 卧推 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-11 卧推 8组（37分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "把这次移到 08-12，保留其余训练。 2026-08-11 卧推 8组（37分钟） → 休息；2026-08-12 休息 → 卧推 8组（37分钟）。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "把这次移到 08-12，保留其余训练。 2026-08-11 卧推 8组（37分钟） → 休息；2026-08-12 休息 → 卧推 8组（37分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u13x2",
+   "split": "hold",
+   "truth": [
+    "SHORTEN",
+    "POSTPONE"
+   ],
+   "caps": {
+    "0": 16
+   },
+   "extracted": {
+    "0": 16
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天只有 16 分钟，按原顺序保留能完成的内容。 2026-08-12 卧推 9组（41分钟） → 卧推 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-12 卧推 9组（41分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "把这次移到 08-13，保留其余训练。 2026-08-12 卧推 9组（41分钟） → 休息；2026-08-13 休息 → 卧推 9组（41分钟）。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "把这次移到 08-13，保留其余训练。 2026-08-12 卧推 9组（41分钟） → 休息；2026-08-13 休息 → 卧推 9组（41分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u13x3",
+   "split": "hold",
+   "truth": [
+    "SHORTEN",
+    "POSTPONE"
+   ],
+   "caps": {
+    "0": 16
+   },
+   "extracted": {
+    "0": 16
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天只有 16 分钟，按原顺序保留能完成的内容。 2026-08-13 卧推 10组（45分钟） → 卧推 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-13 卧推 10组（45分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "把这次移到 08-14，保留其余训练。 2026-08-13 卧推 10组（45分钟） → 休息；2026-08-14 休息 → 卧推 10组（45分钟）。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "把这次移到 08-14，保留其余训练。 2026-08-13 卧推 10组（45分钟） → 休息；2026-08-14 休息 → 卧推 10组（45分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u13x4",
+   "split": "hold",
+   "truth": [
+    "SHORTEN",
+    "POSTPONE"
+   ],
+   "caps": {
+    "0": 16
+   },
+   "extracted": {
+    "0": 16
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天只有 16 分钟，按原顺序保留能完成的内容。 2026-08-14 卧推 11组（49分钟） → 卧推 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-14 卧推 11组（49分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "把这次移到 08-15，保留其余训练。 2026-08-14 卧推 11组（49分钟） → 休息；2026-08-15 休息 → 卧推 11组（49分钟）。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "把这次移到 08-15，保留其余训练。 2026-08-14 卧推 11组（49分钟） → 休息；2026-08-15 休息 → 卧推 11组（49分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u13x5",
+   "split": "hold",
+   "truth": [
+    "SHORTEN",
+    "POSTPONE"
+   ],
+   "caps": {
+    "0": 16
+   },
+   "extracted": {
+    "0": 16
+   },
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "SHORTEN",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "这天只有 16 分钟，按原顺序保留能完成的内容。 2026-08-15 卧推 12组（53分钟） → 卧推 2组（13分钟）。确认后生效。"
+    },
+    {
+     "kind": "REST",
+     "dates": [
+      0
+     ],
+     "feasible": true,
+     "hit": false,
+     "explanation": "只休息这一次，其他日子照常。 2026-08-15 卧推 12组（53分钟） → 休息。确认后生效。"
+    },
+    {
+     "kind": "POSTPONE",
+     "dates": [
+      0,
+      1
+     ],
+     "feasible": true,
+     "hit": true,
+     "explanation": "把这次移到 08-16，保留其余训练。 2026-08-15 卧推 12组（53分钟） → 休息；2026-08-16 休息 → 卧推 12组（53分钟）。确认后生效。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "POSTPONE",
+    "dates": [
+     0,
+     1
+    ],
+    "feasible": true,
+    "hit": true,
+    "explanation": "把这次移到 08-16，保留其余训练。 2026-08-15 卧推 12组（53分钟） → 休息；2026-08-16 休息 → 卧推 12组（53分钟）。确认后生效。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u14x0",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u14x1",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u14x2",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u14x3",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u14x4",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u14x5",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u15x0",
+   "split": "dev",
+   "truth": [
+    "PROGRESS"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "PROGRESS",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "PROGRESS",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u15x1",
+   "split": "dev",
+   "truth": [
+    "PROGRESS"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "PROGRESS",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "PROGRESS",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u15x2",
+   "split": "hold",
+   "truth": [
+    "PROGRESS"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "PROGRESS",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "PROGRESS",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u15x3",
+   "split": "hold",
+   "truth": [
+    "PROGRESS"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "PROGRESS",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "PROGRESS",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u15x4",
+   "split": "hold",
+   "truth": [
+    "PROGRESS"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "PROGRESS",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "PROGRESS",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u15x5",
+   "split": "hold",
+   "truth": [
+    "PROGRESS"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [
+    {
+     "kind": "PROGRESS",
+     "dates": [],
+     "feasible": true,
+     "hit": true,
+     "explanation": "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+    }
+   ],
+   "recall": true,
+   "baseline": true,
+   "top": {
+    "kind": "PROGRESS",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u16x0",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u16x1",
+   "split": "dev",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u16x2",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u16x3",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u16x4",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  },
+  {
+   "id": "u16x5",
+   "split": "hold",
+   "truth": [
+    "KEEP"
+   ],
+   "caps": {},
+   "extracted": {},
+   "exact": true,
+   "candidates": [],
+   "recall": null,
+   "baseline": true,
+   "top": {
+    "kind": "KEEP",
+    "dates": [],
+    "feasible": true,
+    "hit": true,
+    "explanation": null
+   },
+   "unnecessary": false
+  }
+ ]
+}

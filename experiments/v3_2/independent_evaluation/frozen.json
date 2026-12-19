@@ -1,0 +1,2762 @@
+[
+ {
+  "id": "u0x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "延期",
+  "text": "今天没去训练，明天有空",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   3,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "POSTPONE"
+  ],
+  "offsets": [
+   0,
+   1
+  ],
+  "caps": {}
+ },
+ {
+  "id": "u0x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "延期",
+  "text": "今天没练，明天可以正常练",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   4,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "POSTPONE"
+  ],
+  "offsets": [
+   0,
+   1
+  ],
+  "caps": {}
+ },
+ {
+  "id": "u0x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "延期",
+  "text": "今天训练没去成，明天有时间",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   4,
+   5,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "POSTPONE"
+  ],
+  "offsets": [
+   0,
+   1
+  ],
+  "caps": {}
+ },
+ {
+  "id": "u0x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "延期",
+  "text": "今天没去健身房，明天有空",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   4,
+   6,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "POSTPONE"
+  ],
+  "offsets": [
+   0,
+   1
+  ],
+  "caps": {}
+ },
+ {
+  "id": "u0x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "延期",
+  "text": "今天没去健身，明天能正常练",
+  "layout": [
+   11,
+   0,
+   0,
+   0,
+   4,
+   7,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "POSTPONE"
+  ],
+  "offsets": [
+   0,
+   1
+  ],
+  "caps": {}
+ },
+ {
+  "id": "u0x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "延期",
+  "text": "今天没练了，明天有时间",
+  "layout": [
+   12,
+   0,
+   0,
+   0,
+   4,
+   3,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "POSTPONE"
+  ],
+  "offsets": [
+   0,
+   1
+  ],
+  "caps": {}
+ },
+ {
+  "id": "u1x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "调换",
+  "text": "今天开会最多17分钟",
+  "layout": [
+   7,
+   0,
+   0,
+   2,
+   0,
+   4,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SWAP"
+  ],
+  "offsets": [
+   0,
+   3
+  ],
+  "caps": {
+   "0": 17
+  }
+ },
+ {
+  "id": "u1x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "调换",
+  "text": "今天只有十七分钟",
+  "layout": [
+   8,
+   0,
+   0,
+   2,
+   0,
+   5,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SWAP"
+  ],
+  "offsets": [
+   0,
+   3
+  ],
+  "caps": {
+   "0": 17
+  }
+ },
+ {
+  "id": "u1x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "调换",
+  "text": "今天只挤得出17分钟",
+  "layout": [
+   9,
+   0,
+   0,
+   2,
+   5,
+   6,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SWAP"
+  ],
+  "offsets": [
+   0,
+   3
+  ],
+  "caps": {
+   "0": 17
+  }
+ },
+ {
+  "id": "u1x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "调换",
+  "text": "今天能练17分钟",
+  "layout": [
+   10,
+   0,
+   0,
+   2,
+   5,
+   7,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SWAP"
+  ],
+  "offsets": [
+   0,
+   3
+  ],
+  "caps": {
+   "0": 17
+  }
+ },
+ {
+  "id": "u1x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "调换",
+  "text": "今天临时开会就剩17分钟",
+  "layout": [
+   11,
+   0,
+   0,
+   2,
+   5,
+   3,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SWAP"
+  ],
+  "offsets": [
+   0,
+   3
+  ],
+  "caps": {
+   "0": 17
+  }
+ },
+ {
+  "id": "u1x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "调换",
+  "text": "今天腾出17分钟",
+  "layout": [
+   12,
+   0,
+   0,
+   2,
+   5,
+   4,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SWAP"
+  ],
+  "offsets": [
+   0,
+   3
+  ],
+  "caps": {
+   "0": 17
+  }
+ },
+ {
+  "id": "u2x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "多日",
+  "text": "今天只有15分钟后天只有13分钟",
+  "layout": [
+   7,
+   0,
+   6,
+   0,
+   0,
+   5,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN"
+  ],
+  "offsets": [
+   0,
+   2
+  ],
+  "caps": {
+   "0": 15,
+   "2": 13
+  }
+ },
+ {
+  "id": "u2x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "多日",
+  "text": "今天最多练15分钟，后天只有13分钟",
+  "layout": [
+   8,
+   0,
+   7,
+   0,
+   0,
+   6,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN"
+  ],
+  "offsets": [
+   0,
+   2
+  ],
+  "caps": {
+   "0": 15,
+   "2": 13
+  }
+ },
+ {
+  "id": "u2x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "多日",
+  "text": "今天限时15分钟，后天剩13分钟",
+  "layout": [
+   9,
+   0,
+   8,
+   0,
+   6,
+   7,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN"
+  ],
+  "offsets": [
+   0,
+   2
+  ],
+  "caps": {
+   "0": 15,
+   "2": 13
+  }
+ },
+ {
+  "id": "u2x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "多日",
+  "text": "今天挤出15分钟后天能练13分钟",
+  "layout": [
+   10,
+   0,
+   9,
+   0,
+   6,
+   3,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN"
+  ],
+  "offsets": [
+   0,
+   2
+  ],
+  "caps": {
+   "0": 15,
+   "2": 13
+  }
+ },
+ {
+  "id": "u2x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "多日",
+  "text": "今天一刻钟时间，后天限时13分钟",
+  "layout": [
+   11,
+   0,
+   10,
+   0,
+   6,
+   4,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN"
+  ],
+  "offsets": [
+   0,
+   2
+  ],
+  "caps": {
+   "0": 15,
+   "2": 13
+  }
+ },
+ {
+  "id": "u2x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "多日",
+  "text": "今天只空出十五分钟，后天只有十三分钟",
+  "layout": [
+   12,
+   0,
+   11,
+   0,
+   6,
+   5,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN"
+  ],
+  "offsets": [
+   0,
+   2
+  ],
+  "caps": {
+   "0": 15,
+   "2": 13
+  }
+ },
+ {
+  "id": "u3x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "顺延",
+  "text": "今天没练，明天有空补",
+  "layout": [
+   7,
+   4,
+   0,
+   0,
+   0,
+   6,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "RESCHEDULE"
+  ],
+  "offsets": [
+   0,
+   1,
+   2
+  ],
+  "caps": {}
+ },
+ {
+  "id": "u3x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "顺延",
+  "text": "今天没有训练，明天有时间",
+  "layout": [
+   8,
+   5,
+   0,
+   0,
+   0,
+   7,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "RESCHEDULE"
+  ],
+  "offsets": [
+   0,
+   1,
+   2
+  ],
+  "caps": {}
+ },
+ {
+  "id": "u3x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "顺延",
+  "text": "今天没去训练，明天能正常练",
+  "layout": [
+   9,
+   6,
+   0,
+   0,
+   7,
+   3,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "RESCHEDULE"
+  ],
+  "offsets": [
+   0,
+   1,
+   2
+  ],
+  "caps": {}
+ },
+ {
+  "id": "u3x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "顺延",
+  "text": "今天没练，明天有时间补",
+  "layout": [
+   10,
+   7,
+   0,
+   0,
+   7,
+   4,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "RESCHEDULE"
+  ],
+  "offsets": [
+   0,
+   1,
+   2
+  ],
+  "caps": {}
+ },
+ {
+  "id": "u3x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "顺延",
+  "text": "今天没去健身，明天有空",
+  "layout": [
+   11,
+   8,
+   0,
+   0,
+   7,
+   5,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "RESCHEDULE"
+  ],
+  "offsets": [
+   0,
+   1,
+   2
+  ],
+  "caps": {}
+ },
+ {
+  "id": "u3x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "顺延",
+  "text": "今天没练成，明天可以正常练",
+  "layout": [
+   12,
+   9,
+   0,
+   0,
+   7,
+   6,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "RESCHEDULE"
+  ],
+  "offsets": [
+   0,
+   1,
+   2
+  ],
+  "caps": {}
+ },
+ {
+  "id": "u4x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "疲劳限时",
+  "text": "今天很累只有18分钟",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   7,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN"
+  ],
+  "offsets": [
+   0
+  ],
+  "caps": {
+   "0": 18
+  }
+ },
+ {
+  "id": "u4x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "疲劳限时",
+  "text": "我今天太累了，只有十八分钟",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN"
+  ],
+  "offsets": [
+   0
+  ],
+  "caps": {
+   "0": 18
+  }
+ },
+ {
+  "id": "u4x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "疲劳限时",
+  "text": "疲惫，今天最多18分钟",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   4,
+   4,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN"
+  ],
+  "offsets": [
+   0
+  ],
+  "caps": {
+   "0": 18
+  }
+ },
+ {
+  "id": "u4x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "疲劳限时",
+  "text": "增肌期今天很累还能练18分钟",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   4,
+   5,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN"
+  ],
+  "offsets": [
+   0
+  ],
+  "caps": {
+   "0": 18
+  }
+ },
+ {
+  "id": "u4x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "疲劳限时",
+  "text": "今天好累仅剩18分钟",
+  "layout": [
+   11,
+   0,
+   0,
+   0,
+   4,
+   6,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN"
+  ],
+  "offsets": [
+   0
+  ],
+  "caps": {
+   "0": 18
+  }
+ },
+ {
+  "id": "u4x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "疲劳限时",
+  "text": "今天疲劳只腾出18分钟",
+  "layout": [
+   12,
+   0,
+   0,
+   0,
+   4,
+   7,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN"
+  ],
+  "offsets": [
+   0
+  ],
+  "caps": {
+   "0": 18
+  }
+ },
+ {
+  "id": "u5x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "不调整",
+  "text": "先别改，今天有点忙",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   3,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u5x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "不调整",
+  "text": "今天不改计划",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   4,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u5x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "不调整",
+  "text": "有事但不用调整",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   5,
+   5,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u5x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "不调整",
+  "text": "今天不要调整",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   5,
+   6,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u5x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "不调整",
+  "text": "只是聊聊，心情不好",
+  "layout": [
+   11,
+   0,
+   0,
+   0,
+   5,
+   7,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u5x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "不调整",
+  "text": "临时出差不用改",
+  "layout": [
+   12,
+   0,
+   0,
+   0,
+   5,
+   3,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u6x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "反转",
+  "text": "不想练但练完特别舒服",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   4,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u6x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "反转",
+  "text": "今天原本不想动，已经练了",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   5,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u6x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "反转",
+  "text": "没动力但训练结束了",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   6,
+   6,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u6x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "反转",
+  "text": "今天不太想练可还是练完了",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   6,
+   7,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u6x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "反转",
+  "text": "开始不想练，现在练完感觉好",
+  "layout": [
+   11,
+   0,
+   0,
+   0,
+   6,
+   3,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u6x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "反转",
+  "text": "之前不想动但练完了",
+  "layout": [
+   12,
+   0,
+   0,
+   0,
+   6,
+   4,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u7x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "咨询",
+  "text": "今天不想动",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   5,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "ASK"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u7x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "咨询",
+  "text": "今天没动力不想练",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   6,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "ASK"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u7x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "咨询",
+  "text": "今天想瘫着",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   7,
+   7,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "ASK"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u7x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "咨询",
+  "text": "我不太想练",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   7,
+   3,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "ASK"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u7x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "咨询",
+  "text": "今天没心思训练",
+  "layout": [
+   11,
+   0,
+   0,
+   0,
+   7,
+   4,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "ASK"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u7x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "咨询",
+  "text": "今天不太想动",
+  "layout": [
+   12,
+   0,
+   0,
+   0,
+   7,
+   5,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "ASK"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u8x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "纠正",
+  "text": "刚才说错，今天有空",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   6,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": null
+  }
+ },
+ {
+  "id": "u8x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "纠正",
+  "text": "更正今天可以正常练",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   7,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": null
+  }
+ },
+ {
+  "id": "u8x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "纠正",
+  "text": "我改口了，今天能正常练",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   4,
+   3,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": null
+  }
+ },
+ {
+  "id": "u8x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "纠正",
+  "text": "说错了今天有时间",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   4,
+   4,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": null
+  }
+ },
+ {
+  "id": "u8x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "纠正",
+  "text": "更正，今天有空",
+  "layout": [
+   11,
+   0,
+   0,
+   0,
+   4,
+   5,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": null
+  }
+ },
+ {
+  "id": "u8x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "纠正",
+  "text": "今天照常训练，说错了",
+  "layout": [
+   12,
+   0,
+   0,
+   0,
+   4,
+   6,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": null
+  }
+ },
+ {
+  "id": "u9x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "休息",
+  "text": "休息日今天只有10分钟",
+  "layout": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   7,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": 10
+  }
+ },
+ {
+  "id": "u9x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "休息",
+  "text": "今天最多10分钟",
+  "layout": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": 10
+  }
+ },
+ {
+  "id": "u9x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "休息",
+  "text": "今天只有十分钟",
+  "layout": [
+   0,
+   0,
+   0,
+   0,
+   5,
+   4,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": 10
+  }
+ },
+ {
+  "id": "u9x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "休息",
+  "text": "今天开会只剩10分钟",
+  "layout": [
+   0,
+   0,
+   0,
+   0,
+   5,
+   5,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": 10
+  }
+ },
+ {
+  "id": "u9x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "休息",
+  "text": "今天限时10分钟",
+  "layout": [
+   0,
+   0,
+   0,
+   0,
+   5,
+   6,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": 10
+  }
+ },
+ {
+  "id": "u9x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "休息",
+  "text": "今天能练10分钟",
+  "layout": [
+   0,
+   0,
+   0,
+   0,
+   5,
+   7,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": 10
+  }
+ },
+ {
+  "id": "u10x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "情绪",
+  "text": "我今天心情很好",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   3,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u10x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "情绪",
+  "text": "今天挺开心",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   4,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u10x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "情绪",
+  "text": "见到朋友很开心",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   6,
+   5,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u10x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "情绪",
+  "text": "心情不错哦",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   6,
+   6,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u10x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "情绪",
+  "text": "最近有点沮丧",
+  "layout": [
+   11,
+   0,
+   0,
+   0,
+   6,
+   7,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u10x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "情绪",
+  "text": "今天很高兴",
+  "layout": [
+   12,
+   0,
+   0,
+   0,
+   6,
+   3,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u11x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "受限",
+  "text": "今天没有时间",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   4,
+   0
+  ],
+  "locks": [
+   0
+  ],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": 0
+  }
+ },
+ {
+  "id": "u11x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "受限",
+  "text": "今天没时间",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   5,
+   3
+  ],
+  "locks": [
+   0
+  ],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": 0
+  }
+ },
+ {
+  "id": "u11x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "受限",
+  "text": "今天没空",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   7,
+   6,
+   0
+  ],
+  "locks": [
+   0
+  ],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": 0
+  }
+ },
+ {
+  "id": "u11x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "受限",
+  "text": "今天完全没时间",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   7,
+   7,
+   3
+  ],
+  "locks": [
+   0
+  ],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": 0
+  }
+ },
+ {
+  "id": "u11x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "受限",
+  "text": "今天没有空",
+  "layout": [
+   11,
+   0,
+   0,
+   0,
+   7,
+   3,
+   5
+  ],
+  "locks": [
+   0
+  ],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": 0
+  }
+ },
+ {
+  "id": "u11x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "受限",
+  "text": "今天一点时间也没有",
+  "layout": [
+   12,
+   0,
+   0,
+   0,
+   7,
+   4,
+   3
+  ],
+  "locks": [
+   0
+  ],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {
+   "0": 0
+  }
+ },
+ {
+  "id": "u12x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "不确定",
+  "text": "明天看情况",
+  "layout": [
+   7,
+   4,
+   0,
+   0,
+   0,
+   5,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "ASK"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u12x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "不确定",
+  "text": "明天还不确定",
+  "layout": [
+   8,
+   5,
+   0,
+   0,
+   0,
+   6,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "ASK"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u12x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "不确定",
+  "text": "明天时间说不准",
+  "layout": [
+   9,
+   6,
+   0,
+   0,
+   4,
+   7,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "ASK"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u12x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "不确定",
+  "text": "明天还不确定忙不忙",
+  "layout": [
+   10,
+   7,
+   0,
+   0,
+   4,
+   3,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "ASK"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u12x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "不确定",
+  "text": "明天要不要练看情况",
+  "layout": [
+   11,
+   8,
+   0,
+   0,
+   4,
+   4,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "ASK"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u12x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "不确定",
+  "text": "明天能练多久还不确定",
+  "layout": [
+   12,
+   9,
+   0,
+   0,
+   4,
+   5,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "ASK"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u13x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "多解",
+  "text": "今天只有16分钟",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   6,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN",
+   "POSTPONE"
+  ],
+  "offsets": [
+   0
+  ],
+  "caps": {
+   "0": 16
+  }
+ },
+ {
+  "id": "u13x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "多解",
+  "text": "今天最多练16分钟",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   7,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN",
+   "POSTPONE"
+  ],
+  "offsets": [
+   0
+  ],
+  "caps": {
+   "0": 16
+  }
+ },
+ {
+  "id": "u13x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "多解",
+  "text": "今天剩16分钟",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   5,
+   3,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN",
+   "POSTPONE"
+  ],
+  "offsets": [
+   0
+  ],
+  "caps": {
+   "0": 16
+  }
+ },
+ {
+  "id": "u13x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "多解",
+  "text": "今天有十六分钟",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   5,
+   4,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN",
+   "POSTPONE"
+  ],
+  "offsets": [
+   0
+  ],
+  "caps": {
+   "0": 16
+  }
+ },
+ {
+  "id": "u13x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "多解",
+  "text": "今天能练16分钟",
+  "layout": [
+   11,
+   0,
+   0,
+   0,
+   5,
+   5,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN",
+   "POSTPONE"
+  ],
+  "offsets": [
+   0
+  ],
+  "caps": {
+   "0": 16
+  }
+ },
+ {
+  "id": "u13x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "多解",
+  "text": "今天只挤出16分钟",
+  "layout": [
+   12,
+   0,
+   0,
+   0,
+   5,
+   6,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "SHORTEN",
+   "POSTPONE"
+  ],
+  "offsets": [
+   0
+  ],
+  "caps": {
+   "0": 16
+  }
+ },
+ {
+  "id": "u14x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "偏好冲突",
+  "text": "我以前爱早练，现在不喜欢早上训练，先别改",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   7,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u14x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "偏好冲突",
+  "text": "习惯夜跑但不想晚上练，不用改",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u14x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "偏好冲突",
+  "text": "平常早起，最近喜欢下午，不改计划",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   6,
+   4,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u14x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "偏好冲突",
+  "text": "虽然爱夜练但现在喜欢中午，先别改",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   6,
+   5,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u14x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "偏好冲突",
+  "text": "常常早练，我更喜欢晚上，别调整",
+  "layout": [
+   11,
+   0,
+   0,
+   0,
+   6,
+   6,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u14x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "偏好冲突",
+  "text": "平时晚上打卡，今天想早练，不用调整",
+  "layout": [
+   12,
+   0,
+   0,
+   0,
+   6,
+   7,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u15x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "进阶",
+  "text": "最近卧推挺顺",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   3,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "progress",
+  "acts": [
+   "PROGRESS"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u15x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "进阶",
+  "text": "今天卧推手感好",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   4,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "progress",
+  "acts": [
+   "PROGRESS"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u15x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "进阶",
+  "text": "推起来轻松多了",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   7,
+   5,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "progress",
+  "acts": [
+   "PROGRESS"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u15x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "进阶",
+  "text": "这阵子卧推有余力",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   7,
+   6,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "progress",
+  "acts": [
+   "PROGRESS"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u15x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "进阶",
+  "text": "我推胸状态不错",
+  "layout": [
+   11,
+   0,
+   0,
+   0,
+   7,
+   7,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "progress",
+  "acts": [
+   "PROGRESS"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u15x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "进阶",
+  "text": "这几天卧推很稳",
+  "layout": [
+   12,
+   0,
+   0,
+   0,
+   7,
+   3,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "progress",
+  "acts": [
+   "PROGRESS"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u16x0",
+  "split": "dev",
+  "date": "2026-08-10",
+  "kind": "单次",
+  "text": "卧推比上次多做了2次",
+  "layout": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   4,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u16x1",
+  "split": "dev",
+  "date": "2026-08-11",
+  "kind": "单次",
+  "text": "今天卧推多做两个",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   0,
+   5,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u16x2",
+  "split": "hold",
+  "date": "2026-08-12",
+  "kind": "单次",
+  "text": "卧推比计划多做1个",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   4,
+   6,
+   0
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u16x3",
+  "split": "hold",
+  "date": "2026-08-13",
+  "kind": "单次",
+  "text": "今天多推了一下",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   4,
+   7,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u16x4",
+  "split": "hold",
+  "date": "2026-08-14",
+  "kind": "单次",
+  "text": "这次卧推多做了一次",
+  "layout": [
+   11,
+   0,
+   0,
+   0,
+   4,
+   3,
+   5
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ },
+ {
+  "id": "u16x5",
+  "split": "hold",
+  "date": "2026-08-15",
+  "kind": "单次",
+  "text": "卧推最后多做了两下",
+  "layout": [
+   12,
+   0,
+   0,
+   0,
+   4,
+   4,
+   3
+  ],
+  "locks": [],
+  "done": [],
+  "pair": false,
+  "prior": "none",
+  "acts": [
+   "KEEP"
+  ],
+  "offsets": [],
+  "caps": {}
+ }
+]
