@@ -1,10 +1,16 @@
-<h1 align="center">Evolve 2.0</h1>
+<h1 align="center">Evolve 2.1</h1>
 
 <p align="center"><strong>练完了，随口记一笔。</strong></p>
 
 <p align="center">
   一个有长期记忆的 AI 私人教练。记住你练了什么，也记住你为什么停下来。
 </p>
+
+**V2.1 本地实验版** · 在每周复盘或记忆页的「教练对我的了解」查看行为依据，选择采纳、拒绝、纠正或关闭学习。明确偏好优先，计划变更仍需确认。
+
+[验收与复现](docs/v2_1/06_final_evaluation.md) · [模型选型](docs/v2_1/02_llm_model_selection.md) · [行为学习](docs/v2_1/03_behavior_learning_design.md) · [个性化消融](docs/v2_1/04_personalization_ablation.md)
+
+独立合成测试集严格通过 129/180，原版为 108/180。旧 342 题继续全部通过。两套题的评分和分布不同，均不代表真实用户表现。
 
 <p align="center">
   <a href="docs/screenshots/home.png"><img src="docs/screenshots/home.png" width="30%" alt="Evolve 首页，画作上的语音记一笔、今日计划和总计划"></a>
