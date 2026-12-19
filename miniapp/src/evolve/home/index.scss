@@ -95,10 +95,11 @@
     gap: 30px;
     button {
       width: 48%;
+      min-height: 155px;
       padding: 26px 18px 26px 30px;
       justify-content: space-between;
       text-align: left;
-      font-size: 42px;
+      font-size: 34px;
       font-weight: 700;
       border-radius: 30px;
       image, taro-image-core { width: 30px; height: 30px; flex-shrink: 0; }
@@ -107,7 +108,7 @@
       display: block;
       margin-top: 4px;
       color: #ffdb90;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 500;
       max-width: 235px;
       overflow: hidden;
