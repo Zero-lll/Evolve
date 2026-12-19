@@ -1,10 +1,14 @@
-<h1 align="center">Evolve 3.1</h1>
+<h1 align="center">Evolve 3.2</h1>
 
 <p align="center"><strong>练完了，随口记一笔。</strong></p>
 
 <p align="center">
   一个有长期记忆的 AI 私人教练。记住你练了什么，也记住你为什么停下来。
 </p>
+
+**V3.2 · 本地验证版**　同日记录相同动作时，可以选择追加组、更正原记录、另一次训练或取消。自动调整会检查其他可编辑训练日的限时。102 条规划挑战中留出 68 条，原本地首选命中 57 条，新排序命中 55 条，保留原首选顺序。未开放公网服务。
+
+[验收与限制](docs/v3_2/08_acceptance_report.md) · [商业模型对照](docs/v3_2/02_agent_optimization.md) · [训练一致性](docs/v3_2/04_training_data_consistency.md) · [微信初验](docs/v3_2/05_wechat_device_test.md) · [云端评估](docs/v3_2/06_cloudbase_feasibility.md)
 
 **V3.1 阶段存档 · 从记录到调期**　[阶段技术记录与验收结果](docs/product/adaptive-checkpoint.md) · [本地启动](docs/getting-started.md#showcase)
 

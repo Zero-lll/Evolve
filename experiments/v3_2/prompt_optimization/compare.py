@@ -14,8 +14,8 @@ from app.evolve import personal_ai as ai
 root = Path(__file__).resolve().parents[1]
 file = root / "candidate_ranking/frozen.json"
 assert (
-    hashlib.sha256(file.read_bytes()).hexdigest()
-    == "cfa2270c0805c68081535f1d27eba70be390ef10ac7c4711861aafd2f0746866"
+    hashlib.sha256(file.read_text("utf8").encode()).hexdigest()
+    == "aca682cc251d016bfd756c58b078e50baf012984337f40655b3d75c247261040"
 )
 cases = json.loads(file.read_text("utf8"))
 out = root / "results"

@@ -4,6 +4,8 @@
 
 本机未找到已安装的微信开发者工具。miniapp/project.config.json 由游客模板生成，仅供本地导入，开启域名校验。默认 API 回环地址不可用于手机。进入 miniapp，测试、正式分别配置独立的 TARO_APP_API_BASE_URL（带 /api/v1 的 HTTPS 地址）和本机 AppID，运行 node scripts/build-weapp.mjs 和 node scripts/check-device.mjs --device。未通过不可当作真机包。后台绑定请求、上传及下载域名，核对微信登录 code 换取会话及账号归属，密钥只存服务端。先填写隐私指引和录音用途，首次使用前确认授权，拒绝后从设置重开。游客模式不能验证登录和正式权限。
 
+本轮 Taro 3.2.0 标记构建成功，27 个 JS 文件通过原契约检查。目录主包 707393 字节，evolve 分包 72115 字节，共 779508 字节。游客配置的 deviceReady 为 false。本人微信扫码、测试 AppID、合法后端与真机权限未验。构建标记表示产品版本。
+
 ## 25 分钟脚本
 
 1. 0–4 分钟。本人扫码进入开发者工具，导入 miniapp，选测试 AppID。真机预览，第一次登录、创建计划，重开仍是同账号。

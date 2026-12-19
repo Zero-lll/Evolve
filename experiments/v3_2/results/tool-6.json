@@ -1,0 +1,44 @@
+{
+ "i": 6,
+ "protocol": true,
+ "args": true,
+ "ok": true,
+ "trace": [
+  {
+   "id": "0d61a84af33e46ed804f4c62ee2039f1",
+   "model": "deepseek-v4.1-flash-1214",
+   "task": "plan",
+   "prompt": "evolve-3.1.3",
+   "status": "ok",
+   "mode": "api",
+   "reserved": 7879,
+   "http": 200,
+   "served": "deepseek-v4.1-flash-1214",
+   "inputs": 365,
+   "outputs": 38,
+   "cached": 0,
+   "estimated_micro_cny": 1915,
+   "reasoning": 0,
+   "ms": 3688.8
+  },
+  {
+   "id": "954898e54aaa4b9487775137615d8655",
+   "model": "deepseek-v4.1-flash-1214",
+   "task": "plan",
+   "prompt": "evolve-3.1.3",
+   "status": "ok",
+   "mode": "api",
+   "reserved": 7846,
+   "http": 200,
+   "served": "deepseek-v4.1-flash-1214",
+   "inputs": 188,
+   "outputs": 7,
+   "cached": 0,
+   "estimated_micro_cny": 802,
+   "reasoning": 0,
+   "ms": 2232.4
+  }
+ ],
+ "arguments": "{\"scope\": \"self\"}",
+ "raw": "{\"choice\":\"C2\"}"
+}
