@@ -6,11 +6,9 @@
   一个有长期记忆的 AI 私人教练。记住你练了什么，也记住你为什么停下来。
 </p>
 
-**V2.1 本地实验版** · 在每周复盘或记忆页的「教练对我的了解」查看行为依据，选择采纳、拒绝、纠正或关闭学习。明确偏好优先，计划变更仍需确认。
+**V2.1 · 由你确认的行为偏好**　如果最近几次训练都在晚上，教练会先问你是否喜欢晚练。采纳后，下一练建议才会优先考虑晚上。之后告诉它「我现在喜欢早上练」，新偏好就会优先。
 
-[验收与复现](docs/v2_1/06_final_evaluation.md) · [模型选型](docs/v2_1/02_llm_model_selection.md) · [行为学习](docs/v2_1/03_behavior_learning_design.md) · [个性化消融](docs/v2_1/04_personalization_ablation.md)
-
-独立合成测试集严格通过 129/180，原版为 108/180。旧 342 题继续全部通过。两套题的评分和分布不同，均不代表真实用户表现。
+[阶段验收](docs/v2_1/06_final_evaluation.md) · [行为学习](docs/v2_1/03_behavior_learning_design.md) · [模型选型](docs/v2_1/02_llm_model_selection.md) · [实验数据](experiments/v2_1/results/)
 
 <p align="center">
   <a href="docs/screenshots/home.png"><img src="docs/screenshots/home.png" width="30%" alt="Evolve 首页，画作上的语音记一笔、今日计划和总计划"></a>
@@ -41,7 +39,27 @@
 
 [三分钟体验脚本](docs/product/README.md) · [正式 H5 的三套合成身份](docs/getting-started.md#showcase) · [长期记忆架构](docs/architecture/README.md) · [项目案例与面试素材](docs/portfolio/README.md)
 
-### 这次升级如何验证
+## V2.1 阶段记录
+
+在「每周复盘」或记忆页的「教练对我的了解」里打开「从行为中学习」，可以查看支持与反向证据，采纳、拒绝、纠正或关闭学习。教练区分建议已展示、主动确认、采纳和实际完成。计划变更仍需单独确认。
+
+### 和 V2.0 相比，有哪些变化？
+
+| 同一批合成数据上的评测 | V2.0 | V2.1 |
+|---|---:|---:|
+| [独立测试严格通过](docs/v2_1/01_generalization_benchmark.md) | 108/180 | **129/180** |
+| 事实级 F1（规则估计） | 62.20% | 69.97% |
+| 无关引用或输出率 | 15.56% | 8.33% |
+| [旧题中时间和地点回答完全相同](experiments/v2_1/results/legacy_audit.json) | 18/18 组 | 0/18 组 |
+| 旧题按原标准回归 | 342/342 | 342/342 |
+
+新题共 360 道，开发集和独立测试集各 180 道。两套评测的题型和评分标准不同，结果仅适用于合成数据。[决策类仍有 20 题未通过](docs/v2_1/05_badcase_iterations.md)，其中 10 题没有直接回答计划周频，另外 10 题的建议或澄清与评分要求的回答类型不符。
+
+- **模型选型**　比较两种本地量化模型、三种配置和六条架构路径后，保留规则、数据库查询与受控工具。商业模型仅做调研。
+- **个性化验证**　[七组离线消融](docs/v2_1/04_personalization_ablation.md)覆盖 60 名模拟用户。[8 个合成账号的服务回放](experiments/v2_1/results/product.json)验证了确认前、采纳后和明确更正后的建议变化。真实用户效果尚待验证。
+- **本地验收**　后端 Evolve 测试 60 项、前端测试 366 项均通过。TypeScript 检查与 H5 构建通过，构建仍有两条体积警告。使用 Python 3 在仓库根目录运行 `python experiments/v2_1/verify.py` 可离线核对冻结数据、回放结果和报告链接。
+
+### V2.0 历史基线
 
 - 在 24 个合成用户、1,241 次交互中按身份留出 18 人。冻结测试的 342 道问题中，[基线](experiments/results/baseline_test.json)通过 216 道，[V2](experiments/results/final_test.json)通过 342 道。这些问题共享 19 类模板，尚不能说明真实人群的准确率。
 - [小模型生成对照](experiments/results/ablation_test.json)里表现最佳的两组只答对 21/126。正式版的私人教练用本地语音识别、结构化数据、可选向量检索和受控工具给出回答。具体数字和计划执行都要有可核对的依据。
@@ -82,7 +100,7 @@
 
 | 想做什么 | 从哪里开始 |
 | --- | --- |
-| 体验 V2 复盘、提案与记忆 | [正式 H5](docs/getting-started.md#showcase)使用专用合成数据库，可切换三种身份 |
+| 体验复盘、提案与记忆 | [正式 H5](docs/getting-started.md#showcase)使用专用合成数据库，可切换三种身份 |
 | 试一遍原版记录与提问 | [本机演示](docs/getting-started.md#demo)使用专用演示库和同一个模拟账号，请只填示例数据 |
 | 开发微信小程序或 H5 | [正式客户端](docs/getting-started.md#client)连接需要登录的 FastAPI 服务 |
 | 验证修改 | [回归测试](docs/getting-started.md#tests)使用可清空的测试库 |
