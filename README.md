@@ -1,10 +1,14 @@
-<h1 align="center">Evolve 3.0</h1>
+<h1 align="center">Evolve 3.1</h1>
 
 <p align="center"><strong>练完了，随口记一笔。</strong></p>
 
 <p align="center">
   一个有长期记忆的 AI 私人教练。记住你练了什么，也记住你为什么停下来。
 </p>
+
+**V3.1 · 给你几个可选安排**　临时没空时，可以对比精简、休息或延期。已确认的安排在你纠正时间后会先询问是否恢复。商业模型仅完成账户核验与接口开发，当前体验使用本地规划。
+
+[页面验收](docs/v3_1/07_product_acceptance.md) · [多日规划](docs/v3_1/03_planning_agent.md) · [独立评测](docs/v3_1/04_dynamic_planning_evaluation.md) · [DeepSeek 接入状态](docs/v3_1/01_commercial_model_selection.md)
 
 **V3.0 · 今天的反馈，明天的安排**　说一句「明天要加班，只有 20 分钟」，查看精简前后的动作和时间。接受后只调整当天，也可以撤销。长期总计划另行确认。
 
