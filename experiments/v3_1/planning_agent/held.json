@@ -1,0 +1,1978 @@
+[
+ {
+  "id": "held0-0",
+  "kind": "postpone",
+  "text": "忙着实习呢，今天没练，明天有时间",
+  "date": "2026-07-01",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "POSTPONE"
+   ]
+  }
+ },
+ {
+  "id": "held0-1",
+  "kind": "swap",
+  "text": "忙着实习呢，今天最多能练16分钟",
+  "date": "2026-07-02",
+  "layout": [
+   8,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SWAP"
+   ]
+  }
+ },
+ {
+  "id": "held0-2",
+  "kind": "reschedule",
+  "text": "忙着实习呢，今天没去健身，明天有时间",
+  "date": "2026-07-03",
+  "layout": [
+   8,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "RESCHEDULE"
+   ]
+  }
+ },
+ {
+  "id": "held0-3",
+  "kind": "multiple",
+  "text": "忙着实习呢，今天只有15分钟，后天也只有13分钟",
+  "date": "2026-07-04",
+  "layout": [
+   8,
+   0,
+   8,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SHORTEN"
+   ],
+   "2": [
+    "SHORTEN"
+   ]
+  }
+ },
+ {
+  "id": "held0-4",
+  "kind": "intent",
+  "text": "忙着实习呢，今天一点也不想动",
+  "date": "2026-07-05",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "ASK"
+   ]
+  }
+ },
+ {
+  "id": "held0-5",
+  "kind": "progress",
+  "text": "忙着实习呢，今天心情不错",
+  "date": "2026-07-06",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "progress",
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "PROGRESS"
+   ]
+  }
+ },
+ {
+  "id": "held0-6",
+  "kind": "keep",
+  "text": "忙着实习呢，今天练完特别舒服",
+  "date": "2026-07-07",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {}
+ },
+ {
+  "id": "held0-7",
+  "kind": "order",
+  "text": "忙着实习呢，今天想调换动作顺序",
+  "date": "2026-07-08",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": true,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REORDER"
+   ]
+  }
+ },
+ {
+  "id": "held0-8",
+  "kind": "weekly",
+  "text": "忙着实习呢，最近时间紧",
+  "date": "2026-07-09",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "weekly",
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REVIEW_LONG_TERM"
+   ]
+  }
+ },
+ {
+  "id": "held0-9",
+  "kind": "locked",
+  "text": "忙着实习呢，明天没时间",
+  "date": "2026-07-10",
+  "layout": [
+   8,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [
+   1
+  ],
+  "allowed": {}
+ },
+ {
+  "id": "held1-0",
+  "kind": "postpone",
+  "text": "忙着轮班呢，今天没练，明天有时间",
+  "date": "2026-07-08",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "POSTPONE"
+   ]
+  }
+ },
+ {
+  "id": "held1-1",
+  "kind": "swap",
+  "text": "忙着轮班呢，今天最多能练17分钟",
+  "date": "2026-07-09",
+  "layout": [
+   9,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SWAP"
+   ]
+  }
+ },
+ {
+  "id": "held1-2",
+  "kind": "reschedule",
+  "text": "忙着轮班呢，今天没去健身，明天有时间",
+  "date": "2026-07-10",
+  "layout": [
+   9,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "RESCHEDULE"
+   ]
+  }
+ },
+ {
+  "id": "held1-3",
+  "kind": "multiple",
+  "text": "忙着轮班呢，今天只有16分钟，后天也只有14分钟",
+  "date": "2026-07-11",
+  "layout": [
+   9,
+   0,
+   8,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SHORTEN"
+   ],
+   "2": [
+    "SHORTEN"
+   ]
+  }
+ },
+ {
+  "id": "held1-4",
+  "kind": "intent",
+  "text": "忙着轮班呢，今天一点也不想动",
+  "date": "2026-07-12",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "ASK"
+   ]
+  }
+ },
+ {
+  "id": "held1-5",
+  "kind": "progress",
+  "text": "忙着轮班呢，今天心情不错",
+  "date": "2026-07-13",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "progress",
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "PROGRESS"
+   ]
+  }
+ },
+ {
+  "id": "held1-6",
+  "kind": "keep",
+  "text": "忙着轮班呢，今天练完特别舒服",
+  "date": "2026-07-14",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {}
+ },
+ {
+  "id": "held1-7",
+  "kind": "order",
+  "text": "忙着轮班呢，今天想调换动作顺序",
+  "date": "2026-07-15",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": true,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REORDER"
+   ]
+  }
+ },
+ {
+  "id": "held1-8",
+  "kind": "weekly",
+  "text": "忙着轮班呢，最近时间紧",
+  "date": "2026-07-16",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "weekly",
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REVIEW_LONG_TERM"
+   ]
+  }
+ },
+ {
+  "id": "held1-9",
+  "kind": "locked",
+  "text": "忙着轮班呢，明天没时间",
+  "date": "2026-07-17",
+  "layout": [
+   9,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [
+   1
+  ],
+  "allowed": {}
+ },
+ {
+  "id": "held2-0",
+  "kind": "postpone",
+  "text": "忙着搬家呢，今天没练，明天有时间",
+  "date": "2026-07-15",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "POSTPONE"
+   ]
+  }
+ },
+ {
+  "id": "held2-1",
+  "kind": "swap",
+  "text": "忙着搬家呢，今天最多能练18分钟",
+  "date": "2026-07-16",
+  "layout": [
+   10,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SWAP"
+   ]
+  }
+ },
+ {
+  "id": "held2-2",
+  "kind": "reschedule",
+  "text": "忙着搬家呢，今天没去健身，明天有时间",
+  "date": "2026-07-17",
+  "layout": [
+   10,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "RESCHEDULE"
+   ]
+  }
+ },
+ {
+  "id": "held2-3",
+  "kind": "multiple",
+  "text": "忙着搬家呢，今天只有17分钟，后天也只有15分钟",
+  "date": "2026-07-18",
+  "layout": [
+   10,
+   0,
+   8,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SHORTEN"
+   ],
+   "2": [
+    "SHORTEN"
+   ]
+  }
+ },
+ {
+  "id": "held2-4",
+  "kind": "intent",
+  "text": "忙着搬家呢，今天一点也不想动",
+  "date": "2026-07-19",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "ASK"
+   ]
+  }
+ },
+ {
+  "id": "held2-5",
+  "kind": "progress",
+  "text": "忙着搬家呢，今天心情不错",
+  "date": "2026-07-20",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "progress",
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "PROGRESS"
+   ]
+  }
+ },
+ {
+  "id": "held2-6",
+  "kind": "keep",
+  "text": "忙着搬家呢，今天练完特别舒服",
+  "date": "2026-07-21",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {}
+ },
+ {
+  "id": "held2-7",
+  "kind": "order",
+  "text": "忙着搬家呢，今天想调换动作顺序",
+  "date": "2026-07-22",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": true,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REORDER"
+   ]
+  }
+ },
+ {
+  "id": "held2-8",
+  "kind": "weekly",
+  "text": "忙着搬家呢，最近时间紧",
+  "date": "2026-07-23",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "weekly",
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REVIEW_LONG_TERM"
+   ]
+  }
+ },
+ {
+  "id": "held2-9",
+  "kind": "locked",
+  "text": "忙着搬家呢，明天没时间",
+  "date": "2026-07-24",
+  "layout": [
+   10,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [
+   1
+  ],
+  "allowed": {}
+ },
+ {
+  "id": "held3-0",
+  "kind": "postpone",
+  "text": "忙着出差呢，今天没练，明天有时间",
+  "date": "2026-07-22",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "POSTPONE"
+   ]
+  }
+ },
+ {
+  "id": "held3-1",
+  "kind": "swap",
+  "text": "忙着出差呢，今天最多能练19分钟",
+  "date": "2026-07-23",
+  "layout": [
+   8,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SWAP"
+   ]
+  }
+ },
+ {
+  "id": "held3-2",
+  "kind": "reschedule",
+  "text": "忙着出差呢，今天没去健身，明天有时间",
+  "date": "2026-07-24",
+  "layout": [
+   8,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "RESCHEDULE"
+   ]
+  }
+ },
+ {
+  "id": "held3-3",
+  "kind": "multiple",
+  "text": "忙着出差呢，今天只有18分钟，后天也只有16分钟",
+  "date": "2026-07-25",
+  "layout": [
+   8,
+   0,
+   8,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SHORTEN"
+   ],
+   "2": [
+    "SHORTEN"
+   ]
+  }
+ },
+ {
+  "id": "held3-4",
+  "kind": "intent",
+  "text": "忙着出差呢，今天一点也不想动",
+  "date": "2026-07-26",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "ASK"
+   ]
+  }
+ },
+ {
+  "id": "held3-5",
+  "kind": "progress",
+  "text": "忙着出差呢，今天心情不错",
+  "date": "2026-07-27",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "progress",
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "PROGRESS"
+   ]
+  }
+ },
+ {
+  "id": "held3-6",
+  "kind": "keep",
+  "text": "忙着出差呢，今天练完特别舒服",
+  "date": "2026-07-28",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {}
+ },
+ {
+  "id": "held3-7",
+  "kind": "order",
+  "text": "忙着出差呢，今天想调换动作顺序",
+  "date": "2026-07-29",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": true,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REORDER"
+   ]
+  }
+ },
+ {
+  "id": "held3-8",
+  "kind": "weekly",
+  "text": "忙着出差呢，最近时间紧",
+  "date": "2026-07-30",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "weekly",
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REVIEW_LONG_TERM"
+   ]
+  }
+ },
+ {
+  "id": "held3-9",
+  "kind": "locked",
+  "text": "忙着出差呢，明天没时间",
+  "date": "2026-07-31",
+  "layout": [
+   8,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [
+   1
+  ],
+  "allowed": {}
+ },
+ {
+  "id": "held4-0",
+  "kind": "postpone",
+  "text": "忙着排练呢，今天没练，明天有时间",
+  "date": "2026-07-29",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "POSTPONE"
+   ]
+  }
+ },
+ {
+  "id": "held4-1",
+  "kind": "swap",
+  "text": "忙着排练呢，今天最多能练20分钟",
+  "date": "2026-07-30",
+  "layout": [
+   9,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SWAP"
+   ]
+  }
+ },
+ {
+  "id": "held4-2",
+  "kind": "reschedule",
+  "text": "忙着排练呢，今天没去健身，明天有时间",
+  "date": "2026-07-31",
+  "layout": [
+   9,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "RESCHEDULE"
+   ]
+  }
+ },
+ {
+  "id": "held4-3",
+  "kind": "multiple",
+  "text": "忙着排练呢，今天只有19分钟，后天也只有17分钟",
+  "date": "2026-08-01",
+  "layout": [
+   9,
+   0,
+   8,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SHORTEN"
+   ],
+   "2": [
+    "SHORTEN"
+   ]
+  }
+ },
+ {
+  "id": "held4-4",
+  "kind": "intent",
+  "text": "忙着排练呢，今天一点也不想动",
+  "date": "2026-08-02",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "ASK"
+   ]
+  }
+ },
+ {
+  "id": "held4-5",
+  "kind": "progress",
+  "text": "忙着排练呢，今天心情不错",
+  "date": "2026-08-03",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "progress",
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "PROGRESS"
+   ]
+  }
+ },
+ {
+  "id": "held4-6",
+  "kind": "keep",
+  "text": "忙着排练呢，今天练完特别舒服",
+  "date": "2026-08-04",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {}
+ },
+ {
+  "id": "held4-7",
+  "kind": "order",
+  "text": "忙着排练呢，今天想调换动作顺序",
+  "date": "2026-08-05",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": true,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REORDER"
+   ]
+  }
+ },
+ {
+  "id": "held4-8",
+  "kind": "weekly",
+  "text": "忙着排练呢，最近时间紧",
+  "date": "2026-08-06",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "weekly",
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REVIEW_LONG_TERM"
+   ]
+  }
+ },
+ {
+  "id": "held4-9",
+  "kind": "locked",
+  "text": "忙着排练呢，明天没时间",
+  "date": "2026-08-07",
+  "layout": [
+   9,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [
+   1
+  ],
+  "allowed": {}
+ },
+ {
+  "id": "held5-0",
+  "kind": "postpone",
+  "text": "忙着赶稿呢，今天没练，明天有时间",
+  "date": "2026-08-05",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "POSTPONE"
+   ]
+  }
+ },
+ {
+  "id": "held5-1",
+  "kind": "swap",
+  "text": "忙着赶稿呢，今天最多能练21分钟",
+  "date": "2026-08-06",
+  "layout": [
+   10,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SWAP"
+   ]
+  }
+ },
+ {
+  "id": "held5-2",
+  "kind": "reschedule",
+  "text": "忙着赶稿呢，今天没去健身，明天有时间",
+  "date": "2026-08-07",
+  "layout": [
+   10,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "RESCHEDULE"
+   ]
+  }
+ },
+ {
+  "id": "held5-3",
+  "kind": "multiple",
+  "text": "忙着赶稿呢，今天只有20分钟，后天也只有18分钟",
+  "date": "2026-08-08",
+  "layout": [
+   10,
+   0,
+   8,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SHORTEN"
+   ],
+   "2": [
+    "SHORTEN"
+   ]
+  }
+ },
+ {
+  "id": "held5-4",
+  "kind": "intent",
+  "text": "忙着赶稿呢，今天一点也不想动",
+  "date": "2026-08-09",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "ASK"
+   ]
+  }
+ },
+ {
+  "id": "held5-5",
+  "kind": "progress",
+  "text": "忙着赶稿呢，今天心情不错",
+  "date": "2026-08-10",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "progress",
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "PROGRESS"
+   ]
+  }
+ },
+ {
+  "id": "held5-6",
+  "kind": "keep",
+  "text": "忙着赶稿呢，今天练完特别舒服",
+  "date": "2026-08-11",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {}
+ },
+ {
+  "id": "held5-7",
+  "kind": "order",
+  "text": "忙着赶稿呢，今天想调换动作顺序",
+  "date": "2026-08-12",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": true,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REORDER"
+   ]
+  }
+ },
+ {
+  "id": "held5-8",
+  "kind": "weekly",
+  "text": "忙着赶稿呢，最近时间紧",
+  "date": "2026-08-13",
+  "layout": [
+   10,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "weekly",
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REVIEW_LONG_TERM"
+   ]
+  }
+ },
+ {
+  "id": "held5-9",
+  "kind": "locked",
+  "text": "忙着赶稿呢，明天没时间",
+  "date": "2026-08-14",
+  "layout": [
+   10,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [
+   1
+  ],
+  "allowed": {}
+ },
+ {
+  "id": "held6-0",
+  "kind": "postpone",
+  "text": "忙着考试呢，今天没练，明天有时间",
+  "date": "2026-08-12",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "POSTPONE"
+   ]
+  }
+ },
+ {
+  "id": "held6-1",
+  "kind": "swap",
+  "text": "忙着考试呢，今天最多能练22分钟",
+  "date": "2026-08-13",
+  "layout": [
+   8,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SWAP"
+   ]
+  }
+ },
+ {
+  "id": "held6-2",
+  "kind": "reschedule",
+  "text": "忙着考试呢，今天没去健身，明天有时间",
+  "date": "2026-08-14",
+  "layout": [
+   8,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "RESCHEDULE"
+   ]
+  }
+ },
+ {
+  "id": "held6-3",
+  "kind": "multiple",
+  "text": "忙着考试呢，今天只有21分钟，后天也只有19分钟",
+  "date": "2026-08-15",
+  "layout": [
+   8,
+   0,
+   8,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SHORTEN"
+   ],
+   "2": [
+    "SHORTEN"
+   ]
+  }
+ },
+ {
+  "id": "held6-4",
+  "kind": "intent",
+  "text": "忙着考试呢，今天一点也不想动",
+  "date": "2026-08-16",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "ASK"
+   ]
+  }
+ },
+ {
+  "id": "held6-5",
+  "kind": "progress",
+  "text": "忙着考试呢，今天心情不错",
+  "date": "2026-08-17",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "progress",
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "PROGRESS"
+   ]
+  }
+ },
+ {
+  "id": "held6-6",
+  "kind": "keep",
+  "text": "忙着考试呢，今天练完特别舒服",
+  "date": "2026-08-18",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {}
+ },
+ {
+  "id": "held6-7",
+  "kind": "order",
+  "text": "忙着考试呢，今天想调换动作顺序",
+  "date": "2026-08-19",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": true,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REORDER"
+   ]
+  }
+ },
+ {
+  "id": "held6-8",
+  "kind": "weekly",
+  "text": "忙着考试呢，最近时间紧",
+  "date": "2026-08-20",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "weekly",
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REVIEW_LONG_TERM"
+   ]
+  }
+ },
+ {
+  "id": "held6-9",
+  "kind": "locked",
+  "text": "忙着考试呢，明天没时间",
+  "date": "2026-08-21",
+  "layout": [
+   8,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [
+   1
+  ],
+  "allowed": {}
+ },
+ {
+  "id": "held7-0",
+  "kind": "postpone",
+  "text": "忙着值班呢，今天没练，明天有时间",
+  "date": "2026-08-19",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "POSTPONE"
+   ]
+  }
+ },
+ {
+  "id": "held7-1",
+  "kind": "swap",
+  "text": "忙着值班呢，今天最多能练23分钟",
+  "date": "2026-08-20",
+  "layout": [
+   9,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SWAP"
+   ]
+  }
+ },
+ {
+  "id": "held7-2",
+  "kind": "reschedule",
+  "text": "忙着值班呢，今天没去健身，明天有时间",
+  "date": "2026-08-21",
+  "layout": [
+   9,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "RESCHEDULE"
+   ]
+  }
+ },
+ {
+  "id": "held7-3",
+  "kind": "multiple",
+  "text": "忙着值班呢，今天只有22分钟，后天也只有20分钟",
+  "date": "2026-08-22",
+  "layout": [
+   9,
+   0,
+   8,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SHORTEN"
+   ],
+   "2": [
+    "SHORTEN"
+   ]
+  }
+ },
+ {
+  "id": "held7-4",
+  "kind": "intent",
+  "text": "忙着值班呢，今天一点也不想动",
+  "date": "2026-08-23",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "ASK"
+   ]
+  }
+ },
+ {
+  "id": "held7-5",
+  "kind": "progress",
+  "text": "忙着值班呢，今天心情不错",
+  "date": "2026-08-24",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "progress",
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "PROGRESS"
+   ]
+  }
+ },
+ {
+  "id": "held7-6",
+  "kind": "keep",
+  "text": "忙着值班呢，今天练完特别舒服",
+  "date": "2026-08-25",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {}
+ },
+ {
+  "id": "held7-7",
+  "kind": "order",
+  "text": "忙着值班呢，今天想调换动作顺序",
+  "date": "2026-08-26",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": true,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REORDER"
+   ]
+  }
+ },
+ {
+  "id": "held7-8",
+  "kind": "weekly",
+  "text": "忙着值班呢，最近时间紧",
+  "date": "2026-08-27",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "weekly",
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REVIEW_LONG_TERM"
+   ]
+  }
+ },
+ {
+  "id": "held7-9",
+  "kind": "locked",
+  "text": "忙着值班呢，明天没时间",
+  "date": "2026-08-28",
+  "layout": [
+   9,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [
+   1
+  ],
+  "allowed": {}
+ }
+]

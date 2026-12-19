@@ -1,0 +1,496 @@
+[
+ {
+  "id": "dev0-0",
+  "kind": "postpone",
+  "text": "这阵子上课，今天没练，明天有时间",
+  "date": "2026-01-01",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "POSTPONE"
+   ]
+  }
+ },
+ {
+  "id": "dev0-1",
+  "kind": "swap",
+  "text": "这阵子上课，今天最多能练16分钟",
+  "date": "2026-01-02",
+  "layout": [
+   8,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SWAP"
+   ]
+  }
+ },
+ {
+  "id": "dev0-2",
+  "kind": "reschedule",
+  "text": "这阵子上课，今天没去健身，明天有时间",
+  "date": "2026-01-03",
+  "layout": [
+   8,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "RESCHEDULE"
+   ]
+  }
+ },
+ {
+  "id": "dev0-3",
+  "kind": "multiple",
+  "text": "这阵子上课，今天只有15分钟，后天也只有13分钟",
+  "date": "2026-01-04",
+  "layout": [
+   8,
+   0,
+   8,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SHORTEN"
+   ],
+   "2": [
+    "SHORTEN"
+   ]
+  }
+ },
+ {
+  "id": "dev0-4",
+  "kind": "intent",
+  "text": "这阵子上课，今天一点也不想动",
+  "date": "2026-01-05",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "ASK"
+   ]
+  }
+ },
+ {
+  "id": "dev0-5",
+  "kind": "progress",
+  "text": "这阵子上课，今天心情不错",
+  "date": "2026-01-06",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "progress",
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "PROGRESS"
+   ]
+  }
+ },
+ {
+  "id": "dev0-6",
+  "kind": "keep",
+  "text": "这阵子上课，今天练完特别舒服",
+  "date": "2026-01-07",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {}
+ },
+ {
+  "id": "dev0-7",
+  "kind": "order",
+  "text": "这阵子上课，今天想调换动作顺序",
+  "date": "2026-01-08",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": true,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REORDER"
+   ]
+  }
+ },
+ {
+  "id": "dev0-8",
+  "kind": "weekly",
+  "text": "这阵子上课，最近时间紧",
+  "date": "2026-01-09",
+  "layout": [
+   8,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "weekly",
+  "pair": false,
+  "done": [],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REVIEW_LONG_TERM"
+   ]
+  }
+ },
+ {
+  "id": "dev0-9",
+  "kind": "locked",
+  "text": "这阵子上课，明天没时间",
+  "date": "2026-01-10",
+  "layout": [
+   8,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [],
+  "locks": [
+   1
+  ],
+  "allowed": {}
+ },
+ {
+  "id": "dev1-0",
+  "kind": "postpone",
+  "text": "这阵子通勤，今天没练，明天有时间",
+  "date": "2026-01-08",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "POSTPONE"
+   ]
+  }
+ },
+ {
+  "id": "dev1-1",
+  "kind": "swap",
+  "text": "这阵子通勤，今天最多能练17分钟",
+  "date": "2026-01-09",
+  "layout": [
+   9,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SWAP"
+   ]
+  }
+ },
+ {
+  "id": "dev1-2",
+  "kind": "reschedule",
+  "text": "这阵子通勤，今天没去健身，明天有时间",
+  "date": "2026-01-10",
+  "layout": [
+   9,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "RESCHEDULE"
+   ]
+  }
+ },
+ {
+  "id": "dev1-3",
+  "kind": "multiple",
+  "text": "这阵子通勤，今天只有16分钟，后天也只有14分钟",
+  "date": "2026-01-11",
+  "layout": [
+   9,
+   0,
+   8,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "SHORTEN"
+   ],
+   "2": [
+    "SHORTEN"
+   ]
+  }
+ },
+ {
+  "id": "dev1-4",
+  "kind": "intent",
+  "text": "这阵子通勤，今天一点也不想动",
+  "date": "2026-01-12",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "ASK"
+   ]
+  }
+ },
+ {
+  "id": "dev1-5",
+  "kind": "progress",
+  "text": "这阵子通勤，今天心情不错",
+  "date": "2026-01-13",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "progress",
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "PROGRESS"
+   ]
+  }
+ },
+ {
+  "id": "dev1-6",
+  "kind": "keep",
+  "text": "这阵子通勤，今天练完特别舒服",
+  "date": "2026-01-14",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {}
+ },
+ {
+  "id": "dev1-7",
+  "kind": "order",
+  "text": "这阵子通勤，今天想调换动作顺序",
+  "date": "2026-01-15",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": true,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REORDER"
+   ]
+  }
+ },
+ {
+  "id": "dev1-8",
+  "kind": "weekly",
+  "text": "这阵子通勤，最近时间紧",
+  "date": "2026-01-16",
+  "layout": [
+   9,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": "weekly",
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [],
+  "allowed": {
+   "0": [
+    "REVIEW_LONG_TERM"
+   ]
+  }
+ },
+ {
+  "id": "dev1-9",
+  "kind": "locked",
+  "text": "这阵子通勤，明天没时间",
+  "date": "2026-01-17",
+  "layout": [
+   9,
+   2,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "prior": null,
+  "pair": false,
+  "done": [
+   4
+  ],
+  "locks": [
+   1
+  ],
+  "allowed": {}
+ }
+]

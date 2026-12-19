@@ -1,0 +1,517 @@
+{
+ "metrics": {
+  "ok": 20,
+  "valid": 20,
+  "unchanged": 20,
+  "matched": 20,
+  "n": 20,
+  "p50": 0.4385,
+  "by_kind": {
+   "postpone": 2,
+   "swap": 2,
+   "reschedule": 2,
+   "multiple": 2,
+   "intent": 2,
+   "progress": 2,
+   "keep": 2,
+   "order": 2,
+   "weekly": 2,
+   "locked": 2
+  }
+ },
+ "rows": [
+  {
+   "id": "dev0-0",
+   "kind": "postpone",
+   "action": [
+    "POSTPONE",
+    "REST",
+    "RESCHEDULE"
+   ],
+   "dates": [
+    "2026-01-01",
+    "2026-01-01",
+    "2026-01-01"
+   ],
+   "reasons": [
+    "把这次移到 01-02，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。",
+    "本次放到 01-05，原训练顺延到 01-07。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 2.094
+  },
+  {
+   "id": "dev0-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN",
+    "SWAP",
+    "REST"
+   ],
+   "dates": [
+    "2026-01-02",
+    "2026-01-02",
+    "2026-01-02"
+   ],
+   "reasons": [
+    "这天只有 16 分钟，按原顺序保留能完成的内容。",
+    "和 01-03 互换，保留两次训练。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.445
+  },
+  {
+   "id": "dev0-2",
+   "kind": "reschedule",
+   "action": [
+    "POSTPONE",
+    "REST",
+    "RESCHEDULE"
+   ],
+   "dates": [
+    "2026-01-03",
+    "2026-01-03",
+    "2026-01-03"
+   ],
+   "reasons": [
+    "把这次移到 01-09，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。",
+    "本次放到 01-04，原训练顺延到 01-09。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.457
+  },
+  {
+   "id": "dev0-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "REST",
+    "POSTPONE",
+    "SHORTEN",
+    "REST",
+    "POSTPONE"
+   ],
+   "dates": [
+    "2026-01-04",
+    "2026-01-04",
+    "2026-01-04",
+    "2026-01-06",
+    "2026-01-06",
+    "2026-01-06"
+   ],
+   "reasons": [
+    "这天只有 15 分钟，按原顺序保留能完成的内容。",
+    "只休息这一次，其他日子照常。",
+    "把这次移到 01-10，保留其余训练。",
+    "这天只有 13 分钟，按原顺序保留能完成的内容。",
+    "只休息这一次，其他日子照常。",
+    "把这次移到 01-10，保留其余训练。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.502
+  },
+  {
+   "id": "dev0-4",
+   "kind": "intent",
+   "action": [
+    "ASK",
+    "SHORTEN",
+    "REST"
+   ],
+   "dates": [
+    "2026-01-05",
+    "2026-01-05",
+    "2026-01-05"
+   ],
+   "reasons": [
+    "今天想休息、精简，还是照常练？尚未取消。",
+    "只保留前半段，今天少做几组。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "workout_intention"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.488
+  },
+  {
+   "id": "dev0-5",
+   "kind": "progress",
+   "action": [
+    "PROGRESS"
+   ],
+   "dates": [
+    "2026-01-06"
+   ],
+   "reasons": [
+    "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   ],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.496
+  },
+  {
+   "id": "dev0-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion",
+    "recovery_feedback"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.219
+  },
+  {
+   "id": "dev0-7",
+   "kind": "order",
+   "action": [
+    "REORDER"
+   ],
+   "dates": [
+    "2026-01-08"
+   ],
+   "reasons": [
+    "反转今天的动作顺序。"
+   ],
+   "types": [
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.489
+  },
+  {
+   "id": "dev0-8",
+   "kind": "weekly",
+   "action": [
+    "REVIEW_LONG_TERM",
+    "REDUCE"
+   ],
+   "dates": [
+    "2026-01-09",
+    "2026-01-09"
+   ],
+   "reasons": [
+    "结合四周执行情况，去成长页比较训练频率。",
+    "也可以只把今天的每个动作减少一组。"
+   ],
+   "types": [],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.275
+  },
+  {
+   "id": "dev0-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.205
+  },
+  {
+   "id": "dev1-0",
+   "kind": "postpone",
+   "action": [
+    "POSTPONE",
+    "REST"
+   ],
+   "dates": [
+    "2026-01-08",
+    "2026-01-08"
+   ],
+   "reasons": [
+    "把这次移到 01-09，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.418
+  },
+  {
+   "id": "dev1-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN",
+    "SWAP",
+    "REST"
+   ],
+   "dates": [
+    "2026-01-09",
+    "2026-01-09",
+    "2026-01-09"
+   ],
+   "reasons": [
+    "这天只有 17 分钟，按原顺序保留能完成的内容。",
+    "和 01-10 互换，保留两次训练。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.406
+  },
+  {
+   "id": "dev1-2",
+   "kind": "reschedule",
+   "action": [
+    "POSTPONE",
+    "REST",
+    "RESCHEDULE"
+   ],
+   "dates": [
+    "2026-01-10",
+    "2026-01-10",
+    "2026-01-10"
+   ],
+   "reasons": [
+    "把这次移到 01-16，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。",
+    "本次放到 01-11，原训练顺延到 01-16。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.432
+  },
+  {
+   "id": "dev1-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "REST",
+    "POSTPONE",
+    "SHORTEN",
+    "REST",
+    "POSTPONE"
+   ],
+   "dates": [
+    "2026-01-11",
+    "2026-01-11",
+    "2026-01-11",
+    "2026-01-13",
+    "2026-01-13",
+    "2026-01-13"
+   ],
+   "reasons": [
+    "这天只有 16 分钟，按原顺序保留能完成的内容。",
+    "只休息这一次，其他日子照常。",
+    "把这次移到 01-17，保留其余训练。",
+    "这天只有 14 分钟，按原顺序保留能完成的内容。",
+    "只休息这一次，其他日子照常。",
+    "把这次移到 01-17，保留其余训练。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.715
+  },
+  {
+   "id": "dev1-4",
+   "kind": "intent",
+   "action": [
+    "ASK",
+    "SHORTEN",
+    "REST"
+   ],
+   "dates": [
+    "2026-01-12",
+    "2026-01-12",
+    "2026-01-12"
+   ],
+   "reasons": [
+    "今天想休息、精简，还是照常练？尚未取消。",
+    "只保留前半段，今天少做几组。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "workout_intention"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.641
+  },
+  {
+   "id": "dev1-5",
+   "kind": "progress",
+   "action": [
+    "PROGRESS"
+   ],
+   "dates": [
+    "2026-01-13"
+   ],
+   "reasons": [
+    "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   ],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.45
+  },
+  {
+   "id": "dev1-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion",
+    "recovery_feedback"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.325
+  },
+  {
+   "id": "dev1-7",
+   "kind": "order",
+   "action": [
+    "REORDER"
+   ],
+   "dates": [
+    "2026-01-15"
+   ],
+   "reasons": [
+    "反转今天的动作顺序。"
+   ],
+   "types": [
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.268
+  },
+  {
+   "id": "dev1-8",
+   "kind": "weekly",
+   "action": [
+    "REVIEW_LONG_TERM",
+    "REDUCE"
+   ],
+   "dates": [
+    "2026-01-16",
+    "2026-01-16"
+   ],
+   "reasons": [
+    "结合四周执行情况，去成长页比较训练频率。",
+    "也可以只把今天的每个动作减少一组。"
+   ],
+   "types": [],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.257
+  },
+  {
+   "id": "dev1-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.203
+  }
+ ]
+}

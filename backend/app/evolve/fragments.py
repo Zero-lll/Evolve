@@ -57,7 +57,7 @@ def signals(text, today, names=()):
             _event(topic, day, evidence, fields, ttl=ttl, key=f"v3:{topic}:{day}")
         )
 
-    before = bool(re.search("不想动|不太想练|不想练|没心思训练|没动力", s))
+    before = bool(re.search("不太想动|提不起劲.{0,4}训练|不想动|不太想练|不想练|没心思训练|没动力", s))
     done = bool(re.search("练完|已经练了|训练结束", s))
     if before and not re.search("不想练腿|不想练胸|不想练背|不是不想", s):
         add(
@@ -68,7 +68,7 @@ def signals(text, today, names=()):
     if "动力" in s:
         add("motivation", s, {"value": "low" if "没动力" in s else "unknown"})
     if (
-        re.search("没练|没去健身|没有训练|没去训练|没去健身房|今天休息了", s)
+        re.search("没能去健身房|没去成健身房|没练|没去健身|没有训练|没去训练|没去健身房|今天休息了", s)
         and not done
         and not re.search(
             "没练[腿胸背肩](?!,明天)|明天没练|还没练|没练完|没有训练计划", s

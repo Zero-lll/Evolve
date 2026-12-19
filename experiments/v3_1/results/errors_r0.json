@@ -1,0 +1,135 @@
+[
+ {
+  "text": "今天不太想动弹",
+  "hit": false,
+  "observed": []
+ },
+ {
+  "text": "今天提不起劲去训练",
+  "hit": false,
+  "observed": []
+ },
+ {
+  "text": "今天没能去健身房",
+  "hit": false,
+  "observed": []
+ },
+ {
+  "text": "今天压根没去成健身房",
+  "hit": false,
+  "observed": []
+ },
+ {
+  "text": "今天虽然不太想练但练完很舒服",
+  "hit": true,
+  "observed": [
+   {
+    "topic": "workout_intention",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "训练前不太想练",
+    "fields": {
+     "value": "low",
+     "phase": "before"
+    },
+    "ttl_days": 1,
+    "slot": "v3:workout_intention:2026-07-06"
+   },
+   {
+    "topic": "workout_completion",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "已练完",
+    "fields": {
+     "value": "reported"
+    },
+    "ttl_days": 1,
+    "slot": "v3:workout_completion:2026-07-06"
+   }
+  ]
+ },
+ {
+  "text": "今天不想练了",
+  "hit": true,
+  "observed": [
+   {
+    "topic": "workout_intention",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "暂时不想训练",
+    "fields": {
+     "value": "low",
+     "phase": "current"
+    },
+    "ttl_days": 1,
+    "slot": "v3:workout_intention:2026-07-06"
+   }
+  ]
+ },
+ {
+  "text": "明晚最多练二十分钟",
+  "hit": false,
+  "observed": []
+ },
+ {
+  "text": "后天只能挤出一刻钟",
+  "hit": false,
+  "observed": []
+ },
+ {
+  "text": "明天抽得出半小时",
+  "hit": false,
+  "observed": []
+ },
+ {
+  "text": "明天没空，后天有空",
+  "hit": false,
+  "observed": [
+   {
+    "topic": "available_time",
+    "kind": "episodic",
+    "date": "2026-07-07",
+    "evidence": "明天没空",
+    "fields": {
+     "minutes": 0
+    },
+    "ttl_days": 1,
+    "slot": "v3:available_time:2026-07-07"
+   }
+  ]
+ },
+ {
+  "text": "明天只有25分钟",
+  "hit": true,
+  "observed": [
+   {
+    "topic": "available_time",
+    "kind": "episodic",
+    "date": "2026-07-07",
+    "evidence": "明天只有25分钟",
+    "fields": {
+     "minutes": 25
+    },
+    "ttl_days": 1,
+    "slot": "v3:available_time:2026-07-07"
+   }
+  ]
+ },
+ {
+  "text": "昨晚睡了五小时，明天只能练30分钟",
+  "hit": true,
+  "observed": [
+   {
+    "topic": "available_time",
+    "kind": "episodic",
+    "date": "2026-07-07",
+    "evidence": "明天只能练30分钟",
+    "fields": {
+     "minutes": 30
+    },
+    "ttl_days": 1,
+    "slot": "v3:available_time:2026-07-07"
+   }
+  ]
+ }
+]
