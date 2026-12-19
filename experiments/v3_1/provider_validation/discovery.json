@@ -1,0 +1,13 @@
+{
+  "provider": "CloseAI Asia",
+  "models_http": 200,
+  "count": 115,
+  "billing_http": 200,
+  "credit_positive": true,
+  "shortlist": [
+    "gpt-4.1-nano",
+    "gpt-4o-mini",
+    "qwen3.8-flash",
+    "deepseek-v4.1-flash"
+  ]
+}

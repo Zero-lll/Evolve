@@ -9,3 +9,6 @@ tests
 .env.*
 scripts/evolve_showcase.py
 *.log
+
+**/*.env
+**/*.sqlite*
