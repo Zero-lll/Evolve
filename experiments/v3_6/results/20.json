@@ -1,0 +1,1 @@
+{"cached": 0, "choice": "P", "estimated_micro_cny": 739, "http": 200, "inputs": 175, "mode": "api", "model": "deepseek-v4.1-flash-1214", "ms": 2806.9, "outputs": 6, "policy": "171e529eb9fa823ba0fd1156c877262c00c0ba6091ada39e4bd02bac809e0f7a", "prompt": "evolve-3.1.3", "reasoning": 0, "reserved": 7191, "served": "deepseek-v4.1-flash-1214", "status": "ok", "task": "plan"}

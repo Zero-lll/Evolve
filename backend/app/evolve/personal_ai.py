@@ -202,7 +202,13 @@ def resolve_plan(snapshot, options, data, code):
     return c if resolve(intent, snapshot, allowed) is c else None
 
 
-PLAN_POLICY = """你只能审阅脱敏候选，不得生成训练内容。每项为[调整类型,日期行]，每行为[相对日期,时间上限,原分钟,新分钟]，null表示不限时。仅从满足全部上限的候选中判断策略。优先完整调期P，包括保留整节训练的交换、延期和轮换。仅在没有可行的完整调期且提供了精简候选时选T。无解选K，不确定选Q。只返回JSON对象 {"choice":"P"}，字母可选P、T、K、Q。"""
+PLAN_POLICY = """你是候选分类器，只输出一个 JSON 对象，唯一键 choice，值为单个字母。不要解释。
+每个候选由英文动作名和一个或多个日期行组成。日期行是[日期编号,上限,原时长,新时长]。只比较第四个数和第二个数。null 表示无限制。任意一行新时长超过上限就淘汰整个候选。原时长超限不影响选择。
+对剩余动作名按以下顺序判断，与编号和排列顺序无关。
+1. 出现 SWAP、POSTPONE 或 RESCHEDULE 任一个，选 P（完整调期）。
+2. 只有 SHORTEN 或 REDUCE，必须选 T（精简），即使只有一个候选。不得虚构调期。
+3. 全部被淘汰选 K，信息不全才选 Q。
+示例：仅 REDUCE 或 SHORTEN 与 REDUCE 并存 → {"choice":"T"}。SWAP 超限而 SHORTEN 合规 → {"choice":"T"}。POSTPONE 合规 → {"choice":"P"}。"""
 
 
 def build_messages(scope, data):
