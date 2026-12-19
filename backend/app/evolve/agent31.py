@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.engine import make_url
 
 from app.config import settings
-from app.evolve import closeai, rolling
+from app.evolve import closeai, rolling, selection
 from app.evolve.extraction import unsafe
 
 MODEL = "deepseek-v4.1-flash-1214"
@@ -151,6 +151,46 @@ def facts(s, focus):
     return out
 
 
+def record_summary(task, text, context):
+    """Bind each measurement to its exercise and chronological role."""
+    if task != "复盘" and not re.search(
+        "进步|进展|表现|退步|趋势|重量变化|最近.{0,8}多少公斤", text
+    ):
+        return
+    weeks = context.get("weeks")
+    rows = [
+        r
+        for r in context.get("performance", [])
+        if r.get("exercise")
+        and r.get("first_kg") is not None
+        and r.get("latest_kg") is not None
+    ]
+    parts = []
+    refs = []
+    if task == "复盘" and weeks:
+        parts.append(
+            f"过去{len(weeks)}个完整周，每周训练天数依次为"
+            + "、".join(map(str, weeks))
+            + "。"
+        )
+        refs.append("weeks")
+    selected = [r for r in rows if r["exercise"] in text]
+    if not selected and task == "复盘":
+        selected = rows[:1]
+    if selected:
+        refs.append("performance")
+        for r in selected[:2]:
+            parts.append(
+                f"{r['exercise']}首次记录 {r['first_kg']:g} 公斤，最近 {r['latest_kg']:g} 公斤。"
+            )
+    if parts:
+        return "".join(parts), refs
+    if task == "教练" and "performance" in context:
+        return ("想看看哪个动作的变化？" if rows else "还没有足够的记录来比较变化。"), [
+            "performance"
+        ]
+
+
 async def run_turn(task, text, read, trace, *, phase, previous=None, transport=None):
     messages = [{"role": "system", "content": SYSTEM}]
     if previous:
@@ -276,6 +316,16 @@ async def run_turn(task, text, read, trace, *, phase, previous=None, transport=N
                 Decimal(n) for n in numbers
             }:
                 raise ValueError()
+        if reading:
+            summary = record_summary(task, text, context)
+            if summary:
+                out.answer, out.evidence = summary
+                trace[-1]["render"] = "verified_records"
+            elif re.search(
+                r"[零〇一二两三四五六七八九十百千万点]+(?:公斤|千克|次|组|分钟|小时|周|天|斤)",
+                out.answer,
+            ):
+                raise ValueError()
         return out
     except (KeyError, TypeError, ValueError, IndexError):
         trace[-1]["status"] = (
@@ -343,14 +393,30 @@ async def infer(db, uid, task, text, snap=None):
             return result
 
         trace = []
-        out = await run_turn(
-            task,
-            text,
-            read,
-            trace,
-            phase="integrated",
-            previous=prior[1:] if prior and task == "教练" else None,
-        )
+        if task == "规划":
+            chosen = await selection.choose(MODEL, text, s, trace, "integrated")
+            out = None
+            if chosen and chosen["action_type"] != "RESTORE":
+                fresh = await rolling.schedule(db, uid)
+                if fresh["revision"] == s["revision"]:
+                    out = Output(
+                        intent="调整",
+                        events=[],
+                        answer=chosen["reason"][:260],
+                        choice=chosen["id"],
+                        evidence=[],
+                        minutes=None,
+                        offset=None,
+                    )
+        else:
+            out = await run_turn(
+                task,
+                text,
+                read,
+                trace,
+                phase="integrated",
+                previous=prior[1:] if prior and task == "教练" else None,
+            )
         log(
             {
                 "trace": trace,

@@ -10,6 +10,8 @@
 
 [页面验收](docs/v3_1/07_product_acceptance.md) · [多日规划](docs/v3_1/03_planning_agent.md) · [独立评测](docs/v3_1/04_dynamic_planning_evaluation.md) · [DeepSeek 接入状态](docs/v3_1/01_commercial_model_selection.md)
 
+[存档后的规划优化与复测](docs/planning_revision.md) · 多天限时可以一起预览、确认和撤销。模型只选候选编号，程序校验后由你决定。
+
 ### V3.1 商业模型实测
 
 通过 CloseAI Asia 发起 202 次真实推理请求，全部使用合成数据。两个 DeepSeek Flash 版本各测相同的 20 题。

@@ -59,7 +59,8 @@ def signals(text, today, names=()):
 
     before = bool(
         re.search(
-            "不太想动|提不起劲.{0,4}训练|不想动|不太想练|不想练|没心思训练|没动力", s
+            "想瘫着|不太想动|提不起劲.{0,4}训练|不想动|不太想练|不想练|没心思训练|没动力",
+            s,
         )
     )
     done = bool(re.search("练完|已经练了|训练结束", s))
@@ -73,7 +74,7 @@ def signals(text, today, names=()):
         add("motivation", s, {"value": "low" if "没动力" in s else "unknown"})
     if (
         re.search(
-            "没能去健身房|没去成健身房|没练|没去健身|没有训练|没去训练|没去健身房|今天休息了",
+            "健身没去成|没能去健身房|没去成健身房|没练|没去健身|没有训练|没去训练|没去健身房|今天休息了",
             s,
         )
         and not done
@@ -116,7 +117,9 @@ def signals(text, today, names=()):
             {"state": "hard", **({"exercise": motion} if motion else {})},
             ttl=2,
         )
-    if re.search("不用调整|别调整|不改计划", s):
+    if re.search(
+        "不用调整|别调整|不改计划|不要调整|不要改计划|不用改|先别改|只是聊聊", s
+    ):
         return [_event("free_note", today, text, {"no_adjust": True}, ttl=1)]
     for phrase, request in [("调换动作顺序", "reorder"), ("换个动作", "substitute")]:
         if phrase in s:
@@ -130,12 +133,21 @@ def signals(text, today, names=()):
         s.replace("明晚", "明天晚上")
         .replace("明早", "明天早上")
         .replace("一刻钟", "15分钟")
+        .replace("过两天", "后天")
+        .replace("过2天", "后天")
+        .replace("半个钟头", "半小时")
+        .replace("半钟头", "半小时")
     )
     for clause in re.split(r"[,。!;]|(?=明天|后天|今天)", s):
         if not clause:
             continue
         if clause.startswith(("今天", "明天", "后天")):
             day = today + timedelta(days={"今天": 0, "明天": 1, "后天": 2}[clause[:2]])
+        if re.search("明天|后天", clause) and re.search(
+            "看情况|还不确定|说不准", clause
+        ):
+            add("schedule_constraint", clause, {"uncertain": True}, day)
+            continue
         if match := re.match("周([一二三四五六日天])", clause):
             day = today + timedelta(
                 days=(
@@ -161,8 +173,13 @@ def signals(text, today, names=()):
         minutes = re.search(r"半个?小时|(\d+)(?:分钟|分钟?左右|小时)", clause)
         if (
             minutes
-            and not re.search("睡|休息|跑了|练了|做了|已经|昨天|用了", clause)
-            and re.search("只|最多|能练|限时|时间|挤出|抽得出|抽出|有|剩", clause)
+            and not re.search(
+                "睡|休息|跑了|练了|做了|已经|昨天|用了|不止|不只|不是|至少|超过了",
+                clause,
+            )
+            and re.search(
+                "只|最多|顶多|至多|能练|限时|时间|腾出|挤出|抽得出|抽出|有|剩", clause
+            )
         ):
             n = (
                 30
@@ -337,7 +354,10 @@ async def enrich(db, uid, body, catalog, today, moment, events, errors, scope):
         and not (both or diff or any(x["topic"] == "workout" for x in events))
     ):
         return None
-    if not errors and all(x["topic"] in {e["topic"] for e in events} for x in extra):
+    if not errors and all(
+        (x["topic"], x["date"]) in {(e["topic"], e["date"]) for e in events}
+        for x in extra
+    ):
         return None
     keep = [
         e for e in events if e["topic"] not in ("state", "feedback") or "不想练腿" in s

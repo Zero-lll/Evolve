@@ -20,6 +20,33 @@ def build(snapshot, validate, digest):
     decisions = [h.get("kind") for h in history if h["valid"] and h["executed"]]
     events = snapshot["events"]
     results = []
+    if any(
+        e["event_type"] == "free_note"
+        and e["structured_fields"].get("no_adjust")
+        and e["effective_from"].astimezone(TRAINING_TIMEZONE).date().isoformat()
+        == today
+        for e in events
+    ):
+        return []
+    free_days = {
+        e["effective_from"].astimezone(TRAINING_TIMEZONE).date().isoformat()
+        for e in events
+        if e["event_type"] == "available_time"
+        and e["structured_fields"].get("minutes") is None
+        or e["event_type"] == "schedule_constraint"
+        and e["structured_fields"].get("value") == "free"
+    }
+    conflicts = [
+        z
+        for z, b in days.items()
+        if b["cap"] is not None
+        and duration(b["items"]) > b["cap"]
+        and not b["locked"]
+        and not b["done"]
+        and not b["override"]
+        and b["proposal"]["action"] in ("rest", "short")
+    ]
+
     for k, d in days.items():
         if d["locked"] or d["done"]:
             continue
@@ -32,6 +59,11 @@ def build(snapshot, validate, digest):
 
         def add(kind, changes, reason, proof=None, priority=0, *, k=k, p=p):
             if any(days[t]["override"] for t in changes):
+                return
+            if any(
+                after and days[t]["proposal"]["action"] == "rest"
+                for t, after in changes.items()
+            ):
                 return
             if changes and all(days[t]["items"] == v for t, v in changes.items()):
                 return
@@ -60,6 +92,19 @@ def build(snapshot, validate, digest):
             if not any(r["id"] == result["id"] for r in results):
                 results.append(result)
 
+        if len(conflicts) > 1 and k == conflicts[0]:
+            batch = conflicts[:3]
+            proposed = {z: days[z]["proposal"]["items"] for z in batch}
+            proof = list(
+                dict.fromkeys(i for z in batch for i in days[z]["proposal"]["evidence"])
+            )
+            add(
+                "SHORTEN" if all(proposed.values()) else "RESCHEDULE",
+                proposed,
+                "按每天的时间分别安排，其他日期保持不变。",
+                proof,
+                18,
+            )
         if d.get("restore"):
             add(
                 "RESTORE", {}, "之前的依据已经更正。要恢复调整前的安排吗？", priority=20
@@ -108,14 +153,14 @@ def build(snapshot, validate, digest):
                             "POSTPONE",
                             {k: [], z: items},
                             f"把这次移到 {z[5:]}，保留其余训练。",
-                            priority=9 if skip else 5,
+                            priority=(9 if skip else 5) + (4 if z in free_days else 0),
                         )
                     elif cap and duration(b["items"]) <= cap:
                         add(
                             "SWAP",
                             {k: b["items"], z: items},
                             f"和 {z[5:]} 互换，保留两次训练。",
-                            priority=10,
+                            priority=13,
                         )
                     elif skip and b["items"]:
                         for y, r in days.items():
@@ -124,11 +169,13 @@ def build(snapshot, validate, digest):
                                     "RESCHEDULE",
                                     {k: [], z: items, y: b["items"]},
                                     f"本次放到 {z[5:]}，原训练顺延到 {y[5:]}。",
-                                    priority=7,
+                                    priority=14 if z in free_days else 7,
                                 )
         for e in scoped:
             f = e["structured_fields"]
             proof = [e["event_id"]]
+            if f.get("uncertain") and items:
+                add("ASK", {}, "这天时间还不确定，要等你确定后再安排吗？", proof, 12)
             if e["event_type"] == "schedule_constraint" and f.get("window"):
                 add(
                     "ASK",
@@ -175,6 +222,14 @@ def build(snapshot, validate, digest):
                 e
                 for e in events
                 if e["event_type"] == "workout_performance"
+                and (
+                    not e.get("effective_until")
+                    or e["effective_until"]
+                    .astimezone(TRAINING_TIMEZONE)
+                    .date()
+                    .isoformat()
+                    > today
+                )
                 and e["structured_fields"].get("exercise_id") == item["id"]
                 and e["structured_fields"].get("delta", 0) > 0
                 and e["effective_from"].astimezone(TRAINING_TIMEZONE).date().isoformat()

@@ -1,0 +1,19 @@
+{
+  "baseline": {
+    "valid": 80,
+    "unchanged": 80,
+    "ok": 80,
+    "n": 80,
+    "first_action": 64,
+    "first_action_n": 80
+  },
+  "revision": {
+    "valid": 80,
+    "unchanged": 80,
+    "ok": 80,
+    "n": 80,
+    "first_action": 80,
+    "first_action_n": 80
+  },
+  "semantic_hits": 20
+}

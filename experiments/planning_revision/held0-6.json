@@ -1,0 +1,11 @@
+{
+  "case": "held0-6",
+  "kind": "keep",
+  "before": false,
+  "candidate_count": 0,
+  "action": "KEEP",
+  "affected": [],
+  "matched": true,
+  "covered": true,
+  "trace": []
+}

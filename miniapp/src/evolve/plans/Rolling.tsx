@@ -70,14 +70,14 @@ export function Rolling({data,initial,update,record,growth}:{
       {d.why && <Text className='ev-hint'>{d.why} · 原安排 {lines(d.base)}</Text>}
       {data.blocked && <Text className='ev-warning'>请先核对训练限制和近期反馈，暂不开始或调整训练。</Text>}
       {d.cap!=null && <Text className='ev-hint'>可用时间 {d.cap} 分钟</Text>}
-      {data.assistant?.output && <Text className='ev-line'>DeepSeek · {data.assistant.output.answer}</Text>}
-      {options.length>0 && <Text className='ev-hint'>{choice?'已通过本地约束检查':'本地规划 · 等你确认'}</Text>}
+
+      {options.length>0 && <Text className='ev-hint'>{options.some(x=>x.id===choice)?'DeepSeek 推荐 · 已通过本地约束检查':'本地规划 · 等你确认'}</Text>}
       {options.filter(x=>x.action_type!=='REVIEW_LONG_TERM' && (x.action_type!=='ASK'||x.reason!==proposal.reason)).map(x=><View className='ev-choice' key={x.id}>
         <Text className='ev-line'>{x.id===choice?'推荐 · ':''}{x.reason}</Text>
         {x.action_type==='RESTORE'?button('确认恢复调整前的安排','undo'):['ASK','PROGRESS'].includes(x.action_type)?
           <Button className='ev-link' onClick={()=>record('')}>补充记录</Button>:<>
           {x.affected_dates.map(k=><Text className='ev-hint' key={k}>{k.slice(5)} · {lines(x.original_plan[k])} → {lines(x.proposed_plan[k])}</Text>)}
-          {button(({REST:'确认本次休息',SHORTEN:'确认精简',REDUCE:'确认减量',POSTPONE:'确认延期',SWAP:'确认交换',RESCHEDULE:'确认多日重排',REORDER:'确认换序',SUBSTITUTE:'确认替换'} as Record<string,string>)[x.action_type]||'接受这次调整','candidate',x.id)}
+          {button((x.affected_dates.length>1 && x.action_type==='SHORTEN'?'确认多日精简':({REST:'确认本次休息',SHORTEN:'确认精简',REDUCE:'确认减量',POSTPONE:'确认延期',SWAP:'确认交换',RESCHEDULE:'确认多日重排',REORDER:'确认换序',SUBSTITUTE:'确认替换'} as Record<string,string>)[x.action_type]||'接受这次调整'),'candidate',x.id)}
         </>}
       </View>)}
       {proposal.action!=='keep' && <>

@@ -1,0 +1,182 @@
+[
+  {
+    "text": "明早我得赶高铁，能练十五分钟",
+    "target": [
+      "available_time",
+      1,
+      15
+    ],
+    "hit": true
+  },
+  {
+    "text": "过两天得值夜班，那天顶多二十分钟",
+    "target": [
+      "available_time",
+      2,
+      20
+    ],
+    "hit": true
+  },
+  {
+    "text": "明天会议临时挪走了，可以正常练了",
+    "target": [
+      "available_time",
+      1,
+      null
+    ],
+    "hit": true
+  },
+  {
+    "text": "明天下午的课没了，腾出来半个小时",
+    "target": [
+      "available_time",
+      1,
+      30
+    ],
+    "hit": true
+  },
+  {
+    "text": "今天陪家里人去郊游，没去训练",
+    "target": [
+      "workout_skip",
+      0,
+      null
+    ],
+    "hit": true
+  },
+  {
+    "text": "下午那趟健身没去成",
+    "target": [
+      "workout_skip",
+      0,
+      null
+    ],
+    "hit": true
+  },
+  {
+    "text": "忙了一整天，真没心思训练",
+    "target": [
+      "workout_intention",
+      0,
+      null
+    ],
+    "hit": true
+  },
+  {
+    "text": "今天就想瘫着，健身什么的算了吧",
+    "target": [
+      "workout_intention",
+      0,
+      null
+    ],
+    "hit": true
+  },
+  {
+    "text": "今天本来没动力，结果练完感觉很好",
+    "target": [
+      "workout_completion",
+      0,
+      null
+    ],
+    "hit": true
+  },
+  {
+    "text": "跟搭子练完特别舒服",
+    "target": [
+      "recovery_feedback",
+      0,
+      null
+    ],
+    "hit": true
+  },
+  {
+    "text": "状态一般，就跟你念叨一下，不用调整",
+    "target": [
+      "free_note",
+      0,
+      null
+    ],
+    "hit": true
+  },
+  {
+    "text": "我这周刚考完试，心情不错",
+    "target": [
+      "emotional_state",
+      0,
+      null
+    ],
+    "hit": true
+  },
+  {
+    "text": "周三要接孩子，训练最多25分钟",
+    "target": [
+      "available_time",
+      2,
+      25
+    ],
+    "hit": true
+  },
+  {
+    "text": "周日上午得出去，只有晚上有时间",
+    "target": [
+      "schedule_constraint",
+      6,
+      "晚上"
+    ],
+    "hit": true
+  },
+  {
+    "text": "明天实验排满了，没有空",
+    "target": [
+      "available_time",
+      1,
+      0
+    ],
+    "hit": true
+  },
+  {
+    "text": "昨天没睡够，后天只有一刻钟练习",
+    "target": [
+      "available_time",
+      2,
+      15
+    ],
+    "hit": true
+  },
+  {
+    "text": "明天得跑两个校区，完全没时间",
+    "target": [
+      "available_time",
+      1,
+      0
+    ],
+    "hit": true
+  },
+  {
+    "text": "今天很累，不过明天照常训练",
+    "target": [
+      "available_time",
+      1,
+      null
+    ],
+    "hit": true
+  },
+  {
+    "text": "到今天晚上只剩35分钟了",
+    "target": [
+      "available_time",
+      0,
+      35
+    ],
+    "hit": true
+  },
+  {
+    "text": "这几天连轴转，我累坏了",
+    "target": [
+      "subjective_fatigue",
+      0,
+      null
+    ],
+    "hit": true
+  }
+]
