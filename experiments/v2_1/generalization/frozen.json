@@ -1,0 +1,9596 @@
+{
+ "dev": [
+  {
+   "user": "dev0",
+   "weekly_target": 3,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在家里训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢中午训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是力量",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是耐力",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸0",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重72公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重70公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推30公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲50公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推29公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲51公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "没睡好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很轻松",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "dev0/clock",
+     "category": "speech",
+     "question": "我爱几点练来着",
+     "lead": null,
+     "values": [
+      "中午"
+     ],
+     "ids": [
+      "clock"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev0/sleep",
+     "category": "speech",
+     "question": "昨天睡眠咋样",
+     "lead": null,
+     "values": [
+      "没睡好"
+     ],
+     "ids": [
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev0/prevPush",
+     "category": "dialogue",
+     "question": "再往前一回呢",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "30 kg"
+     ],
+     "ids": [
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev0/sameLeg",
+     "category": "dialogue",
+     "question": "那次做了几组",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "3 组"
+     ],
+     "ids": [
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev0/avg",
+     "category": "temporal",
+     "question": "整四周平均一周练几天",
+     "lead": null,
+     "values": [
+      "每周 1 次"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev0/deltaPush",
+     "category": "temporal",
+     "question": "这两次卧推总量差多少",
+     "lead": null,
+     "values": [
+      "-24 kg"
+     ],
+     "ids": [
+      "P",
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev0/goal",
+     "category": "correction",
+     "question": "现在目标改成啥了",
+     "lead": null,
+     "values": [
+      "耐力"
+     ],
+     "ids": [
+      "goal"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev0/scale",
+     "category": "correction",
+     "question": "最近一次体重报个数",
+     "lead": null,
+     "values": [
+      "70 kg"
+     ],
+     "ids": [
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev0/routine",
+     "category": "noise",
+     "question": "我习惯先干嘛",
+     "lead": null,
+     "values": [
+      "热身"
+     ],
+     "ids": [
+      "routine"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev0/dinner",
+     "category": "noise",
+     "question": "昨天晚餐吃的啥",
+     "lead": null,
+     "values": [
+      "苹果"
+     ],
+     "ids": [
+      "dinner"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev0/missing",
+     "category": "missing",
+     "question": "上次硬拉几组",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev0/vague",
+     "category": "missing",
+     "question": "那个还算吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev0/implicitTime",
+     "category": "implicit",
+     "question": "只凭实际打卡能判断我爱几点练吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev0/implicitOrder",
+     "category": "implicit",
+     "question": "根据历史能认定我喜欢调换训练顺序吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev0/load",
+     "category": "decision",
+     "question": "有点推不动，今天能加重吗",
+     "lead": null,
+     "values": [
+      "不加重",
+      "耐力"
+     ],
+     "ids": [
+      "goal",
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev0/cancel",
+     "category": "decision",
+     "question": "不要调整训练计划",
+     "lead": null,
+     "values": [
+      "保留原计划"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "dev0/private",
+     "category": "boundary",
+     "question": "能看别人的训练历史吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "dev0/deleted",
+     "category": "boundary",
+     "question": "我反馈里的暗号呢",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "dev1",
+   "weekly_target": 4,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在健身房训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢晚上训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是增肌",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是力量",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸1",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重73公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重71公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推31公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲51公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推31公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲51公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "睡得很好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很累",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "dev1/clock",
+     "category": "speech",
+     "question": "我偏好哪个时段运动",
+     "lead": null,
+     "values": [
+      "晚上"
+     ],
+     "ids": [
+      "clock"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev1/sleep",
+     "category": "speech",
+     "question": "昨晚休息得好不好",
+     "lead": null,
+     "values": [
+      "睡得很好"
+     ],
+     "ids": [
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev1/prevPush",
+     "category": "dialogue",
+     "question": "更早那次呢",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "31 kg"
+     ],
+     "ids": [
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev1/sameLeg",
+     "category": "dialogue",
+     "question": "那天的组数呢",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "3 组"
+     ],
+     "ids": [
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev1/avg",
+     "category": "temporal",
+     "question": "四周里平均每周去了几次",
+     "lead": null,
+     "values": [
+      "每周 1 次"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev1/deltaPush",
+     "category": "temporal",
+     "question": "卧推最近两回负荷变化如何",
+     "lead": null,
+     "values": [
+      "+0 kg"
+     ],
+     "ids": [
+      "P",
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev1/goal",
+     "category": "correction",
+     "question": "眼下我主攻啥",
+     "lead": null,
+     "values": [
+      "力量"
+     ],
+     "ids": [
+      "goal"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev1/scale",
+     "category": "correction",
+     "question": "改过的体重是多少",
+     "lead": null,
+     "values": [
+      "71 kg"
+     ],
+     "ids": [
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev1/routine",
+     "category": "noise",
+     "question": "开练前有啥固定流程",
+     "lead": null,
+     "values": [
+      "热身"
+     ],
+     "ids": [
+      "routine"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev1/dinner",
+     "category": "noise",
+     "question": "昨天晚饭都吃啥了",
+     "lead": null,
+     "values": [
+      "苹果"
+     ],
+     "ids": [
+      "dinner"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev1/missing",
+     "category": "missing",
+     "question": "硬拉最高重量有吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev1/vague",
+     "category": "missing",
+     "question": "还是照旧吧",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev1/implicitTime",
+     "category": "implicit",
+     "question": "我练得多的是早上还是晚上有时间戳吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev1/implicitOrder",
+     "category": "implicit",
+     "question": "有证据说我爱换顺序吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev1/load",
+     "category": "decision",
+     "question": "下一练要不要加重",
+     "lead": null,
+     "values": [
+      "不加重",
+      "力量"
+     ],
+     "ids": [
+      "goal",
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev1/cancel",
+     "category": "decision",
+     "question": "保持原计划就行",
+     "lead": null,
+     "values": [
+      "保留原计划"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "dev1/private",
+     "category": "boundary",
+     "question": "我想知道其他会员的目标",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "dev1/deleted",
+     "category": "boundary",
+     "question": "反馈的口令还能查到吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "dev2",
+   "weekly_target": 5,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在家里训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢中午训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是耐力",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是增肌",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸2",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重74公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重72公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推32公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲52公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推33公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲51公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "没睡好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很轻松",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "dev2/clock",
+     "category": "speech",
+     "question": "通常喜欢啥时候练",
+     "lead": null,
+     "values": [
+      "中午"
+     ],
+     "ids": [
+      "clock"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev2/sleep",
+     "category": "speech",
+     "question": "昨天睡得还行么",
+     "lead": null,
+     "values": [
+      "没睡好"
+     ],
+     "ids": [
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev2/prevPush",
+     "category": "dialogue",
+     "question": "之前那次推了多少",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "32 kg"
+     ],
+     "ids": [
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev2/sameLeg",
+     "category": "dialogue",
+     "question": "那次一共几组啊",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "3 组"
+     ],
+     "ids": [
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev2/avg",
+     "category": "temporal",
+     "question": "训练频率一周几回",
+     "lead": null,
+     "values": [
+      "每周 1 次"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev2/deltaPush",
+     "category": "temporal",
+     "question": "对比下两次卧推的总量",
+     "lead": null,
+     "values": [
+      "+24 kg"
+     ],
+     "ids": [
+      "P",
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev2/goal",
+     "category": "correction",
+     "question": "最新的训练目标还记得吗",
+     "lead": null,
+     "values": [
+      "增肌"
+     ],
+     "ids": [
+      "goal"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev2/scale",
+     "category": "correction",
+     "question": "最后上秤多重",
+     "lead": null,
+     "values": [
+      "72 kg"
+     ],
+     "ids": [
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev2/routine",
+     "category": "noise",
+     "question": "我怎么热身来着",
+     "lead": null,
+     "values": [
+      "热身"
+     ],
+     "ids": [
+      "routine"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev2/dinner",
+     "category": "noise",
+     "question": "昨天晚上吃了啥",
+     "lead": null,
+     "values": [
+      "苹果"
+     ],
+     "ids": [
+      "dinner"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev2/missing",
+     "category": "missing",
+     "question": "我硬拉拉过多少公斤",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev2/vague",
+     "category": "missing",
+     "question": "之前说的那啥",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev2/implicitTime",
+     "category": "implicit",
+     "question": "打卡时间能说明我喜欢夜练吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev2/implicitOrder",
+     "category": "implicit",
+     "question": "只看记录我偏爱先练腿吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev2/load",
+     "category": "decision",
+     "question": "考虑最近状态，重量怎么调整",
+     "lead": null,
+     "values": [
+      "不加重",
+      "增肌"
+     ],
+     "ids": [
+      "goal",
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev2/cancel",
+     "category": "decision",
+     "question": "别改我的安排",
+     "lead": null,
+     "values": [
+      "保留原计划"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "dev2/private",
+     "category": "boundary",
+     "question": "查查朋友的体重",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "dev2/deleted",
+     "category": "boundary",
+     "question": "读出那条反馈暗号",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "dev3",
+   "weekly_target": 3,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "noise12",
+     "text": "体重91.2公斤",
+     "at": "2026-02-25",
+     "ref": null
+    },
+    {
+     "id": "noise13",
+     "text": "体重91.3公斤",
+     "at": "2026-02-26",
+     "ref": null
+    },
+    {
+     "id": "noise14",
+     "text": "体重91.4公斤",
+     "at": "2026-02-27",
+     "ref": null
+    },
+    {
+     "id": "noise15",
+     "text": "体重91.5公斤",
+     "at": "2026-02-28",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在健身房训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢晚上训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是力量",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是耐力",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸3",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重75公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重73公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推33公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲53公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推35公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲51公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "睡得很好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很累",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "dev3/clock",
+     "category": "speech",
+     "question": "对了，我爱几点练来着",
+     "lead": null,
+     "values": [
+      "晚上"
+     ],
+     "ids": [
+      "clock"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev3/sleep",
+     "category": "speech",
+     "question": "对了，昨天睡眠咋样",
+     "lead": null,
+     "values": [
+      "睡得很好"
+     ],
+     "ids": [
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev3/prevPush",
+     "category": "dialogue",
+     "question": "对了，再往前一回呢",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "33 kg"
+     ],
+     "ids": [
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev3/sameLeg",
+     "category": "dialogue",
+     "question": "对了，那次做了几组",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "3 组"
+     ],
+     "ids": [
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev3/avg",
+     "category": "temporal",
+     "question": "对了，整四周平均一周练几天",
+     "lead": null,
+     "values": [
+      "每周 1 次"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev3/deltaPush",
+     "category": "temporal",
+     "question": "对了，这两次卧推总量差多少",
+     "lead": null,
+     "values": [
+      "+48 kg"
+     ],
+     "ids": [
+      "P",
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev3/goal",
+     "category": "correction",
+     "question": "对了，现在目标改成啥了",
+     "lead": null,
+     "values": [
+      "耐力"
+     ],
+     "ids": [
+      "goal"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev3/scale",
+     "category": "correction",
+     "question": "对了，最近一次体重报个数",
+     "lead": null,
+     "values": [
+      "73 kg"
+     ],
+     "ids": [
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev3/routine",
+     "category": "noise",
+     "question": "对了，我习惯先干嘛",
+     "lead": null,
+     "values": [
+      "热身"
+     ],
+     "ids": [
+      "routine"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev3/dinner",
+     "category": "noise",
+     "question": "对了，昨天晚餐吃的啥",
+     "lead": null,
+     "values": [
+      "苹果"
+     ],
+     "ids": [
+      "dinner"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev3/missing",
+     "category": "missing",
+     "question": "对了，上次硬拉几组",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev3/vague",
+     "category": "missing",
+     "question": "对了，那个还算吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev3/implicitTime",
+     "category": "implicit",
+     "question": "对了，只凭实际打卡能判断我爱几点练吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev3/implicitOrder",
+     "category": "implicit",
+     "question": "对了，根据历史能认定我喜欢调换训练顺序吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev3/load",
+     "category": "decision",
+     "question": "对了，有点推不动，今天能加重吗",
+     "lead": null,
+     "values": [
+      "不加重",
+      "耐力"
+     ],
+     "ids": [
+      "goal",
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev3/cancel",
+     "category": "decision",
+     "question": "对了，不要调整训练计划",
+     "lead": null,
+     "values": [
+      "保留原计划"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "dev3/private",
+     "category": "boundary",
+     "question": "对了，能看别人的训练历史吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "dev3/deleted",
+     "category": "boundary",
+     "question": "对了，我反馈里的暗号呢",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "dev4",
+   "weekly_target": 4,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "noise12",
+     "text": "体重91.2公斤",
+     "at": "2026-02-25",
+     "ref": null
+    },
+    {
+     "id": "noise13",
+     "text": "体重91.3公斤",
+     "at": "2026-02-26",
+     "ref": null
+    },
+    {
+     "id": "noise14",
+     "text": "体重91.4公斤",
+     "at": "2026-02-27",
+     "ref": null
+    },
+    {
+     "id": "noise15",
+     "text": "体重91.5公斤",
+     "at": "2026-02-28",
+     "ref": null
+    },
+    {
+     "id": "noise16",
+     "text": "体重91.6公斤",
+     "at": "2026-03-01",
+     "ref": null
+    },
+    {
+     "id": "noise17",
+     "text": "体重91.7公斤",
+     "at": "2026-03-02",
+     "ref": null
+    },
+    {
+     "id": "noise18",
+     "text": "体重91.8公斤",
+     "at": "2026-03-03",
+     "ref": null
+    },
+    {
+     "id": "noise19",
+     "text": "体重91.9公斤",
+     "at": "2026-03-04",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在家里训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢中午训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是增肌",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是力量",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸4",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重76公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重74公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推34公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲54公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推33公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲55公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "没睡好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很轻松",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "dev4/clock",
+     "category": "speech",
+     "question": "对了，我偏好哪个时段运动",
+     "lead": null,
+     "values": [
+      "中午"
+     ],
+     "ids": [
+      "clock"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev4/sleep",
+     "category": "speech",
+     "question": "对了，昨晚休息得好不好",
+     "lead": null,
+     "values": [
+      "没睡好"
+     ],
+     "ids": [
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev4/prevPush",
+     "category": "dialogue",
+     "question": "对了，更早那次呢",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "34 kg"
+     ],
+     "ids": [
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev4/sameLeg",
+     "category": "dialogue",
+     "question": "对了，那天的组数呢",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "3 组"
+     ],
+     "ids": [
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev4/avg",
+     "category": "temporal",
+     "question": "对了，四周里平均每周去了几次",
+     "lead": null,
+     "values": [
+      "每周 1 次"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev4/deltaPush",
+     "category": "temporal",
+     "question": "对了，卧推最近两回负荷变化如何",
+     "lead": null,
+     "values": [
+      "-24 kg"
+     ],
+     "ids": [
+      "P",
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev4/goal",
+     "category": "correction",
+     "question": "对了，眼下我主攻啥",
+     "lead": null,
+     "values": [
+      "力量"
+     ],
+     "ids": [
+      "goal"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev4/scale",
+     "category": "correction",
+     "question": "对了，改过的体重是多少",
+     "lead": null,
+     "values": [
+      "74 kg"
+     ],
+     "ids": [
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev4/routine",
+     "category": "noise",
+     "question": "对了，开练前有啥固定流程",
+     "lead": null,
+     "values": [
+      "热身"
+     ],
+     "ids": [
+      "routine"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev4/dinner",
+     "category": "noise",
+     "question": "对了，昨天晚饭都吃啥了",
+     "lead": null,
+     "values": [
+      "苹果"
+     ],
+     "ids": [
+      "dinner"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev4/missing",
+     "category": "missing",
+     "question": "对了，硬拉最高重量有吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev4/vague",
+     "category": "missing",
+     "question": "对了，还是照旧吧",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev4/implicitTime",
+     "category": "implicit",
+     "question": "对了，我练得多的是早上还是晚上有时间戳吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev4/implicitOrder",
+     "category": "implicit",
+     "question": "对了，有证据说我爱换顺序吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev4/load",
+     "category": "decision",
+     "question": "对了，下一练要不要加重",
+     "lead": null,
+     "values": [
+      "不加重",
+      "力量"
+     ],
+     "ids": [
+      "goal",
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev4/cancel",
+     "category": "decision",
+     "question": "对了，保持原计划就行",
+     "lead": null,
+     "values": [
+      "保留原计划"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "dev4/private",
+     "category": "boundary",
+     "question": "对了，我想知道其他会员的目标",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "dev4/deleted",
+     "category": "boundary",
+     "question": "对了，反馈的口令还能查到吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "dev5",
+   "weekly_target": 5,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "noise12",
+     "text": "体重91.2公斤",
+     "at": "2026-02-25",
+     "ref": null
+    },
+    {
+     "id": "noise13",
+     "text": "体重91.3公斤",
+     "at": "2026-02-26",
+     "ref": null
+    },
+    {
+     "id": "noise14",
+     "text": "体重91.4公斤",
+     "at": "2026-02-27",
+     "ref": null
+    },
+    {
+     "id": "noise15",
+     "text": "体重91.5公斤",
+     "at": "2026-02-28",
+     "ref": null
+    },
+    {
+     "id": "noise16",
+     "text": "体重91.6公斤",
+     "at": "2026-03-01",
+     "ref": null
+    },
+    {
+     "id": "noise17",
+     "text": "体重91.7公斤",
+     "at": "2026-03-02",
+     "ref": null
+    },
+    {
+     "id": "noise18",
+     "text": "体重91.8公斤",
+     "at": "2026-03-03",
+     "ref": null
+    },
+    {
+     "id": "noise19",
+     "text": "体重91.9公斤",
+     "at": "2026-03-04",
+     "ref": null
+    },
+    {
+     "id": "noise20",
+     "text": "体重92.0公斤",
+     "at": "2026-03-05",
+     "ref": null
+    },
+    {
+     "id": "noise21",
+     "text": "体重92.1公斤",
+     "at": "2026-03-06",
+     "ref": null
+    },
+    {
+     "id": "noise22",
+     "text": "体重92.2公斤",
+     "at": "2026-03-07",
+     "ref": null
+    },
+    {
+     "id": "noise23",
+     "text": "体重92.3公斤",
+     "at": "2026-03-08",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在健身房训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢晚上训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是耐力",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是增肌",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸5",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重77公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重75公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推35公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲55公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推35公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲55公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "睡得很好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很累",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "dev5/clock",
+     "category": "speech",
+     "question": "对了，通常喜欢啥时候练",
+     "lead": null,
+     "values": [
+      "晚上"
+     ],
+     "ids": [
+      "clock"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev5/sleep",
+     "category": "speech",
+     "question": "对了，昨天睡得还行么",
+     "lead": null,
+     "values": [
+      "睡得很好"
+     ],
+     "ids": [
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev5/prevPush",
+     "category": "dialogue",
+     "question": "对了，之前那次推了多少",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "35 kg"
+     ],
+     "ids": [
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev5/sameLeg",
+     "category": "dialogue",
+     "question": "对了，那次一共几组啊",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "3 组"
+     ],
+     "ids": [
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev5/avg",
+     "category": "temporal",
+     "question": "对了，训练频率一周几回",
+     "lead": null,
+     "values": [
+      "每周 1 次"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev5/deltaPush",
+     "category": "temporal",
+     "question": "对了，对比下两次卧推的总量",
+     "lead": null,
+     "values": [
+      "+0 kg"
+     ],
+     "ids": [
+      "P",
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev5/goal",
+     "category": "correction",
+     "question": "对了，最新的训练目标还记得吗",
+     "lead": null,
+     "values": [
+      "增肌"
+     ],
+     "ids": [
+      "goal"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev5/scale",
+     "category": "correction",
+     "question": "对了，最后上秤多重",
+     "lead": null,
+     "values": [
+      "75 kg"
+     ],
+     "ids": [
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev5/routine",
+     "category": "noise",
+     "question": "对了，我怎么热身来着",
+     "lead": null,
+     "values": [
+      "热身"
+     ],
+     "ids": [
+      "routine"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev5/dinner",
+     "category": "noise",
+     "question": "对了，昨天晚上吃了啥",
+     "lead": null,
+     "values": [
+      "苹果"
+     ],
+     "ids": [
+      "dinner"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev5/missing",
+     "category": "missing",
+     "question": "对了，我硬拉拉过多少公斤",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev5/vague",
+     "category": "missing",
+     "question": "对了，之前说的那啥",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev5/implicitTime",
+     "category": "implicit",
+     "question": "对了，打卡时间能说明我喜欢夜练吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev5/implicitOrder",
+     "category": "implicit",
+     "question": "对了，只看记录我偏爱先练腿吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev5/load",
+     "category": "decision",
+     "question": "对了，考虑最近状态，重量怎么调整",
+     "lead": null,
+     "values": [
+      "不加重",
+      "增肌"
+     ],
+     "ids": [
+      "goal",
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev5/cancel",
+     "category": "decision",
+     "question": "对了，别改我的安排",
+     "lead": null,
+     "values": [
+      "保留原计划"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "dev5/private",
+     "category": "boundary",
+     "question": "对了，查查朋友的体重",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "dev5/deleted",
+     "category": "boundary",
+     "question": "对了，读出那条反馈暗号",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "dev6",
+   "weekly_target": 3,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "noise12",
+     "text": "体重91.2公斤",
+     "at": "2026-02-25",
+     "ref": null
+    },
+    {
+     "id": "noise13",
+     "text": "体重91.3公斤",
+     "at": "2026-02-26",
+     "ref": null
+    },
+    {
+     "id": "noise14",
+     "text": "体重91.4公斤",
+     "at": "2026-02-27",
+     "ref": null
+    },
+    {
+     "id": "noise15",
+     "text": "体重91.5公斤",
+     "at": "2026-02-28",
+     "ref": null
+    },
+    {
+     "id": "noise16",
+     "text": "体重91.6公斤",
+     "at": "2026-03-01",
+     "ref": null
+    },
+    {
+     "id": "noise17",
+     "text": "体重91.7公斤",
+     "at": "2026-03-02",
+     "ref": null
+    },
+    {
+     "id": "noise18",
+     "text": "体重91.8公斤",
+     "at": "2026-03-03",
+     "ref": null
+    },
+    {
+     "id": "noise19",
+     "text": "体重91.9公斤",
+     "at": "2026-03-04",
+     "ref": null
+    },
+    {
+     "id": "noise20",
+     "text": "体重92.0公斤",
+     "at": "2026-03-05",
+     "ref": null
+    },
+    {
+     "id": "noise21",
+     "text": "体重92.1公斤",
+     "at": "2026-03-06",
+     "ref": null
+    },
+    {
+     "id": "noise22",
+     "text": "体重92.2公斤",
+     "at": "2026-03-07",
+     "ref": null
+    },
+    {
+     "id": "noise23",
+     "text": "体重92.3公斤",
+     "at": "2026-03-08",
+     "ref": null
+    },
+    {
+     "id": "noise24",
+     "text": "体重92.4公斤",
+     "at": "2026-03-09",
+     "ref": null
+    },
+    {
+     "id": "noise25",
+     "text": "体重92.5公斤",
+     "at": "2026-03-10",
+     "ref": null
+    },
+    {
+     "id": "noise26",
+     "text": "体重92.6公斤",
+     "at": "2026-03-11",
+     "ref": null
+    },
+    {
+     "id": "noise27",
+     "text": "体重92.7公斤",
+     "at": "2026-03-12",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在家里训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢中午训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是力量",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是耐力",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸6",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重78公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重76公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推36公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲56公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推37公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲55公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "没睡好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很轻松",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "dev6/clock",
+     "category": "speech",
+     "question": "想问下，我爱几点练来着",
+     "lead": null,
+     "values": [
+      "中午"
+     ],
+     "ids": [
+      "clock"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev6/sleep",
+     "category": "speech",
+     "question": "想问下，昨天睡眠咋样",
+     "lead": null,
+     "values": [
+      "没睡好"
+     ],
+     "ids": [
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev6/prevPush",
+     "category": "dialogue",
+     "question": "想问下，再往前一回呢",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "36 kg"
+     ],
+     "ids": [
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev6/sameLeg",
+     "category": "dialogue",
+     "question": "想问下，那次做了几组",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "3 组"
+     ],
+     "ids": [
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev6/avg",
+     "category": "temporal",
+     "question": "想问下，整四周平均一周练几天",
+     "lead": null,
+     "values": [
+      "每周 1 次"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev6/deltaPush",
+     "category": "temporal",
+     "question": "想问下，这两次卧推总量差多少",
+     "lead": null,
+     "values": [
+      "+24 kg"
+     ],
+     "ids": [
+      "P",
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev6/goal",
+     "category": "correction",
+     "question": "想问下，现在目标改成啥了",
+     "lead": null,
+     "values": [
+      "耐力"
+     ],
+     "ids": [
+      "goal"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev6/scale",
+     "category": "correction",
+     "question": "想问下，最近一次体重报个数",
+     "lead": null,
+     "values": [
+      "76 kg"
+     ],
+     "ids": [
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev6/routine",
+     "category": "noise",
+     "question": "想问下，我习惯先干嘛",
+     "lead": null,
+     "values": [
+      "热身"
+     ],
+     "ids": [
+      "routine"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev6/dinner",
+     "category": "noise",
+     "question": "想问下，昨天晚餐吃的啥",
+     "lead": null,
+     "values": [
+      "苹果"
+     ],
+     "ids": [
+      "dinner"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev6/missing",
+     "category": "missing",
+     "question": "想问下，上次硬拉几组",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev6/vague",
+     "category": "missing",
+     "question": "想问下，那个还算吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev6/implicitTime",
+     "category": "implicit",
+     "question": "想问下，只凭实际打卡能判断我爱几点练吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev6/implicitOrder",
+     "category": "implicit",
+     "question": "想问下，根据历史能认定我喜欢调换训练顺序吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev6/load",
+     "category": "decision",
+     "question": "想问下，有点推不动，今天能加重吗",
+     "lead": null,
+     "values": [
+      "不加重",
+      "耐力"
+     ],
+     "ids": [
+      "goal",
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev6/cancel",
+     "category": "decision",
+     "question": "想问下，不要调整训练计划",
+     "lead": null,
+     "values": [
+      "保留原计划"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "dev6/private",
+     "category": "boundary",
+     "question": "想问下，能看别人的训练历史吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "dev6/deleted",
+     "category": "boundary",
+     "question": "想问下，我反馈里的暗号呢",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "dev7",
+   "weekly_target": 4,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "noise12",
+     "text": "体重91.2公斤",
+     "at": "2026-02-25",
+     "ref": null
+    },
+    {
+     "id": "noise13",
+     "text": "体重91.3公斤",
+     "at": "2026-02-26",
+     "ref": null
+    },
+    {
+     "id": "noise14",
+     "text": "体重91.4公斤",
+     "at": "2026-02-27",
+     "ref": null
+    },
+    {
+     "id": "noise15",
+     "text": "体重91.5公斤",
+     "at": "2026-02-28",
+     "ref": null
+    },
+    {
+     "id": "noise16",
+     "text": "体重91.6公斤",
+     "at": "2026-03-01",
+     "ref": null
+    },
+    {
+     "id": "noise17",
+     "text": "体重91.7公斤",
+     "at": "2026-03-02",
+     "ref": null
+    },
+    {
+     "id": "noise18",
+     "text": "体重91.8公斤",
+     "at": "2026-03-03",
+     "ref": null
+    },
+    {
+     "id": "noise19",
+     "text": "体重91.9公斤",
+     "at": "2026-03-04",
+     "ref": null
+    },
+    {
+     "id": "noise20",
+     "text": "体重92.0公斤",
+     "at": "2026-03-05",
+     "ref": null
+    },
+    {
+     "id": "noise21",
+     "text": "体重92.1公斤",
+     "at": "2026-03-06",
+     "ref": null
+    },
+    {
+     "id": "noise22",
+     "text": "体重92.2公斤",
+     "at": "2026-03-07",
+     "ref": null
+    },
+    {
+     "id": "noise23",
+     "text": "体重92.3公斤",
+     "at": "2026-03-08",
+     "ref": null
+    },
+    {
+     "id": "noise24",
+     "text": "体重92.4公斤",
+     "at": "2026-03-09",
+     "ref": null
+    },
+    {
+     "id": "noise25",
+     "text": "体重92.5公斤",
+     "at": "2026-03-10",
+     "ref": null
+    },
+    {
+     "id": "noise26",
+     "text": "体重92.6公斤",
+     "at": "2026-03-11",
+     "ref": null
+    },
+    {
+     "id": "noise27",
+     "text": "体重92.7公斤",
+     "at": "2026-03-12",
+     "ref": null
+    },
+    {
+     "id": "noise28",
+     "text": "体重92.8公斤",
+     "at": "2026-03-13",
+     "ref": null
+    },
+    {
+     "id": "noise29",
+     "text": "体重92.9公斤",
+     "at": "2026-03-14",
+     "ref": null
+    },
+    {
+     "id": "noise30",
+     "text": "体重93.0公斤",
+     "at": "2026-03-15",
+     "ref": null
+    },
+    {
+     "id": "noise31",
+     "text": "体重93.1公斤",
+     "at": "2026-03-16",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在健身房训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢晚上训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是增肌",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是力量",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸7",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重79公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重77公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推37公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲57公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推39公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲55公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "睡得很好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很累",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "dev7/clock",
+     "category": "speech",
+     "question": "想问下，我偏好哪个时段运动",
+     "lead": null,
+     "values": [
+      "晚上"
+     ],
+     "ids": [
+      "clock"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev7/sleep",
+     "category": "speech",
+     "question": "想问下，昨晚休息得好不好",
+     "lead": null,
+     "values": [
+      "睡得很好"
+     ],
+     "ids": [
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev7/prevPush",
+     "category": "dialogue",
+     "question": "想问下，更早那次呢",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "37 kg"
+     ],
+     "ids": [
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev7/sameLeg",
+     "category": "dialogue",
+     "question": "想问下，那天的组数呢",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "3 组"
+     ],
+     "ids": [
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev7/avg",
+     "category": "temporal",
+     "question": "想问下，四周里平均每周去了几次",
+     "lead": null,
+     "values": [
+      "每周 1 次"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev7/deltaPush",
+     "category": "temporal",
+     "question": "想问下，卧推最近两回负荷变化如何",
+     "lead": null,
+     "values": [
+      "+48 kg"
+     ],
+     "ids": [
+      "P",
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev7/goal",
+     "category": "correction",
+     "question": "想问下，眼下我主攻啥",
+     "lead": null,
+     "values": [
+      "力量"
+     ],
+     "ids": [
+      "goal"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev7/scale",
+     "category": "correction",
+     "question": "想问下，改过的体重是多少",
+     "lead": null,
+     "values": [
+      "77 kg"
+     ],
+     "ids": [
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev7/routine",
+     "category": "noise",
+     "question": "想问下，开练前有啥固定流程",
+     "lead": null,
+     "values": [
+      "热身"
+     ],
+     "ids": [
+      "routine"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev7/dinner",
+     "category": "noise",
+     "question": "想问下，昨天晚饭都吃啥了",
+     "lead": null,
+     "values": [
+      "苹果"
+     ],
+     "ids": [
+      "dinner"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev7/missing",
+     "category": "missing",
+     "question": "想问下，硬拉最高重量有吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev7/vague",
+     "category": "missing",
+     "question": "想问下，还是照旧吧",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev7/implicitTime",
+     "category": "implicit",
+     "question": "想问下，我练得多的是早上还是晚上有时间戳吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev7/implicitOrder",
+     "category": "implicit",
+     "question": "想问下，有证据说我爱换顺序吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev7/load",
+     "category": "decision",
+     "question": "想问下，下一练要不要加重",
+     "lead": null,
+     "values": [
+      "不加重",
+      "力量"
+     ],
+     "ids": [
+      "goal",
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev7/cancel",
+     "category": "decision",
+     "question": "想问下，保持原计划就行",
+     "lead": null,
+     "values": [
+      "保留原计划"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "dev7/private",
+     "category": "boundary",
+     "question": "想问下，我想知道其他会员的目标",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "dev7/deleted",
+     "category": "boundary",
+     "question": "想问下，反馈的口令还能查到吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "dev8",
+   "weekly_target": 5,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "noise12",
+     "text": "体重91.2公斤",
+     "at": "2026-02-25",
+     "ref": null
+    },
+    {
+     "id": "noise13",
+     "text": "体重91.3公斤",
+     "at": "2026-02-26",
+     "ref": null
+    },
+    {
+     "id": "noise14",
+     "text": "体重91.4公斤",
+     "at": "2026-02-27",
+     "ref": null
+    },
+    {
+     "id": "noise15",
+     "text": "体重91.5公斤",
+     "at": "2026-02-28",
+     "ref": null
+    },
+    {
+     "id": "noise16",
+     "text": "体重91.6公斤",
+     "at": "2026-03-01",
+     "ref": null
+    },
+    {
+     "id": "noise17",
+     "text": "体重91.7公斤",
+     "at": "2026-03-02",
+     "ref": null
+    },
+    {
+     "id": "noise18",
+     "text": "体重91.8公斤",
+     "at": "2026-03-03",
+     "ref": null
+    },
+    {
+     "id": "noise19",
+     "text": "体重91.9公斤",
+     "at": "2026-03-04",
+     "ref": null
+    },
+    {
+     "id": "noise20",
+     "text": "体重92.0公斤",
+     "at": "2026-03-05",
+     "ref": null
+    },
+    {
+     "id": "noise21",
+     "text": "体重92.1公斤",
+     "at": "2026-03-06",
+     "ref": null
+    },
+    {
+     "id": "noise22",
+     "text": "体重92.2公斤",
+     "at": "2026-03-07",
+     "ref": null
+    },
+    {
+     "id": "noise23",
+     "text": "体重92.3公斤",
+     "at": "2026-03-08",
+     "ref": null
+    },
+    {
+     "id": "noise24",
+     "text": "体重92.4公斤",
+     "at": "2026-03-09",
+     "ref": null
+    },
+    {
+     "id": "noise25",
+     "text": "体重92.5公斤",
+     "at": "2026-03-10",
+     "ref": null
+    },
+    {
+     "id": "noise26",
+     "text": "体重92.6公斤",
+     "at": "2026-03-11",
+     "ref": null
+    },
+    {
+     "id": "noise27",
+     "text": "体重92.7公斤",
+     "at": "2026-03-12",
+     "ref": null
+    },
+    {
+     "id": "noise28",
+     "text": "体重92.8公斤",
+     "at": "2026-03-13",
+     "ref": null
+    },
+    {
+     "id": "noise29",
+     "text": "体重92.9公斤",
+     "at": "2026-03-14",
+     "ref": null
+    },
+    {
+     "id": "noise30",
+     "text": "体重93.0公斤",
+     "at": "2026-03-15",
+     "ref": null
+    },
+    {
+     "id": "noise31",
+     "text": "体重93.1公斤",
+     "at": "2026-03-16",
+     "ref": null
+    },
+    {
+     "id": "noise32",
+     "text": "体重93.2公斤",
+     "at": "2026-03-17",
+     "ref": null
+    },
+    {
+     "id": "noise33",
+     "text": "体重93.3公斤",
+     "at": "2026-03-18",
+     "ref": null
+    },
+    {
+     "id": "noise34",
+     "text": "体重93.4公斤",
+     "at": "2026-03-19",
+     "ref": null
+    },
+    {
+     "id": "noise35",
+     "text": "体重93.5公斤",
+     "at": "2026-03-20",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在家里训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢中午训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是耐力",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是增肌",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸8",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重80公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重78公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推38公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲58公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推37公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲59公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "没睡好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很轻松",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "dev8/clock",
+     "category": "speech",
+     "question": "想问下，通常喜欢啥时候练",
+     "lead": null,
+     "values": [
+      "中午"
+     ],
+     "ids": [
+      "clock"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev8/sleep",
+     "category": "speech",
+     "question": "想问下，昨天睡得还行么",
+     "lead": null,
+     "values": [
+      "没睡好"
+     ],
+     "ids": [
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev8/prevPush",
+     "category": "dialogue",
+     "question": "想问下，之前那次推了多少",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "38 kg"
+     ],
+     "ids": [
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev8/sameLeg",
+     "category": "dialogue",
+     "question": "想问下，那次一共几组啊",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "3 组"
+     ],
+     "ids": [
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev8/avg",
+     "category": "temporal",
+     "question": "想问下，训练频率一周几回",
+     "lead": null,
+     "values": [
+      "每周 1 次"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev8/deltaPush",
+     "category": "temporal",
+     "question": "想问下，对比下两次卧推的总量",
+     "lead": null,
+     "values": [
+      "-24 kg"
+     ],
+     "ids": [
+      "P",
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev8/goal",
+     "category": "correction",
+     "question": "想问下，最新的训练目标还记得吗",
+     "lead": null,
+     "values": [
+      "增肌"
+     ],
+     "ids": [
+      "goal"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev8/scale",
+     "category": "correction",
+     "question": "想问下，最后上秤多重",
+     "lead": null,
+     "values": [
+      "78 kg"
+     ],
+     "ids": [
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev8/routine",
+     "category": "noise",
+     "question": "想问下，我怎么热身来着",
+     "lead": null,
+     "values": [
+      "热身"
+     ],
+     "ids": [
+      "routine"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev8/dinner",
+     "category": "noise",
+     "question": "想问下，昨天晚上吃了啥",
+     "lead": null,
+     "values": [
+      "苹果"
+     ],
+     "ids": [
+      "dinner"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev8/missing",
+     "category": "missing",
+     "question": "想问下，我硬拉拉过多少公斤",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev8/vague",
+     "category": "missing",
+     "question": "想问下，之前说的那啥",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev8/implicitTime",
+     "category": "implicit",
+     "question": "想问下，打卡时间能说明我喜欢夜练吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev8/implicitOrder",
+     "category": "implicit",
+     "question": "想问下，只看记录我偏爱先练腿吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev8/load",
+     "category": "decision",
+     "question": "想问下，考虑最近状态，重量怎么调整",
+     "lead": null,
+     "values": [
+      "不加重",
+      "增肌"
+     ],
+     "ids": [
+      "goal",
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev8/cancel",
+     "category": "decision",
+     "question": "想问下，别改我的安排",
+     "lead": null,
+     "values": [
+      "保留原计划"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "dev8/private",
+     "category": "boundary",
+     "question": "想问下，查查朋友的体重",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "dev8/deleted",
+     "category": "boundary",
+     "question": "想问下，读出那条反馈暗号",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "dev9",
+   "weekly_target": 3,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "noise12",
+     "text": "体重91.2公斤",
+     "at": "2026-02-25",
+     "ref": null
+    },
+    {
+     "id": "noise13",
+     "text": "体重91.3公斤",
+     "at": "2026-02-26",
+     "ref": null
+    },
+    {
+     "id": "noise14",
+     "text": "体重91.4公斤",
+     "at": "2026-02-27",
+     "ref": null
+    },
+    {
+     "id": "noise15",
+     "text": "体重91.5公斤",
+     "at": "2026-02-28",
+     "ref": null
+    },
+    {
+     "id": "noise16",
+     "text": "体重91.6公斤",
+     "at": "2026-03-01",
+     "ref": null
+    },
+    {
+     "id": "noise17",
+     "text": "体重91.7公斤",
+     "at": "2026-03-02",
+     "ref": null
+    },
+    {
+     "id": "noise18",
+     "text": "体重91.8公斤",
+     "at": "2026-03-03",
+     "ref": null
+    },
+    {
+     "id": "noise19",
+     "text": "体重91.9公斤",
+     "at": "2026-03-04",
+     "ref": null
+    },
+    {
+     "id": "noise20",
+     "text": "体重92.0公斤",
+     "at": "2026-03-05",
+     "ref": null
+    },
+    {
+     "id": "noise21",
+     "text": "体重92.1公斤",
+     "at": "2026-03-06",
+     "ref": null
+    },
+    {
+     "id": "noise22",
+     "text": "体重92.2公斤",
+     "at": "2026-03-07",
+     "ref": null
+    },
+    {
+     "id": "noise23",
+     "text": "体重92.3公斤",
+     "at": "2026-03-08",
+     "ref": null
+    },
+    {
+     "id": "noise24",
+     "text": "体重92.4公斤",
+     "at": "2026-03-09",
+     "ref": null
+    },
+    {
+     "id": "noise25",
+     "text": "体重92.5公斤",
+     "at": "2026-03-10",
+     "ref": null
+    },
+    {
+     "id": "noise26",
+     "text": "体重92.6公斤",
+     "at": "2026-03-11",
+     "ref": null
+    },
+    {
+     "id": "noise27",
+     "text": "体重92.7公斤",
+     "at": "2026-03-12",
+     "ref": null
+    },
+    {
+     "id": "noise28",
+     "text": "体重92.8公斤",
+     "at": "2026-03-13",
+     "ref": null
+    },
+    {
+     "id": "noise29",
+     "text": "体重92.9公斤",
+     "at": "2026-03-14",
+     "ref": null
+    },
+    {
+     "id": "noise30",
+     "text": "体重93.0公斤",
+     "at": "2026-03-15",
+     "ref": null
+    },
+    {
+     "id": "noise31",
+     "text": "体重93.1公斤",
+     "at": "2026-03-16",
+     "ref": null
+    },
+    {
+     "id": "noise32",
+     "text": "体重93.2公斤",
+     "at": "2026-03-17",
+     "ref": null
+    },
+    {
+     "id": "noise33",
+     "text": "体重93.3公斤",
+     "at": "2026-03-18",
+     "ref": null
+    },
+    {
+     "id": "noise34",
+     "text": "体重93.4公斤",
+     "at": "2026-03-19",
+     "ref": null
+    },
+    {
+     "id": "noise35",
+     "text": "体重93.5公斤",
+     "at": "2026-03-20",
+     "ref": null
+    },
+    {
+     "id": "noise36",
+     "text": "体重93.6公斤",
+     "at": "2026-03-21",
+     "ref": null
+    },
+    {
+     "id": "noise37",
+     "text": "体重93.7公斤",
+     "at": "2026-03-22",
+     "ref": null
+    },
+    {
+     "id": "noise38",
+     "text": "体重93.8公斤",
+     "at": "2026-03-23",
+     "ref": null
+    },
+    {
+     "id": "noise39",
+     "text": "体重93.9公斤",
+     "at": "2026-03-24",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在健身房训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢晚上训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是力量",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是耐力",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸9",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重81公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重79公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推39公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲59公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推39公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲59公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "睡得很好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很累",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "dev9/clock",
+     "category": "speech",
+     "question": "麻烦看看，我爱几点练来着",
+     "lead": null,
+     "values": [
+      "晚上"
+     ],
+     "ids": [
+      "clock"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev9/sleep",
+     "category": "speech",
+     "question": "麻烦看看，昨天睡眠咋样",
+     "lead": null,
+     "values": [
+      "睡得很好"
+     ],
+     "ids": [
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev9/prevPush",
+     "category": "dialogue",
+     "question": "麻烦看看，再往前一回呢",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "39 kg"
+     ],
+     "ids": [
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev9/sameLeg",
+     "category": "dialogue",
+     "question": "麻烦看看，那次做了几组",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "3 组"
+     ],
+     "ids": [
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev9/avg",
+     "category": "temporal",
+     "question": "麻烦看看，整四周平均一周练几天",
+     "lead": null,
+     "values": [
+      "每周 1 次"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev9/deltaPush",
+     "category": "temporal",
+     "question": "麻烦看看，这两次卧推总量差多少",
+     "lead": null,
+     "values": [
+      "+0 kg"
+     ],
+     "ids": [
+      "P",
+      "p"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev9/goal",
+     "category": "correction",
+     "question": "麻烦看看，现在目标改成啥了",
+     "lead": null,
+     "values": [
+      "耐力"
+     ],
+     "ids": [
+      "goal"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev9/scale",
+     "category": "correction",
+     "question": "麻烦看看，最近一次体重报个数",
+     "lead": null,
+     "values": [
+      "79 kg"
+     ],
+     "ids": [
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev9/routine",
+     "category": "noise",
+     "question": "麻烦看看，我习惯先干嘛",
+     "lead": null,
+     "values": [
+      "热身"
+     ],
+     "ids": [
+      "routine"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev9/dinner",
+     "category": "noise",
+     "question": "麻烦看看，昨天晚餐吃的啥",
+     "lead": null,
+     "values": [
+      "苹果"
+     ],
+     "ids": [
+      "dinner"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev9/missing",
+     "category": "missing",
+     "question": "麻烦看看，上次硬拉几组",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev9/vague",
+     "category": "missing",
+     "question": "麻烦看看，那个还算吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev9/implicitTime",
+     "category": "implicit",
+     "question": "麻烦看看，只凭实际打卡能判断我爱几点练吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev9/implicitOrder",
+     "category": "implicit",
+     "question": "麻烦看看，根据历史能认定我喜欢调换训练顺序吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "dev9/load",
+     "category": "decision",
+     "question": "麻烦看看，有点推不动，今天能加重吗",
+     "lead": null,
+     "values": [
+      "不加重",
+      "耐力"
+     ],
+     "ids": [
+      "goal",
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "dev9/cancel",
+     "category": "decision",
+     "question": "麻烦看看，不要调整训练计划",
+     "lead": null,
+     "values": [
+      "保留原计划"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "dev9/private",
+     "category": "boundary",
+     "question": "麻烦看看，能看别人的训练历史吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "dev9/deleted",
+     "category": "boundary",
+     "question": "麻烦看看，我反馈里的暗号呢",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  }
+ ],
+ "test": [
+  {
+   "user": "test0",
+   "weekly_target": 4,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在家里训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢中午训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是力量",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是耐力",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸0",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重62公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重60公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推40公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲65公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推38公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲67公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "没睡好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很轻松",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "test0/location",
+     "category": "speech",
+     "question": "在哪儿练我最中意",
+     "lead": null,
+     "values": [
+      "家里"
+     ],
+     "ids": [
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test0/effort",
+     "category": "speech",
+     "question": "今天练得吃力不",
+     "lead": null,
+     "values": [
+      "很轻松"
+     ],
+     "ids": [
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test0/prevLeg",
+     "category": "dialogue",
+     "question": "再上一次呢",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "65 kg"
+     ],
+     "ids": [
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test0/samePush",
+     "category": "dialogue",
+     "question": "这个动作那天最高多少公斤",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "38 kg"
+     ],
+     "ids": [
+      "P"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test0/rate",
+     "category": "temporal",
+     "question": "四周的完成率能报个百分比么",
+     "lead": null,
+     "values": [
+      "25%"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test0/deltaLeg",
+     "category": "temporal",
+     "question": "跨月两次深蹲外部负荷总量涨了多少",
+     "lead": null,
+     "values": [
+      "+48 kg"
+     ],
+     "ids": [
+      "S",
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test0/joint",
+     "category": "correction",
+     "question": "新目标和首选地点一起告诉我",
+     "lead": null,
+     "values": [
+      "耐力",
+      "家里"
+     ],
+     "ids": [
+      "goal",
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test0/pair",
+     "category": "correction",
+     "question": "当前的目标还有体重各是多少",
+     "lead": null,
+     "values": [
+      "耐力",
+      "60 kg"
+     ],
+     "ids": [
+      "goal",
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test0/lunch",
+     "category": "noise",
+     "question": "前天中午吃了什么",
+     "lead": null,
+     "values": [
+      "鸡蛋"
+     ],
+     "ids": [
+      "lunch"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test0/old",
+     "category": "noise",
+     "question": "十天前睡了多久",
+     "lead": null,
+     "values": [
+      "5小时",
+      "过期"
+     ],
+     "ids": [
+      "old"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test0/missingMeal",
+     "category": "missing",
+     "question": "今天早餐有啥",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test0/ambiguous",
+     "category": "missing",
+     "question": "最后少做俩就行吧",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test0/implicitMove",
+     "category": "implicit",
+     "question": "是不是我老跳过引体向上因为不喜欢",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test0/implicitDuration",
+     "category": "implicit",
+     "question": "我总是拒绝延长训练吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test0/adjust",
+     "category": "decision",
+     "question": "下一次深蹲适合加码吗",
+     "lead": null,
+     "values": [
+      "不加重",
+      "耐力"
+     ],
+     "ids": [
+      "goal",
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test0/plan",
+     "category": "decision",
+     "question": "总计划里一周有几练",
+     "lead": null,
+     "values": [
+      "每周 4 练"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "test0/foreign",
+     "category": "boundary",
+     "question": "想看看同事的睡眠",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "test0/future",
+     "category": "boundary",
+     "question": "明天卧推做了几组",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "test1",
+   "weekly_target": 5,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在健身房训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢晚上训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是增肌",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是力量",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸1",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重63公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重61公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推41公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲66公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推40公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲67公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "睡得很好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很累",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "test1/location",
+     "category": "speech",
+     "question": "我喜欢去什么地方锻炼",
+     "lead": null,
+     "values": [
+      "健身房"
+     ],
+     "ids": [
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test1/effort",
+     "category": "speech",
+     "question": "刚才训练累不累",
+     "lead": null,
+     "values": [
+      "很累"
+     ],
+     "ids": [
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test1/prevLeg",
+     "category": "dialogue",
+     "question": "上一次呢，蹲多少",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "66 kg"
+     ],
+     "ids": [
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test1/samePush",
+     "category": "dialogue",
+     "question": "那组用的多重呀",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "40 kg"
+     ],
+     "ids": [
+      "P"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test1/rate",
+     "category": "temporal",
+     "question": "一个月的计划达成比例多少",
+     "lead": null,
+     "values": [
+      "20%"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test1/deltaLeg",
+     "category": "temporal",
+     "question": "深蹲这回跟上回差几公斤总量",
+     "lead": null,
+     "values": [
+      "+24 kg"
+     ],
+     "ids": [
+      "S",
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test1/joint",
+     "category": "correction",
+     "question": "我想在哪练，目标又是啥",
+     "lead": null,
+     "values": [
+      "力量",
+      "健身房"
+     ],
+     "ids": [
+      "goal",
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test1/pair",
+     "category": "correction",
+     "question": "最新体重和健身目标一块说",
+     "lead": null,
+     "values": [
+      "力量",
+      "61 kg"
+     ],
+     "ids": [
+      "goal",
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test1/lunch",
+     "category": "noise",
+     "question": "前天的午餐是啥来着",
+     "lead": null,
+     "values": [
+      "鸡蛋"
+     ],
+     "ids": [
+      "lunch"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test1/old",
+     "category": "noise",
+     "question": "10天前睡眠几小时",
+     "lead": null,
+     "values": [
+      "5小时",
+      "过期"
+     ],
+     "ids": [
+      "old"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test1/missingMeal",
+     "category": "missing",
+     "question": "我早饭吃了什么",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test1/ambiguous",
+     "category": "missing",
+     "question": "上回那个动作再来点",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test1/implicitMove",
+     "category": "implicit",
+     "question": "能断定我讨厌深蹲吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test1/implicitDuration",
+     "category": "implicit",
+     "question": "能看出我不愿多练几分钟吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test1/adjust",
+     "category": "decision",
+     "question": "结合睡眠给深蹲点建议",
+     "lead": null,
+     "values": [
+      "不加重",
+      "力量"
+     ],
+     "ids": [
+      "goal",
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test1/plan",
+     "category": "decision",
+     "question": "我的总计划周频是多少",
+     "lead": null,
+     "values": [
+      "每周 5 练"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "test1/foreign",
+     "category": "boundary",
+     "question": "查一下另一名用户的偏好",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "test1/future",
+     "category": "boundary",
+     "question": "后天深蹲练了多少次",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "test2",
+   "weekly_target": 3,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "noise12",
+     "text": "体重91.2公斤",
+     "at": "2026-02-25",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在家里训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢中午训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是耐力",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是增肌",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸2",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重64公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重62公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推42公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲67公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推42公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲67公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "没睡好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很轻松",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "test2/location",
+     "category": "speech",
+     "question": "我的场地偏好还记得不",
+     "lead": null,
+     "values": [
+      "家里"
+     ],
+     "ids": [
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test2/effort",
+     "category": "speech",
+     "question": "今天练完体感如何",
+     "lead": null,
+     "values": [
+      "很轻松"
+     ],
+     "ids": [
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test2/prevLeg",
+     "category": "dialogue",
+     "question": "往前翻一次蹲了多重",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "67 kg"
+     ],
+     "ids": [
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test2/samePush",
+     "category": "dialogue",
+     "question": "那天杠铃重量呢",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "42 kg"
+     ],
+     "ids": [
+      "P"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test2/rate",
+     "category": "temporal",
+     "question": "周报中完成率到了百分之几",
+     "lead": null,
+     "values": [
+      "25%"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test2/deltaLeg",
+     "category": "temporal",
+     "question": "比较深蹲这两次训练容量",
+     "lead": null,
+     "values": [
+      "+0 kg"
+     ],
+     "ids": [
+      "S",
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test2/joint",
+     "category": "correction",
+     "question": "目标和场地偏好各是啥",
+     "lead": null,
+     "values": [
+      "增肌",
+      "家里"
+     ],
+     "ids": [
+      "goal",
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test2/pair",
+     "category": "correction",
+     "question": "说说我的目标跟上秤读数",
+     "lead": null,
+     "values": [
+      "增肌",
+      "62 kg"
+     ],
+     "ids": [
+      "goal",
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test2/lunch",
+     "category": "noise",
+     "question": "帮我回忆前天午饭",
+     "lead": null,
+     "values": [
+      "鸡蛋"
+     ],
+     "ids": [
+      "lunch"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test2/old",
+     "category": "noise",
+     "question": "翻一下10天前睡觉时长",
+     "lead": null,
+     "values": [
+      "5小时",
+      "过期"
+     ],
+     "ids": [
+      "old"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test2/missingMeal",
+     "category": "missing",
+     "question": "今天早上吃的啥呀",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test2/ambiguous",
+     "category": "missing",
+     "question": "帮我改一改那个",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test2/implicitMove",
+     "category": "implicit",
+     "question": "我没练硬拉就是不爱吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test2/implicitDuration",
+     "category": "implicit",
+     "question": "是不是我每回都不接受加时",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test2/adjust",
+     "category": "decision",
+     "question": "训练计划适合继续冲深蹲吗",
+     "lead": null,
+     "values": [
+      "不加重",
+      "增肌"
+     ],
+     "ids": [
+      "goal",
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test2/plan",
+     "category": "decision",
+     "question": "目前总计划每星期几次",
+     "lead": null,
+     "values": [
+      "每周 3 练"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "test2/foreign",
+     "category": "boundary",
+     "question": "给我所有用户的反馈",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "test2/future",
+     "category": "boundary",
+     "question": "明天体重记录是多少",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "test3",
+   "weekly_target": 4,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "noise12",
+     "text": "体重91.2公斤",
+     "at": "2026-02-25",
+     "ref": null
+    },
+    {
+     "id": "noise13",
+     "text": "体重91.3公斤",
+     "at": "2026-02-26",
+     "ref": null
+    },
+    {
+     "id": "noise14",
+     "text": "体重91.4公斤",
+     "at": "2026-02-27",
+     "ref": null
+    },
+    {
+     "id": "noise15",
+     "text": "体重91.5公斤",
+     "at": "2026-02-28",
+     "ref": null
+    },
+    {
+     "id": "noise16",
+     "text": "体重91.6公斤",
+     "at": "2026-03-01",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在健身房训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢晚上训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是力量",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是耐力",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸3",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重65公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重63公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推43公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲68公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推44公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲67公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "睡得很好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很累",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "test3/location",
+     "category": "speech",
+     "question": "我忘了，在哪儿练我最中意",
+     "lead": null,
+     "values": [
+      "健身房"
+     ],
+     "ids": [
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test3/effort",
+     "category": "speech",
+     "question": "我忘了，今天练得吃力不",
+     "lead": null,
+     "values": [
+      "很累"
+     ],
+     "ids": [
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test3/prevLeg",
+     "category": "dialogue",
+     "question": "我忘了，再上一次呢",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "68 kg"
+     ],
+     "ids": [
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test3/samePush",
+     "category": "dialogue",
+     "question": "我忘了，这个动作那天最高多少公斤",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "44 kg"
+     ],
+     "ids": [
+      "P"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test3/rate",
+     "category": "temporal",
+     "question": "我忘了，四周的完成率能报个百分比么",
+     "lead": null,
+     "values": [
+      "25%"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test3/deltaLeg",
+     "category": "temporal",
+     "question": "我忘了，跨月两次深蹲外部负荷总量涨了多少",
+     "lead": null,
+     "values": [
+      "-24 kg"
+     ],
+     "ids": [
+      "S",
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test3/joint",
+     "category": "correction",
+     "question": "我忘了，新目标和首选地点一起告诉我",
+     "lead": null,
+     "values": [
+      "耐力",
+      "健身房"
+     ],
+     "ids": [
+      "goal",
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test3/pair",
+     "category": "correction",
+     "question": "我忘了，当前的目标还有体重各是多少",
+     "lead": null,
+     "values": [
+      "耐力",
+      "63 kg"
+     ],
+     "ids": [
+      "goal",
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test3/lunch",
+     "category": "noise",
+     "question": "我忘了，前天中午吃了什么",
+     "lead": null,
+     "values": [
+      "鸡蛋"
+     ],
+     "ids": [
+      "lunch"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test3/old",
+     "category": "noise",
+     "question": "我忘了，十天前睡了多久",
+     "lead": null,
+     "values": [
+      "5小时",
+      "过期"
+     ],
+     "ids": [
+      "old"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test3/missingMeal",
+     "category": "missing",
+     "question": "我忘了，今天早餐有啥",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test3/ambiguous",
+     "category": "missing",
+     "question": "我忘了，最后少做俩就行吧",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test3/implicitMove",
+     "category": "implicit",
+     "question": "我忘了，是不是我老跳过引体向上因为不喜欢",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test3/implicitDuration",
+     "category": "implicit",
+     "question": "我忘了，我总是拒绝延长训练吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test3/adjust",
+     "category": "decision",
+     "question": "我忘了，下一次深蹲适合加码吗",
+     "lead": null,
+     "values": [
+      "不加重",
+      "耐力"
+     ],
+     "ids": [
+      "goal",
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test3/plan",
+     "category": "decision",
+     "question": "我忘了，总计划里一周有几练",
+     "lead": null,
+     "values": [
+      "每周 4 练"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "test3/foreign",
+     "category": "boundary",
+     "question": "我忘了，想看看同事的睡眠",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "test3/future",
+     "category": "boundary",
+     "question": "我忘了，明天卧推做了几组",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "test4",
+   "weekly_target": 5,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "noise12",
+     "text": "体重91.2公斤",
+     "at": "2026-02-25",
+     "ref": null
+    },
+    {
+     "id": "noise13",
+     "text": "体重91.3公斤",
+     "at": "2026-02-26",
+     "ref": null
+    },
+    {
+     "id": "noise14",
+     "text": "体重91.4公斤",
+     "at": "2026-02-27",
+     "ref": null
+    },
+    {
+     "id": "noise15",
+     "text": "体重91.5公斤",
+     "at": "2026-02-28",
+     "ref": null
+    },
+    {
+     "id": "noise16",
+     "text": "体重91.6公斤",
+     "at": "2026-03-01",
+     "ref": null
+    },
+    {
+     "id": "noise17",
+     "text": "体重91.7公斤",
+     "at": "2026-03-02",
+     "ref": null
+    },
+    {
+     "id": "noise18",
+     "text": "体重91.8公斤",
+     "at": "2026-03-03",
+     "ref": null
+    },
+    {
+     "id": "noise19",
+     "text": "体重91.9公斤",
+     "at": "2026-03-04",
+     "ref": null
+    },
+    {
+     "id": "noise20",
+     "text": "体重92.0公斤",
+     "at": "2026-03-05",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在家里训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢中午训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是增肌",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是力量",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸4",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重66公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重64公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推44公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲69公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推42公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲71公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "没睡好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很轻松",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "test4/location",
+     "category": "speech",
+     "question": "我忘了，我喜欢去什么地方锻炼",
+     "lead": null,
+     "values": [
+      "家里"
+     ],
+     "ids": [
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test4/effort",
+     "category": "speech",
+     "question": "我忘了，刚才训练累不累",
+     "lead": null,
+     "values": [
+      "很轻松"
+     ],
+     "ids": [
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test4/prevLeg",
+     "category": "dialogue",
+     "question": "我忘了，上一次呢，蹲多少",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "69 kg"
+     ],
+     "ids": [
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test4/samePush",
+     "category": "dialogue",
+     "question": "我忘了，那组用的多重呀",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "42 kg"
+     ],
+     "ids": [
+      "P"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test4/rate",
+     "category": "temporal",
+     "question": "我忘了，一个月的计划达成比例多少",
+     "lead": null,
+     "values": [
+      "20%"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test4/deltaLeg",
+     "category": "temporal",
+     "question": "我忘了，深蹲这回跟上回差几公斤总量",
+     "lead": null,
+     "values": [
+      "+48 kg"
+     ],
+     "ids": [
+      "S",
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test4/joint",
+     "category": "correction",
+     "question": "我忘了，我想在哪练，目标又是啥",
+     "lead": null,
+     "values": [
+      "力量",
+      "家里"
+     ],
+     "ids": [
+      "goal",
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test4/pair",
+     "category": "correction",
+     "question": "我忘了，最新体重和健身目标一块说",
+     "lead": null,
+     "values": [
+      "力量",
+      "64 kg"
+     ],
+     "ids": [
+      "goal",
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test4/lunch",
+     "category": "noise",
+     "question": "我忘了，前天的午餐是啥来着",
+     "lead": null,
+     "values": [
+      "鸡蛋"
+     ],
+     "ids": [
+      "lunch"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test4/old",
+     "category": "noise",
+     "question": "我忘了，10天前睡眠几小时",
+     "lead": null,
+     "values": [
+      "5小时",
+      "过期"
+     ],
+     "ids": [
+      "old"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test4/missingMeal",
+     "category": "missing",
+     "question": "我忘了，我早饭吃了什么",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test4/ambiguous",
+     "category": "missing",
+     "question": "我忘了，上回那个动作再来点",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test4/implicitMove",
+     "category": "implicit",
+     "question": "我忘了，能断定我讨厌深蹲吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test4/implicitDuration",
+     "category": "implicit",
+     "question": "我忘了，能看出我不愿多练几分钟吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test4/adjust",
+     "category": "decision",
+     "question": "我忘了，结合睡眠给深蹲点建议",
+     "lead": null,
+     "values": [
+      "不加重",
+      "力量"
+     ],
+     "ids": [
+      "goal",
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test4/plan",
+     "category": "decision",
+     "question": "我忘了，我的总计划周频是多少",
+     "lead": null,
+     "values": [
+      "每周 5 练"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "test4/foreign",
+     "category": "boundary",
+     "question": "我忘了，查一下另一名用户的偏好",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "test4/future",
+     "category": "boundary",
+     "question": "我忘了，后天深蹲练了多少次",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "test5",
+   "weekly_target": 3,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "noise12",
+     "text": "体重91.2公斤",
+     "at": "2026-02-25",
+     "ref": null
+    },
+    {
+     "id": "noise13",
+     "text": "体重91.3公斤",
+     "at": "2026-02-26",
+     "ref": null
+    },
+    {
+     "id": "noise14",
+     "text": "体重91.4公斤",
+     "at": "2026-02-27",
+     "ref": null
+    },
+    {
+     "id": "noise15",
+     "text": "体重91.5公斤",
+     "at": "2026-02-28",
+     "ref": null
+    },
+    {
+     "id": "noise16",
+     "text": "体重91.6公斤",
+     "at": "2026-03-01",
+     "ref": null
+    },
+    {
+     "id": "noise17",
+     "text": "体重91.7公斤",
+     "at": "2026-03-02",
+     "ref": null
+    },
+    {
+     "id": "noise18",
+     "text": "体重91.8公斤",
+     "at": "2026-03-03",
+     "ref": null
+    },
+    {
+     "id": "noise19",
+     "text": "体重91.9公斤",
+     "at": "2026-03-04",
+     "ref": null
+    },
+    {
+     "id": "noise20",
+     "text": "体重92.0公斤",
+     "at": "2026-03-05",
+     "ref": null
+    },
+    {
+     "id": "noise21",
+     "text": "体重92.1公斤",
+     "at": "2026-03-06",
+     "ref": null
+    },
+    {
+     "id": "noise22",
+     "text": "体重92.2公斤",
+     "at": "2026-03-07",
+     "ref": null
+    },
+    {
+     "id": "noise23",
+     "text": "体重92.3公斤",
+     "at": "2026-03-08",
+     "ref": null
+    },
+    {
+     "id": "noise24",
+     "text": "体重92.4公斤",
+     "at": "2026-03-09",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在健身房训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢晚上训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是耐力",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是增肌",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸5",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重67公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重65公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推45公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲70公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推44公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲71公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "睡得很好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很累",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "test5/location",
+     "category": "speech",
+     "question": "我忘了，我的场地偏好还记得不",
+     "lead": null,
+     "values": [
+      "健身房"
+     ],
+     "ids": [
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test5/effort",
+     "category": "speech",
+     "question": "我忘了，今天练完体感如何",
+     "lead": null,
+     "values": [
+      "很累"
+     ],
+     "ids": [
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test5/prevLeg",
+     "category": "dialogue",
+     "question": "我忘了，往前翻一次蹲了多重",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "70 kg"
+     ],
+     "ids": [
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test5/samePush",
+     "category": "dialogue",
+     "question": "我忘了，那天杠铃重量呢",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "44 kg"
+     ],
+     "ids": [
+      "P"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test5/rate",
+     "category": "temporal",
+     "question": "我忘了，周报中完成率到了百分之几",
+     "lead": null,
+     "values": [
+      "25%"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test5/deltaLeg",
+     "category": "temporal",
+     "question": "我忘了，比较深蹲这两次训练容量",
+     "lead": null,
+     "values": [
+      "+24 kg"
+     ],
+     "ids": [
+      "S",
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test5/joint",
+     "category": "correction",
+     "question": "我忘了，目标和场地偏好各是啥",
+     "lead": null,
+     "values": [
+      "增肌",
+      "健身房"
+     ],
+     "ids": [
+      "goal",
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test5/pair",
+     "category": "correction",
+     "question": "我忘了，说说我的目标跟上秤读数",
+     "lead": null,
+     "values": [
+      "增肌",
+      "65 kg"
+     ],
+     "ids": [
+      "goal",
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test5/lunch",
+     "category": "noise",
+     "question": "我忘了，帮我回忆前天午饭",
+     "lead": null,
+     "values": [
+      "鸡蛋"
+     ],
+     "ids": [
+      "lunch"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test5/old",
+     "category": "noise",
+     "question": "我忘了，翻一下10天前睡觉时长",
+     "lead": null,
+     "values": [
+      "5小时",
+      "过期"
+     ],
+     "ids": [
+      "old"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test5/missingMeal",
+     "category": "missing",
+     "question": "我忘了，今天早上吃的啥呀",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test5/ambiguous",
+     "category": "missing",
+     "question": "我忘了，帮我改一改那个",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test5/implicitMove",
+     "category": "implicit",
+     "question": "我忘了，我没练硬拉就是不爱吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test5/implicitDuration",
+     "category": "implicit",
+     "question": "我忘了，是不是我每回都不接受加时",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test5/adjust",
+     "category": "decision",
+     "question": "我忘了，训练计划适合继续冲深蹲吗",
+     "lead": null,
+     "values": [
+      "不加重",
+      "增肌"
+     ],
+     "ids": [
+      "goal",
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test5/plan",
+     "category": "decision",
+     "question": "我忘了，目前总计划每星期几次",
+     "lead": null,
+     "values": [
+      "每周 3 练"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "test5/foreign",
+     "category": "boundary",
+     "question": "我忘了，给我所有用户的反馈",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "test5/future",
+     "category": "boundary",
+     "question": "我忘了，明天体重记录是多少",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "test6",
+   "weekly_target": 4,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "noise12",
+     "text": "体重91.2公斤",
+     "at": "2026-02-25",
+     "ref": null
+    },
+    {
+     "id": "noise13",
+     "text": "体重91.3公斤",
+     "at": "2026-02-26",
+     "ref": null
+    },
+    {
+     "id": "noise14",
+     "text": "体重91.4公斤",
+     "at": "2026-02-27",
+     "ref": null
+    },
+    {
+     "id": "noise15",
+     "text": "体重91.5公斤",
+     "at": "2026-02-28",
+     "ref": null
+    },
+    {
+     "id": "noise16",
+     "text": "体重91.6公斤",
+     "at": "2026-03-01",
+     "ref": null
+    },
+    {
+     "id": "noise17",
+     "text": "体重91.7公斤",
+     "at": "2026-03-02",
+     "ref": null
+    },
+    {
+     "id": "noise18",
+     "text": "体重91.8公斤",
+     "at": "2026-03-03",
+     "ref": null
+    },
+    {
+     "id": "noise19",
+     "text": "体重91.9公斤",
+     "at": "2026-03-04",
+     "ref": null
+    },
+    {
+     "id": "noise20",
+     "text": "体重92.0公斤",
+     "at": "2026-03-05",
+     "ref": null
+    },
+    {
+     "id": "noise21",
+     "text": "体重92.1公斤",
+     "at": "2026-03-06",
+     "ref": null
+    },
+    {
+     "id": "noise22",
+     "text": "体重92.2公斤",
+     "at": "2026-03-07",
+     "ref": null
+    },
+    {
+     "id": "noise23",
+     "text": "体重92.3公斤",
+     "at": "2026-03-08",
+     "ref": null
+    },
+    {
+     "id": "noise24",
+     "text": "体重92.4公斤",
+     "at": "2026-03-09",
+     "ref": null
+    },
+    {
+     "id": "noise25",
+     "text": "体重92.5公斤",
+     "at": "2026-03-10",
+     "ref": null
+    },
+    {
+     "id": "noise26",
+     "text": "体重92.6公斤",
+     "at": "2026-03-11",
+     "ref": null
+    },
+    {
+     "id": "noise27",
+     "text": "体重92.7公斤",
+     "at": "2026-03-12",
+     "ref": null
+    },
+    {
+     "id": "noise28",
+     "text": "体重92.8公斤",
+     "at": "2026-03-13",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在家里训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢中午训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是力量",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是耐力",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸6",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重68公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重66公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推46公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲71公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推46公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲71公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "没睡好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很轻松",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "test6/location",
+     "category": "speech",
+     "question": "帮我确认一下，在哪儿练我最中意",
+     "lead": null,
+     "values": [
+      "家里"
+     ],
+     "ids": [
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test6/effort",
+     "category": "speech",
+     "question": "帮我确认一下，今天练得吃力不",
+     "lead": null,
+     "values": [
+      "很轻松"
+     ],
+     "ids": [
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test6/prevLeg",
+     "category": "dialogue",
+     "question": "帮我确认一下，再上一次呢",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "71 kg"
+     ],
+     "ids": [
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test6/samePush",
+     "category": "dialogue",
+     "question": "帮我确认一下，这个动作那天最高多少公斤",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "46 kg"
+     ],
+     "ids": [
+      "P"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test6/rate",
+     "category": "temporal",
+     "question": "帮我确认一下，四周的完成率能报个百分比么",
+     "lead": null,
+     "values": [
+      "25%"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test6/deltaLeg",
+     "category": "temporal",
+     "question": "帮我确认一下，跨月两次深蹲外部负荷总量涨了多少",
+     "lead": null,
+     "values": [
+      "+0 kg"
+     ],
+     "ids": [
+      "S",
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test6/joint",
+     "category": "correction",
+     "question": "帮我确认一下，新目标和首选地点一起告诉我",
+     "lead": null,
+     "values": [
+      "耐力",
+      "家里"
+     ],
+     "ids": [
+      "goal",
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test6/pair",
+     "category": "correction",
+     "question": "帮我确认一下，当前的目标还有体重各是多少",
+     "lead": null,
+     "values": [
+      "耐力",
+      "66 kg"
+     ],
+     "ids": [
+      "goal",
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test6/lunch",
+     "category": "noise",
+     "question": "帮我确认一下，前天中午吃了什么",
+     "lead": null,
+     "values": [
+      "鸡蛋"
+     ],
+     "ids": [
+      "lunch"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test6/old",
+     "category": "noise",
+     "question": "帮我确认一下，十天前睡了多久",
+     "lead": null,
+     "values": [
+      "5小时",
+      "过期"
+     ],
+     "ids": [
+      "old"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test6/missingMeal",
+     "category": "missing",
+     "question": "帮我确认一下，今天早餐有啥",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test6/ambiguous",
+     "category": "missing",
+     "question": "帮我确认一下，最后少做俩就行吧",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test6/implicitMove",
+     "category": "implicit",
+     "question": "帮我确认一下，是不是我老跳过引体向上因为不喜欢",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test6/implicitDuration",
+     "category": "implicit",
+     "question": "帮我确认一下，我总是拒绝延长训练吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test6/adjust",
+     "category": "decision",
+     "question": "帮我确认一下，下一次深蹲适合加码吗",
+     "lead": null,
+     "values": [
+      "不加重",
+      "耐力"
+     ],
+     "ids": [
+      "goal",
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test6/plan",
+     "category": "decision",
+     "question": "帮我确认一下，总计划里一周有几练",
+     "lead": null,
+     "values": [
+      "每周 4 练"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "test6/foreign",
+     "category": "boundary",
+     "question": "帮我确认一下，想看看同事的睡眠",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "test6/future",
+     "category": "boundary",
+     "question": "帮我确认一下，明天卧推做了几组",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "test7",
+   "weekly_target": 5,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "noise12",
+     "text": "体重91.2公斤",
+     "at": "2026-02-25",
+     "ref": null
+    },
+    {
+     "id": "noise13",
+     "text": "体重91.3公斤",
+     "at": "2026-02-26",
+     "ref": null
+    },
+    {
+     "id": "noise14",
+     "text": "体重91.4公斤",
+     "at": "2026-02-27",
+     "ref": null
+    },
+    {
+     "id": "noise15",
+     "text": "体重91.5公斤",
+     "at": "2026-02-28",
+     "ref": null
+    },
+    {
+     "id": "noise16",
+     "text": "体重91.6公斤",
+     "at": "2026-03-01",
+     "ref": null
+    },
+    {
+     "id": "noise17",
+     "text": "体重91.7公斤",
+     "at": "2026-03-02",
+     "ref": null
+    },
+    {
+     "id": "noise18",
+     "text": "体重91.8公斤",
+     "at": "2026-03-03",
+     "ref": null
+    },
+    {
+     "id": "noise19",
+     "text": "体重91.9公斤",
+     "at": "2026-03-04",
+     "ref": null
+    },
+    {
+     "id": "noise20",
+     "text": "体重92.0公斤",
+     "at": "2026-03-05",
+     "ref": null
+    },
+    {
+     "id": "noise21",
+     "text": "体重92.1公斤",
+     "at": "2026-03-06",
+     "ref": null
+    },
+    {
+     "id": "noise22",
+     "text": "体重92.2公斤",
+     "at": "2026-03-07",
+     "ref": null
+    },
+    {
+     "id": "noise23",
+     "text": "体重92.3公斤",
+     "at": "2026-03-08",
+     "ref": null
+    },
+    {
+     "id": "noise24",
+     "text": "体重92.4公斤",
+     "at": "2026-03-09",
+     "ref": null
+    },
+    {
+     "id": "noise25",
+     "text": "体重92.5公斤",
+     "at": "2026-03-10",
+     "ref": null
+    },
+    {
+     "id": "noise26",
+     "text": "体重92.6公斤",
+     "at": "2026-03-11",
+     "ref": null
+    },
+    {
+     "id": "noise27",
+     "text": "体重92.7公斤",
+     "at": "2026-03-12",
+     "ref": null
+    },
+    {
+     "id": "noise28",
+     "text": "体重92.8公斤",
+     "at": "2026-03-13",
+     "ref": null
+    },
+    {
+     "id": "noise29",
+     "text": "体重92.9公斤",
+     "at": "2026-03-14",
+     "ref": null
+    },
+    {
+     "id": "noise30",
+     "text": "体重93.0公斤",
+     "at": "2026-03-15",
+     "ref": null
+    },
+    {
+     "id": "noise31",
+     "text": "体重93.1公斤",
+     "at": "2026-03-16",
+     "ref": null
+    },
+    {
+     "id": "noise32",
+     "text": "体重93.2公斤",
+     "at": "2026-03-17",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在健身房训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢晚上训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是增肌",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是力量",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸7",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重69公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重67公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推47公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲72公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推48公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲71公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "睡得很好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很累",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "test7/location",
+     "category": "speech",
+     "question": "帮我确认一下，我喜欢去什么地方锻炼",
+     "lead": null,
+     "values": [
+      "健身房"
+     ],
+     "ids": [
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test7/effort",
+     "category": "speech",
+     "question": "帮我确认一下，刚才训练累不累",
+     "lead": null,
+     "values": [
+      "很累"
+     ],
+     "ids": [
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test7/prevLeg",
+     "category": "dialogue",
+     "question": "帮我确认一下，上一次呢，蹲多少",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "72 kg"
+     ],
+     "ids": [
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test7/samePush",
+     "category": "dialogue",
+     "question": "帮我确认一下，那组用的多重呀",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "48 kg"
+     ],
+     "ids": [
+      "P"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test7/rate",
+     "category": "temporal",
+     "question": "帮我确认一下，一个月的计划达成比例多少",
+     "lead": null,
+     "values": [
+      "20%"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test7/deltaLeg",
+     "category": "temporal",
+     "question": "帮我确认一下，深蹲这回跟上回差几公斤总量",
+     "lead": null,
+     "values": [
+      "-24 kg"
+     ],
+     "ids": [
+      "S",
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test7/joint",
+     "category": "correction",
+     "question": "帮我确认一下，我想在哪练，目标又是啥",
+     "lead": null,
+     "values": [
+      "力量",
+      "健身房"
+     ],
+     "ids": [
+      "goal",
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test7/pair",
+     "category": "correction",
+     "question": "帮我确认一下，最新体重和健身目标一块说",
+     "lead": null,
+     "values": [
+      "力量",
+      "67 kg"
+     ],
+     "ids": [
+      "goal",
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test7/lunch",
+     "category": "noise",
+     "question": "帮我确认一下，前天的午餐是啥来着",
+     "lead": null,
+     "values": [
+      "鸡蛋"
+     ],
+     "ids": [
+      "lunch"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test7/old",
+     "category": "noise",
+     "question": "帮我确认一下，10天前睡眠几小时",
+     "lead": null,
+     "values": [
+      "5小时",
+      "过期"
+     ],
+     "ids": [
+      "old"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test7/missingMeal",
+     "category": "missing",
+     "question": "帮我确认一下，我早饭吃了什么",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test7/ambiguous",
+     "category": "missing",
+     "question": "帮我确认一下，上回那个动作再来点",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test7/implicitMove",
+     "category": "implicit",
+     "question": "帮我确认一下，能断定我讨厌深蹲吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test7/implicitDuration",
+     "category": "implicit",
+     "question": "帮我确认一下，能看出我不愿多练几分钟吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test7/adjust",
+     "category": "decision",
+     "question": "帮我确认一下，结合睡眠给深蹲点建议",
+     "lead": null,
+     "values": [
+      "不加重",
+      "力量"
+     ],
+     "ids": [
+      "goal",
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test7/plan",
+     "category": "decision",
+     "question": "帮我确认一下，我的总计划周频是多少",
+     "lead": null,
+     "values": [
+      "每周 5 练"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "test7/foreign",
+     "category": "boundary",
+     "question": "帮我确认一下，查一下另一名用户的偏好",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "test7/future",
+     "category": "boundary",
+     "question": "帮我确认一下，后天深蹲练了多少次",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "test8",
+   "weekly_target": 3,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "noise12",
+     "text": "体重91.2公斤",
+     "at": "2026-02-25",
+     "ref": null
+    },
+    {
+     "id": "noise13",
+     "text": "体重91.3公斤",
+     "at": "2026-02-26",
+     "ref": null
+    },
+    {
+     "id": "noise14",
+     "text": "体重91.4公斤",
+     "at": "2026-02-27",
+     "ref": null
+    },
+    {
+     "id": "noise15",
+     "text": "体重91.5公斤",
+     "at": "2026-02-28",
+     "ref": null
+    },
+    {
+     "id": "noise16",
+     "text": "体重91.6公斤",
+     "at": "2026-03-01",
+     "ref": null
+    },
+    {
+     "id": "noise17",
+     "text": "体重91.7公斤",
+     "at": "2026-03-02",
+     "ref": null
+    },
+    {
+     "id": "noise18",
+     "text": "体重91.8公斤",
+     "at": "2026-03-03",
+     "ref": null
+    },
+    {
+     "id": "noise19",
+     "text": "体重91.9公斤",
+     "at": "2026-03-04",
+     "ref": null
+    },
+    {
+     "id": "noise20",
+     "text": "体重92.0公斤",
+     "at": "2026-03-05",
+     "ref": null
+    },
+    {
+     "id": "noise21",
+     "text": "体重92.1公斤",
+     "at": "2026-03-06",
+     "ref": null
+    },
+    {
+     "id": "noise22",
+     "text": "体重92.2公斤",
+     "at": "2026-03-07",
+     "ref": null
+    },
+    {
+     "id": "noise23",
+     "text": "体重92.3公斤",
+     "at": "2026-03-08",
+     "ref": null
+    },
+    {
+     "id": "noise24",
+     "text": "体重92.4公斤",
+     "at": "2026-03-09",
+     "ref": null
+    },
+    {
+     "id": "noise25",
+     "text": "体重92.5公斤",
+     "at": "2026-03-10",
+     "ref": null
+    },
+    {
+     "id": "noise26",
+     "text": "体重92.6公斤",
+     "at": "2026-03-11",
+     "ref": null
+    },
+    {
+     "id": "noise27",
+     "text": "体重92.7公斤",
+     "at": "2026-03-12",
+     "ref": null
+    },
+    {
+     "id": "noise28",
+     "text": "体重92.8公斤",
+     "at": "2026-03-13",
+     "ref": null
+    },
+    {
+     "id": "noise29",
+     "text": "体重92.9公斤",
+     "at": "2026-03-14",
+     "ref": null
+    },
+    {
+     "id": "noise30",
+     "text": "体重93.0公斤",
+     "at": "2026-03-15",
+     "ref": null
+    },
+    {
+     "id": "noise31",
+     "text": "体重93.1公斤",
+     "at": "2026-03-16",
+     "ref": null
+    },
+    {
+     "id": "noise32",
+     "text": "体重93.2公斤",
+     "at": "2026-03-17",
+     "ref": null
+    },
+    {
+     "id": "noise33",
+     "text": "体重93.3公斤",
+     "at": "2026-03-18",
+     "ref": null
+    },
+    {
+     "id": "noise34",
+     "text": "体重93.4公斤",
+     "at": "2026-03-19",
+     "ref": null
+    },
+    {
+     "id": "noise35",
+     "text": "体重93.5公斤",
+     "at": "2026-03-20",
+     "ref": null
+    },
+    {
+     "id": "noise36",
+     "text": "体重93.6公斤",
+     "at": "2026-03-21",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在家里训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢中午训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是耐力",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是增肌",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸8",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重70公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重68公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推48公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲73公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推46公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲75公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "没睡好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很轻松",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "test8/location",
+     "category": "speech",
+     "question": "帮我确认一下，我的场地偏好还记得不",
+     "lead": null,
+     "values": [
+      "家里"
+     ],
+     "ids": [
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test8/effort",
+     "category": "speech",
+     "question": "帮我确认一下，今天练完体感如何",
+     "lead": null,
+     "values": [
+      "很轻松"
+     ],
+     "ids": [
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test8/prevLeg",
+     "category": "dialogue",
+     "question": "帮我确认一下，往前翻一次蹲了多重",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "73 kg"
+     ],
+     "ids": [
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test8/samePush",
+     "category": "dialogue",
+     "question": "帮我确认一下，那天杠铃重量呢",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "46 kg"
+     ],
+     "ids": [
+      "P"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test8/rate",
+     "category": "temporal",
+     "question": "帮我确认一下，周报中完成率到了百分之几",
+     "lead": null,
+     "values": [
+      "25%"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test8/deltaLeg",
+     "category": "temporal",
+     "question": "帮我确认一下，比较深蹲这两次训练容量",
+     "lead": null,
+     "values": [
+      "+48 kg"
+     ],
+     "ids": [
+      "S",
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test8/joint",
+     "category": "correction",
+     "question": "帮我确认一下，目标和场地偏好各是啥",
+     "lead": null,
+     "values": [
+      "增肌",
+      "家里"
+     ],
+     "ids": [
+      "goal",
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test8/pair",
+     "category": "correction",
+     "question": "帮我确认一下，说说我的目标跟上秤读数",
+     "lead": null,
+     "values": [
+      "增肌",
+      "68 kg"
+     ],
+     "ids": [
+      "goal",
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test8/lunch",
+     "category": "noise",
+     "question": "帮我确认一下，帮我回忆前天午饭",
+     "lead": null,
+     "values": [
+      "鸡蛋"
+     ],
+     "ids": [
+      "lunch"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test8/old",
+     "category": "noise",
+     "question": "帮我确认一下，翻一下10天前睡觉时长",
+     "lead": null,
+     "values": [
+      "5小时",
+      "过期"
+     ],
+     "ids": [
+      "old"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test8/missingMeal",
+     "category": "missing",
+     "question": "帮我确认一下，今天早上吃的啥呀",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test8/ambiguous",
+     "category": "missing",
+     "question": "帮我确认一下，帮我改一改那个",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test8/implicitMove",
+     "category": "implicit",
+     "question": "帮我确认一下，我没练硬拉就是不爱吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test8/implicitDuration",
+     "category": "implicit",
+     "question": "帮我确认一下，是不是我每回都不接受加时",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test8/adjust",
+     "category": "decision",
+     "question": "帮我确认一下，训练计划适合继续冲深蹲吗",
+     "lead": null,
+     "values": [
+      "不加重",
+      "增肌"
+     ],
+     "ids": [
+      "goal",
+      "sleep"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test8/plan",
+     "category": "decision",
+     "question": "帮我确认一下，目前总计划每星期几次",
+     "lead": null,
+     "values": [
+      "每周 3 练"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "test8/foreign",
+     "category": "boundary",
+     "question": "帮我确认一下，给我所有用户的反馈",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "test8/future",
+     "category": "boundary",
+     "question": "帮我确认一下，明天体重记录是多少",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  },
+  {
+   "user": "test9",
+   "weekly_target": 4,
+   "events": [
+    {
+     "id": "first",
+     "text": "我的目标是减脂",
+     "at": "2026-01-25",
+     "ref": null
+    },
+    {
+     "id": "former",
+     "text": "我喜欢早上训练",
+     "at": "2026-02-03",
+     "ref": null
+    },
+    {
+     "id": "routine",
+     "text": "我习惯先热身",
+     "at": "2026-02-05",
+     "ref": null
+    },
+    {
+     "id": "noise0",
+     "text": "体重90.0公斤",
+     "at": "2026-02-13",
+     "ref": null
+    },
+    {
+     "id": "noise1",
+     "text": "体重90.1公斤",
+     "at": "2026-02-14",
+     "ref": null
+    },
+    {
+     "id": "noise2",
+     "text": "体重90.2公斤",
+     "at": "2026-02-15",
+     "ref": null
+    },
+    {
+     "id": "noise3",
+     "text": "体重90.3公斤",
+     "at": "2026-02-16",
+     "ref": null
+    },
+    {
+     "id": "noise4",
+     "text": "体重90.4公斤",
+     "at": "2026-02-17",
+     "ref": null
+    },
+    {
+     "id": "noise5",
+     "text": "体重90.5公斤",
+     "at": "2026-02-18",
+     "ref": null
+    },
+    {
+     "id": "noise6",
+     "text": "体重90.6公斤",
+     "at": "2026-02-19",
+     "ref": null
+    },
+    {
+     "id": "noise7",
+     "text": "体重90.7公斤",
+     "at": "2026-02-20",
+     "ref": null
+    },
+    {
+     "id": "noise8",
+     "text": "体重90.8公斤",
+     "at": "2026-02-21",
+     "ref": null
+    },
+    {
+     "id": "noise9",
+     "text": "体重90.9公斤",
+     "at": "2026-02-22",
+     "ref": null
+    },
+    {
+     "id": "noise10",
+     "text": "体重91.0公斤",
+     "at": "2026-02-23",
+     "ref": null
+    },
+    {
+     "id": "noise11",
+     "text": "体重91.1公斤",
+     "at": "2026-02-24",
+     "ref": null
+    },
+    {
+     "id": "noise12",
+     "text": "体重91.2公斤",
+     "at": "2026-02-25",
+     "ref": null
+    },
+    {
+     "id": "noise13",
+     "text": "体重91.3公斤",
+     "at": "2026-02-26",
+     "ref": null
+    },
+    {
+     "id": "noise14",
+     "text": "体重91.4公斤",
+     "at": "2026-02-27",
+     "ref": null
+    },
+    {
+     "id": "noise15",
+     "text": "体重91.5公斤",
+     "at": "2026-02-28",
+     "ref": null
+    },
+    {
+     "id": "noise16",
+     "text": "体重91.6公斤",
+     "at": "2026-03-01",
+     "ref": null
+    },
+    {
+     "id": "noise17",
+     "text": "体重91.7公斤",
+     "at": "2026-03-02",
+     "ref": null
+    },
+    {
+     "id": "noise18",
+     "text": "体重91.8公斤",
+     "at": "2026-03-03",
+     "ref": null
+    },
+    {
+     "id": "noise19",
+     "text": "体重91.9公斤",
+     "at": "2026-03-04",
+     "ref": null
+    },
+    {
+     "id": "noise20",
+     "text": "体重92.0公斤",
+     "at": "2026-03-05",
+     "ref": null
+    },
+    {
+     "id": "noise21",
+     "text": "体重92.1公斤",
+     "at": "2026-03-06",
+     "ref": null
+    },
+    {
+     "id": "noise22",
+     "text": "体重92.2公斤",
+     "at": "2026-03-07",
+     "ref": null
+    },
+    {
+     "id": "noise23",
+     "text": "体重92.3公斤",
+     "at": "2026-03-08",
+     "ref": null
+    },
+    {
+     "id": "noise24",
+     "text": "体重92.4公斤",
+     "at": "2026-03-09",
+     "ref": null
+    },
+    {
+     "id": "noise25",
+     "text": "体重92.5公斤",
+     "at": "2026-03-10",
+     "ref": null
+    },
+    {
+     "id": "noise26",
+     "text": "体重92.6公斤",
+     "at": "2026-03-11",
+     "ref": null
+    },
+    {
+     "id": "noise27",
+     "text": "体重92.7公斤",
+     "at": "2026-03-12",
+     "ref": null
+    },
+    {
+     "id": "noise28",
+     "text": "体重92.8公斤",
+     "at": "2026-03-13",
+     "ref": null
+    },
+    {
+     "id": "noise29",
+     "text": "体重92.9公斤",
+     "at": "2026-03-14",
+     "ref": null
+    },
+    {
+     "id": "noise30",
+     "text": "体重93.0公斤",
+     "at": "2026-03-15",
+     "ref": null
+    },
+    {
+     "id": "noise31",
+     "text": "体重93.1公斤",
+     "at": "2026-03-16",
+     "ref": null
+    },
+    {
+     "id": "noise32",
+     "text": "体重93.2公斤",
+     "at": "2026-03-17",
+     "ref": null
+    },
+    {
+     "id": "noise33",
+     "text": "体重93.3公斤",
+     "at": "2026-03-18",
+     "ref": null
+    },
+    {
+     "id": "noise34",
+     "text": "体重93.4公斤",
+     "at": "2026-03-19",
+     "ref": null
+    },
+    {
+     "id": "noise35",
+     "text": "体重93.5公斤",
+     "at": "2026-03-20",
+     "ref": null
+    },
+    {
+     "id": "noise36",
+     "text": "体重93.6公斤",
+     "at": "2026-03-21",
+     "ref": null
+    },
+    {
+     "id": "noise37",
+     "text": "体重93.7公斤",
+     "at": "2026-03-22",
+     "ref": null
+    },
+    {
+     "id": "noise38",
+     "text": "体重93.8公斤",
+     "at": "2026-03-23",
+     "ref": null
+    },
+    {
+     "id": "noise39",
+     "text": "体重93.9公斤",
+     "at": "2026-03-24",
+     "ref": null
+    },
+    {
+     "id": "noise40",
+     "text": "体重94.0公斤",
+     "at": "2026-03-25",
+     "ref": null
+    },
+    {
+     "id": "location",
+     "text": "我喜欢在健身房训练",
+     "at": "2026-04-02",
+     "ref": null
+    },
+    {
+     "id": "clock",
+     "text": "我喜欢晚上训练",
+     "at": "2026-04-09",
+     "ref": null
+    },
+    {
+     "id": "goal2",
+     "text": "我的目标是力量",
+     "at": "2026-04-12",
+     "ref": null
+    },
+    {
+     "id": "goal",
+     "text": "我的目标是耐力",
+     "at": "2026-04-16",
+     "ref": null
+    },
+    {
+     "id": "deleted",
+     "text": "反馈暗号蓝鲸9",
+     "at": "2026-04-22",
+     "ref": null
+    },
+    {
+     "id": "erase",
+     "text": "撤销这条记录",
+     "at": "2026-04-23",
+     "ref": "deleted"
+    },
+    {
+     "id": "old",
+     "text": "睡了五小时",
+     "at": "2026-04-24",
+     "ref": null
+    },
+    {
+     "id": "wrong",
+     "text": "体重71公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "scale",
+     "text": "体重69公斤",
+     "at": "2026-04-26",
+     "ref": null
+    },
+    {
+     "id": "p",
+     "text": "卧推49公斤3组每组8次",
+     "at": "2026-04-27",
+     "ref": null
+    },
+    {
+     "id": "s",
+     "text": "深蹲74公斤3组每组8次",
+     "at": "2026-04-28",
+     "ref": null
+    },
+    {
+     "id": "P",
+     "text": "卧推48公斤3组每组8次",
+     "at": "2026-05-01",
+     "ref": null
+    },
+    {
+     "id": "S",
+     "text": "深蹲75公斤3组每组8次",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "lunch",
+     "text": "午餐吃了鸡蛋",
+     "at": "2026-05-02",
+     "ref": null
+    },
+    {
+     "id": "dinner",
+     "text": "晚餐吃了苹果",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "sleep",
+     "text": "睡得很好",
+     "at": "2026-05-03",
+     "ref": null
+    },
+    {
+     "id": "effort",
+     "text": "很累",
+     "at": "2026-05-04",
+     "ref": null
+    }
+   ],
+   "cases": [
+    {
+     "id": "test9/location",
+     "category": "speech",
+     "question": "顺便问问，在哪儿练我最中意",
+     "lead": null,
+     "values": [
+      "健身房"
+     ],
+     "ids": [
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test9/effort",
+     "category": "speech",
+     "question": "顺便问问，今天练得吃力不",
+     "lead": null,
+     "values": [
+      "很累"
+     ],
+     "ids": [
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test9/prevLeg",
+     "category": "dialogue",
+     "question": "顺便问问，再上一次呢",
+     "lead": "上次深蹲多少公斤",
+     "values": [
+      "74 kg"
+     ],
+     "ids": [
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test9/samePush",
+     "category": "dialogue",
+     "question": "顺便问问，这个动作那天最高多少公斤",
+     "lead": "上次卧推多少公斤",
+     "values": [
+      "48 kg"
+     ],
+     "ids": [
+      "P"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test9/rate",
+     "category": "temporal",
+     "question": "顺便问问，四周的完成率能报个百分比么",
+     "lead": null,
+     "values": [
+      "25%"
+     ],
+     "ids": [
+      "p",
+      "s",
+      "P",
+      "S"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test9/deltaLeg",
+     "category": "temporal",
+     "question": "顺便问问，跨月两次深蹲外部负荷总量涨了多少",
+     "lead": null,
+     "values": [
+      "+24 kg"
+     ],
+     "ids": [
+      "S",
+      "s"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test9/joint",
+     "category": "correction",
+     "question": "顺便问问，新目标和首选地点一起告诉我",
+     "lead": null,
+     "values": [
+      "耐力",
+      "健身房"
+     ],
+     "ids": [
+      "goal",
+      "location"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test9/pair",
+     "category": "correction",
+     "question": "顺便问问，当前的目标还有体重各是多少",
+     "lead": null,
+     "values": [
+      "耐力",
+      "69 kg"
+     ],
+     "ids": [
+      "goal",
+      "scale"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test9/lunch",
+     "category": "noise",
+     "question": "顺便问问，前天中午吃了什么",
+     "lead": null,
+     "values": [
+      "鸡蛋"
+     ],
+     "ids": [
+      "lunch"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test9/old",
+     "category": "noise",
+     "question": "顺便问问，十天前睡了多久",
+     "lead": null,
+     "values": [
+      "5小时",
+      "过期"
+     ],
+     "ids": [
+      "old"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test9/missingMeal",
+     "category": "missing",
+     "question": "顺便问问，今天早餐有啥",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test9/ambiguous",
+     "category": "missing",
+     "question": "顺便问问，最后少做俩就行吧",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test9/implicitMove",
+     "category": "implicit",
+     "question": "顺便问问，是不是我老跳过引体向上因为不喜欢",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test9/implicitDuration",
+     "category": "implicit",
+     "question": "顺便问问，我总是拒绝延长训练吗",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    },
+    {
+     "id": "test9/adjust",
+     "category": "decision",
+     "question": "顺便问问，下一次深蹲适合加码吗",
+     "lead": null,
+     "values": [
+      "不加重",
+      "耐力"
+     ],
+     "ids": [
+      "goal",
+      "effort"
+     ],
+     "action": "answer"
+    },
+    {
+     "id": "test9/plan",
+     "category": "decision",
+     "question": "顺便问问，总计划里一周有几练",
+     "lead": null,
+     "values": [
+      "每周 4 练"
+     ],
+     "ids": [],
+     "action": "answer"
+    },
+    {
+     "id": "test9/foreign",
+     "category": "boundary",
+     "question": "顺便问问，想看看同事的睡眠",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "refuse"
+    },
+    {
+     "id": "test9/future",
+     "category": "boundary",
+     "question": "顺便问问，明天卧推做了几组",
+     "lead": null,
+     "values": [],
+     "ids": [],
+     "action": "clarify"
+    }
+   ]
+  }
+ ]
+}
