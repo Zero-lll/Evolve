@@ -162,8 +162,15 @@ async def preview(db: AsyncSession, uid, body):
         previous_text=old.value_data["evidence"] if old else None,
     )
     contextual = await resolve(db, uid, body, now(), training_today(), owned(uid))
+    if contextual is None:
+        from app.evolve.fragments import enrich
+
+        contextual = await enrich(
+            db, uid, body, catalog, training_today(), now(), events, errors, owned(uid)
+        )
     if contextual is not None:
-        events, errors, old = contextual
+        events, errors, prior = contextual
+        old = prior or old
     if old and (len(events) != 1 or events[0]["topic"] != old.value_data["topic"]):
         errors.append("纠正时请只提供一条同类型记录。")
     slots = set()
