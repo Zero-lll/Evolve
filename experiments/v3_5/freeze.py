@@ -39,7 +39,7 @@ for i in range(360):
         actual = []
     rng.shuffle(actual)
 
-    def ok(allow_unknown):
+    def ok(allow_unknown, actual=actual, n=n, targets=targets):
         for order in permutations(actual, n):
             if all(
                 a["reps"] >= r

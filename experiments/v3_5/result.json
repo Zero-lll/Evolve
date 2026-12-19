@@ -1,0 +1,24 @@
+{
+  "measurements": {
+    "gold": {
+      "unknown": 72,
+      "partial": 208,
+      "complete": 80
+    },
+    "mismatch": [],
+    "legacy_false_completions": 202
+  },
+  "planning": {
+    "outcomes": {
+      "SWAP": 12,
+      "SHORTEN": 12,
+      "REVIEW": 12,
+      "ABSTAIN": 60
+    },
+    "mismatch": []
+  },
+  "historical_replay": {
+    "hit": 11,
+    "ABSTAIN": 1
+  }
+}
