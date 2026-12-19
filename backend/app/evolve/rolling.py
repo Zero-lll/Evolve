@@ -379,6 +379,23 @@ async def schedule(db, uid):
     ):
         follow = check_in(events, today)
     pref = preferred_time(events, today, review["learning"])
+    reset = (
+        await rhythm.learning_reset(db, uid, moment)
+        if review["learning"]["enabled"]
+        else None
+    )
+    learnable = (
+        [
+            h
+            for h in history
+            if h["valid"]
+            and not h["stale"]
+            and (not reset or h["at"] >= reset)
+            and all(active[z][1] == h["id"] for z in h["days"])
+        ]
+        if review["learning"]["enabled"]
+        else []
+    )
     version = digest(
         [
             uid,
@@ -391,6 +408,7 @@ async def schedule(db, uid):
             [x.id for x in log],
             pref,
             review["learning"]["enabled"],
+            reset,
         ]
     )
     week = list(days.values())
@@ -418,10 +436,17 @@ async def schedule(db, uid):
         "weekly": review["suggested"],
     }
     result["candidates"] = candidates.build(
-        {**result, "events": events}, validate, digest
+        {
+            **result,
+            "events": events,
+            "history": learnable[-40:],
+            "routes": execution.route_scores(learnable, counts, today),
+        },
+        validate,
+        digest,
     )
     await rhythm.suggest(
-        db, uid, result, events, counts, history, log, validate, digest, moment
+        db, uid, result, events, counts, history, log, validate, digest, moment, reset
     )
     return result
 

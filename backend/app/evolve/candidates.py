@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from fastapi import HTTPException
 
 from app.evolve.daily import duration, fit
+from app.evolve.execution import route_key
 from app.evolve.reorder import rotation
 from app.services.training_lifecycle import TRAINING_TIMEZONE
 
@@ -314,11 +315,40 @@ def build(snapshot, validate, digest):
                     [e["event_id"] for e in positive],
                     4,
                 )
+    # Personal history breaks ties only within the same action and priority.
+    routes = (
+        snapshot.get("routes", {}) if snapshot.get("learning_enabled", True) else {}
+    )
+
+    def tie(c):
+        if c["action_type"] not in ("SWAP", "POSTPONE"):
+            return (0, 0)
+        source = c["day"]
+        target = next(z for z in c["affected_dates"] if z != source)
+        key = route_key(c["action_type"], source, target, c["original_plan"][source])
+        return (int(target in free_days), routes.get(key, 0))
+
     final = []
     for k in days:
         group = sorted([r for r in results if r["day"] == k], key=lambda r: -r["score"])
         picked = []
         for r in group:
+            if r["action_type"] in ("SWAP", "POSTPONE") and not any(
+                x["action_type"] == r["action_type"] for x in picked
+            ):
+                peers = [
+                    x
+                    for x in group
+                    if x["action_type"] == r["action_type"] and x["score"] == r["score"]
+                ]
+                best = max(peers, key=tie)
+                if best != r and tie(best)[0] == tie(r)[0]:
+                    best["reason"] += (
+                        " 近四周，同样调期后有多次完成目标组数的记录。"
+                        if tie(best)[1] > 0
+                        else " 近四周，另一个时段多次只记录到部分目标组数。"
+                    )
+                r = best
             if (
                 r["action_type"] not in {x["action_type"] for x in picked}
                 and len(picked) < 3

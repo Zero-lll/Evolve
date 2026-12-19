@@ -1,7 +1,7 @@
 """Join daily plan edits to actual sets, including quick logs and full sessions."""
 
 from collections import Counter
-from datetime import timedelta
+from datetime import date, timedelta
 
 from fastapi import HTTPException
 from sqlalchemy import select
@@ -55,6 +55,49 @@ def followed(changes, counts):
         if not target <= performed:
             return False
     return True
+
+
+def route_key(kind, source, target, items):
+    return (
+        kind,
+        date.fromisoformat(source).weekday(),
+        date.fromisoformat(target).weekday(),
+        tuple(sorted((x["id"], x["sets"]) for x in items)),
+    )
+
+
+def route_scores(history, counts, today):
+    """Only matched sessions count. No entry is not evidence of failure."""
+    scores = Counter()
+    for h in history:
+        if (
+            h["kind"] not in {"SWAP", "POSTPONE"}
+            or h.get("automatic")
+            or not h["valid"]
+            or h["stale"]
+        ):
+            continue
+        source = h["date"]
+        items = h["before"].get(source)
+        if not items:
+            continue
+        for target, moved in h["after"].items():
+            if (
+                target == source
+                or moved != items
+                or not 1 <= (today - date.fromisoformat(target)).days <= 28
+            ):
+                continue
+            key = route_key(h["kind"], source, target, items)
+            if followed({target: items}, counts):
+                scores[key] += 1
+            elif any(
+                session.get(x["id"], 0) > 0
+                for session in counts.get(target, {}).values()
+                for x in items
+            ):
+                scores[key] -= 1
+    return {k: v for k, v in scores.items() if abs(v) >= 2}
 
 
 def paused_actions(log, basis, now):

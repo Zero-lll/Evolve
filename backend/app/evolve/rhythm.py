@@ -104,17 +104,8 @@ def outcomes(history, counts, today, reset):
     return scores, summary
 
 
-async def suggest(
-    db, uid, snap, events, counts, history, log, validate, digest, moment
-):
-    if not snap["learning_enabled"] or not snap["base"] or snap["blocked"]:
-        return
-    if (
-        not any(h["kind"] == "RHYTHM" for h in history)
-        and sum(e["event_type"] == "workout_skip" for e in events) < 3
-    ):
-        return
-    reset = await db.scalar(
+async def learning_reset(db, uid, moment):
+    return await db.scalar(
         select(Metric.at)
         .where(
             Metric.user_id == uid,
@@ -125,6 +116,18 @@ async def suggest(
         .order_by(Metric.at.desc())
         .limit(1)
     )
+
+
+async def suggest(
+    db, uid, snap, events, counts, history, log, validate, digest, moment, reset=None
+):
+    if not snap["learning_enabled"] or not snap["base"] or snap["blocked"]:
+        return
+    if (
+        not any(h["kind"] == "RHYTHM" for h in history)
+        and sum(e["event_type"] == "workout_skip" for e in events) < 3
+    ):
+        return
     today = date.fromisoformat(snap["today"])
     scores, summary = outcomes(history, counts, today, reset)
     snap["rhythm_result"] = summary

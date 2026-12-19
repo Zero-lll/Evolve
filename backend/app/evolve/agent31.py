@@ -78,9 +78,12 @@ def verified_time(text, day, hint):
         s,
     ):
         return
-    from app.evolve.availability import MAYBE
+    from app.evolve.availability import DENIED, MAYBE
 
-    if re.search(MAYBE + "|不止|不只|不是|至少|不够|已经|花了", s):
+    if DENIED.search(s) or re.search(
+        MAYBE + "|不止|不只|不是|至少|不够|已经|花了",
+        s,
+    ):
         return
     dates = re.findall("今天|明天|后天", s)
     values = re.findall(r"(?<![.0-9])([0-9]{1,3})分钟", s)

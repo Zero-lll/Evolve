@@ -5,7 +5,7 @@ from datetime import timedelta
 
 from sqlalchemy import select
 
-from app.evolve.availability import MARKERS, MAYBE, parse
+from app.evolve.availability import DENIED, MARKERS, MAYBE, parse
 from app.evolve.extraction import MASS, _event, kg, normalize, unsafe
 from app.evolve.history import workout_history
 from app.models.agent import AgentMemory
@@ -51,6 +51,7 @@ def signals(text, today, names=()):
         "朋友|同事|家人|别人|不是我|不要记|别记|不要保存|不记录|他今天|她今天", s
     ):
         return []
+    s = DENIED.sub("", s)
     items = []
 
     def add(topic, evidence, fields, day=today, ttl=1):
@@ -90,7 +91,10 @@ def signals(text, today, names=()):
             + "|会议|饭局|聚餐|约会|演出|电影|航班|上课|没去成公司|中途休息|休息了\\d",
             current,
         )
-        and not re.search("(?:不是|可能|如果|假如|要是)今天", s)
+        and not re.search(
+            "(?:不是|可能|如果|假如|要是)今天",
+            s,
+        )
         and not re.search("没练[腿胸背肩](?!,明天)", s)
         and not re.search(
             "昨天|前天|上周|天前|不是|差点|如果|假如|要是|还没练|没练完|没有训练计划",
