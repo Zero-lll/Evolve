@@ -18,7 +18,7 @@ from app.services.training_lifecycle import (
 )
 
 FACTS = {
-    "goal": "目标",
+    "goal": "目标|主攻|训练方向",
     "routine": "习惯|流程|怎么热身",
     "weight": "体重|上秤",
     "preference": "偏好|喜欢|爱好|什么时间|倾向|几点|时段|啥时候|什么时候|场地|地点",
@@ -59,6 +59,55 @@ async def coach(
         return {**result, "reply": SAFETY, "action": "safe_stop"}
     if re.search("不要调整|不调整|别改|不改|取消|保持原计划|维持原计划", question):
         return {**result, "reply": "保留原计划，不生成新提案。", "action": "answer"}
+    observed = re.search(
+        "打卡|时间戳|实际记录|根据历史|有证据|只看|能判断|能认定|能说明|能看出|断定|是不是.*(老|总|每次)",
+        question,
+    )
+    if (
+        observed
+        and re.search("偏|爱|喜欢|讨厌|拒绝|接受|时段|几点|早|晚|顺序", question)
+        and not propose
+    ):
+        from app.evolve.patterns import review
+
+        report = await review(db, uid)
+        kind = next(
+            (
+                k
+                for k, rx in [
+                    ("order", "顺序"),
+                    ("duration", "时长|加时|分钟"),
+                    ("time", "早|晚|时段|几点|时间"),
+                ]
+                if re.search(rx, question)
+            ),
+            None,
+        )
+        item = next(
+            (
+                x
+                for x in report["learning"]["items"]
+                if x["kind"] == kind and x["status"] in ("pending", "accept")
+            ),
+            None,
+        )
+        if not item:
+            return {
+                **result,
+                "action": "clarify",
+                "reply": "仅凭现有行为还无法判断你的偏好。愿意说说原因吗？",
+            }
+        label = {
+            "time": "开始训练的时间",
+            "order": "调整动作顺序",
+            "duration": "延长训练时间",
+        }[kind]
+        return {
+            **result,
+            "action": "answer",
+            "reply": f"关于{label}，最近 {item['n']} 次中有 {len(item['support'])} 次是「{item['choice']}」。这符合你的想法吗？",
+            "discovery": item,
+        }
     if re.search(
         "复盘|训练频率|平均.*几次|完成率|每周.*几练|常练|四周|周报|行为规律", question
     ):
