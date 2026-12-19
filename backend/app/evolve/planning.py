@@ -126,6 +126,8 @@ async def advise(
                 + ("早练" if kind == "morning" else "晚练")
                 + "，这次还需要避开吗？"
             )
+        elif item.get("movement") and choice == "采纳":
+            lines.append(f"你倾向替换{item['movement']}，这次需要一起看替代动作吗？")
         elif kind == "swap" and choice == "采纳":
             lines.append("想换动作的话，请告诉我具体动作和原因。")
     if "routine" in facts:

@@ -14,6 +14,8 @@ export function Learning({ data,refresh }:{data:Insights['learning'];refresh:()=
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
   if (!data) return null
+  const options:Record<string,string>={...titles}
+  Object.entries(data.movements || {}).forEach(([key,label])=>{ options[key]='替换'+label })
   async function send(action:string,subject?:string,version?:string,choice?:string) {
     if (busy) return
     setBusy(true)
@@ -29,7 +31,7 @@ export function Learning({ data,refresh }:{data:Insights['learning'];refresh:()=
       {data.enabled && <>
         <Text className='ev-hint'>近 28 天内，取最近 6 次有效记录。只使用你采纳的发现，明确说过的偏好优先。</Text>
         {data.items.map(x=><View className='ev-claim' key={x.version}>
-          <Text>{titles[x.kind]} · {x.choice==='保留'?'倾向不调整':x.choice}</Text>
+          <Text>{options[x.kind]} · {x.choice==='保留'?'倾向不调整':x.choice}</Text>
           <Text className='ev-hint'>{x.kind==='time'?'真实开始时间':['weekly','sets'].includes(x.kind)?'提案决定':'主动反馈'} · {x.n} 次中支持 {x.support.length} 次，反向 {x.against.length} 次 · {Math.round(x.confidence*100)}%</Text>
           {['weekly','sets'].includes(x.kind) && <Text className='ev-hint'>其中观察到后续执行 {x.executed} 次</Text>}
           {x.status==='explicit'?<Text className='ev-hint'>以你明确说过的偏好为准。</Text>:<>
@@ -42,14 +44,15 @@ export function Learning({ data,refresh }:{data:Insights['learning'];refresh:()=
           </>}
         </View>)}
         <Button className='ev-link' onClick={()=>choose(kind?'':'pick')}>补充一次选择 {kind?'−':'+'}</Button>
-        {kind==='pick' && ['morning','evening','order','duration','swap'].map(key=><Button className='ev-link' key={key} onClick={()=>choose(key)}>{titles[key]}</Button>)}
-        {titles[kind] && <>
-          <Text>{titles[kind]} · 这次怎么选？</Text>
+        {kind==='pick' && ['morning','evening','order','duration','swap',...Object.keys(data.movements || {})].map(key=><Button className='ev-link' key={key} onClick={()=>choose(key)}>{options[key]}</Button>)}
+        {options[kind] && <>
+          <Text>{options[kind]} · 这次怎么选？</Text>
           <View className='ev-switch'>
             <Button disabled={busy} onClick={()=>send('observe',kind,undefined,'采纳')}>愿意</Button>
             <Button disabled={busy} onClick={()=>send('observe',kind,undefined,'保留')}>不愿意</Button>
           </View>
           <Text className='ev-hint'>临时情况或器械不可用时请跳过，不计入偏好。</Text>
+          {kind.startsWith('swap') && <Text className='ev-hint'>只记录你主动选择的替换，未完成的动作不会被自动视为不喜欢。</Text>}
           <Button className='ev-link' onClick={()=>choose('')}>跳过</Button>
         </>}
         <Text className='ev-hint'>关闭将清除这里的选择及确认，保留训练和原始记忆。重新开启后从头学习。</Text>

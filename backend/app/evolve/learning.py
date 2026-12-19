@@ -81,7 +81,7 @@ def inference(uid, kind, samples, moment):
     )
 
 
-async def build(db, uid, moment, times, decisions, followups, profile):
+async def build(db, uid, moment, times, decisions, followups, profile, movements):
     events = list(
         await db.scalars(
             select(Metric)
@@ -113,7 +113,10 @@ async def build(db, uid, moment, times, decisions, followups, profile):
         if (
             x.action == "observe"
             and x.at >= since
-            and x.source in ("order", "duration", "swap", "morning", "evening")
+            and (
+                x.source in ("order", "duration", "swap", "morning", "evening")
+                or x.source in movements
+            )
         ):
             groups.setdefault(x.source, []).append((x.at, x.id, x.flow))
     items = []
@@ -121,6 +124,7 @@ async def build(db, uid, moment, times, decisions, followups, profile):
         item = inference(uid, kind, rows, moment)
         if not item:
             continue
+        item["movement"] = movements.get(kind)
         key = kind + "|" + item["choice"]
         control = next(
             (
@@ -138,7 +142,12 @@ async def build(db, uid, moment, times, decisions, followups, profile):
                 control.flow.split(":")[1:]
             ):
                 item["status"] = "pending"
-        if kind == "time" and any(
+        if item["movement"] and any(
+            x["topic"] in ("preference", "state") and item["movement"] in x["text"]
+            for x in profile
+        ):
+            item["status"] = "explicit"
+        if kind in ("time", "morning", "evening") and any(
             x["topic"] in ("preference", "routine")
             and re.search("早|晚|上午|下午|中午|夜间", x["text"])
             for x in profile
@@ -146,7 +155,11 @@ async def build(db, uid, moment, times, decisions, followups, profile):
             item["status"] = "explicit"
         item["executed"] = len(set(item["support"]) & set(followups))
         items.append(item)
-    return {"enabled": True, "items": items}
+    return (
+        {"enabled": True, "items": items, "movements": movements}
+        if movements
+        else {"enabled": True, "items": items}
+    )
 
 
 async def feedback(db, uid, body):
@@ -179,9 +192,13 @@ async def feedback(db, uid, body):
         state = (await review(db, uid))["learning"]
         if not state["enabled"]:
             raise HTTPException(409, "学习已关闭")
+        if body.movement:
+            if kind != "swap" or body.movement not in state.get("movements", {}):
+                raise HTTPException(409, "动作依据已变化")
+            kind = body.movement
         if action == "observe":
             if (
-                kind not in ("order", "duration", "swap", "morning", "evening")
+                body.kind not in ("order", "duration", "swap", "morning", "evening")
                 or not body.choice
             ):
                 raise HTTPException(422, "请选择反馈类型和结果")

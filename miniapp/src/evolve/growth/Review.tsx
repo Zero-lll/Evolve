@@ -78,6 +78,7 @@ export function Review({about = false}: {about?: boolean}) {
         {data.decisions.accepted+data.decisions.rejected>0 && <Text className='ev-hint'>最近 90 天采纳 {data.decisions.accepted} 次，保留原计划 {data.decisions.rejected} 次。本窗口观察到 {data.decisions.observed} 个新计划的后续训练。</Text>}
       </>}
       <Learning data={data.learning} refresh={()=>setRetry(n=>n+1)} />
+      {data.outcomes?.map(x=><Text className='ev-hint' key={x.id}>调整前一周训练 {x.before} 天，{x.week} 起一周按新计划训练 {x.after} 天。仅比较记录，未记录不代表未完成。</Text>)}
       {data.suggested ? <>
         <Text className='ev-heading'>试试每周 {data.suggested} 练？</Text>
         {!editing ? <Button className='ev-link' onClick={()=>setEditing(true)}>选择保留的训练日 ›</Button> : <>

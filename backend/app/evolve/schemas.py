@@ -52,5 +52,6 @@ class LearningFeedback(BaseModel):
         ]
         | None
     ) = None
+    movement: str | None = Field(default=None, pattern=r"^swap_[0-9a-f]{12}$")
     version: str | None = Field(default=None, max_length=80)
     choice: Literal["采纳", "保留", "临时", "器械"] | None = None

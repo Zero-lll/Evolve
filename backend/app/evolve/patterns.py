@@ -296,7 +296,55 @@ async def review(db, uid):
         (sessions[k].started_at.astimezone(TRAINING_TIMEZONE), k, v)
         for k, v in timed.items()
     ]
-    learning = await build(db, uid, moment, observations, decisions, followups, profile)
+    # Only ask about repeatedly missed planned movements. A skip alone has no valence.
+    from app.models.exercise import Exercise
+    from app.services.custom_exercises import visible_exercise
+
+    movement_names = {}
+    if report["missed"]:
+        names = await db.execute(
+            select(Exercise.id, Exercise.name_zh).where(
+                visible_exercise(uid),
+                Exercise.id.in_([x["exercise_id"] for x in report["missed"]]),
+            )
+        )
+        movement_names = {
+            "swap_" + hashlib.sha256(eid.encode()).hexdigest()[:12]: name
+            for eid, name in names
+        }
+    learning = await build(
+        db, uid, moment, observations, decisions, followups, profile, movement_names
+    )
+    # Compare equal, completed weeks around a confirmed weekly change. Count actual days, not clicks.
+    outcomes = []
+    for plan_id, decision in plans.items():
+        if not decision.value_data["fields"].get("weekly"):
+            continue
+        day = decision.confirmed_at.astimezone(TRAINING_TIMEZONE).date()
+        monday = day - timedelta(days=day.weekday())
+        after = monday + timedelta(days=7)
+        if monday - timedelta(days=7) < start or after + timedelta(days=7) > end:
+            continue
+        before_days = {
+            s.trained_at
+            for s in sessions.values()
+            if monday - timedelta(days=7) <= s.trained_at < monday
+        }
+        after_days = {
+            s.trained_at
+            for s in sessions.values()
+            if s.plan_id == plan_id
+            and after <= s.trained_at < after + timedelta(days=7)
+        }
+        outcomes.append(
+            {
+                "id": decision.id,
+                "before": len(before_days),
+                "after": len(after_days),
+                "week": str(after),
+            }
+        )
+    report["outcomes"] = outcomes
     report["learning"] = learning
     if not learning["enabled"]:
         insights = []

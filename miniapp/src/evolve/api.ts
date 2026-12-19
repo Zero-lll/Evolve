@@ -57,10 +57,11 @@ export type Dashboard = {
 
 export type Discovery = {
   kind: string; version: string; choice: string; status: string; confidence: number
-  support: string[]; against: string[]; executed: number; n: number; expires: string
+  movement?: string; support: string[]; against: string[]; executed: number; n: number; expires: string
 }
 export type Insights = {
-  learning?: { enabled: boolean; items: Discovery[] }
+  learning?: { enabled: boolean; items: Discovery[]; movements?: Record<string,string> }
+  outcomes?: Array<{id:string;before:number;after:number;week:string}>
   start: string; through: string; weeks: number[]; average: number; sample: number; confidence: string
   completion_pct: number | null; target: number | null; suggested: number | null; training_days: number[]
   linked_days: number; fully_executed_days: number; fingerprint: string; patterns: string[]
@@ -73,7 +74,7 @@ export type Insights = {
 
 export const evolveApi = {
   learn: (action:string,kind?:string,version?:string,choice?:string) =>
-    apiRequest<{ok:boolean}>('/evolve/learning',{method:'POST',data:{action,kind,version,choice}}),
+    apiRequest<{ok:boolean}>('/evolve/learning',{method:'POST',data:{action,kind:kind?.startsWith('swap_')?'swap':kind,version,choice,movement:kind?.startsWith('swap_')?kind:undefined}}),
   insights: (about=false) => apiRequest<Insights>('/evolve/insights',{query:{about}}),
   weekly: (fingerprint:string,keepDays:number[],requestId:string) => apiRequest<{id:string}>('/evolve/weekly',{
     method:'POST',data:{fingerprint,keep_days:keepDays,request_id:requestId}
