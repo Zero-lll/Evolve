@@ -209,6 +209,6 @@
   grid-template-columns: repeat(7,minmax(0,1fr));
   gap: 6px;
   margin: 18px 0 34px;
-  button { font-size: 24px; padding: 16px 0; line-height: 1.6; width: 100%; border-radius: 20px; }
+  button { display: flex; flex-direction: column; align-items: center; white-space: nowrap; min-width: 0; font-size: 24px; padding: 16px 0; line-height: 1.6; width: 100%; border-radius: 20px; }
   text, taro-text-core { display: block; font-size: 21px; }
 }

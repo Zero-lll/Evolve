@@ -57,7 +57,11 @@ def signals(text, today, names=()):
             _event(topic, day, evidence, fields, ttl=ttl, key=f"v3:{topic}:{day}")
         )
 
-    before = bool(re.search("不太想动|提不起劲.{0,4}训练|不想动|不太想练|不想练|没心思训练|没动力", s))
+    before = bool(
+        re.search(
+            "不太想动|提不起劲.{0,4}训练|不想动|不太想练|不想练|没心思训练|没动力", s
+        )
+    )
     done = bool(re.search("练完|已经练了|训练结束", s))
     if before and not re.search("不想练腿|不想练胸|不想练背|不是不想", s):
         add(
@@ -68,7 +72,10 @@ def signals(text, today, names=()):
     if "动力" in s:
         add("motivation", s, {"value": "low" if "没动力" in s else "unknown"})
     if (
-        re.search("没能去健身房|没去成健身房|没练|没去健身|没有训练|没去训练|没去健身房|今天休息了", s)
+        re.search(
+            "没能去健身房|没去成健身房|没练|没去健身|没有训练|没去训练|没去健身房|今天休息了",
+            s,
+        )
         and not done
         and not re.search(
             "没练[腿胸背肩](?!,明天)|明天没练|还没练|没练完|没有训练计划", s
@@ -115,6 +122,15 @@ def signals(text, today, names=()):
         if phrase in s:
             add("schedule_constraint", text, {"request": request})
     day = today
+    from app.evolve.extraction import _number
+
+    s = re.sub(r"周([1-7])", lambda m: "周" + "一二三四五六日"[int(m[1]) - 1], s)
+    s = re.sub(r"[一二两三四五六七八九十百]+(?=分钟)", _number, s)
+    s = (
+        s.replace("明晚", "明天晚上")
+        .replace("明早", "明天早上")
+        .replace("一刻钟", "15分钟")
+    )
     for clause in re.split(r"[,。!;]|(?=明天|后天|今天)", s):
         if not clause:
             continue
@@ -146,7 +162,7 @@ def signals(text, today, names=()):
         if (
             minutes
             and not re.search("睡|休息|跑了|练了|做了|已经|昨天|用了", clause)
-            and re.search("只|最多|能练|限时|时间|抽出|有|剩", clause)
+            and re.search("只|最多|能练|限时|时间|挤出|抽得出|抽出|有|剩", clause)
         ):
             n = (
                 30
@@ -156,7 +172,9 @@ def signals(text, today, names=()):
             if 0 <= n <= 1440:
                 add("available_time", clause, {"minutes": n}, day)
         elif (
-            re.search("可以正常练|照常训练|能正常练|有时间|没时间|没空", clause)
+            re.search(
+                "可以正常练|照常训练|能正常练|有时间|有空|没有?时间|没有?空", clause
+            )
             and not re.search("只有(上午|下午|晚上)", clause)
             and not any(
                 x["topic"] == "available_time" and x["date"] == str(day) for x in items
@@ -165,7 +183,7 @@ def signals(text, today, names=()):
             add(
                 "available_time",
                 clause,
-                {"minutes": 0 if re.search("没时间|没空", clause) else None},
+                {"minutes": 0 if re.search("没有?时间|没有?空", clause) else None},
                 day,
             )
     if re.search("说错|更正|改口", s) and any(

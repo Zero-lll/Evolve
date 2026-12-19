@@ -1,7 +1,7 @@
 import type { Preview } from './api'
 
 export const labels: Record<string, string> = {
-  workout_intention:'训练意愿', motivation:'动力', workout_completion:'训练完成', workout_skip:'未训练',
+  free_note:'个人随记', workout_intention:'训练意愿', motivation:'动力', workout_completion:'训练完成', workout_skip:'未训练',
   recovery_feedback:'练后感受', emotional_state:'心情', available_time:'可用时间', schedule_constraint:'日程',
   correction:'纠正', workout_performance:'动作表现', workout: '训练', effort: '感受', sleep: '睡眠', weight: '体重', goal: '目标',
   routine: '习惯', preference: '偏好', energy: '精神', state: '临时状态', meal_note: '饮食随记', feedback: '反馈'

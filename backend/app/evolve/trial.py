@@ -55,7 +55,7 @@ async def report(db, uid):
             )
         )
     }
-    accepted = [x for x in actions if x["action"] == "accept"]
+    accepted = [x for x in actions if x["action"] in ("accept", "candidate")]
     scheduled = [x for x in accepted if x["changes"].get(x["day"])]
     seen = Counter(
         await db.scalars(
@@ -102,7 +102,8 @@ async def seen(db, uid, day):
         ("question", snap["follow"]),
         (
             "suggestion",
-            row["proposal"] if row["proposal"]["action"] != "keep" else None,
+            [x["id"] for x in snap["candidates"] if x["day"] == day]
+            or (row["proposal"] if row["proposal"]["action"] != "keep" else None),
         ),
     ]:
         if not value:

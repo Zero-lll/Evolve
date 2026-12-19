@@ -1,6 +1,7 @@
 """CloseAI internal synthetic transport. No ambient keys, redirects or SDK retries."""
 
 import asyncio
+import hashlib
 import json
 import sqlite3
 import time
@@ -115,6 +116,12 @@ def settings_for(model):
     return env, price, Budget(PRIVATE / "v3-budget.sqlite", env)
 
 
+def gate_id(model, price):
+    return hashlib.sha256(
+        json.dumps([model, price, PROMPT], sort_keys=True).encode()
+    ).hexdigest()
+
+
 async def chat(
     model,
     task,
@@ -139,6 +146,11 @@ async def chat(
     t = time.monotonic()
     try:
         env, price, ledger = settings_for(model)
+        if not transport and phase != "probe":
+            passed = PRIVATE / "closeai-probed"
+            if not passed.exists() or passed.read_text("utf8") != gate_id(model, price):
+                meta["status"] = "probe_required"
+                return
         payload = {"model": model, "messages": messages, "max_tokens": limit}
         if tools:
             payload["tools"] = tools

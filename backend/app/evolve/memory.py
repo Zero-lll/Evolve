@@ -142,7 +142,7 @@ async def _duplicates(db, uid, event, old):
     return False
 
 
-async def preview(db: AsyncSession, uid, body):
+async def preview(db: AsyncSession, uid, body, *, model_hint=None):
     await lock_training_user(db, uid)
     await invalidate(db, uid, include_plans=False)
     old = await _owned(db, uid, body.replace_id) if body.replace_id else None
@@ -171,6 +171,18 @@ async def preview(db: AsyncSession, uid, body):
     if contextual is not None:
         events, errors, prior = contextual
         old = prior or old
+    if model_hint and not old and not body.as_note:
+        from app.evolve.agent31 import verified_time
+
+        suggested = verified_time(body.text, training_today(), model_hint)
+        if suggested and all(
+            e["topic"] in ("state", "free_note", "feedback", "schedule_constraint")
+            for e in events
+        ):
+            events = [e for e in events if e["topic"] == "schedule_constraint"] + [
+                suggested
+            ]
+            errors = []
     if old and (len(events) != 1 or events[0]["topic"] != old.value_data["topic"]):
         errors.append("纠正时请只提供一条同类型记录。")
     slots = set()

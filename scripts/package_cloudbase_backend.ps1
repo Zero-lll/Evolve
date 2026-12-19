@@ -1,6 +1,6 @@
 param(
     [ValidatePattern('^[0-9A-Za-z][0-9A-Za-z._-]{0,39}$')]
-    [string]$Version = "3.0.0",
+    [string]$Version = "3.1.0",
     [ValidateRange(0.01, 1024)]
     [double]$MaxPackageSizeMB = 25
 )
@@ -354,6 +354,9 @@ $required = @(
     "./alembic/versions/0035_evolve_events.py",
     "./app/evolve/patterns.py",
     "./app/evolve/daily.py",
+    "./app/evolve/agent31.py",
+    "./app/evolve/closeai.py",
+    "./app/evolve/candidates.py",
     "./app/evolve/rolling.py",
     "./app/evolve/fragments.py",
     "./app/evolve/provider.py",

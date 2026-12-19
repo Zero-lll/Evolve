@@ -161,3 +161,46 @@ async def test_candidate(client, account, db_session):
     assert (
         await client.post(ROOT + "/rolling", json=request(before, "rest"))
     ).status_code == 409
+
+
+def test_weekend_and_verified_hints():
+    from datetime import date
+
+    from app.evolve.fragments import signals
+
+    base = date(2026, 5, 7)
+    assert signals("周六下午又有事，只有上午有时间。", base)[0]["date"] == "2026-05-09"
+    hints = {"intent": "调整", "offset": 1, "minutes": 25, "events": ["available_time"]}
+    assert (
+        agent31.verified_time("明天练25分钟就收工", base, hints)["date"] == "2026-05-08"
+    )
+    assert not agent31.verified_time("后天练25分钟就收工", base, hints)
+    assert not agent31.verified_time("明天练35分钟就收工", base, hints)
+    assert not agent31.verified_time("朋友明天练25分钟", base, hints)
+
+
+async def test_price_and_probe_required(monkeypatch, tmp_path):
+    monkeypatch.setattr(closeai, "PRIVATE", tmp_path)
+    monkeypatch.setattr(
+        closeai,
+        "config",
+        lambda: {
+            **ENV,
+            "EVOLVE_CLOSEAI_BASE_URL": closeai.BASE,
+            "EVOLVE_LLM_PROVIDER": "closeai",
+        },
+    )
+
+    async def forbidden(*args, **kwargs):
+        raise AssertionError("Unexpected remote call")
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", forbidden)
+    trace = []
+    await closeai.chat(agent31.MODEL, "probe", [], trace, phase="probe")
+    assert trace[-1]["status"] == "configuration"
+    (tmp_path / "closeai-prices.json").write_text(
+        json.dumps({agent31.MODEL: {**PRICE, "verified": closeai.date_key()}})
+    )
+    (tmp_path / "closeai-models.json").write_text(json.dumps([agent31.MODEL]))
+    await closeai.chat(agent31.MODEL, "plan", [], trace, phase="integrated")
+    assert trace[-1]["status"] == "probe_required" and not trace[-1]["id"]

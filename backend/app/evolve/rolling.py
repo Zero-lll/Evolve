@@ -248,10 +248,13 @@ async def schedule(db, uid):
         signals = project(events, d)
         done = key in actual or "workout_completion" in signals
         choice = recommend(items, signals, done=done, locked=key in locks or blocked)
+        if signals.get("free_note", {}).get("value", {}).get("no_adjust"):
+            choice.update(action="keep", items=items, reason="", evidence=[])
         if override and choice["action"] != "keep":
             applied = next(p.payload_data for p in log if p.id == override)
             if set(choice["evidence"]) <= set(applied["evidence"]) or (
-                applied["action"] != "accept" and choice["cap"] is None
+                applied["action"] not in ("accept", "candidate")
+                and choice["cap"] is None
             ):
                 choice.update(action="keep", items=items, reason="", evidence=[])
         suggestion = choice["items"]

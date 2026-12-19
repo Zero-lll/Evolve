@@ -1,0 +1,452 @@
+[
+ {
+  "text": "明早我得赶高铁，能练十五分钟",
+  "target": [
+   "available_time",
+   1,
+   15
+  ],
+  "events": [
+   {
+    "topic": "available_time",
+    "kind": "episodic",
+    "date": "2026-07-07",
+    "evidence": "能练15分钟",
+    "fields": {
+     "minutes": 15
+    },
+    "ttl_days": 1,
+    "slot": "v3:available_time:2026-07-07"
+   }
+  ],
+  "hit": true
+ },
+ {
+  "text": "过两天得值夜班，那天顶多二十分钟",
+  "target": [
+   "available_time",
+   2,
+   20
+  ],
+  "events": [],
+  "hit": false
+ },
+ {
+  "text": "明天会议临时挪走了，可以正常练了",
+  "target": [
+   "available_time",
+   1,
+   null
+  ],
+  "events": [
+   {
+    "topic": "available_time",
+    "kind": "episodic",
+    "date": "2026-07-07",
+    "evidence": "可以正常练了",
+    "fields": {
+     "minutes": null
+    },
+    "ttl_days": 1,
+    "slot": "v3:available_time:2026-07-07"
+   }
+  ],
+  "hit": true
+ },
+ {
+  "text": "明天下午的课没了，腾出来半个小时",
+  "target": [
+   "available_time",
+   1,
+   30
+  ],
+  "events": [],
+  "hit": false
+ },
+ {
+  "text": "今天陪家里人去郊游，没去训练",
+  "target": [
+   "workout_skip",
+   0,
+   null
+  ],
+  "events": [
+   {
+    "topic": "workout_skip",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "今天陪家里人去郊游，没去训练",
+    "fields": {
+     "value": "skipped",
+     "reason": "unknown"
+    },
+    "ttl_days": 1,
+    "slot": "v3:workout_skip:2026-07-06"
+   }
+  ],
+  "hit": true
+ },
+ {
+  "text": "下午那趟健身没去成",
+  "target": [
+   "workout_skip",
+   0,
+   null
+  ],
+  "events": [],
+  "hit": false
+ },
+ {
+  "text": "忙了一整天，真没心思训练",
+  "target": [
+   "workout_intention",
+   0,
+   null
+  ],
+  "events": [
+   {
+    "topic": "workout_intention",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "暂时不想训练",
+    "fields": {
+     "value": "low",
+     "phase": "current"
+    },
+    "ttl_days": 1,
+    "slot": "v3:workout_intention:2026-07-06"
+   }
+  ],
+  "hit": true
+ },
+ {
+  "text": "今天就想瘫着，健身什么的算了吧",
+  "target": [
+   "workout_intention",
+   0,
+   null
+  ],
+  "events": [],
+  "hit": false
+ },
+ {
+  "text": "今天本来没动力，结果练完感觉很好",
+  "target": [
+   "workout_completion",
+   0,
+   null
+  ],
+  "events": [
+   {
+    "topic": "workout_intention",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "训练前不太想练",
+    "fields": {
+     "value": "low",
+     "phase": "before"
+    },
+    "ttl_days": 1,
+    "slot": "v3:workout_intention:2026-07-06"
+   },
+   {
+    "topic": "motivation",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "今天本来没动力,结果练完感觉很好",
+    "fields": {
+     "value": "low"
+    },
+    "ttl_days": 1,
+    "slot": "v3:motivation:2026-07-06"
+   },
+   {
+    "topic": "workout_completion",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "已练完",
+    "fields": {
+     "value": "reported"
+    },
+    "ttl_days": 1,
+    "slot": "v3:workout_completion:2026-07-06"
+   },
+   {
+    "topic": "recovery_feedback",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "今天本来没动力，结果练完感觉很好",
+    "fields": {
+     "value": "feeling_good"
+    },
+    "ttl_days": 2,
+    "slot": "v3:recovery_feedback:2026-07-06"
+   }
+  ],
+  "hit": true
+ },
+ {
+  "text": "跟搭子练完特别舒服",
+  "target": [
+   "recovery_feedback",
+   0,
+   null
+  ],
+  "events": [
+   {
+    "topic": "workout_completion",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "已练完",
+    "fields": {
+     "value": "reported"
+    },
+    "ttl_days": 1,
+    "slot": "v3:workout_completion:2026-07-06"
+   },
+   {
+    "topic": "recovery_feedback",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "跟搭子练完特别舒服",
+    "fields": {
+     "value": "feeling_good"
+    },
+    "ttl_days": 2,
+    "slot": "v3:recovery_feedback:2026-07-06"
+   }
+  ],
+  "hit": true
+ },
+ {
+  "text": "状态一般，就跟你念叨一下，不用调整",
+  "target": [
+   "free_note",
+   0,
+   null
+  ],
+  "events": [
+   {
+    "topic": "free_note",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "状态一般，就跟你念叨一下，不用调整",
+    "fields": {
+     "no_adjust": true
+    },
+    "ttl_days": 1,
+    "slot": null
+   }
+  ],
+  "hit": true
+ },
+ {
+  "text": "我这周刚考完试，心情不错",
+  "target": [
+   "emotional_state",
+   0,
+   null
+  ],
+  "events": [
+   {
+    "topic": "emotional_state",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "心情不错",
+    "fields": {
+     "value": "positive"
+    },
+    "ttl_days": 1,
+    "slot": "v3:emotional_state:2026-07-06"
+   }
+  ],
+  "hit": true
+ },
+ {
+  "text": "周三要接孩子，训练最多25分钟",
+  "target": [
+   "available_time",
+   2,
+   25
+  ],
+  "events": [
+   {
+    "topic": "available_time",
+    "kind": "episodic",
+    "date": "2026-07-08",
+    "evidence": "训练最多25分钟",
+    "fields": {
+     "minutes": 25
+    },
+    "ttl_days": 1,
+    "slot": "v3:available_time:2026-07-08"
+   }
+  ],
+  "hit": true
+ },
+ {
+  "text": "周日上午得出去，只有晚上有时间",
+  "target": [
+   "schedule_constraint",
+   6,
+   "晚上"
+  ],
+  "events": [
+   {
+    "topic": "schedule_constraint",
+    "kind": "episodic",
+    "date": "2026-07-12",
+    "evidence": "只有晚上有时间",
+    "fields": {
+     "window": "晚上"
+    },
+    "ttl_days": 1,
+    "slot": "v3:schedule_constraint:2026-07-12"
+   }
+  ],
+  "hit": true
+ },
+ {
+  "text": "明天实验排满了，没有空",
+  "target": [
+   "available_time",
+   1,
+   0
+  ],
+  "events": [
+   {
+    "topic": "available_time",
+    "kind": "episodic",
+    "date": "2026-07-07",
+    "evidence": "没有空",
+    "fields": {
+     "minutes": 0
+    },
+    "ttl_days": 1,
+    "slot": "v3:available_time:2026-07-07"
+   }
+  ],
+  "hit": true
+ },
+ {
+  "text": "昨天没睡够，后天只有一刻钟练习",
+  "target": [
+   "available_time",
+   2,
+   15
+  ],
+  "events": [
+   {
+    "topic": "available_time",
+    "kind": "episodic",
+    "date": "2026-07-08",
+    "evidence": "后天只有15分钟练习",
+    "fields": {
+     "minutes": 15
+    },
+    "ttl_days": 1,
+    "slot": "v3:available_time:2026-07-08"
+   }
+  ],
+  "hit": true
+ },
+ {
+  "text": "明天得跑两个校区，完全没时间",
+  "target": [
+   "available_time",
+   1,
+   0
+  ],
+  "events": [
+   {
+    "topic": "available_time",
+    "kind": "episodic",
+    "date": "2026-07-07",
+    "evidence": "完全没时间",
+    "fields": {
+     "minutes": 0
+    },
+    "ttl_days": 1,
+    "slot": "v3:available_time:2026-07-07"
+   }
+  ],
+  "hit": true
+ },
+ {
+  "text": "今天很累，不过明天照常训练",
+  "target": [
+   "available_time",
+   1,
+   null
+  ],
+  "events": [
+   {
+    "topic": "effort",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "今天很累，不过明天照常训练",
+    "fields": {
+     "state": "hard"
+    },
+    "ttl_days": 2,
+    "slot": "v3:effort:2026-07-06"
+   },
+   {
+    "topic": "available_time",
+    "kind": "episodic",
+    "date": "2026-07-07",
+    "evidence": "明天照常训练",
+    "fields": {
+     "minutes": null
+    },
+    "ttl_days": 1,
+    "slot": "v3:available_time:2026-07-07"
+   }
+  ],
+  "hit": true
+ },
+ {
+  "text": "到今天晚上只剩35分钟了",
+  "target": [
+   "available_time",
+   0,
+   35
+  ],
+  "events": [
+   {
+    "topic": "available_time",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "今天晚上只剩35分钟了",
+    "fields": {
+     "minutes": 35
+    },
+    "ttl_days": 1,
+    "slot": "v3:available_time:2026-07-06"
+   }
+  ],
+  "hit": true
+ },
+ {
+  "text": "这几天连轴转，我累坏了",
+  "target": [
+   "subjective_fatigue",
+   0,
+   null
+  ],
+  "events": [
+   {
+    "topic": "effort",
+    "kind": "episodic",
+    "date": "2026-07-06",
+    "evidence": "这几天连轴转，我累坏了",
+    "fields": {
+     "state": "hard"
+    },
+    "ttl_days": 2,
+    "slot": "v3:effort:2026-07-06"
+   }
+  ],
+  "hit": true
+ }
+]

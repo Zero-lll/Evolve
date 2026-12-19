@@ -1,0 +1,324 @@
+{
+ "D": [
+  {
+   "input": "最近学校实验有点忙。",
+   "day": "2026-05-04",
+   "caps": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "options": [],
+   "weekly": null,
+   "weeks": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "input": "明天晚上要开会，只能练半小时。",
+   "day": "2026-05-05",
+   "caps": [
+    null,
+    30,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "options": [
+    [
+     "SHORTEN",
+     [
+      "2026-05-06"
+     ]
+    ],
+    [
+     "REST",
+     [
+      "2026-05-06"
+     ]
+    ]
+   ],
+   "weekly": null,
+   "weeks": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "input": "后天也没时间了，周末比较空。",
+   "day": "2026-05-06",
+   "caps": [
+    30,
+    null,
+    0,
+    null,
+    null,
+    null,
+    null
+   ],
+   "options": [
+    [
+     "SHORTEN",
+     [
+      "2026-05-06"
+     ]
+    ],
+    [
+     "REST",
+     [
+      "2026-05-06"
+     ]
+    ],
+    [
+     "POSTPONE",
+     [
+      "2026-05-08",
+      "2026-05-09"
+     ]
+    ],
+    [
+     "REST",
+     [
+      "2026-05-08"
+     ]
+    ]
+   ],
+   "weekly": null,
+   "weeks": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "input": "周六下午又有事，只有上午有时间。",
+   "day": "2026-05-07",
+   "caps": [
+    null,
+    0,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "options": [
+    [
+     "ASK",
+     [
+      "2026-05-07"
+     ]
+    ],
+    [
+     "POSTPONE",
+     [
+      "2026-05-08",
+      "2026-05-09"
+     ]
+    ],
+    [
+     "REST",
+     [
+      "2026-05-08"
+     ]
+    ]
+   ],
+   "weekly": null,
+   "weeks": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "C": [
+  {
+   "input": "今天太开心了，卧推又比计划多做了5个。",
+   "day": "2026-05-04",
+   "caps": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "options": [
+    [
+     "ASK",
+     [
+      "2026-05-04"
+     ]
+    ]
+   ],
+   "weekly": null,
+   "weeks": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "input": "今天卧推比计划多做了3个。",
+   "day": "2026-05-05",
+   "caps": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "options": [
+    [
+     "ASK",
+     [
+      "2026-05-05"
+     ]
+    ],
+    [
+     "PROGRESS",
+     [
+      "2026-05-06"
+     ]
+    ]
+   ],
+   "weekly": null,
+   "weeks": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "F": [
+  {
+   "input": "最近学校实验有点忙。",
+   "day": "2026-05-04",
+   "caps": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "options": [
+    [
+     "REVIEW_LONG_TERM",
+     [
+      "2026-05-04"
+     ]
+    ],
+    [
+     "REDUCE",
+     [
+      "2026-05-04"
+     ]
+    ]
+   ],
+   "weekly": 2,
+   "weeks": [
+    2,
+    2,
+    2,
+    2
+   ]
+  }
+ ],
+ "G": [
+  {
+   "input": "明天只有20分钟",
+   "day": "2026-05-04",
+   "caps": [
+    null,
+    20,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "options": [
+    [
+     "SHORTEN",
+     [
+      "2026-05-05"
+     ]
+    ],
+    [
+     "REST",
+     [
+      "2026-05-05"
+     ]
+    ],
+    [
+     "POSTPONE",
+     [
+      "2026-05-05",
+      "2026-05-10"
+     ]
+    ]
+   ],
+   "weekly": null,
+   "weeks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "before": 37,
+   "restore": false,
+   "after": 17
+  },
+  {
+   "input": "刚才说错了，明天的会取消了，我有时间正常练。",
+   "day": "2026-05-04",
+   "caps": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "options": [
+    [
+     "RESTORE",
+     [
+      "2026-05-05"
+     ]
+    ]
+   ],
+   "weekly": null,
+   "weeks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "before": 17,
+   "restore": true,
+   "after": 37
+  }
+ ]
+}

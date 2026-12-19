@@ -1,0 +1,1534 @@
+{
+ "metrics": {
+  "ok": 24,
+  "valid": 80,
+  "unchanged": 80,
+  "matched": 24,
+  "n": 80,
+  "p50": 0.1665,
+  "by_kind": {
+   "multiple": 8,
+   "keep": 8,
+   "locked": 8
+  }
+ },
+ "rows": [
+  {
+   "id": "held0-0",
+   "kind": "postpone",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-07-01"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 4.006
+  },
+  {
+   "id": "held0-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-07-02"
+   ],
+   "reasons": [
+    "这天只有 16 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.736
+  },
+  {
+   "id": "held0-2",
+   "kind": "reschedule",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-07-03"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.186
+  },
+  {
+   "id": "held0-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-07-04",
+    "2026-07-06"
+   ],
+   "reasons": [
+    "这天只有 15 分钟，按原顺序保留能完成的内容。",
+    "这天只有 13 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.219
+  },
+  {
+   "id": "held0-4",
+   "kind": "intent",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.151
+  },
+  {
+   "id": "held0-5",
+   "kind": "progress",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.344
+  },
+  {
+   "id": "held0-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.27
+  },
+  {
+   "id": "held0-7",
+   "kind": "order",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.129
+  },
+  {
+   "id": "held0-8",
+   "kind": "weekly",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.116
+  },
+  {
+   "id": "held0-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.137
+  },
+  {
+   "id": "held1-0",
+   "kind": "postpone",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-07-08"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.152
+  },
+  {
+   "id": "held1-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-07-09"
+   ],
+   "reasons": [
+    "这天只有 17 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.169
+  },
+  {
+   "id": "held1-2",
+   "kind": "reschedule",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-07-10"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.157
+  },
+  {
+   "id": "held1-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-07-11",
+    "2026-07-13"
+   ],
+   "reasons": [
+    "这天只有 16 分钟，按原顺序保留能完成的内容。",
+    "这天只有 14 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.204
+  },
+  {
+   "id": "held1-4",
+   "kind": "intent",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.152
+  },
+  {
+   "id": "held1-5",
+   "kind": "progress",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.228
+  },
+  {
+   "id": "held1-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.135
+  },
+  {
+   "id": "held1-7",
+   "kind": "order",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.125
+  },
+  {
+   "id": "held1-8",
+   "kind": "weekly",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.124
+  },
+  {
+   "id": "held1-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.136
+  },
+  {
+   "id": "held2-0",
+   "kind": "postpone",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-07-15"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.154
+  },
+  {
+   "id": "held2-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-07-16"
+   ],
+   "reasons": [
+    "这天只有 18 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.167
+  },
+  {
+   "id": "held2-2",
+   "kind": "reschedule",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-07-17"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.157
+  },
+  {
+   "id": "held2-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-07-18",
+    "2026-07-20"
+   ],
+   "reasons": [
+    "这天只有 17 分钟，按原顺序保留能完成的内容。",
+    "这天只有 15 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.202
+  },
+  {
+   "id": "held2-4",
+   "kind": "intent",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.127
+  },
+  {
+   "id": "held2-5",
+   "kind": "progress",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.157
+  },
+  {
+   "id": "held2-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.132
+  },
+  {
+   "id": "held2-7",
+   "kind": "order",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.131
+  },
+  {
+   "id": "held2-8",
+   "kind": "weekly",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.116
+  },
+  {
+   "id": "held2-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.137
+  },
+  {
+   "id": "held3-0",
+   "kind": "postpone",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-07-22"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "schedule_constraint",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.164
+  },
+  {
+   "id": "held3-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-07-23"
+   ],
+   "reasons": [
+    "这天只有 19 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "schedule_constraint",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.175
+  },
+  {
+   "id": "held3-2",
+   "kind": "reschedule",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-07-24"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "schedule_constraint",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.166
+  },
+  {
+   "id": "held3-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-07-25",
+    "2026-07-27"
+   ],
+   "reasons": [
+    "这天只有 18 分钟，按原顺序保留能完成的内容。",
+    "这天只有 16 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "schedule_constraint",
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.228
+  },
+  {
+   "id": "held3-4",
+   "kind": "intent",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.141
+  },
+  {
+   "id": "held3-5",
+   "kind": "progress",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "emotional_state",
+    "schedule_constraint",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.166
+  },
+  {
+   "id": "held3-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion",
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.136
+  },
+  {
+   "id": "held3-7",
+   "kind": "order",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.133
+  },
+  {
+   "id": "held3-8",
+   "kind": "weekly",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.125
+  },
+  {
+   "id": "held3-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "schedule_constraint",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.146
+  },
+  {
+   "id": "held4-0",
+   "kind": "postpone",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-07-29"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.16
+  },
+  {
+   "id": "held4-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-07-30"
+   ],
+   "reasons": [
+    "这天只有 20 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.689
+  },
+  {
+   "id": "held4-2",
+   "kind": "reschedule",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-07-31"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.346
+  },
+  {
+   "id": "held4-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-08-01",
+    "2026-08-03"
+   ],
+   "reasons": [
+    "这天只有 19 分钟，按原顺序保留能完成的内容。",
+    "这天只有 17 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.321
+  },
+  {
+   "id": "held4-4",
+   "kind": "intent",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.319
+  },
+  {
+   "id": "held4-5",
+   "kind": "progress",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.773
+  },
+  {
+   "id": "held4-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.364
+  },
+  {
+   "id": "held4-7",
+   "kind": "order",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.199
+  },
+  {
+   "id": "held4-8",
+   "kind": "weekly",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.186
+  },
+  {
+   "id": "held4-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.192
+  },
+  {
+   "id": "held5-0",
+   "kind": "postpone",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-08-05"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.242
+  },
+  {
+   "id": "held5-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-08-06"
+   ],
+   "reasons": [
+    "这天只有 21 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.24
+  },
+  {
+   "id": "held5-2",
+   "kind": "reschedule",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-08-07"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.209
+  },
+  {
+   "id": "held5-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-08-08",
+    "2026-08-10"
+   ],
+   "reasons": [
+    "这天只有 20 分钟，按原顺序保留能完成的内容。",
+    "这天只有 18 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.274
+  },
+  {
+   "id": "held5-4",
+   "kind": "intent",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.168
+  },
+  {
+   "id": "held5-5",
+   "kind": "progress",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.198
+  },
+  {
+   "id": "held5-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.161
+  },
+  {
+   "id": "held5-7",
+   "kind": "order",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.16
+  },
+  {
+   "id": "held5-8",
+   "kind": "weekly",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.15
+  },
+  {
+   "id": "held5-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.177
+  },
+  {
+   "id": "held6-0",
+   "kind": "postpone",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-08-12"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.223
+  },
+  {
+   "id": "held6-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-08-13"
+   ],
+   "reasons": [
+    "这天只有 22 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.206
+  },
+  {
+   "id": "held6-2",
+   "kind": "reschedule",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-08-14"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.193
+  },
+  {
+   "id": "held6-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-08-15",
+    "2026-08-17"
+   ],
+   "reasons": [
+    "这天只有 21 分钟，按原顺序保留能完成的内容。",
+    "这天只有 19 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.244
+  },
+  {
+   "id": "held6-4",
+   "kind": "intent",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.154
+  },
+  {
+   "id": "held6-5",
+   "kind": "progress",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.193
+  },
+  {
+   "id": "held6-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.16
+  },
+  {
+   "id": "held6-7",
+   "kind": "order",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.151
+  },
+  {
+   "id": "held6-8",
+   "kind": "weekly",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.144
+  },
+  {
+   "id": "held6-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.166
+  },
+  {
+   "id": "held7-0",
+   "kind": "postpone",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-08-19"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.184
+  },
+  {
+   "id": "held7-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-08-20"
+   ],
+   "reasons": [
+    "这天只有 23 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.202
+  },
+  {
+   "id": "held7-2",
+   "kind": "reschedule",
+   "action": [
+    "REST"
+   ],
+   "dates": [
+    "2026-08-21"
+   ],
+   "reasons": [
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.192
+  },
+  {
+   "id": "held7-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "SHORTEN"
+   ],
+   "dates": [
+    "2026-08-22",
+    "2026-08-24"
+   ],
+   "reasons": [
+    "这天只有 22 分钟，按原顺序保留能完成的内容。",
+    "这天只有 20 分钟，按原顺序保留能完成的内容。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.241
+  },
+  {
+   "id": "held7-4",
+   "kind": "intent",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.159
+  },
+  {
+   "id": "held7-5",
+   "kind": "progress",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.192
+  },
+  {
+   "id": "held7-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.161
+  },
+  {
+   "id": "held7-7",
+   "kind": "order",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.154
+  },
+  {
+   "id": "held7-8",
+   "kind": "weekly",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [],
+   "valid": true,
+   "matched": false,
+   "unchanged": true,
+   "ok": false,
+   "ms": 0.144
+  },
+  {
+   "id": "held7-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.215
+  }
+ ]
+}

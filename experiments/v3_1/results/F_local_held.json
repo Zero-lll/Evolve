@@ -1,0 +1,2007 @@
+{
+ "metrics": {
+  "ok": 80,
+  "valid": 80,
+  "unchanged": 80,
+  "matched": 80,
+  "n": 80,
+  "p50": 0.3965,
+  "by_kind": {
+   "postpone": 8,
+   "swap": 8,
+   "reschedule": 8,
+   "multiple": 8,
+   "intent": 8,
+   "progress": 8,
+   "keep": 8,
+   "order": 8,
+   "weekly": 8,
+   "locked": 8
+  }
+ },
+ "rows": [
+  {
+   "id": "held0-0",
+   "kind": "postpone",
+   "action": [
+    "POSTPONE",
+    "REST",
+    "RESCHEDULE"
+   ],
+   "dates": [
+    "2026-07-01",
+    "2026-07-01",
+    "2026-07-01"
+   ],
+   "reasons": [
+    "把这次移到 07-02，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。",
+    "本次放到 07-05，原训练顺延到 07-07。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 3.69
+  },
+  {
+   "id": "held0-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN",
+    "SWAP",
+    "REST"
+   ],
+   "dates": [
+    "2026-07-02",
+    "2026-07-02",
+    "2026-07-02"
+   ],
+   "reasons": [
+    "这天只有 16 分钟，按原顺序保留能完成的内容。",
+    "和 07-03 互换，保留两次训练。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 1.017
+  },
+  {
+   "id": "held0-2",
+   "kind": "reschedule",
+   "action": [
+    "POSTPONE",
+    "REST",
+    "RESCHEDULE"
+   ],
+   "dates": [
+    "2026-07-03",
+    "2026-07-03",
+    "2026-07-03"
+   ],
+   "reasons": [
+    "把这次移到 07-09，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。",
+    "本次放到 07-04，原训练顺延到 07-09。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.65
+  },
+  {
+   "id": "held0-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "REST",
+    "POSTPONE",
+    "SHORTEN",
+    "REST",
+    "POSTPONE"
+   ],
+   "dates": [
+    "2026-07-04",
+    "2026-07-04",
+    "2026-07-04",
+    "2026-07-06",
+    "2026-07-06",
+    "2026-07-06"
+   ],
+   "reasons": [
+    "这天只有 15 分钟，按原顺序保留能完成的内容。",
+    "只休息这一次，其他日子照常。",
+    "把这次移到 07-10，保留其余训练。",
+    "这天只有 13 分钟，按原顺序保留能完成的内容。",
+    "只休息这一次，其他日子照常。",
+    "把这次移到 07-10，保留其余训练。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 3.087
+  },
+  {
+   "id": "held0-4",
+   "kind": "intent",
+   "action": [
+    "ASK",
+    "SHORTEN",
+    "REST"
+   ],
+   "dates": [
+    "2026-07-05",
+    "2026-07-05",
+    "2026-07-05"
+   ],
+   "reasons": [
+    "今天想休息、精简，还是照常练？尚未取消。",
+    "只保留前半段，今天少做几组。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "workout_intention"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.935
+  },
+  {
+   "id": "held0-5",
+   "kind": "progress",
+   "action": [
+    "PROGRESS"
+   ],
+   "dates": [
+    "2026-07-06"
+   ],
+   "reasons": [
+    "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   ],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.926
+  },
+  {
+   "id": "held0-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion",
+    "recovery_feedback"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.302
+  },
+  {
+   "id": "held0-7",
+   "kind": "order",
+   "action": [
+    "REORDER"
+   ],
+   "dates": [
+    "2026-07-08"
+   ],
+   "reasons": [
+    "反转今天的动作顺序。"
+   ],
+   "types": [
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.353
+  },
+  {
+   "id": "held0-8",
+   "kind": "weekly",
+   "action": [
+    "REVIEW_LONG_TERM",
+    "REDUCE"
+   ],
+   "dates": [
+    "2026-07-09",
+    "2026-07-09"
+   ],
+   "reasons": [
+    "结合四周执行情况，去成长页比较训练频率。",
+    "也可以只把今天的每个动作减少一组。"
+   ],
+   "types": [],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.363
+  },
+  {
+   "id": "held0-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.277
+  },
+  {
+   "id": "held1-0",
+   "kind": "postpone",
+   "action": [
+    "POSTPONE",
+    "REST"
+   ],
+   "dates": [
+    "2026-07-08",
+    "2026-07-08"
+   ],
+   "reasons": [
+    "把这次移到 07-09，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.625
+  },
+  {
+   "id": "held1-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN",
+    "SWAP",
+    "REST"
+   ],
+   "dates": [
+    "2026-07-09",
+    "2026-07-09",
+    "2026-07-09"
+   ],
+   "reasons": [
+    "这天只有 17 分钟，按原顺序保留能完成的内容。",
+    "和 07-10 互换，保留两次训练。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.661
+  },
+  {
+   "id": "held1-2",
+   "kind": "reschedule",
+   "action": [
+    "POSTPONE",
+    "REST",
+    "RESCHEDULE"
+   ],
+   "dates": [
+    "2026-07-10",
+    "2026-07-10",
+    "2026-07-10"
+   ],
+   "reasons": [
+    "把这次移到 07-16，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。",
+    "本次放到 07-11，原训练顺延到 07-16。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.625
+  },
+  {
+   "id": "held1-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "REST",
+    "POSTPONE",
+    "SHORTEN",
+    "REST",
+    "POSTPONE"
+   ],
+   "dates": [
+    "2026-07-11",
+    "2026-07-11",
+    "2026-07-11",
+    "2026-07-13",
+    "2026-07-13",
+    "2026-07-13"
+   ],
+   "reasons": [
+    "这天只有 16 分钟，按原顺序保留能完成的内容。",
+    "只休息这一次，其他日子照常。",
+    "把这次移到 07-17，保留其余训练。",
+    "这天只有 14 分钟，按原顺序保留能完成的内容。",
+    "只休息这一次，其他日子照常。",
+    "把这次移到 07-17，保留其余训练。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.737
+  },
+  {
+   "id": "held1-4",
+   "kind": "intent",
+   "action": [
+    "ASK",
+    "SHORTEN",
+    "REST"
+   ],
+   "dates": [
+    "2026-07-12",
+    "2026-07-12",
+    "2026-07-12"
+   ],
+   "reasons": [
+    "今天想休息、精简，还是照常练？尚未取消。",
+    "只保留前半段，今天少做几组。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "workout_intention"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.603
+  },
+  {
+   "id": "held1-5",
+   "kind": "progress",
+   "action": [
+    "PROGRESS"
+   ],
+   "dates": [
+    "2026-07-13"
+   ],
+   "reasons": [
+    "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   ],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.437
+  },
+  {
+   "id": "held1-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion",
+    "recovery_feedback"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.317
+  },
+  {
+   "id": "held1-7",
+   "kind": "order",
+   "action": [
+    "REORDER"
+   ],
+   "dates": [
+    "2026-07-15"
+   ],
+   "reasons": [
+    "反转今天的动作顺序。"
+   ],
+   "types": [
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.4
+  },
+  {
+   "id": "held1-8",
+   "kind": "weekly",
+   "action": [
+    "REVIEW_LONG_TERM",
+    "REDUCE"
+   ],
+   "dates": [
+    "2026-07-16",
+    "2026-07-16"
+   ],
+   "reasons": [
+    "结合四周执行情况，去成长页比较训练频率。",
+    "也可以只把今天的每个动作减少一组。"
+   ],
+   "types": [],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.36
+  },
+  {
+   "id": "held1-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.309
+  },
+  {
+   "id": "held2-0",
+   "kind": "postpone",
+   "action": [
+    "POSTPONE",
+    "REST",
+    "RESCHEDULE"
+   ],
+   "dates": [
+    "2026-07-15",
+    "2026-07-15",
+    "2026-07-15"
+   ],
+   "reasons": [
+    "把这次移到 07-16，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。",
+    "本次放到 07-19，原训练顺延到 07-21。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.645
+  },
+  {
+   "id": "held2-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN",
+    "SWAP",
+    "REST"
+   ],
+   "dates": [
+    "2026-07-16",
+    "2026-07-16",
+    "2026-07-16"
+   ],
+   "reasons": [
+    "这天只有 18 分钟，按原顺序保留能完成的内容。",
+    "和 07-17 互换，保留两次训练。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.686
+  },
+  {
+   "id": "held2-2",
+   "kind": "reschedule",
+   "action": [
+    "POSTPONE",
+    "REST",
+    "RESCHEDULE"
+   ],
+   "dates": [
+    "2026-07-17",
+    "2026-07-17",
+    "2026-07-17"
+   ],
+   "reasons": [
+    "把这次移到 07-23，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。",
+    "本次放到 07-18，原训练顺延到 07-23。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.748
+  },
+  {
+   "id": "held2-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "SWAP",
+    "REST",
+    "SHORTEN",
+    "REST",
+    "POSTPONE"
+   ],
+   "dates": [
+    "2026-07-18",
+    "2026-07-18",
+    "2026-07-18",
+    "2026-07-20",
+    "2026-07-20",
+    "2026-07-20"
+   ],
+   "reasons": [
+    "这天只有 17 分钟，按原顺序保留能完成的内容。",
+    "和 07-22 互换，保留两次训练。",
+    "只休息这一次，其他日子照常。",
+    "这天只有 15 分钟，按原顺序保留能完成的内容。",
+    "只休息这一次，其他日子照常。",
+    "把这次移到 07-24，保留其余训练。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.639
+  },
+  {
+   "id": "held2-4",
+   "kind": "intent",
+   "action": [
+    "ASK",
+    "SHORTEN",
+    "REST"
+   ],
+   "dates": [
+    "2026-07-19",
+    "2026-07-19",
+    "2026-07-19"
+   ],
+   "reasons": [
+    "今天想休息、精简，还是照常练？尚未取消。",
+    "只保留前半段，今天少做几组。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "workout_intention"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.397
+  },
+  {
+   "id": "held2-5",
+   "kind": "progress",
+   "action": [
+    "PROGRESS"
+   ],
+   "dates": [
+    "2026-07-20"
+   ],
+   "reasons": [
+    "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   ],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.302
+  },
+  {
+   "id": "held2-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion",
+    "recovery_feedback"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.22
+  },
+  {
+   "id": "held2-7",
+   "kind": "order",
+   "action": [
+    "REORDER"
+   ],
+   "dates": [
+    "2026-07-22"
+   ],
+   "reasons": [
+    "反转今天的动作顺序。"
+   ],
+   "types": [
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.263
+  },
+  {
+   "id": "held2-8",
+   "kind": "weekly",
+   "action": [
+    "REVIEW_LONG_TERM",
+    "REDUCE"
+   ],
+   "dates": [
+    "2026-07-23",
+    "2026-07-23"
+   ],
+   "reasons": [
+    "结合四周执行情况，去成长页比较训练频率。",
+    "也可以只把今天的每个动作减少一组。"
+   ],
+   "types": [],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.237
+  },
+  {
+   "id": "held2-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.202
+  },
+  {
+   "id": "held3-0",
+   "kind": "postpone",
+   "action": [
+    "POSTPONE",
+    "REST"
+   ],
+   "dates": [
+    "2026-07-22",
+    "2026-07-22"
+   ],
+   "reasons": [
+    "把这次移到 07-23，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "schedule_constraint",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.45
+  },
+  {
+   "id": "held3-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN",
+    "SWAP",
+    "REST"
+   ],
+   "dates": [
+    "2026-07-23",
+    "2026-07-23",
+    "2026-07-23"
+   ],
+   "reasons": [
+    "这天只有 19 分钟，按原顺序保留能完成的内容。",
+    "和 07-24 互换，保留两次训练。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "schedule_constraint",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.553
+  },
+  {
+   "id": "held3-2",
+   "kind": "reschedule",
+   "action": [
+    "POSTPONE",
+    "REST",
+    "RESCHEDULE"
+   ],
+   "dates": [
+    "2026-07-24",
+    "2026-07-24",
+    "2026-07-24"
+   ],
+   "reasons": [
+    "把这次移到 07-30，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。",
+    "本次放到 07-25，原训练顺延到 07-30。"
+   ],
+   "types": [
+    "workout_skip",
+    "schedule_constraint",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.897
+  },
+  {
+   "id": "held3-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "REST",
+    "POSTPONE",
+    "SHORTEN",
+    "REST",
+    "POSTPONE"
+   ],
+   "dates": [
+    "2026-07-25",
+    "2026-07-25",
+    "2026-07-25",
+    "2026-07-27",
+    "2026-07-27",
+    "2026-07-27"
+   ],
+   "reasons": [
+    "这天只有 18 分钟，按原顺序保留能完成的内容。",
+    "只休息这一次，其他日子照常。",
+    "把这次移到 07-31，保留其余训练。",
+    "这天只有 16 分钟，按原顺序保留能完成的内容。",
+    "只休息这一次，其他日子照常。",
+    "把这次移到 07-31，保留其余训练。"
+   ],
+   "types": [
+    "schedule_constraint",
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 1.221
+  },
+  {
+   "id": "held3-4",
+   "kind": "intent",
+   "action": [
+    "ASK",
+    "SHORTEN",
+    "REST"
+   ],
+   "dates": [
+    "2026-07-26",
+    "2026-07-26",
+    "2026-07-26"
+   ],
+   "reasons": [
+    "今天想休息、精简，还是照常练？尚未取消。",
+    "只保留前半段，今天少做几组。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "workout_intention",
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.708
+  },
+  {
+   "id": "held3-5",
+   "kind": "progress",
+   "action": [
+    "PROGRESS"
+   ],
+   "dates": [
+    "2026-07-27"
+   ],
+   "reasons": [
+    "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   ],
+   "types": [
+    "emotional_state",
+    "schedule_constraint",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.598
+  },
+  {
+   "id": "held3-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion",
+    "recovery_feedback",
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.455
+  },
+  {
+   "id": "held3-7",
+   "kind": "order",
+   "action": [
+    "REORDER"
+   ],
+   "dates": [
+    "2026-07-29"
+   ],
+   "reasons": [
+    "反转今天的动作顺序。"
+   ],
+   "types": [
+    "schedule_constraint",
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.49
+  },
+  {
+   "id": "held3-8",
+   "kind": "weekly",
+   "action": [
+    "REVIEW_LONG_TERM",
+    "REDUCE"
+   ],
+   "dates": [
+    "2026-07-30",
+    "2026-07-30"
+   ],
+   "reasons": [
+    "结合四周执行情况，去成长页比较训练频率。",
+    "也可以只把今天的每个动作减少一组。"
+   ],
+   "types": [
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.427
+  },
+  {
+   "id": "held3-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "schedule_constraint",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.323
+  },
+  {
+   "id": "held4-0",
+   "kind": "postpone",
+   "action": [
+    "POSTPONE",
+    "REST",
+    "RESCHEDULE"
+   ],
+   "dates": [
+    "2026-07-29",
+    "2026-07-29",
+    "2026-07-29"
+   ],
+   "reasons": [
+    "把这次移到 07-30，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。",
+    "本次放到 08-02，原训练顺延到 08-04。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.702
+  },
+  {
+   "id": "held4-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN",
+    "SWAP",
+    "REST"
+   ],
+   "dates": [
+    "2026-07-30",
+    "2026-07-30",
+    "2026-07-30"
+   ],
+   "reasons": [
+    "这天只有 20 分钟，按原顺序保留能完成的内容。",
+    "和 07-31 互换，保留两次训练。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.618
+  },
+  {
+   "id": "held4-2",
+   "kind": "reschedule",
+   "action": [
+    "POSTPONE",
+    "REST",
+    "RESCHEDULE"
+   ],
+   "dates": [
+    "2026-07-31",
+    "2026-07-31",
+    "2026-07-31"
+   ],
+   "reasons": [
+    "把这次移到 08-06，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。",
+    "本次放到 08-01，原训练顺延到 08-06。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.515
+  },
+  {
+   "id": "held4-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "SWAP",
+    "REST",
+    "SHORTEN",
+    "SWAP",
+    "REST"
+   ],
+   "dates": [
+    "2026-08-01",
+    "2026-08-01",
+    "2026-08-01",
+    "2026-08-03",
+    "2026-08-03",
+    "2026-08-03"
+   ],
+   "reasons": [
+    "这天只有 19 分钟，按原顺序保留能完成的内容。",
+    "和 08-05 互换，保留两次训练。",
+    "只休息这一次，其他日子照常。",
+    "这天只有 17 分钟，按原顺序保留能完成的内容。",
+    "和 08-05 互换，保留两次训练。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.568
+  },
+  {
+   "id": "held4-4",
+   "kind": "intent",
+   "action": [
+    "ASK",
+    "SHORTEN",
+    "REST"
+   ],
+   "dates": [
+    "2026-08-02",
+    "2026-08-02",
+    "2026-08-02"
+   ],
+   "reasons": [
+    "今天想休息、精简，还是照常练？尚未取消。",
+    "只保留前半段，今天少做几组。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "workout_intention"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.384
+  },
+  {
+   "id": "held4-5",
+   "kind": "progress",
+   "action": [
+    "PROGRESS"
+   ],
+   "dates": [
+    "2026-08-03"
+   ],
+   "reasons": [
+    "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   ],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.289
+  },
+  {
+   "id": "held4-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion",
+    "recovery_feedback"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.216
+  },
+  {
+   "id": "held4-7",
+   "kind": "order",
+   "action": [
+    "REORDER"
+   ],
+   "dates": [
+    "2026-08-05"
+   ],
+   "reasons": [
+    "反转今天的动作顺序。"
+   ],
+   "types": [
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.263
+  },
+  {
+   "id": "held4-8",
+   "kind": "weekly",
+   "action": [
+    "REVIEW_LONG_TERM",
+    "REDUCE"
+   ],
+   "dates": [
+    "2026-08-06",
+    "2026-08-06"
+   ],
+   "reasons": [
+    "结合四周执行情况，去成长页比较训练频率。",
+    "也可以只把今天的每个动作减少一组。"
+   ],
+   "types": [],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.233
+  },
+  {
+   "id": "held4-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.202
+  },
+  {
+   "id": "held5-0",
+   "kind": "postpone",
+   "action": [
+    "POSTPONE",
+    "REST"
+   ],
+   "dates": [
+    "2026-08-05",
+    "2026-08-05"
+   ],
+   "reasons": [
+    "把这次移到 08-06，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.343
+  },
+  {
+   "id": "held5-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN",
+    "SWAP",
+    "REST"
+   ],
+   "dates": [
+    "2026-08-06",
+    "2026-08-06",
+    "2026-08-06"
+   ],
+   "reasons": [
+    "这天只有 21 分钟，按原顺序保留能完成的内容。",
+    "和 08-07 互换，保留两次训练。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.377
+  },
+  {
+   "id": "held5-2",
+   "kind": "reschedule",
+   "action": [
+    "POSTPONE",
+    "REST",
+    "RESCHEDULE"
+   ],
+   "dates": [
+    "2026-08-07",
+    "2026-08-07",
+    "2026-08-07"
+   ],
+   "reasons": [
+    "把这次移到 08-13，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。",
+    "本次放到 08-08，原训练顺延到 08-13。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.395
+  },
+  {
+   "id": "held5-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "REST",
+    "POSTPONE",
+    "SHORTEN",
+    "REST",
+    "POSTPONE"
+   ],
+   "dates": [
+    "2026-08-08",
+    "2026-08-08",
+    "2026-08-08",
+    "2026-08-10",
+    "2026-08-10",
+    "2026-08-10"
+   ],
+   "reasons": [
+    "这天只有 20 分钟，按原顺序保留能完成的内容。",
+    "只休息这一次，其他日子照常。",
+    "把这次移到 08-14，保留其余训练。",
+    "这天只有 18 分钟，按原顺序保留能完成的内容。",
+    "只休息这一次，其他日子照常。",
+    "把这次移到 08-14，保留其余训练。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.469
+  },
+  {
+   "id": "held5-4",
+   "kind": "intent",
+   "action": [
+    "ASK",
+    "SHORTEN",
+    "REST"
+   ],
+   "dates": [
+    "2026-08-09",
+    "2026-08-09",
+    "2026-08-09"
+   ],
+   "reasons": [
+    "今天想休息、精简，还是照常练？尚未取消。",
+    "只保留前半段，今天少做几组。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "workout_intention"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.371
+  },
+  {
+   "id": "held5-5",
+   "kind": "progress",
+   "action": [
+    "PROGRESS"
+   ],
+   "dates": [
+    "2026-08-10"
+   ],
+   "reasons": [
+    "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   ],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.266
+  },
+  {
+   "id": "held5-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion",
+    "recovery_feedback"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.206
+  },
+  {
+   "id": "held5-7",
+   "kind": "order",
+   "action": [
+    "REORDER"
+   ],
+   "dates": [
+    "2026-08-12"
+   ],
+   "reasons": [
+    "反转今天的动作顺序。"
+   ],
+   "types": [
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.239
+  },
+  {
+   "id": "held5-8",
+   "kind": "weekly",
+   "action": [
+    "REVIEW_LONG_TERM",
+    "REDUCE"
+   ],
+   "dates": [
+    "2026-08-13",
+    "2026-08-13"
+   ],
+   "reasons": [
+    "结合四周执行情况，去成长页比较训练频率。",
+    "也可以只把今天的每个动作减少一组。"
+   ],
+   "types": [],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.226
+  },
+  {
+   "id": "held5-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.195
+  },
+  {
+   "id": "held6-0",
+   "kind": "postpone",
+   "action": [
+    "POSTPONE",
+    "REST",
+    "RESCHEDULE"
+   ],
+   "dates": [
+    "2026-08-12",
+    "2026-08-12",
+    "2026-08-12"
+   ],
+   "reasons": [
+    "把这次移到 08-13，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。",
+    "本次放到 08-16，原训练顺延到 08-18。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.408
+  },
+  {
+   "id": "held6-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN",
+    "SWAP",
+    "REST"
+   ],
+   "dates": [
+    "2026-08-13",
+    "2026-08-13",
+    "2026-08-13"
+   ],
+   "reasons": [
+    "这天只有 22 分钟，按原顺序保留能完成的内容。",
+    "和 08-14 互换，保留两次训练。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.396
+  },
+  {
+   "id": "held6-2",
+   "kind": "reschedule",
+   "action": [
+    "POSTPONE",
+    "REST",
+    "RESCHEDULE"
+   ],
+   "dates": [
+    "2026-08-14",
+    "2026-08-14",
+    "2026-08-14"
+   ],
+   "reasons": [
+    "把这次移到 08-20，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。",
+    "本次放到 08-15，原训练顺延到 08-20。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.429
+  },
+  {
+   "id": "held6-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "SWAP",
+    "REST",
+    "SHORTEN",
+    "SWAP",
+    "REST"
+   ],
+   "dates": [
+    "2026-08-15",
+    "2026-08-15",
+    "2026-08-15",
+    "2026-08-17",
+    "2026-08-17",
+    "2026-08-17"
+   ],
+   "reasons": [
+    "这天只有 21 分钟，按原顺序保留能完成的内容。",
+    "和 08-19 互换，保留两次训练。",
+    "只休息这一次，其他日子照常。",
+    "这天只有 19 分钟，按原顺序保留能完成的内容。",
+    "和 08-19 互换，保留两次训练。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.632
+  },
+  {
+   "id": "held6-4",
+   "kind": "intent",
+   "action": [
+    "ASK",
+    "SHORTEN",
+    "REST"
+   ],
+   "dates": [
+    "2026-08-16",
+    "2026-08-16",
+    "2026-08-16"
+   ],
+   "reasons": [
+    "今天想休息、精简，还是照常练？尚未取消。",
+    "只保留前半段，今天少做几组。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "workout_intention"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.681
+  },
+  {
+   "id": "held6-5",
+   "kind": "progress",
+   "action": [
+    "PROGRESS"
+   ],
+   "dates": [
+    "2026-08-17"
+   ],
+   "reasons": [
+    "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   ],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.318
+  },
+  {
+   "id": "held6-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion",
+    "recovery_feedback"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.266
+  },
+  {
+   "id": "held6-7",
+   "kind": "order",
+   "action": [
+    "REORDER"
+   ],
+   "dates": [
+    "2026-08-19"
+   ],
+   "reasons": [
+    "反转今天的动作顺序。"
+   ],
+   "types": [
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.253
+  },
+  {
+   "id": "held6-8",
+   "kind": "weekly",
+   "action": [
+    "REVIEW_LONG_TERM",
+    "REDUCE"
+   ],
+   "dates": [
+    "2026-08-20",
+    "2026-08-20"
+   ],
+   "reasons": [
+    "结合四周执行情况，去成长页比较训练频率。",
+    "也可以只把今天的每个动作减少一组。"
+   ],
+   "types": [],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.232
+  },
+  {
+   "id": "held6-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.203
+  },
+  {
+   "id": "held7-0",
+   "kind": "postpone",
+   "action": [
+    "POSTPONE",
+    "REST"
+   ],
+   "dates": [
+    "2026-08-19",
+    "2026-08-19"
+   ],
+   "reasons": [
+    "把这次移到 08-20，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.349
+  },
+  {
+   "id": "held7-1",
+   "kind": "swap",
+   "action": [
+    "SHORTEN",
+    "SWAP",
+    "REST"
+   ],
+   "dates": [
+    "2026-08-20",
+    "2026-08-20",
+    "2026-08-20"
+   ],
+   "reasons": [
+    "这天只有 23 分钟，按原顺序保留能完成的内容。",
+    "和 08-21 互换，保留两次训练。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 1.139
+  },
+  {
+   "id": "held7-2",
+   "kind": "reschedule",
+   "action": [
+    "POSTPONE",
+    "REST",
+    "RESCHEDULE"
+   ],
+   "dates": [
+    "2026-08-21",
+    "2026-08-21",
+    "2026-08-21"
+   ],
+   "reasons": [
+    "把这次移到 08-27，保留其余训练。",
+    "你说这次没练，保留休息，不叠加到明天。",
+    "本次放到 08-22，原训练顺延到 08-27。"
+   ],
+   "types": [
+    "workout_skip",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.871
+  },
+  {
+   "id": "held7-3",
+   "kind": "multiple",
+   "action": [
+    "SHORTEN",
+    "REST",
+    "POSTPONE",
+    "SHORTEN",
+    "REST",
+    "POSTPONE"
+   ],
+   "dates": [
+    "2026-08-22",
+    "2026-08-22",
+    "2026-08-22",
+    "2026-08-24",
+    "2026-08-24",
+    "2026-08-24"
+   ],
+   "reasons": [
+    "这天只有 22 分钟，按原顺序保留能完成的内容。",
+    "只休息这一次，其他日子照常。",
+    "把这次移到 08-28，保留其余训练。",
+    "这天只有 20 分钟，按原顺序保留能完成的内容。",
+    "只休息这一次，其他日子照常。",
+    "把这次移到 08-28，保留其余训练。"
+   ],
+   "types": [
+    "available_time",
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.645
+  },
+  {
+   "id": "held7-4",
+   "kind": "intent",
+   "action": [
+    "ASK",
+    "SHORTEN",
+    "REST"
+   ],
+   "dates": [
+    "2026-08-23",
+    "2026-08-23",
+    "2026-08-23"
+   ],
+   "reasons": [
+    "今天想休息、精简，还是照常练？尚未取消。",
+    "只保留前半段，今天少做几组。",
+    "只休息这一次，其他日子照常。"
+   ],
+   "types": [
+    "workout_intention"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.573
+  },
+  {
+   "id": "held7-5",
+   "kind": "progress",
+   "action": [
+    "PROGRESS"
+   ],
+   "dates": [
+    "2026-08-24"
+   ],
+   "reasons": [
+    "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+   ],
+   "types": [
+    "emotional_state",
+    "workout_performance",
+    "workout_performance"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.332
+  },
+  {
+   "id": "held7-6",
+   "kind": "keep",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "workout_completion",
+    "recovery_feedback"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.213
+  },
+  {
+   "id": "held7-7",
+   "kind": "order",
+   "action": [
+    "REORDER"
+   ],
+   "dates": [
+    "2026-08-26"
+   ],
+   "reasons": [
+    "反转今天的动作顺序。"
+   ],
+   "types": [
+    "schedule_constraint"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.245
+  },
+  {
+   "id": "held7-8",
+   "kind": "weekly",
+   "action": [
+    "REVIEW_LONG_TERM",
+    "REDUCE"
+   ],
+   "dates": [
+    "2026-08-27",
+    "2026-08-27"
+   ],
+   "reasons": [
+    "结合四周执行情况，去成长页比较训练频率。",
+    "也可以只把今天的每个动作减少一组。"
+   ],
+   "types": [],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.241
+  },
+  {
+   "id": "held7-9",
+   "kind": "locked",
+   "action": [
+    "KEEP"
+   ],
+   "dates": [],
+   "reasons": [],
+   "types": [
+    "available_time"
+   ],
+   "valid": true,
+   "matched": true,
+   "unchanged": true,
+   "ok": true,
+   "ms": 0.206
+  }
+ ]
+}

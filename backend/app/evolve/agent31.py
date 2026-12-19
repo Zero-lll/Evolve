@@ -53,6 +53,43 @@ SYSTEM = """你是轻松、简短的中文训练教练。只读，不执行，�
 intent(记录/查询/调整/纠正/追问/聊天/复盘),events(英文事件类型数组，可用workout_skip,workout_intention,subjective_fatigue,emotional_state,available_time,schedule_constraint,workout_performance,workout_completion,recovery_feedback,correction,sleep),answer(简短中文，引用真实数据，缺资料只问一个问题),evidence(引用工具返回的键名数组),choice(候选编号字符串或null，不得发明),minutes(明确可用分钟或null),offset(对应距今天数或null)。不想练不等于已取消，开心不代表恢复。"""
 
 
+def verified_time(text, day, hint):
+    """Only accept an explicit, unambiguous, user-confirmable minute budget."""
+    from datetime import timedelta
+
+    from app.evolve.extraction import _event, normalize
+
+    if (
+        not hint
+        or "available_time" not in hint["events"]
+        or hint["intent"] not in ("调整", "记录")
+    ):
+        return
+    s = normalize(text)
+    if unsafe(s) or re.search(
+        "别记|不要|不记|朋友|别人|他|她|已经|练了|训练了|睡|休息|取消|不用|不调整|昨天|刚才|说错",
+        s,
+    ):
+        return
+    dates = re.findall("今天|明天|后天", s)
+    values = re.findall(r"(?<![.0-9])([0-9]{1,3})分钟", s)
+    if len(dates) != 1 or len(values) != 1 or not re.search("练|健身|时间", s):
+        return
+    offset = ["今天", "明天", "后天"].index(dates[0])
+    n = int(values[0])
+    if offset != hint["offset"] or n != hint["minutes"] or not 1 <= n <= 180:
+        return
+    target = day + timedelta(days=offset)
+    return _event(
+        "available_time",
+        target,
+        text,
+        {"minutes": n, "source": "verified_model"},
+        ttl=1,
+        key=f"v3:available_time:{target}",
+    )
+
+
 def enabled(uid):
     if (
         uid not in enrolled
@@ -194,7 +231,19 @@ async def infer(db, uid, task, text, snap=None):
         s = snap or await rolling.schedule(db, uid)
         if s["blocked"]:
             return
-        key = rolling.digest([uid, s["revision"], task, text])
+        if any(
+            unsafe(e["original_text"])
+            or re.search(r"\d{7}|@|https?://|sk-|身份证|手机|地址", e["original_text"])
+            for e in s["events"][:8]
+        ):
+            return
+        previous = dialog.get(uid)
+        if previous and previous[0] != s["revision"]:
+            dialog.pop(uid, None)
+        prior = dialog.get(uid)
+        key = rolling.digest(
+            [uid, s["revision"], task, text, prior if task == "教练" else None]
+        )
         if key in cache:
             return cache[key]
 
@@ -206,11 +255,16 @@ async def infer(db, uid, task, text, snap=None):
 
         trace = []
         out = await run_turn(
-            task, text, read, trace, phase="integrated", previous=dialog.get(uid)
+            task,
+            text,
+            read,
+            trace,
+            phase="integrated",
+            previous=prior[1:] if prior and task == "教练" else None,
         )
         log({"trace": trace, "fallback": not out, "state": "advisory"})
         if out and task == "教练":
-            dialog[uid] = (text, out.answer)
+            dialog[uid] = (s["revision"], text, out.answer)
         result = {
             "mode": "integrated_llm" if out else "local_rules",
             "model": MODEL if out else None,
@@ -229,7 +283,9 @@ async def preview(db, uid, body):
     info = None
     if not body.as_note and not body.replace_id:
         info = await infer(db, uid, "理解记录", body.text)
-    draft = await memory.preview(db, uid, body)
+    draft = await memory.preview(
+        db, uid, body, model_hint=info["output"] if info else None
+    )
     if info:
         draft["assistant"] = info
         if draft["proposal_id"]:

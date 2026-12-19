@@ -26,7 +26,7 @@ export function Rolling({data,initial,update,record,growth}:{
   const choice=data.assistant?.output?.choice
   const options=all.filter(x=>x.day===d.date).sort((a,b)=>Number(b.id===choice)-Number(a.id===choice))
   const primary=all.find(x=>x.id===choice)||all.find(x=>x.action_type!=='REVIEW_LONG_TERM')
-  useEffect(()=>{if(primary)pick(data.week.findIndex(x=>x.date===primary.day))},[data.revision])
+  useEffect(()=>{if(initial===1 && primary)pick(data.week.findIndex(x=>x.date===primary.day))},[data.revision])
   useEffect(()=>{
     if(data.trial && (data.follow || proposal.action!=='keep')) void evolveApi.seen(d.date).catch(()=>undefined)
   },[d.date,data.revision])
@@ -72,16 +72,16 @@ export function Rolling({data,initial,update,record,growth}:{
       {d.cap!=null && <Text className='ev-hint'>可用时间 {d.cap} 分钟</Text>}
       {data.assistant?.output && <Text className='ev-line'>DeepSeek · {data.assistant.output.answer}</Text>}
       {options.length>0 && <Text className='ev-hint'>{choice?'已通过本地约束检查':'本地规划 · 等你确认'}</Text>}
-      {options.filter(x=>x.action_type!=='REVIEW_LONG_TERM' && (x.action_type!=='ASK'||x.reason!==proposal.reason)).map(x=><View className='ev-item' key={x.id}>
+      {options.filter(x=>x.action_type!=='REVIEW_LONG_TERM' && (x.action_type!=='ASK'||x.reason!==proposal.reason)).map(x=><View className='ev-choice' key={x.id}>
         <Text className='ev-line'>{x.id===choice?'推荐 · ':''}{x.reason}</Text>
         {x.action_type==='RESTORE'?button('确认恢复调整前的安排','undo'):['ASK','PROGRESS'].includes(x.action_type)?
           <Button className='ev-link' onClick={()=>record('')}>补充记录</Button>:<>
           {x.affected_dates.map(k=><Text className='ev-hint' key={k}>{k.slice(5)} · {lines(x.original_plan[k])} → {lines(x.proposed_plan[k])}</Text>)}
-          {button(({POSTPONE:'确认延期',SWAP:'确认交换',RESCHEDULE:'确认多日重排',REORDER:'确认换序',SUBSTITUTE:'确认替换'} as Record<string,string>)[x.action_type]||'接受这次调整','candidate',x.id)}
+          {button(({REST:'确认本次休息',SHORTEN:'确认精简',REDUCE:'确认减量',POSTPONE:'确认延期',SWAP:'确认交换',RESCHEDULE:'确认多日重排',REORDER:'确认换序',SUBSTITUTE:'确认替换'} as Record<string,string>)[x.action_type]||'接受这次调整','candidate',x.id)}
         </>}
       </View>)}
       {proposal.action!=='keep' && <>
-        <Text className='ev-line'>{proposal.reason}</Text>
+        {!options.some(x=>x.reason===proposal.reason && x.action_type!=='ASK') && <Text className='ev-line'>{proposal.reason}</Text>}
         {d.sources.map((s,i)=><Text key={i} className='ev-hint'>依据 · {s}</Text>)}
         {proposal.action!=='ask' && !options.some(x=>['REST','SHORTEN','REDUCE'].includes(x.action_type)) && <>
           <Text className='ev-heading'>建议 · {d.estimate?d.estimate+' 分钟':'休息'}</Text>
