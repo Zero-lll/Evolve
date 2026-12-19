@@ -20,6 +20,7 @@ from app.evolve.schemas import (
     Capture,
     Decision,
     LearningFeedback,
+    MemorySearch,
     Question,
     StartVoice,
     WeeklyRequest,
@@ -83,6 +84,19 @@ async def memories(
         track(db, user.id, "memory_view")
         await db.commit()
     return data
+
+
+@router.post("/memories/search")
+async def search_memories(body: MemorySearch, user: Account, db: DB):
+    # Keep private search terms out of URLs and access logs.
+    return await memory.list_memories(
+        db,
+        user.id,
+        keyword=body.keyword,
+        include_expired=body.include_expired,
+        limit=50,
+        offset=body.offset,
+    )
 
 
 @router.post("/voice-start", status_code=204)

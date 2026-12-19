@@ -550,8 +550,15 @@ async def decide(db, uid, pid, body):
     return result
 
 
-async def list_memories(db, uid, *, include_expired, limit, offset):
+async def list_memories(db, uid, *, include_expired, limit, offset, keyword=None):
     conditions = owned(uid) if include_expired else live(uid, now())
+    if keyword:
+        conditions = [
+            *conditions,
+            Memory.value_data["evidence"]
+            .as_string()
+            .icontains(keyword, autoescape=True),
+        ]
     rows = await db.scalars(
         select(Memory)
         .where(*conditions)

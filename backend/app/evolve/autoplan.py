@@ -7,7 +7,12 @@ from app.evolve.state import project
 
 
 def eligible(s, ids):
-    if s["blocked"] or not s["base"] or any(d["restore"] for d in s["week"]):
+    if (
+        s.get("auto_enabled") is False
+        or s["blocked"]
+        or not s["base"]
+        or any(d["restore"] for d in s["week"])
+    ):
         return []
     fresh = set(ids)
     events = s["events"]
@@ -48,6 +53,12 @@ def eligible(s, ids):
             for x in s["candidates"]
         ):
             continue
+        # A new time limit cannot silently approve an older pending reduction.
+        if kind == "SHORTEN" and any(
+            not fresh.intersection(days[k]["proposal"]["evidence"])
+            for k in c["affected_dates"]
+        ):
+            continue
         before, after = c["original_plan"], c["proposed_plan"]
         if kind in {"POSTPONE", "RESCHEDULE"}:
             # Move only to a day explicitly remembered as available.
@@ -63,7 +74,12 @@ def eligible(s, ids):
             if not free or free["value"]["minutes"] == 0:
                 continue
             relevant = relevant or free["correct"] in fresh
-        elif kind == "REDUCE" and days[c["day"]]["proposal"]["action"] != "short" or kind == "SHORTEN" and not all(after.values()):
+        elif (
+            kind == "REDUCE"
+            and days[c["day"]]["proposal"]["action"] != "short"
+            or kind == "SHORTEN"
+            and not all(after.values())
+        ):
             continue
         if relevant:
             options.append(c)

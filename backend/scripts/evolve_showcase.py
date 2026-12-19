@@ -44,6 +44,7 @@ if (
     raise RuntimeError("Live integrations are disabled in this demo")
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
 profiles = {
+    "empty": ("", "力量", "", [], 0),
     "steady": ("晚上", "增肌", "没睡好", [3, 4, 3, 3], 5),
     "early": ("早上", "力量", "睡得很好", [3, 3, 3, 3], 3),
     "start": ("下午", "减脂", "睡了六小时", [0, 0, 0, 1], 2),
@@ -74,10 +75,13 @@ async def create(db, name):
                 injuries=[],
                 chronic_conditions=[],
             ),
-            plan,
+            *([plan] if target else []),
         ]
     )
     await db.flush()
+    if not target:
+        await db.commit()
+        return uid
     for i in range(target):
         # Distinct motion/day pairs so the suggested changes can be inspected.
         ex = await db.scalar(

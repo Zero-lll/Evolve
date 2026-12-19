@@ -9,8 +9,8 @@ function lines(list: ExerciseLine[]) {
   return list.map(x=>x.name+' '+(x.weight==null?'':x.weight+'kg · ')+x.sets+' 组 × '+x.reps).join('，') || '休息'
 }
 
-export function Rolling({data,initial,update,record,growth}:{
-  data: Roll; initial:number; update:(w:Roll)=>void;record:(text:string)=>void;growth:()=>void
+export function Rolling({data,initial,update,record,growth,autoEnabled}:{
+  data: Roll; initial:number; autoEnabled:boolean; update:(w:Roll)=>void;record:(text:string)=>void;growth:()=>void
 }) {
   const [index,pick]=useState(initial)
   const [edit,toggle]=useState(false)
@@ -26,9 +26,6 @@ export function Rolling({data,initial,update,record,growth}:{
   const choice=data.assistant?.output?.choice
   const options=all.filter(x=>x.day===d.date).sort((a,b)=>Number(b.id===choice)-Number(a.id===choice))
   const automatic=data.history.find(x=>x.automatic && x.id===d.override)
-  const recent=data.history[0]
-  const primary=(recent?.automatic && recent.undoable ? {day:recent.date}:undefined)||all.find(x=>x.id===choice)||all.find(x=>x.action_type!=='REVIEW_LONG_TERM')
-  useEffect(()=>{if(initial===1 && primary)pick(data.week.findIndex(x=>x.date===primary.day))},[data.revision])
   useEffect(()=>{
     if(data.trial && (data.follow || proposal.action!=='keep')) void evolveApi.seen(d.date).catch(()=>undefined)
   },[d.date,data.revision])
@@ -44,7 +41,7 @@ export function Rolling({data,initial,update,record,growth}:{
       const result=await evolveApi.change({day:d.date,action,...(action==='candidate'?{candidate_id:target}:{target}),limit,revision:data.revision,request_id:Date.now()+'_'+Math.random().toString(36).slice(2)})
       update(result)
       toggle(false)
-      start(action==='start')
+      if(!['auto_on','auto_off','mute','resume'].includes(action)) start(action==='start')
       if(action==='bad_plan'||action==='bad_memory')hint('已记入试用报告')
     } catch(e) {
       hint(errorMessage(e,'暂时无法调整'))
@@ -94,7 +91,8 @@ export function Rolling({data,initial,update,record,growth}:{
         {button('保持原计划','keep')}
       </>}
       {!data.blocked && !d.done && <>
-        {index===0 && d.items.length>0 && !running && button('开始训练','start')}
+        {index===0 && d.items.length>0 && !running && (d.cap!=null && d.minutes>d.cap
+          ? <Text className='ev-hint'>原计划超出可用时间，请先调整训练或纠正时间。</Text> : button('开始训练','start'))}
         {running && <View className='ev-claim'>
           <Text>按自己的节奏来，完成后说说实际组数和次数。</Text>
           <Button className='ev-primary' onClick={()=>record(d.items.map(x=>x.name).join('，'))}>记录实际训练</Button>
@@ -122,6 +120,8 @@ export function Rolling({data,initial,update,record,growth}:{
       <Text>下次训练 · {data.next_training ? data.next_training.date.slice(5)+' '+data.next_training.theme:'七天内暂无安排'}</Text>
       {data.weekly && <Button className='ev-link' onClick={growth}>查看每周 {data.weekly} 练的长期建议 ›</Button>}
       {data.follow && <><Text>{data.follow}</Text><Button className='ev-link' onClick={()=>record('')}>说说近况</Button>{button('今天先不问','dismiss')}</>}
+      {button(autoEnabled?'关闭自动调整':'开启自动调整',autoEnabled?'auto_off':'auto_on')}
+      <Text className='ev-hint'>{autoEnabled?'确认新记录后，教练可调整未来 7 天。总计划不变。':'只给建议，等你确认。开启后仅对新记录生效。'}</Text>
       {button(data.muted?'开启追问':'关闭追问',data.muted?'resume':'mute')}
       <Button className='ev-link' onClick={()=>history(!log)}>计划变化记录 {log?'−':'+'}</Button>
       {log && (data.history.length ? data.history.map(x=><View key={x.id} className='ev-claim'>

@@ -15,6 +15,13 @@ class Capture(BaseModel):
     replace_id: str | None = Field(default=None, min_length=1, max_length=80)
 
 
+class MemorySearch(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    keyword: str = Field(min_length=1, max_length=80)
+    include_expired: bool = False
+    offset: int = Field(0, ge=0)
+
+
 class Decision(BaseModel):
     model_config = ConfigDict(extra="forbid")
     action: Literal["confirm", "reject"]

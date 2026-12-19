@@ -5,9 +5,10 @@ import { errorMessage } from '../../core/request'
 import { evolveApi, type Memory, type Preview } from '../api'
 import { record, type Recording } from './record'
 
+import { canAdjust, planDate } from '../plans/flow'
 import { detail, labels } from '../format'
 
-type Props = { voice: boolean; old?: Memory; initial?: string; close: (saved: boolean, feedback?: string) => void }
+type Props = { voice: boolean; old?: Memory; initial?: string; allowAuto: boolean; close: (saved: boolean, feedback?: string, date?:string) => void }
 
 function captureFeedback(draft: Preview) {
   const events = draft.events
@@ -21,11 +22,11 @@ function captureFeedback(draft: Preview) {
   return '已记下'
 }
 
-export default function Capture({voice,old,initial,close}: Props) {
+export default function Capture({voice,old,initial,close,allowAuto}: Props) {
   const [text, setText] = useState(initial ?? old?.evidence ?? '')
   const [draft, setDraft] = useState<Preview>()
-  const [auto,setAuto] = useState(() => Taro.getStorageSync('evolve.autoPlan') !== 'off')
-  const adjustable = !old && draft?.events.some(e=>['available_time','workout_skip','subjective_fatigue','sleep','schedule_constraint','effort','state'].includes(e.topic)) && !draft.events.some(e=>e.operation==='DELETE'||e.topic==='correction')
+  const [auto,setAuto] = useState(true)
+  const adjustable = allowAuto && !old && canAdjust(draft)
   const [original, setOriginal] = useState('')
   const [phase, setPhase] = useState<'idle' | 'starting' | 'listening' | 'sending'>('idle')
   const [busy, setBusy] = useState(false)
@@ -103,17 +104,19 @@ export default function Capture({voice,old,initial,close}: Props) {
   function decide(action: 'confirm' | 'reject', leave = false) {
     cancelVoice()
     void run(async () => {
-      let adjusted=false
+      let adjusted:string|undefined
+      let skipped=false
       if (draft?.proposal_id && draft.version) {
         try {
           const result=await evolveApi.decide(draft.proposal_id, draft.version, action, action==='confirm' && !!adjustable && auto)
-          adjusted=!!result.adjustment
+          adjusted=result.adjustment?.day
+          skipped=!!result.adjustment_skipped
         } catch (e) {
           if (action === 'confirm') throw e
           Taro.showToast({title:'预览未撤回，过期后失效',icon:'none'})
         }
       }
-      if (leave || action === 'confirm') close(action === 'confirm', adjusted?'已记下，短期计划已自动调整':draft && captureFeedback(draft))
+      if (leave || action === 'confirm') close(action === 'confirm', adjusted?'已记下，短期计划已自动调整':skipped?'已记下，计划有变化，请核对':draft && captureFeedback(draft), adjusted || planDate(draft))
       else setDraft(undefined)
     })
   }
@@ -135,8 +138,8 @@ export default function Capture({voice,old,initial,close}: Props) {
         {x.previous_text && <Text className='ev-warning'>{x.operation === 'DELETE' ? '将删除这条记录及关联补记' : '将替换「' + x.previous_text + '」'}</Text>}
       </View>)}
       {adjustable && <View className='ev-row'>
-        <Text className='ev-hint'>确认后自动调整未来 7 天 · 可撤销</Text>
-        <Switch checked={auto} disabled={busy} color='#52745c' onChange={e=>{setAuto(e.detail.value);Taro.setStorageSync('evolve.autoPlan',e.detail.value?'on':'off')}} />
+        <Text className='ev-hint'>这次允许教练调整未来 7 天 · 可撤销</Text>
+        <Switch checked={auto} disabled={busy} color='#52745c' onChange={e=>setAuto(e.detail.value)} />
       </View>}
       <Button className='ev-primary' disabled={busy} onClick={() => decide('confirm')}>{draft.events.some(x => x.operation === 'DELETE') ? '确认删除' : '确认记录'}</Button>
       <Button disabled={busy} onClick={() => decide('reject')}>返回修改</Button>

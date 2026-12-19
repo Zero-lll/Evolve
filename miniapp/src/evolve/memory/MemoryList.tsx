@@ -1,6 +1,6 @@
 import { Review } from '../growth/Review'
 import { useEffect, useRef, useState } from 'react'
-import { Button, Text, View } from '@tarojs/components'
+import { Button, Input, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { readCacheSession } from '../../core/read-cache'
 import { errorMessage } from '../../core/request'
@@ -9,6 +9,8 @@ import { detail, labels } from '../format'
 
 export function MemoryList({edit,refresh}: {edit: (m?: Memory) => void; refresh: () => Promise<void>}) {
   const [rows,setRows] = useState<Memory[]>([])
+  const [query,setQuery]=useState('')
+  const [keyword,setKeyword]=useState('')
   const [more,setMore] = useState(false)
   const [expired,setExpired] = useState(false)
   const [error,setError] = useState('')
@@ -19,14 +21,14 @@ export function MemoryList({edit,refresh}: {edit: (m?: Memory) => void; refresh:
     setBusy(true)
     setError('')
     try {
-      const batch = await evolveApi.memories(offset, expired)
+      const batch = keyword ? await evolveApi.searchMemories(keyword,offset,expired) : await evolveApi.memories(offset, expired)
       if (request.current !== id) return
       setRows(old => offset ? [...old,...batch] : batch)
       setMore(batch.length === 50)
     } catch (e) { setError(errorMessage(e,'暂时读不到记忆。')) }
     finally { if (request.current === id) setBusy(false) }
   }
-  useEffect(() => { void load() },[expired])
+  useEffect(() => { setRows([]); setMore(false); void load() },[expired,keyword])
   async function exportRecords() {
     const account = readCacheSession()
     const browser = process.env.TARO_ENV === 'h5'
@@ -70,13 +72,19 @@ export function MemoryList({edit,refresh}: {edit: (m?: Memory) => void; refresh:
     finally { setBusy(false) }
   }
   return <>
-    <Review about />
+    <View className='ev-row'>
+      <Input className='ev-field' value={query} maxlength={80} placeholder='搜索记忆原文' confirmType='search'
+        onInput={e=>setQuery(e.detail.value)} onConfirm={e=>setKeyword(e.detail.value.trim())} />
+      <Button disabled={busy} onClick={()=>setKeyword(query.trim())}>搜索</Button>
+      {!!keyword && <Button onClick={()=>{setQuery('');setKeyword('')}}>清除</Button>}
+    </View>
+    {!keyword && <Review about />}
     <View className='ev-row'>
       <Button disabled={busy} onClick={() => setExpired(!expired)}>{expired ? '仅看有效记忆' : '包含过期记忆'}</Button>
       <Button disabled={busy} onClick={exportRecords}>导出记忆</Button>
     </View>
     {error && <Button onClick={() => load()}>{error} · 重试</Button>}
-    {!busy && !error && !rows.length && <Text className='ev-hint'>还没有记忆，想记的时候再来。</Text>}
+    {!busy && !error && !rows.length && <Text className='ev-hint'>{keyword?'没有匹配的记忆，试试更短的词。':'还没有记忆，想记的时候再来。'}</Text>}
     {rows.map(m => <View key={m.memory_id} className='ev-item'>
       <Text className='ev-hint'>{m.date} · {m.fields.verbatim ? '随记' : labels[m.topic]} · {m.status === 'expired' ? '已过期' :
         m.valid_until ? '短期' : m.kind === 'episodic' ? '历史记录' : '长期'}</Text>

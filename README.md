@@ -12,6 +12,8 @@
 
 [存档后的规划优化与复测](docs/planning_revision.md) · [根据记忆自动调整短期计划](docs/autoplan.md)。确认记录后，教练可精简、调换或顺延未来 7 天内的训练。支持关闭和撤销，总计划保持不变。
 
+[产品走查与试用验收](docs/product/journey-review.md) · 支持空账号体验、按原文搜索记忆和按账号设置自动调整。
+
 ### V3.1 商业模型实测
 
 通过 CloseAI Asia 发起 202 次真实推理请求，全部使用合成数据。两个 DeepSeek Flash 版本各测相同的 20 题。
@@ -62,7 +64,7 @@
   <img src="docs/screenshots/timeline.png" width="30%" alt="成长时间线和教练观察">
 </p>
 
-[三分钟体验脚本](docs/product/README.md) · [正式 H5 的三套合成身份](docs/getting-started.md#showcase) · [长期记忆架构](docs/architecture/README.md) · [项目案例与面试素材](docs/portfolio/README.md)
+[三分钟体验脚本](docs/product/README.md) · [正式 H5 的四套合成身份](docs/getting-started.md#showcase) · [长期记忆架构](docs/architecture/README.md) · [项目案例与面试素材](docs/portfolio/README.md)
 
 ## V2.1 阶段记录
 

@@ -159,3 +159,23 @@ test('manual selection starts a new turn and single-track repeat overrides rotat
   advance(300)
   assert.match(player.url, /meadow\.mp3$/)
 })
+
+test('capture focuses the actual affected day and ignores unrelated memories', () => {
+  const flow=runtime('../../src/evolve/plans/flow.ts').exports
+  const week=['01','02','03'].map(date=>({date}))
+  const draft={events:[{topic:'available_time',date:'03',fields:{minutes:10}}]}
+  assert.equal(flow.focusDay(week,flow.planDate(draft)),2)
+  assert.equal(flow.focusDay(week,'00'),0)
+  assert.equal(flow.planDate({events:[{topic:'workout',date:'01'}]}),undefined)
+  assert.equal(flow.canAdjust(draft),true)
+  assert.equal(flow.canAdjust({events:[...draft.events,{topic:'correction',fields:{}}]}),false)
+  assert.equal(flow.canAdjust({events:[{topic:'schedule_constraint',date:'02',fields:{uncertain:true}}]}),false)
+})
+
+test('private memory search uses the request body and retains paging',async()=>{
+  const { evolveApi }=runtime('../../src/evolve/api.ts',{'../core/request':{apiRequest:async(path,opts)=>({path,opts})}}).exports
+  const result=await evolveApi.searchMemories('卧推',50,true)
+  assert.equal(result.path,'/evolve/memories/search')
+  assert.equal(result.opts.method,'POST')
+  assert.deepEqual(result.opts.data,{keyword:'卧推',offset:50,include_expired:true})
+})

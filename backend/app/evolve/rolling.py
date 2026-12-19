@@ -26,6 +26,8 @@ TYPE = "evolve_day_v3"
 class Change(BaseModel):
     model_config = ConfigDict(extra="forbid")
     action: Literal[
+        "auto_on",
+        "auto_off",
         "candidate",
         "accept",
         "keep",
@@ -194,6 +196,7 @@ async def schedule(db, uid):
     revoked = {p.payload_data.get("undo") for p in log}
     locks = set()
     active = {}
+    auto_enabled = None
     muted = False
     dismiss = set()
     history = []
@@ -204,6 +207,8 @@ async def schedule(db, uid):
         a = v["action"]
         if a == "trial":
             trial = True
+        if a in ("auto_on", "auto_off"):
+            auto_enabled = a == "auto_on"
         if a in ("mute", "resume"):
             muted = a == "mute"
         if a == "dismiss":
@@ -346,6 +351,7 @@ async def schedule(db, uid):
         "events": events[:80],
         "history": history[::-1][:40],
         "follow": follow,
+        "auto_enabled": auto_enabled,
         "muted": muted,
         "trial": trial,
         "preferred": pref,
@@ -376,6 +382,8 @@ async def apply(db, uid, body, *, automatic=None):
     d = days[k]
     a = body.action
     control = a in (
+        "auto_on",
+        "auto_off",
         "lock",
         "unlock",
         "mute",

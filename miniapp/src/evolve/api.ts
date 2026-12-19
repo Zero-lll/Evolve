@@ -82,6 +82,7 @@ type Daily = {
   proposal:{action:string;reason:string;items:ExerciseLine[]}
 }
 export type Roll = {
+  auto_enabled: boolean | null
   assistant?: Assistant
   candidates:Array<{id:string;day:string;action_type:string;reason:string;affected_dates:string[];original_plan:Record<string,ExerciseLine[]>;proposed_plan:Record<string,ExerciseLine[]>}>
   revision:string; week:Daily[]; tomorrow:Daily; next_training:Daily|null; muted:boolean; trial:boolean
@@ -110,10 +111,13 @@ export const evolveApi = {
     '/evolve/preview', { timeout:75000, method: 'POST', data: { text, source, replace_id: replaceId, as_note: asNote, ...(flow ? {flow, duration_ms: duration} : {}) } }
   ),
   decide: (id: string, version: number, action: 'confirm' | 'reject', autoAdjust=false) =>
-    apiRequest<{ status: 'applied' | 'rejected'; memory_ids?: string[]; adjustment?: {day:string;source:string} }>(
+    apiRequest<{ status: 'applied' | 'rejected'; memory_ids?: string[]; adjustment?: {day:string;source:string}; adjustment_skipped?:string }>(
       '/evolve/preview/' + encodeURIComponent(id) + '/decision',
       { timeout:75000, method: 'POST', data: { action, expected_version: version, ...(autoAdjust?{auto_adjust:true}:{}) } }
     ),
+  searchMemories: (keyword:string,offset:number,includeExpired:boolean) => apiRequest<Memory[]>(
+    '/evolve/memories/search',{method:'POST',data:{keyword,offset,include_expired:includeExpired}}
+  ),
   memories: (offset = 0, includeExpired = false) => apiRequest<Memory[]>(
     '/evolve/memories', { query: { offset, include_expired: includeExpired } }
   ),

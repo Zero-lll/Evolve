@@ -69,7 +69,10 @@ export default function PlanBuilderPage () {
     }
   }
 
-  useLoad(() => {
+  const fromEvolve=useRef(false)
+  const returnToPlan = () => Taro.reLaunch({url:fromEvolve.current?'/evolve/home/index':'/pages/workouts/index'})
+  useLoad(params => {
+    fromEvolve.current=params?.from==='evolve'
     void (async () => {
       try {
         const profile = await profileApi.get()
@@ -166,7 +169,7 @@ export default function PlanBuilderPage () {
       const plan = await workoutApi.confirmPersonalizedPlan({ ...normalized, training_days: [...trainingDays] })
       if (!startImmediately) {
         await Taro.showToast({ title: '计划已保存', icon: 'success' })
-        await Taro.reLaunch({ url: '/pages/workouts/index' })
+        await returnToPlan()
         return
       }
 
@@ -184,7 +187,7 @@ export default function PlanBuilderPage () {
       })
       if (!decision.confirm) {
         await Taro.showToast({ title: '计划已保存', icon: 'success' })
-        await Taro.reLaunch({ url: '/pages/workouts/index' })
+        await returnToPlan()
         return
       }
       try {
@@ -196,7 +199,7 @@ export default function PlanBuilderPage () {
           content: errorMessage(startError, '暂时无法开始训练，可稍后从计划页启动。'),
           showCancel: false
         })
-        await Taro.reLaunch({ url: '/pages/workouts/index' })
+        await returnToPlan()
       }
     } catch (requestError) {
       setError(errorMessage(requestError, '计划保存失败，请检查后重试'))
@@ -211,6 +214,10 @@ export default function PlanBuilderPage () {
   return (
     <View className='page plan-builder-page'>
       <PlanPageMeta title='我的训练计划' scrollLocked={sheetOpen} />
+      {fromEvolve.current && <Button disabled={Boolean(savingMode)} onClick={async()=>{
+        const decision=await Taro.showModal({title:'返回 Evolve？',content:'未保存的计划草稿会丢失。',confirmText:'返回',cancelText:'继续编辑'})
+        if(decision.confirm) await Taro.navigateBack()
+      }}>‹ 返回 Evolve</Button>}
       <View className='builder-heading'>
         <Text className='builder-kicker'>你的首份个性化方案</Text>
         <Text className='builder-title'>{(preview && preview.name) || '训练计划'}</Text>
