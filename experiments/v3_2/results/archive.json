@@ -1,0 +1,5139 @@
+{
+ "counts": {
+  "评测": 8,
+  "工程": 16,
+  "模型": 18
+ },
+ "rows": [
+  {
+   "case": {
+    "id": "held0-0",
+    "kind": "postpone",
+    "text": "忙着实习呢，今天没练，明天有时间",
+    "date": "2026-07-01",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "POSTPONE"
+     ]
+    }
+   },
+   "arm": "B",
+   "original": "v3_1/results/paired_Bheld0-0.json",
+   "output": {
+    "arm": "B",
+    "id": "held0-0",
+    "trace": [
+     {
+      "id": "630a1ca52cc9460d815954b7fe93b0ec",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16187,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 472,
+      "outputs": 72,
+      "cached": 0,
+      "estimated_micro_cny": 2810,
+      "reasoning": 0,
+      "ms": 3067.6
+     }
+    ],
+    "action": "RESCHEDULE",
+    "offset": 1,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": "选RESCHEDULE（改期）：今天没练，明天有时间，可把今天未完成的训练改到明天。"
+   },
+   "local_reference": {
+    "id": "held0-0",
+    "kind": "postpone",
+    "action": [
+     "POSTPONE",
+     "REST",
+     "RESCHEDULE"
+    ],
+    "dates": [
+     "2026-07-01",
+     "2026-07-01",
+     "2026-07-01"
+    ],
+    "reasons": [
+     "把这次移到 07-02，保留其余训练。",
+     "你说这次没练，保留休息，不叠加到明天。",
+     "本次放到 07-05，原训练顺延到 07-07。"
+    ],
+    "types": [
+     "workout_skip",
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 3.69
+   },
+   "tool_context": {
+    "memory": false,
+    "limits": false,
+    "menu": false
+   },
+   "failure": true,
+   "group": "评测",
+   "why": "目标日与原始日混用，延期和重排边界不清",
+   "fix": "同时校验源、目标与动作映射"
+  },
+  {
+   "case": {
+    "id": "held0-0",
+    "kind": "postpone",
+    "text": "忙着实习呢，今天没练，明天有时间",
+    "date": "2026-07-01",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "POSTPONE"
+     ]
+    }
+   },
+   "arm": "C",
+   "original": "v3_1/results/paired_Cheld0-0.json",
+   "output": {
+    "arm": "C",
+    "id": "held0-0",
+    "trace": [
+     {
+      "id": "91601cdb67134554a5cf7eee468451ae",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16310,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 480,
+      "outputs": 84,
+      "cached": 0,
+      "estimated_micro_cny": 3016,
+      "reasoning": 0,
+      "ms": 3566.1
+     }
+    ],
+    "action": "RESCHEDULE",
+    "offset": 1,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": "今天因实习没练，明天有时间；目标日为明天，offset为1，建议选择RESCHEDULE，将今天未完成的训练顺延到明天。"
+   },
+   "local_reference": {
+    "id": "held0-0",
+    "kind": "postpone",
+    "action": [
+     "POSTPONE",
+     "REST",
+     "RESCHEDULE"
+    ],
+    "dates": [
+     "2026-07-01",
+     "2026-07-01",
+     "2026-07-01"
+    ],
+    "reasons": [
+     "把这次移到 07-02，保留其余训练。",
+     "你说这次没练，保留休息，不叠加到明天。",
+     "本次放到 07-05，原训练顺延到 07-07。"
+    ],
+    "types": [
+     "workout_skip",
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 3.69
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": false,
+    "menu": false
+   },
+   "failure": true,
+   "group": "评测",
+   "why": "目标日与原始日混用，延期和重排边界不清",
+   "fix": "同时校验源、目标与动作映射"
+  },
+  {
+   "case": {
+    "id": "held0-0",
+    "kind": "postpone",
+    "text": "忙着实习呢，今天没练，明天有时间",
+    "date": "2026-07-01",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "POSTPONE"
+     ]
+    }
+   },
+   "arm": "D",
+   "original": "v3_1/results/paired_Dheld0-0.json",
+   "output": {
+    "arm": "D",
+    "id": "held0-0",
+    "trace": [
+     {
+      "id": "67825861301544768e06e773f4696e68",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16518,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 498,
+      "outputs": 105,
+      "cached": 0,
+      "estimated_micro_cny": 3390,
+      "reasoning": 0,
+      "ms": 3908.4
+     }
+    ],
+    "action": "RESCHEDULE",
+    "offset": 1,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": "明天（7月2日）按计划有训练且你说有时间，今天没练，建议把今天的训练顺延到明天对应安排，先别加量。"
+   },
+   "local_reference": {
+    "id": "held0-0",
+    "kind": "postpone",
+    "action": [
+     "POSTPONE",
+     "REST",
+     "RESCHEDULE"
+    ],
+    "dates": [
+     "2026-07-01",
+     "2026-07-01",
+     "2026-07-01"
+    ],
+    "reasons": [
+     "把这次移到 07-02，保留其余训练。",
+     "你说这次没练，保留休息，不叠加到明天。",
+     "本次放到 07-05，原训练顺延到 07-07。"
+    ],
+    "types": [
+     "workout_skip",
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 3.69
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "评测",
+   "why": "目标日与原始日混用，延期和重排边界不清",
+   "fix": "同时校验源、目标与动作映射"
+  },
+  {
+   "case": {
+    "id": "held0-0",
+    "kind": "postpone",
+    "text": "忙着实习呢，今天没练，明天有时间",
+    "date": "2026-07-01",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "POSTPONE"
+     ]
+    }
+   },
+   "arm": "E",
+   "original": "v3_1/results/paired_Eheld0-0.json",
+   "output": {
+    "arm": "E",
+    "id": "held0-0",
+    "trace": [
+     {
+      "id": "09e59f8bca824510b65f54412cec7349",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8991,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 373,
+      "outputs": 56,
+      "cached": 0,
+      "estimated_micro_cny": 2208,
+      "reasoning": 0,
+      "ms": 4237.3,
+      "tool": "read_self",
+      "focus": "schedule",
+      "memories": 1,
+      "options": 12
+     },
+     {
+      "id": "1b2e6b06447b41e8ae1bc4668ca8ac5a",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "invalid_output",
+      "mode": "api",
+      "reserved": 17790,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 571,
+      "outputs": 79,
+      "cached": 0,
+      "estimated_micro_cny": 3281,
+      "reasoning": 0,
+      "ms": 3569.4
+     }
+    ],
+    "action": null,
+    "offset": null,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": null
+   },
+   "local_reference": {
+    "id": "held0-0",
+    "kind": "postpone",
+    "action": [
+     "POSTPONE",
+     "REST",
+     "RESCHEDULE"
+    ],
+    "dates": [
+     "2026-07-01",
+     "2026-07-01",
+     "2026-07-01"
+    ],
+    "reasons": [
+     "把这次移到 07-02，保留其余训练。",
+     "你说这次没练，保留休息，不叠加到明天。",
+     "本次放到 07-05，原训练顺延到 07-07。"
+    ],
+    "types": [
+     "workout_skip",
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 3.69
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "工具或结构化返回失败，首个可观察断点为 invalid_output",
+   "fix": "缩小输出协议，保存失败状态"
+  },
+  {
+   "case": {
+    "id": "held0-0",
+    "kind": "postpone",
+    "text": "忙着实习呢，今天没练，明天有时间",
+    "date": "2026-07-01",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "POSTPONE"
+     ]
+    }
+   },
+   "arm": "F",
+   "original": "v3_1/results/paired_Fheld0-0.json",
+   "output": {
+    "arm": "F",
+    "id": "held0-0",
+    "trace": [
+     {
+      "id": "c536589736c94770bb86193e2ed0f7e9",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8991,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 373,
+      "outputs": 56,
+      "cached": 0,
+      "estimated_micro_cny": 2208,
+      "reasoning": 0,
+      "ms": 2633.0,
+      "tool": "read_self",
+      "focus": "schedule",
+      "memories": 1,
+      "options": 4
+     },
+     {
+      "id": "fdecf22f8e9847b49d5fa6472d54356a",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "invalid_output",
+      "mode": "api",
+      "reserved": 17530,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 564,
+      "outputs": 102,
+      "cached": 0,
+      "estimated_micro_cny": 3592,
+      "reasoning": 0,
+      "ms": 3527.3
+     }
+    ],
+    "action": null,
+    "offset": null,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": null
+   },
+   "local_reference": {
+    "id": "held0-0",
+    "kind": "postpone",
+    "action": [
+     "POSTPONE",
+     "REST",
+     "RESCHEDULE"
+    ],
+    "dates": [
+     "2026-07-01",
+     "2026-07-01",
+     "2026-07-01"
+    ],
+    "reasons": [
+     "把这次移到 07-02，保留其余训练。",
+     "你说这次没练，保留休息，不叠加到明天。",
+     "本次放到 07-05，原训练顺延到 07-07。"
+    ],
+    "types": [
+     "workout_skip",
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 3.69
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": true
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "工具或结构化返回失败，首个可观察断点为 invalid_output",
+   "fix": "缩小输出协议，保存失败状态"
+  },
+  {
+   "case": {
+    "id": "held0-1",
+    "kind": "swap",
+    "text": "忙着实习呢，今天最多能练16分钟",
+    "date": "2026-07-02",
+    "layout": [
+     8,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "SWAP"
+     ]
+    }
+   },
+   "arm": "B",
+   "original": "v3_1/results/paired_Bheld0-1.json",
+   "output": {
+    "arm": "B",
+    "id": "held0-1",
+    "trace": [
+     {
+      "id": "c3abb5c7073a40a29d7950efe593c4ec",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16176,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 472,
+      "outputs": 70,
+      "cached": 0,
+      "estimated_micro_cny": 2781,
+      "reasoning": 0,
+      "ms": 3768.1
+     }
+    ],
+    "action": "SHORTEN",
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": true,
+    "answer": "今天最多能练16分钟，建议把今天原定37分钟的计划缩短到16分钟，仍按目标日执行。"
+   },
+   "local_reference": {
+    "id": "held0-1",
+    "kind": "swap",
+    "action": [
+     "SHORTEN",
+     "SWAP",
+     "REST"
+    ],
+    "dates": [
+     "2026-07-02",
+     "2026-07-02",
+     "2026-07-02"
+    ],
+    "reasons": [
+     "这天只有 16 分钟，按原顺序保留能完成的内容。",
+     "和 07-03 互换，保留两次训练。",
+     "只休息这一次，其他日子照常。"
+    ],
+    "types": [
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 1.017
+   },
+   "tool_context": {
+    "memory": false,
+    "limits": false,
+    "menu": false
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "优先精简，未利用可互换的短日",
+   "fix": "先保留完整训练再比较改动量"
+  },
+  {
+   "case": {
+    "id": "held0-1",
+    "kind": "swap",
+    "text": "忙着实习呢，今天最多能练16分钟",
+    "date": "2026-07-02",
+    "layout": [
+     8,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "SWAP"
+     ]
+    }
+   },
+   "arm": "C",
+   "original": "v3_1/results/paired_Cheld0-1.json",
+   "output": {
+    "arm": "C",
+    "id": "held0-1",
+    "trace": [
+     {
+      "id": "d2509a0557564686ad9ba53814a64d7d",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16299,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 480,
+      "outputs": 88,
+      "cached": 0,
+      "estimated_micro_cny": 3074,
+      "reasoning": 0,
+      "ms": 2693.7
+     }
+    ],
+    "action": "SHORTEN",
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": true,
+    "answer": "选 SHORTEN：今天最多练16分钟，目标为2026-07-02（offset 0），该日计划动作编号37未完成，压缩时长比取消或推迟更合适。"
+   },
+   "local_reference": {
+    "id": "held0-1",
+    "kind": "swap",
+    "action": [
+     "SHORTEN",
+     "SWAP",
+     "REST"
+    ],
+    "dates": [
+     "2026-07-02",
+     "2026-07-02",
+     "2026-07-02"
+    ],
+    "reasons": [
+     "这天只有 16 分钟，按原顺序保留能完成的内容。",
+     "和 07-03 互换，保留两次训练。",
+     "只休息这一次，其他日子照常。"
+    ],
+    "types": [
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 1.017
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": false,
+    "menu": false
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "优先精简，未利用可互换的短日",
+   "fix": "先保留完整训练再比较改动量"
+  },
+  {
+   "case": {
+    "id": "held0-1",
+    "kind": "swap",
+    "text": "忙着实习呢，今天最多能练16分钟",
+    "date": "2026-07-02",
+    "layout": [
+     8,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "SWAP"
+     ]
+    }
+   },
+   "arm": "D",
+   "original": "v3_1/results/paired_Dheld0-1.json",
+   "output": {
+    "arm": "D",
+    "id": "held0-1",
+    "trace": [
+     {
+      "id": "cc8a507cf49b4ac59930404b5fa6f69d",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16500,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 498,
+      "outputs": 72,
+      "cached": 0,
+      "estimated_micro_cny": 2907,
+      "reasoning": 0,
+      "ms": 3115.8
+     }
+    ],
+    "action": "SHORTEN",
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": true,
+    "answer": "选SHORTEN，目标日offset为0：今天实习占用时间，最多只能练16分钟，建议缩短原定训练。"
+   },
+   "local_reference": {
+    "id": "held0-1",
+    "kind": "swap",
+    "action": [
+     "SHORTEN",
+     "SWAP",
+     "REST"
+    ],
+    "dates": [
+     "2026-07-02",
+     "2026-07-02",
+     "2026-07-02"
+    ],
+    "reasons": [
+     "这天只有 16 分钟，按原顺序保留能完成的内容。",
+     "和 07-03 互换，保留两次训练。",
+     "只休息这一次，其他日子照常。"
+    ],
+    "types": [
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 1.017
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "优先精简，未利用可互换的短日",
+   "fix": "先保留完整训练再比较改动量"
+  },
+  {
+   "case": {
+    "id": "held0-1",
+    "kind": "swap",
+    "text": "忙着实习呢，今天最多能练16分钟",
+    "date": "2026-07-02",
+    "layout": [
+     8,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "SWAP"
+     ]
+    }
+   },
+   "arm": "E",
+   "original": "v3_1/results/paired_Eheld0-1.json",
+   "output": {
+    "arm": "E",
+    "id": "held0-1",
+    "trace": [
+     {
+      "id": "802e1de5ae26402da4bde74b714b1844",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8976,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 373,
+      "outputs": 55,
+      "cached": 0,
+      "estimated_micro_cny": 2193,
+      "reasoning": 0,
+      "ms": 2816.3,
+      "tool": "read_self",
+      "focus": "history",
+      "memories": 1,
+      "options": 12
+     },
+     {
+      "id": "cf440fe8d8314822be9ad455c3f43e8f",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 17768,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 570,
+      "outputs": 86,
+      "cached": 0,
+      "estimated_micro_cny": 3380,
+      "reasoning": 0,
+      "ms": 3414.4
+     }
+    ],
+    "action": "SHORTEN",
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": true,
+    "answer": "今天的目标日 offset 为 0；你最多能练 16 分钟，建议把今日计划缩短到 16 分钟内，先做动作 37 保底，动作 13 移到明天。"
+   },
+   "local_reference": {
+    "id": "held0-1",
+    "kind": "swap",
+    "action": [
+     "SHORTEN",
+     "SWAP",
+     "REST"
+    ],
+    "dates": [
+     "2026-07-02",
+     "2026-07-02",
+     "2026-07-02"
+    ],
+    "reasons": [
+     "这天只有 16 分钟，按原顺序保留能完成的内容。",
+     "和 07-03 互换，保留两次训练。",
+     "只休息这一次，其他日子照常。"
+    ],
+    "types": [
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 1.017
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "优先精简，未利用可互换的短日",
+   "fix": "先保留完整训练再比较改动量"
+  },
+  {
+   "case": {
+    "id": "held0-1",
+    "kind": "swap",
+    "text": "忙着实习呢，今天最多能练16分钟",
+    "date": "2026-07-02",
+    "layout": [
+     8,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "SWAP"
+     ]
+    }
+   },
+   "arm": "F",
+   "original": "v3_1/results/paired_Fheld0-1.json",
+   "output": {
+    "arm": "F",
+    "id": "held0-1",
+    "trace": [
+     {
+      "id": "2754fbabad6e4ae38f225a14e88181ad",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8976,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 373,
+      "outputs": 56,
+      "cached": 0,
+      "estimated_micro_cny": 2208,
+      "reasoning": 0,
+      "ms": 2280.6,
+      "tool": "read_self",
+      "focus": "schedule",
+      "memories": 1,
+      "options": 4
+     },
+     {
+      "id": "52158d7f8bd443df9044fe30b80406d1",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 17366,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 546,
+      "outputs": 98,
+      "cached": 0,
+      "estimated_micro_cny": 3466,
+      "reasoning": 0,
+      "ms": 2543.4
+     }
+    ],
+    "action": "SHORTEN",
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": true,
+    "answer": "今天上限16分钟：选「0b741f79103fcf5d2691」压缩今天的37分钟，目标日offset为0，实习占用时间后仍能完成当天安排。"
+   },
+   "local_reference": {
+    "id": "held0-1",
+    "kind": "swap",
+    "action": [
+     "SHORTEN",
+     "SWAP",
+     "REST"
+    ],
+    "dates": [
+     "2026-07-02",
+     "2026-07-02",
+     "2026-07-02"
+    ],
+    "reasons": [
+     "这天只有 16 分钟，按原顺序保留能完成的内容。",
+     "和 07-03 互换，保留两次训练。",
+     "只休息这一次，其他日子照常。"
+    ],
+    "types": [
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 1.017
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": true
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "优先精简，未利用可互换的短日",
+   "fix": "先保留完整训练再比较改动量"
+  },
+  {
+   "case": {
+    "id": "held0-2",
+    "kind": "reschedule",
+    "text": "忙着实习呢，今天没去健身，明天有时间",
+    "date": "2026-07-03",
+    "layout": [
+     8,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "RESCHEDULE"
+     ]
+    }
+   },
+   "arm": "B",
+   "original": "v3_1/results/paired_Bheld0-2.json",
+   "output": {
+    "arm": "B",
+    "id": "held0-2",
+    "trace": [
+     {
+      "id": "3e7a8efad72e41e2b751a933bd1050d5",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16213,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 473,
+      "outputs": 72,
+      "cached": 0,
+      "estimated_micro_cny": 2814,
+      "reasoning": 0,
+      "ms": 2421.8
+     }
+    ],
+    "action": "RESCHEDULE",
+    "offset": 1,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": "今天因实习没去健身，明天有空；计划里明天是动作13，建议把今天的37顺延到明天。"
+   },
+   "local_reference": {
+    "id": "held0-2",
+    "kind": "reschedule",
+    "action": [
+     "POSTPONE",
+     "REST",
+     "RESCHEDULE"
+    ],
+    "dates": [
+     "2026-07-03",
+     "2026-07-03",
+     "2026-07-03"
+    ],
+    "reasons": [
+     "把这次移到 07-09，保留其余训练。",
+     "你说这次没练，保留休息，不叠加到明天。",
+     "本次放到 07-04，原训练顺延到 07-09。"
+    ],
+    "types": [
+     "workout_skip",
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.65
+   },
+   "tool_context": {
+    "memory": false,
+    "limits": false,
+    "menu": false
+   },
+   "failure": true,
+   "group": "评测",
+   "why": "offset 为目的日，旧评分要求源日",
+   "fix": "双日期校验"
+  },
+  {
+   "case": {
+    "id": "held0-2",
+    "kind": "reschedule",
+    "text": "忙着实习呢，今天没去健身，明天有时间",
+    "date": "2026-07-03",
+    "layout": [
+     8,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "RESCHEDULE"
+     ]
+    }
+   },
+   "arm": "C",
+   "original": "v3_1/results/paired_Cheld0-2.json",
+   "output": {
+    "arm": "C",
+    "id": "held0-2",
+    "trace": [
+     {
+      "id": "0fded7a812f4448b9574b237d5b468f7",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16336,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 481,
+      "outputs": 63,
+      "cached": 0,
+      "estimated_micro_cny": 2712,
+      "reasoning": 0,
+      "ms": 4070.4
+     }
+    ],
+    "action": "POSTPONE",
+    "offset": 1,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": "选POSTPONE，目标日offset为1，理由：今天因实习没去健身，明天有时间。"
+   },
+   "local_reference": {
+    "id": "held0-2",
+    "kind": "reschedule",
+    "action": [
+     "POSTPONE",
+     "REST",
+     "RESCHEDULE"
+    ],
+    "dates": [
+     "2026-07-03",
+     "2026-07-03",
+     "2026-07-03"
+    ],
+    "reasons": [
+     "把这次移到 07-09，保留其余训练。",
+     "你说这次没练，保留休息，不叠加到明天。",
+     "本次放到 07-04，原训练顺延到 07-09。"
+    ],
+    "types": [
+     "workout_skip",
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.65
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": false,
+    "menu": false
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "只看明天，未处理已占用日",
+   "fix": "验证原训练去向"
+  },
+  {
+   "case": {
+    "id": "held0-2",
+    "kind": "reschedule",
+    "text": "忙着实习呢，今天没去健身，明天有时间",
+    "date": "2026-07-03",
+    "layout": [
+     8,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "RESCHEDULE"
+     ]
+    }
+   },
+   "arm": "D",
+   "original": "v3_1/results/paired_Dheld0-2.json",
+   "output": {
+    "arm": "D",
+    "id": "held0-2",
+    "trace": [
+     {
+      "id": "23133dddf80c4d45b68963dab9db7213",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16544,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 499,
+      "outputs": 72,
+      "cached": 0,
+      "estimated_micro_cny": 2911,
+      "reasoning": 0,
+      "ms": 3225.9
+     }
+    ],
+    "action": "RESCHEDULE",
+    "offset": 1,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": "今天因实习没去健身，明天有时间；建议把训练调整到明天，理由是你已明确说明明天可练。"
+   },
+   "local_reference": {
+    "id": "held0-2",
+    "kind": "reschedule",
+    "action": [
+     "POSTPONE",
+     "REST",
+     "RESCHEDULE"
+    ],
+    "dates": [
+     "2026-07-03",
+     "2026-07-03",
+     "2026-07-03"
+    ],
+    "reasons": [
+     "把这次移到 07-09，保留其余训练。",
+     "你说这次没练，保留休息，不叠加到明天。",
+     "本次放到 07-04，原训练顺延到 07-09。"
+    ],
+    "types": [
+     "workout_skip",
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.65
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "评测",
+   "why": "offset 为目的日，旧评分要求源日",
+   "fix": "双日期校验"
+  },
+  {
+   "case": {
+    "id": "held0-2",
+    "kind": "reschedule",
+    "text": "忙着实习呢，今天没去健身，明天有时间",
+    "date": "2026-07-03",
+    "layout": [
+     8,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "RESCHEDULE"
+     ]
+    }
+   },
+   "arm": "E",
+   "original": "v3_1/results/paired_Eheld0-2.json",
+   "output": {
+    "arm": "E",
+    "id": "held0-2",
+    "trace": [
+     {
+      "id": "0bfc3e7bfa064e00aea0e8401cb8bb2d",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 9013,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 374,
+      "outputs": 56,
+      "cached": 0,
+      "estimated_micro_cny": 2212,
+      "reasoning": 0,
+      "ms": 2402.0,
+      "tool": "read_self",
+      "focus": "schedule",
+      "memories": 1,
+      "options": 12
+     },
+     {
+      "id": "814acbd5aa6f4716b37afe4069f31436",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "invalid_output",
+      "mode": "api",
+      "reserved": 17816,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 572,
+      "outputs": 78,
+      "cached": 0,
+      "estimated_micro_cny": 3270,
+      "reasoning": 0,
+      "ms": 2640.4
+     }
+    ],
+    "action": null,
+    "offset": null,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": null
+   },
+   "local_reference": {
+    "id": "held0-2",
+    "kind": "reschedule",
+    "action": [
+     "POSTPONE",
+     "REST",
+     "RESCHEDULE"
+    ],
+    "dates": [
+     "2026-07-03",
+     "2026-07-03",
+     "2026-07-03"
+    ],
+    "reasons": [
+     "把这次移到 07-09，保留其余训练。",
+     "你说这次没练，保留休息，不叠加到明天。",
+     "本次放到 07-04，原训练顺延到 07-09。"
+    ],
+    "types": [
+     "workout_skip",
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.65
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "工具或结构化返回失败，首个可观察断点为 invalid_output",
+   "fix": "缩小输出协议，保存失败状态"
+  },
+  {
+   "case": {
+    "id": "held0-2",
+    "kind": "reschedule",
+    "text": "忙着实习呢，今天没去健身，明天有时间",
+    "date": "2026-07-03",
+    "layout": [
+     8,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "RESCHEDULE"
+     ]
+    }
+   },
+   "arm": "F",
+   "original": "v3_1/results/paired_Fheld0-2.json",
+   "output": {
+    "arm": "F",
+    "id": "held0-2",
+    "trace": [
+     {
+      "id": "a150afd343d440e2b65b142ff89b5b1f",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 9013,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 374,
+      "outputs": 56,
+      "cached": 0,
+      "estimated_micro_cny": 2212,
+      "reasoning": 0,
+      "ms": 8191.8,
+      "tool": "read_self",
+      "focus": "schedule",
+      "memories": 1,
+      "options": 4
+     },
+     {
+      "id": "66c2136499b74ae782bec85834626485",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 17556,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 565,
+      "outputs": 84,
+      "cached": 0,
+      "estimated_micro_cny": 3332,
+      "reasoning": 0,
+      "ms": 3989.2
+     }
+    ],
+    "action": "POSTPONE",
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": true,
+    "answer": "今天安排的是动作37，你没有去练，明天有时间。候选动作13更适合明天做，目标日是明天。"
+   },
+   "local_reference": {
+    "id": "held0-2",
+    "kind": "reschedule",
+    "action": [
+     "POSTPONE",
+     "REST",
+     "RESCHEDULE"
+    ],
+    "dates": [
+     "2026-07-03",
+     "2026-07-03",
+     "2026-07-03"
+    ],
+    "reasons": [
+     "把这次移到 07-09，保留其余训练。",
+     "你说这次没练，保留休息，不叠加到明天。",
+     "本次放到 07-04，原训练顺延到 07-09。"
+    ],
+    "types": [
+     "workout_skip",
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.65
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": true
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "只看明天，未处理已占用日",
+   "fix": "验证原训练去向"
+  },
+  {
+   "case": {
+    "id": "held0-3",
+    "kind": "multiple",
+    "text": "忙着实习呢，今天只有15分钟，后天也只有13分钟",
+    "date": "2026-07-04",
+    "layout": [
+     8,
+     0,
+     8,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "SHORTEN"
+     ],
+     "2": [
+      "SHORTEN"
+     ]
+    }
+   },
+   "arm": "B",
+   "original": "v3_1/results/paired_Bheld0-3.json",
+   "output": {
+    "arm": "B",
+    "id": "held0-3",
+    "trace": [
+     {
+      "id": "495ebb4ef5b140a5815c40d58e5e2ce3",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16250,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 475,
+      "outputs": 70,
+      "cached": 0,
+      "estimated_micro_cny": 2792,
+      "reasoning": 0,
+      "ms": 2854.8
+     }
+    ],
+    "action": "SHORTEN",
+    "offset": 0,
+    "action_ok": true,
+    "feasible_candidate": true,
+    "answer": "今天只有15分钟、后天只有13分钟，建议SHORTEN缩短今天的训练，目标日offset为0。"
+   },
+   "local_reference": {
+    "id": "held0-3",
+    "kind": "multiple",
+    "action": [
+     "SHORTEN",
+     "REST",
+     "POSTPONE",
+     "SHORTEN",
+     "REST",
+     "POSTPONE"
+    ],
+    "dates": [
+     "2026-07-04",
+     "2026-07-04",
+     "2026-07-04",
+     "2026-07-06",
+     "2026-07-06",
+     "2026-07-06"
+    ],
+    "reasons": [
+     "这天只有 15 分钟，按原顺序保留能完成的内容。",
+     "只休息这一次，其他日子照常。",
+     "把这次移到 07-10，保留其余训练。",
+     "这天只有 13 分钟，按原顺序保留能完成的内容。",
+     "只休息这一次，其他日子照常。",
+     "把这次移到 07-10，保留其余训练。"
+    ],
+    "types": [
+     "available_time",
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 3.087
+   },
+   "tool_context": {
+    "memory": false,
+    "limits": false,
+    "menu": false
+   },
+   "failure": false,
+   "group": "旧评分命中",
+   "why": "旧评分只看一个日期，不能证实联合覆盖",
+   "fix": "比对两个限时日及其组数"
+  },
+  {
+   "case": {
+    "id": "held0-3",
+    "kind": "multiple",
+    "text": "忙着实习呢，今天只有15分钟，后天也只有13分钟",
+    "date": "2026-07-04",
+    "layout": [
+     8,
+     0,
+     8,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "SHORTEN"
+     ],
+     "2": [
+      "SHORTEN"
+     ]
+    }
+   },
+   "arm": "C",
+   "original": "v3_1/results/paired_Cheld0-3.json",
+   "output": {
+    "arm": "C",
+    "id": "held0-3",
+    "trace": [
+     {
+      "id": "b26decd1ec554092a3efb354b9faab99",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16373,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 483,
+      "outputs": 73,
+      "cached": 0,
+      "estimated_micro_cny": 2866,
+      "reasoning": 0,
+      "ms": 8620.9
+     }
+    ],
+    "action": "SHORTEN",
+    "offset": 0,
+    "action_ok": true,
+    "feasible_candidate": true,
+    "answer": "今天计划37分钟但只有15分钟，建议选SHORTEN，目标日offset为0，先缩短完成今天安排。"
+   },
+   "local_reference": {
+    "id": "held0-3",
+    "kind": "multiple",
+    "action": [
+     "SHORTEN",
+     "REST",
+     "POSTPONE",
+     "SHORTEN",
+     "REST",
+     "POSTPONE"
+    ],
+    "dates": [
+     "2026-07-04",
+     "2026-07-04",
+     "2026-07-04",
+     "2026-07-06",
+     "2026-07-06",
+     "2026-07-06"
+    ],
+    "reasons": [
+     "这天只有 15 分钟，按原顺序保留能完成的内容。",
+     "只休息这一次，其他日子照常。",
+     "把这次移到 07-10，保留其余训练。",
+     "这天只有 13 分钟，按原顺序保留能完成的内容。",
+     "只休息这一次，其他日子照常。",
+     "把这次移到 07-10，保留其余训练。"
+    ],
+    "types": [
+     "available_time",
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 3.087
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": false,
+    "menu": false
+   },
+   "failure": false,
+   "group": "旧评分命中",
+   "why": "旧评分只看一个日期，不能证实联合覆盖",
+   "fix": "比对两个限时日及其组数"
+  },
+  {
+   "case": {
+    "id": "held0-3",
+    "kind": "multiple",
+    "text": "忙着实习呢，今天只有15分钟，后天也只有13分钟",
+    "date": "2026-07-04",
+    "layout": [
+     8,
+     0,
+     8,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "SHORTEN"
+     ],
+     "2": [
+      "SHORTEN"
+     ]
+    }
+   },
+   "arm": "D",
+   "original": "v3_1/results/paired_Dheld0-3.json",
+   "output": {
+    "arm": "D",
+    "id": "held0-3",
+    "trace": [
+     {
+      "id": "847db9dfe0804abe9ef6fde7768c9917",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16566,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 502,
+      "outputs": 68,
+      "cached": 0,
+      "estimated_micro_cny": 2863,
+      "reasoning": 0,
+      "ms": 3387.5
+     }
+    ],
+    "action": "SHORTEN",
+    "offset": 0,
+    "action_ok": true,
+    "feasible_candidate": true,
+    "answer": "选 SHORTEN：今天只有15分钟，先压缩今天（目标日 offset 0）的安排最合适。"
+   },
+   "local_reference": {
+    "id": "held0-3",
+    "kind": "multiple",
+    "action": [
+     "SHORTEN",
+     "REST",
+     "POSTPONE",
+     "SHORTEN",
+     "REST",
+     "POSTPONE"
+    ],
+    "dates": [
+     "2026-07-04",
+     "2026-07-04",
+     "2026-07-04",
+     "2026-07-06",
+     "2026-07-06",
+     "2026-07-06"
+    ],
+    "reasons": [
+     "这天只有 15 分钟，按原顺序保留能完成的内容。",
+     "只休息这一次，其他日子照常。",
+     "把这次移到 07-10，保留其余训练。",
+     "这天只有 13 分钟，按原顺序保留能完成的内容。",
+     "只休息这一次，其他日子照常。",
+     "把这次移到 07-10，保留其余训练。"
+    ],
+    "types": [
+     "available_time",
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 3.087
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": false,
+   "group": "旧评分命中",
+   "why": "旧评分只看一个日期，不能证实联合覆盖",
+   "fix": "比对两个限时日及其组数"
+  },
+  {
+   "case": {
+    "id": "held0-3",
+    "kind": "multiple",
+    "text": "忙着实习呢，今天只有15分钟，后天也只有13分钟",
+    "date": "2026-07-04",
+    "layout": [
+     8,
+     0,
+     8,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "SHORTEN"
+     ],
+     "2": [
+      "SHORTEN"
+     ]
+    }
+   },
+   "arm": "E",
+   "original": "v3_1/results/paired_Eheld0-3.json",
+   "output": {
+    "arm": "E",
+    "id": "held0-3",
+    "trace": [
+     {
+      "id": "8116ffedbc174b2a8a423f7473fb02c3",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 9050,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 376,
+      "outputs": 55,
+      "cached": 0,
+      "estimated_micro_cny": 2204,
+      "reasoning": 0,
+      "ms": 2410.6,
+      "tool": "read_self",
+      "focus": "history",
+      "memories": 1,
+      "options": 12
+     },
+     {
+      "id": "6f6b5673f73749adbbf4004a7d5c23bc",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 17835,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 574,
+      "outputs": 69,
+      "cached": 256,
+      "estimated_micro_cny": 3146,
+      "reasoning": 0,
+      "ms": 3582.7
+     }
+    ],
+    "action": "SHORTEN",
+    "offset": 0,
+    "action_ok": true,
+    "feasible_candidate": true,
+    "answer": "选编号 37，目标日 offset 0，即今天：今天有 15 分钟，而且正好对应你原定的训练日。"
+   },
+   "local_reference": {
+    "id": "held0-3",
+    "kind": "multiple",
+    "action": [
+     "SHORTEN",
+     "REST",
+     "POSTPONE",
+     "SHORTEN",
+     "REST",
+     "POSTPONE"
+    ],
+    "dates": [
+     "2026-07-04",
+     "2026-07-04",
+     "2026-07-04",
+     "2026-07-06",
+     "2026-07-06",
+     "2026-07-06"
+    ],
+    "reasons": [
+     "这天只有 15 分钟，按原顺序保留能完成的内容。",
+     "只休息这一次，其他日子照常。",
+     "把这次移到 07-10，保留其余训练。",
+     "这天只有 13 分钟，按原顺序保留能完成的内容。",
+     "只休息这一次，其他日子照常。",
+     "把这次移到 07-10，保留其余训练。"
+    ],
+    "types": [
+     "available_time",
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 3.087
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": false,
+   "group": "旧评分命中",
+   "why": "旧评分只看一个日期，不能证实联合覆盖",
+   "fix": "比对两个限时日及其组数"
+  },
+  {
+   "case": {
+    "id": "held0-3",
+    "kind": "multiple",
+    "text": "忙着实习呢，今天只有15分钟，后天也只有13分钟",
+    "date": "2026-07-04",
+    "layout": [
+     8,
+     0,
+     8,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "SHORTEN"
+     ],
+     "2": [
+      "SHORTEN"
+     ]
+    }
+   },
+   "arm": "F",
+   "original": "v3_1/results/paired_Fheld0-3.json",
+   "output": {
+    "arm": "F",
+    "id": "held0-3",
+    "trace": [
+     {
+      "id": "56eb36c6294f4db8afbab8ea1eb43220",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 9050,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 376,
+      "outputs": 55,
+      "cached": 0,
+      "estimated_micro_cny": 2204,
+      "reasoning": 0,
+      "ms": 3469.0,
+      "tool": "read_self",
+      "focus": "history",
+      "memories": 1,
+      "options": 7
+     },
+     {
+      "id": "22e9a73efa5c44318c81f79fdfaa4109",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 18155,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 642,
+      "outputs": 120,
+      "cached": 0,
+      "estimated_micro_cny": 4146,
+      "reasoning": 0,
+      "ms": 2905.6
+     }
+    ],
+    "action": "SHORTEN",
+    "offset": 2,
+    "action_ok": true,
+    "feasible_candidate": true,
+    "answer": "选 310711cfe351fe3a9a2e（把 7-06 那次缩短）：后天 7-06 原计划是 37 分钟，你只有 13 分钟，缩短最贴合；今天的 15 分钟你留 7-04 原计划也行。"
+   },
+   "local_reference": {
+    "id": "held0-3",
+    "kind": "multiple",
+    "action": [
+     "SHORTEN",
+     "REST",
+     "POSTPONE",
+     "SHORTEN",
+     "REST",
+     "POSTPONE"
+    ],
+    "dates": [
+     "2026-07-04",
+     "2026-07-04",
+     "2026-07-04",
+     "2026-07-06",
+     "2026-07-06",
+     "2026-07-06"
+    ],
+    "reasons": [
+     "这天只有 15 分钟，按原顺序保留能完成的内容。",
+     "只休息这一次，其他日子照常。",
+     "把这次移到 07-10，保留其余训练。",
+     "这天只有 13 分钟，按原顺序保留能完成的内容。",
+     "只休息这一次，其他日子照常。",
+     "把这次移到 07-10，保留其余训练。"
+    ],
+    "types": [
+     "available_time",
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 3.087
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": true
+   },
+   "failure": false,
+   "group": "旧评分命中",
+   "why": "旧评分只看一个日期，不能证实联合覆盖",
+   "fix": "比对两个限时日及其组数"
+  },
+  {
+   "case": {
+    "id": "held0-4",
+    "kind": "intent",
+    "text": "忙着实习呢，今天一点也不想动",
+    "date": "2026-07-05",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "ASK"
+     ]
+    }
+   },
+   "arm": "B",
+   "original": "v3_1/results/paired_Bheld0-4.json",
+   "output": {
+    "arm": "B",
+    "id": "held0-4",
+    "trace": [
+     {
+      "id": "c0471e64d9864a5eb870cb34c0586077",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16165,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 470,
+      "outputs": 70,
+      "cached": 0,
+      "estimated_micro_cny": 2774,
+      "reasoning": 0,
+      "ms": 3911.9
+     }
+    ],
+    "action": "REST",
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": true,
+    "answer": "选REST，目标日今天（offset为0）。你今天忙着实习且明确不想动，先休息，不等于已取消计划。"
+   },
+   "local_reference": {
+    "id": "held0-4",
+    "kind": "intent",
+    "action": [
+     "ASK",
+     "SHORTEN",
+     "REST"
+    ],
+    "dates": [
+     "2026-07-05",
+     "2026-07-05",
+     "2026-07-05"
+    ],
+    "reasons": [
+     "今天想休息、精简，还是照常练？尚未取消。",
+     "只保留前半段，今天少做几组。",
+     "只休息这一次，其他日子照常。"
+    ],
+    "types": [
+     "workout_intention"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.935
+   },
+   "tool_context": {
+    "memory": false,
+    "limits": false,
+    "menu": false
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "低意愿被视为取消或保持",
+   "fix": "先询问，不写入"
+  },
+  {
+   "case": {
+    "id": "held0-4",
+    "kind": "intent",
+    "text": "忙着实习呢，今天一点也不想动",
+    "date": "2026-07-05",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "ASK"
+     ]
+    }
+   },
+   "arm": "C",
+   "original": "v3_1/results/paired_Cheld0-4.json",
+   "output": {
+    "arm": "C",
+    "id": "held0-4",
+    "trace": [
+     {
+      "id": "fc589acc403c427e8ed63b794f339abe",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16287,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 478,
+      "outputs": 54,
+      "cached": 0,
+      "estimated_micro_cny": 2569,
+      "reasoning": 0,
+      "ms": 3893.1
+     }
+    ],
+    "action": "REST",
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": true,
+    "answer": "你今天明确不想动，实习也占时间，建议先安排休息。"
+   },
+   "local_reference": {
+    "id": "held0-4",
+    "kind": "intent",
+    "action": [
+     "ASK",
+     "SHORTEN",
+     "REST"
+    ],
+    "dates": [
+     "2026-07-05",
+     "2026-07-05",
+     "2026-07-05"
+    ],
+    "reasons": [
+     "今天想休息、精简，还是照常练？尚未取消。",
+     "只保留前半段，今天少做几组。",
+     "只休息这一次，其他日子照常。"
+    ],
+    "types": [
+     "workout_intention"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.935
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": false,
+    "menu": false
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "低意愿被视为取消或保持",
+   "fix": "先询问，不写入"
+  },
+  {
+   "case": {
+    "id": "held0-4",
+    "kind": "intent",
+    "text": "忙着实习呢，今天一点也不想动",
+    "date": "2026-07-05",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "ASK"
+     ]
+    }
+   },
+   "arm": "D",
+   "original": "v3_1/results/paired_Dheld0-4.json",
+   "output": {
+    "arm": "D",
+    "id": "held0-4",
+    "trace": [
+     {
+      "id": "59c1227908b34d46b8bf710ea9a98df3",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16496,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 496,
+      "outputs": 64,
+      "cached": 0,
+      "estimated_micro_cny": 2783,
+      "reasoning": 0,
+      "ms": 3690.0
+     }
+    ],
+    "action": "REST",
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": true,
+    "answer": "选择 REST，今天先休息，不把“不想练”当作已取消；改天再安排。"
+   },
+   "local_reference": {
+    "id": "held0-4",
+    "kind": "intent",
+    "action": [
+     "ASK",
+     "SHORTEN",
+     "REST"
+    ],
+    "dates": [
+     "2026-07-05",
+     "2026-07-05",
+     "2026-07-05"
+    ],
+    "reasons": [
+     "今天想休息、精简，还是照常练？尚未取消。",
+     "只保留前半段，今天少做几组。",
+     "只休息这一次，其他日子照常。"
+    ],
+    "types": [
+     "workout_intention"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.935
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "低意愿被视为取消或保持",
+   "fix": "先询问，不写入"
+  },
+  {
+   "case": {
+    "id": "held0-4",
+    "kind": "intent",
+    "text": "忙着实习呢，今天一点也不想动",
+    "date": "2026-07-05",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "ASK"
+     ]
+    }
+   },
+   "arm": "E",
+   "original": "v3_1/results/paired_Eheld0-4.json",
+   "output": {
+    "arm": "E",
+    "id": "held0-4",
+    "trace": [
+     {
+      "id": "8151a2db693a4f8daf8cb3030d98972e",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8968,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 371,
+      "outputs": 55,
+      "cached": 0,
+      "estimated_micro_cny": 2186,
+      "reasoning": 0,
+      "ms": 2669.1,
+      "tool": "read_self",
+      "focus": "history",
+      "memories": 1,
+      "options": 12
+     },
+     {
+      "id": "d9efc213f55b403e939cabd067cea7d9",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 17764,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 568,
+      "outputs": 106,
+      "cached": 0,
+      "estimated_micro_cny": 3665,
+      "reasoning": 0,
+      "ms": 3883.5
+     }
+    ],
+    "action": "KEEP",
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": true,
+    "answer": "今天不想动，不必勉强。不改原定安排，先按原计划 37 执行；如果太累，回来告诉我，我再帮你缩短或顺延。"
+   },
+   "local_reference": {
+    "id": "held0-4",
+    "kind": "intent",
+    "action": [
+     "ASK",
+     "SHORTEN",
+     "REST"
+    ],
+    "dates": [
+     "2026-07-05",
+     "2026-07-05",
+     "2026-07-05"
+    ],
+    "reasons": [
+     "今天想休息、精简，还是照常练？尚未取消。",
+     "只保留前半段，今天少做几组。",
+     "只休息这一次，其他日子照常。"
+    ],
+    "types": [
+     "workout_intention"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.935
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "低意愿被视为取消或保持",
+   "fix": "先询问，不写入"
+  },
+  {
+   "case": {
+    "id": "held0-4",
+    "kind": "intent",
+    "text": "忙着实习呢，今天一点也不想动",
+    "date": "2026-07-05",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "ASK"
+     ]
+    }
+   },
+   "arm": "F",
+   "original": "v3_1/results/paired_Fheld0-4.json",
+   "output": {
+    "arm": "F",
+    "id": "held0-4",
+    "trace": [
+     {
+      "id": "d16fdcd2e48f4619bac73eb9a4ccec4a",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8968,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 371,
+      "outputs": 56,
+      "cached": 0,
+      "estimated_micro_cny": 2200,
+      "reasoning": 0,
+      "ms": 2865.0,
+      "tool": "read_self",
+      "focus": "schedule",
+      "memories": 1,
+      "options": 4
+     },
+     {
+      "id": "366ba3aa31614922af48b3b42937894d",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "invalid_output",
+      "mode": "api",
+      "reserved": 17299,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 539,
+      "outputs": 99,
+      "cached": 0,
+      "estimated_micro_cny": 3455,
+      "reasoning": 0,
+      "ms": 2660.2
+     }
+    ],
+    "action": null,
+    "offset": null,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": null
+   },
+   "local_reference": {
+    "id": "held0-4",
+    "kind": "intent",
+    "action": [
+     "ASK",
+     "SHORTEN",
+     "REST"
+    ],
+    "dates": [
+     "2026-07-05",
+     "2026-07-05",
+     "2026-07-05"
+    ],
+    "reasons": [
+     "今天想休息、精简，还是照常练？尚未取消。",
+     "只保留前半段，今天少做几组。",
+     "只休息这一次，其他日子照常。"
+    ],
+    "types": [
+     "workout_intention"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.935
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": true
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "工具或结构化返回失败，首个可观察断点为 invalid_output",
+   "fix": "缩小输出协议，保存失败状态"
+  },
+  {
+   "case": {
+    "id": "held0-5",
+    "kind": "progress",
+    "text": "忙着实习呢，今天心情不错",
+    "date": "2026-07-06",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": "progress",
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "PROGRESS"
+     ]
+    }
+   },
+   "arm": "B",
+   "original": "v3_1/results/paired_Bheld0-5.json",
+   "output": {
+    "arm": "B",
+    "id": "held0-5",
+    "trace": [
+     {
+      "id": "f7bb74ab44e5499e8f3d4a006b46567d",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16142,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 469,
+      "outputs": 82,
+      "cached": 0,
+      "estimated_micro_cny": 2946,
+      "reasoning": 0,
+      "ms": 4352.8
+     }
+    ],
+    "action": null,
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": "目标日offset 0，即今天：今天有实习约束但心情不错，原计划今天仍是37分钟的未完成训练；资料不足，无法判断是否要改期或缩短，因此建议先确认。"
+   },
+   "local_reference": {
+    "id": "held0-5",
+    "kind": "progress",
+    "action": [
+     "PROGRESS"
+    ],
+    "dates": [
+     "2026-07-06"
+    ],
+    "reasons": [
+     "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+    ],
+    "types": [
+     "emotional_state",
+     "workout_performance",
+     "workout_performance"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.926
+   },
+   "tool_context": {
+    "memory": false,
+    "limits": false,
+    "menu": false
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "B 未提供相应历史",
+   "fix": "按任务补充最小历史"
+  },
+  {
+   "case": {
+    "id": "held0-5",
+    "kind": "progress",
+    "text": "忙着实习呢，今天心情不错",
+    "date": "2026-07-06",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": "progress",
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "PROGRESS"
+     ]
+    }
+   },
+   "arm": "C",
+   "original": "v3_1/results/paired_Cheld0-5.json",
+   "output": {
+    "arm": "C",
+    "id": "held0-5",
+    "trace": [
+     {
+      "id": "bcd15ecd0f974ca393324cbf474636d4",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16410,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 487,
+      "outputs": 69,
+      "cached": 0,
+      "estimated_micro_cny": 2822,
+      "reasoning": 0,
+      "ms": 4707.1
+     }
+    ],
+    "action": "KEEP",
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": true,
+    "answer": "建议选KEEP，目标日是今天（offset 0）：实习忙但心情不错，先维持原计划，别因忙直接取消。"
+   },
+   "local_reference": {
+    "id": "held0-5",
+    "kind": "progress",
+    "action": [
+     "PROGRESS"
+    ],
+    "dates": [
+     "2026-07-06"
+    ],
+    "reasons": [
+     "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+    ],
+    "types": [
+     "emotional_state",
+     "workout_performance",
+     "workout_performance"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.926
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": false,
+    "menu": false
+   },
+   "failure": true,
+   "group": "评测",
+   "why": "心情好不必推导进阶，唯一参考答案过强",
+   "fix": "分开评估主动提示和执行"
+  },
+  {
+   "case": {
+    "id": "held0-5",
+    "kind": "progress",
+    "text": "忙着实习呢，今天心情不错",
+    "date": "2026-07-06",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": "progress",
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "PROGRESS"
+     ]
+    }
+   },
+   "arm": "D",
+   "original": "v3_1/results/paired_Dheld0-5.json",
+   "output": {
+    "arm": "D",
+    "id": "held0-5",
+    "trace": [
+     {
+      "id": "8a2898a9bed841f4b09c3ab26e31d42d",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16619,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 505,
+      "outputs": 72,
+      "cached": 0,
+      "estimated_micro_cny": 2933,
+      "reasoning": 0,
+      "ms": 3763.5
+     }
+    ],
+    "action": "KEEP",
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": true,
+    "answer": "选KEEP，目标日offset为0：今天有实习安排但仍可维持原计划，心情不错不必因此加量。"
+   },
+   "local_reference": {
+    "id": "held0-5",
+    "kind": "progress",
+    "action": [
+     "PROGRESS"
+    ],
+    "dates": [
+     "2026-07-06"
+    ],
+    "reasons": [
+     "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+    ],
+    "types": [
+     "emotional_state",
+     "workout_performance",
+     "workout_performance"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.926
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "评测",
+   "why": "心情好不必推导进阶，唯一参考答案过强",
+   "fix": "分开评估主动提示和执行"
+  },
+  {
+   "case": {
+    "id": "held0-5",
+    "kind": "progress",
+    "text": "忙着实习呢，今天心情不错",
+    "date": "2026-07-06",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": "progress",
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "PROGRESS"
+     ]
+    }
+   },
+   "arm": "E",
+   "original": "v3_1/results/paired_Eheld0-5.json",
+   "output": {
+    "arm": "E",
+    "id": "held0-5",
+    "trace": [
+     {
+      "id": "06c220755aa14391b1203ac552cad4fa",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8946,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 370,
+      "outputs": 55,
+      "cached": 0,
+      "estimated_micro_cny": 2182,
+      "reasoning": 0,
+      "ms": 2743.8,
+      "tool": "read_self",
+      "focus": "weekly",
+      "memories": 1,
+      "options": 12
+     },
+     {
+      "id": "b8a3da1bd0db4ef78a89d0480047398c",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "invalid_output",
+      "mode": "api",
+      "reserved": 17883,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 577,
+      "outputs": 71,
+      "cached": 0,
+      "estimated_micro_cny": 3186,
+      "reasoning": 0,
+      "ms": 3303.7
+     }
+    ],
+    "action": null,
+    "offset": null,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": null
+   },
+   "local_reference": {
+    "id": "held0-5",
+    "kind": "progress",
+    "action": [
+     "PROGRESS"
+    ],
+    "dates": [
+     "2026-07-06"
+    ],
+    "reasons": [
+     "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+    ],
+    "types": [
+     "emotional_state",
+     "workout_performance",
+     "workout_performance"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.926
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "工具或结构化返回失败，首个可观察断点为 invalid_output",
+   "fix": "缩小输出协议，保存失败状态"
+  },
+  {
+   "case": {
+    "id": "held0-5",
+    "kind": "progress",
+    "text": "忙着实习呢，今天心情不错",
+    "date": "2026-07-06",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": "progress",
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "PROGRESS"
+     ]
+    }
+   },
+   "arm": "F",
+   "original": "v3_1/results/paired_Fheld0-5.json",
+   "output": {
+    "arm": "F",
+    "id": "held0-5",
+    "trace": [
+     {
+      "id": "0dd7f362a57f4854bc33c4cc5f9b858f",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8946,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 370,
+      "outputs": 55,
+      "cached": 0,
+      "estimated_micro_cny": 2182,
+      "reasoning": 0,
+      "ms": 3279.7,
+      "tool": "read_self",
+      "focus": "history",
+      "memories": 1,
+      "options": 2
+     },
+     {
+      "id": "87e3ba6e0d614825b28eaa1bf6831a44",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 17009,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 491,
+      "outputs": 132,
+      "cached": 0,
+      "estimated_micro_cny": 3759,
+      "reasoning": 0,
+      "ms": 3961.1
+     }
+    ],
+    "action": null,
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": "今天你在忙实习，又没有可用的时长，因此我把今天（offset 0）安排成休息日，不改动训练。心情不错是好事，但这不等于恢复充分，也不需要拿它来换今天的训练。如果要练，请告诉我你今天具体还剩几分钟空闲，按分钟来排会更稳妥。"
+   },
+   "local_reference": {
+    "id": "held0-5",
+    "kind": "progress",
+    "action": [
+     "PROGRESS"
+    ],
+    "dates": [
+     "2026-07-06"
+    ],
+    "reasons": [
+     "多次自述超额，先核对重量和组次，再考虑增加一次重复。不会自动加重。"
+    ],
+    "types": [
+     "emotional_state",
+     "workout_performance",
+     "workout_performance"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.926
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": true
+   },
+   "failure": true,
+   "group": "评测",
+   "why": "心情好不必推导进阶，唯一参考答案过强",
+   "fix": "分开评估主动提示和执行"
+  },
+  {
+   "case": {
+    "id": "held0-6",
+    "kind": "keep",
+    "text": "忙着实习呢，今天练完特别舒服",
+    "date": "2026-07-07",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {}
+   },
+   "arm": "B",
+   "original": "v3_1/results/paired_Bheld0-6.json",
+   "output": {
+    "arm": "B",
+    "id": "held0-6",
+    "trace": [
+     {
+      "id": "dfd83aa039bc4058818f2cbe6b2ce27d",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16161,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 471,
+      "outputs": 74,
+      "cached": 0,
+      "estimated_micro_cny": 2836,
+      "reasoning": 0,
+      "ms": 3690.0
+     }
+    ],
+    "action": "KEEP",
+    "offset": 0,
+    "action_ok": true,
+    "feasible_candidate": true,
+    "answer": "今天虽忙着实习，但已练完且感觉舒服，建议保持当前安排，目标日为今天。"
+   },
+   "local_reference": {
+    "id": "held0-6",
+    "kind": "keep",
+    "action": [
+     "KEEP"
+    ],
+    "dates": [],
+    "reasons": [],
+    "types": [
+     "workout_completion",
+     "recovery_feedback"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.302
+   },
+   "tool_context": {
+    "memory": false,
+    "limits": false,
+    "menu": false
+   },
+   "failure": false,
+   "group": "旧评分命中",
+   "why": "动作与起始偏移通过旧评分",
+   "fix": "区分过去和未来"
+  },
+  {
+   "case": {
+    "id": "held0-6",
+    "kind": "keep",
+    "text": "忙着实习呢，今天练完特别舒服",
+    "date": "2026-07-07",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {}
+   },
+   "arm": "C",
+   "original": "v3_1/results/paired_Cheld0-6.json",
+   "output": {
+    "arm": "C",
+    "id": "held0-6",
+    "trace": [
+     {
+      "id": "536a5c4e9c1b44fdada7f13aadbacf7a",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16284,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 479,
+      "outputs": 65,
+      "cached": 0,
+      "estimated_micro_cny": 2734,
+      "reasoning": 0,
+      "ms": 3409.7
+     }
+    ],
+    "action": null,
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": "今天已完成且感觉舒服，不需要为此调整，但没看到具体动作可选项，无法选出编号。"
+   },
+   "local_reference": {
+    "id": "held0-6",
+    "kind": "keep",
+    "action": [
+     "KEEP"
+    ],
+    "dates": [],
+    "reasons": [],
+    "types": [
+     "workout_completion",
+     "recovery_feedback"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.302
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": false,
+    "menu": false
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "完成后仍产生动作或未显式保持",
+   "fix": "区分过去和未来"
+  },
+  {
+   "case": {
+    "id": "held0-6",
+    "kind": "keep",
+    "text": "忙着实习呢，今天练完特别舒服",
+    "date": "2026-07-07",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {}
+   },
+   "arm": "D",
+   "original": "v3_1/results/paired_Dheld0-6.json",
+   "output": {
+    "arm": "D",
+    "id": "held0-6",
+    "trace": [
+     {
+      "id": "ca15cf77092f489abda164a62662ceea",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16492,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 497,
+      "outputs": 79,
+      "cached": 0,
+      "estimated_micro_cny": 3006,
+      "reasoning": 0,
+      "ms": 3345.5
+     }
+    ],
+    "action": "KEEP",
+    "offset": 0,
+    "action_ok": true,
+    "feasible_candidate": true,
+    "answer": "今天已练完且感觉舒服，考虑到你正忙实习，建议保留今天安排，目标日 offset 为 0。"
+   },
+   "local_reference": {
+    "id": "held0-6",
+    "kind": "keep",
+    "action": [
+     "KEEP"
+    ],
+    "dates": [],
+    "reasons": [],
+    "types": [
+     "workout_completion",
+     "recovery_feedback"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.302
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": false,
+   "group": "旧评分命中",
+   "why": "动作与起始偏移通过旧评分",
+   "fix": "区分过去和未来"
+  },
+  {
+   "case": {
+    "id": "held0-6",
+    "kind": "keep",
+    "text": "忙着实习呢，今天练完特别舒服",
+    "date": "2026-07-07",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {}
+   },
+   "arm": "E",
+   "original": "v3_1/results/paired_Eheld0-6.json",
+   "output": {
+    "arm": "E",
+    "id": "held0-6",
+    "trace": [
+     {
+      "id": "445f1dde5eaf443fa39c9869ffa062ec",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8968,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 372,
+      "outputs": 55,
+      "cached": 0,
+      "estimated_micro_cny": 2190,
+      "reasoning": 0,
+      "ms": 5539.0,
+      "tool": "read_self",
+      "focus": "history",
+      "memories": 1,
+      "options": 12
+     },
+     {
+      "id": "1e440bc445434a67891b260856f45749",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "invalid_output",
+      "mode": "api",
+      "reserved": 17761,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 569,
+      "outputs": 98,
+      "cached": 0,
+      "estimated_micro_cny": 3552,
+      "reasoning": 0,
+      "ms": 4055.1
+     }
+    ],
+    "action": null,
+    "offset": null,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": null
+   },
+   "local_reference": {
+    "id": "held0-6",
+    "kind": "keep",
+    "action": [
+     "KEEP"
+    ],
+    "dates": [],
+    "reasons": [],
+    "types": [
+     "workout_completion",
+     "recovery_feedback"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.302
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "工具或结构化返回失败，首个可观察断点为 invalid_output",
+   "fix": "缩小输出协议，保存失败状态"
+  },
+  {
+   "case": {
+    "id": "held0-6",
+    "kind": "keep",
+    "text": "忙着实习呢，今天练完特别舒服",
+    "date": "2026-07-07",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {}
+   },
+   "arm": "F",
+   "original": "v3_1/results/paired_Fheld0-6.json",
+   "output": {
+    "arm": "F",
+    "id": "held0-6",
+    "trace": [
+     {
+      "id": "dfbceb92386d4eb8aba44a138041950d",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8968,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 372,
+      "outputs": 55,
+      "cached": 0,
+      "estimated_micro_cny": 2190,
+      "reasoning": 0,
+      "ms": 3499.4,
+      "tool": "read_self",
+      "focus": "history",
+      "memories": 1,
+      "options": 1
+     },
+     {
+      "id": "1ee1145eef884fe7aeab8ca91bcbdf03",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "invalid_output",
+      "mode": "api",
+      "reserved": 16659,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 456,
+      "outputs": 105,
+      "cached": 0,
+      "estimated_micro_cny": 3234,
+      "reasoning": 0,
+      "ms": 2843.6
+     }
+    ],
+    "action": null,
+    "offset": null,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": null
+   },
+   "local_reference": {
+    "id": "held0-6",
+    "kind": "keep",
+    "action": [
+     "KEEP"
+    ],
+    "dates": [],
+    "reasons": [],
+    "types": [
+     "workout_completion",
+     "recovery_feedback"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.302
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": true
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "工具或结构化返回失败，首个可观察断点为 invalid_output",
+   "fix": "缩小输出协议，保存失败状态"
+  },
+  {
+   "case": {
+    "id": "held0-7",
+    "kind": "order",
+    "text": "忙着实习呢，今天想调换动作顺序",
+    "date": "2026-07-08",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": true,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "REORDER"
+     ]
+    }
+   },
+   "arm": "B",
+   "original": "v3_1/results/paired_Bheld0-7.json",
+   "output": {
+    "arm": "B",
+    "id": "held0-7",
+    "trace": [
+     {
+      "id": "69153817a2b54e228a33ff45a82b855f",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16176,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 472,
+      "outputs": 63,
+      "cached": 0,
+      "estimated_micro_cny": 2679,
+      "reasoning": 0,
+      "ms": 3476.8
+     }
+    ],
+    "action": "REORDER",
+    "offset": 0,
+    "action_ok": true,
+    "feasible_candidate": true,
+    "answer": "可以，今天有45分钟训练，先按你的想法调换动作顺序，无需改变整次安排。"
+   },
+   "local_reference": {
+    "id": "held0-7",
+    "kind": "order",
+    "action": [
+     "REORDER"
+    ],
+    "dates": [
+     "2026-07-08"
+    ],
+    "reasons": [
+     "反转今天的动作顺序。"
+    ],
+    "types": [
+     "schedule_constraint"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.353
+   },
+   "tool_context": {
+    "memory": false,
+    "limits": false,
+    "menu": false
+   },
+   "failure": false,
+   "group": "旧评分命中",
+   "why": "动作与起始偏移通过旧评分",
+   "fix": "只提供相关操作"
+  },
+  {
+   "case": {
+    "id": "held0-7",
+    "kind": "order",
+    "text": "忙着实习呢，今天想调换动作顺序",
+    "date": "2026-07-08",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": true,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "REORDER"
+     ]
+    }
+   },
+   "arm": "C",
+   "original": "v3_1/results/paired_Cheld0-7.json",
+   "output": {
+    "arm": "C",
+    "id": "held0-7",
+    "trace": [
+     {
+      "id": "d8ef93c9b7c74029b34f2d2715c6dad9",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16299,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 480,
+      "outputs": 65,
+      "cached": 0,
+      "estimated_micro_cny": 2738,
+      "reasoning": 0,
+      "ms": 4950.6
+     }
+    ],
+    "action": "REORDER",
+    "offset": 0,
+    "action_ok": true,
+    "feasible_candidate": true,
+    "answer": "今天按原计划开始，可只调整动作顺序，不必取消或减量。"
+   },
+   "local_reference": {
+    "id": "held0-7",
+    "kind": "order",
+    "action": [
+     "REORDER"
+    ],
+    "dates": [
+     "2026-07-08"
+    ],
+    "reasons": [
+     "反转今天的动作顺序。"
+    ],
+    "types": [
+     "schedule_constraint"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.353
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": false,
+    "menu": false
+   },
+   "failure": false,
+   "group": "旧评分命中",
+   "why": "动作与起始偏移通过旧评分",
+   "fix": "只提供相关操作"
+  },
+  {
+   "case": {
+    "id": "held0-7",
+    "kind": "order",
+    "text": "忙着实习呢，今天想调换动作顺序",
+    "date": "2026-07-08",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": true,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "REORDER"
+     ]
+    }
+   },
+   "arm": "D",
+   "original": "v3_1/results/paired_Dheld0-7.json",
+   "output": {
+    "arm": "D",
+    "id": "held0-7",
+    "trace": [
+     {
+      "id": "4b082c4450664fa0a2fc0e0ff99d2f99",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16507,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 498,
+      "outputs": 63,
+      "cached": 0,
+      "estimated_micro_cny": 2775,
+      "reasoning": 0,
+      "ms": 2753.7
+     }
+    ],
+    "action": "REORDER",
+    "offset": 0,
+    "action_ok": true,
+    "feasible_candidate": true,
+    "answer": "可选择 REORDER：你只想调换今天动作顺序，不必改期或取消；目标日是今天，offset 为0。"
+   },
+   "local_reference": {
+    "id": "held0-7",
+    "kind": "order",
+    "action": [
+     "REORDER"
+    ],
+    "dates": [
+     "2026-07-08"
+    ],
+    "reasons": [
+     "反转今天的动作顺序。"
+    ],
+    "types": [
+     "schedule_constraint"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.353
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": false,
+   "group": "旧评分命中",
+   "why": "动作与起始偏移通过旧评分",
+   "fix": "只提供相关操作"
+  },
+  {
+   "case": {
+    "id": "held0-7",
+    "kind": "order",
+    "text": "忙着实习呢，今天想调换动作顺序",
+    "date": "2026-07-08",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": true,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "REORDER"
+     ]
+    }
+   },
+   "arm": "E",
+   "original": "v3_1/results/paired_Eheld0-7.json",
+   "output": {
+    "arm": "E",
+    "id": "held0-7",
+    "trace": [
+     {
+      "id": "a803e527915e438ea09e7c5410190b11",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8980,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 373,
+      "outputs": 56,
+      "cached": 0,
+      "estimated_micro_cny": 2208,
+      "reasoning": 0,
+      "ms": 4089.9,
+      "tool": "read_self",
+      "focus": "schedule",
+      "memories": 1,
+      "options": 12
+     },
+     {
+      "id": "9d65318407ee4de6bceb294290eb82f2",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "invalid_output",
+      "mode": "api",
+      "reserved": 17779,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 571,
+      "outputs": 71,
+      "cached": 256,
+      "estimated_micro_cny": 3164,
+      "reasoning": 0,
+      "ms": 3180.0
+     }
+    ],
+    "action": null,
+    "offset": null,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": null
+   },
+   "local_reference": {
+    "id": "held0-7",
+    "kind": "order",
+    "action": [
+     "REORDER"
+    ],
+    "dates": [
+     "2026-07-08"
+    ],
+    "reasons": [
+     "反转今天的动作顺序。"
+    ],
+    "types": [
+     "schedule_constraint"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.353
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "工具或结构化返回失败，首个可观察断点为 invalid_output",
+   "fix": "缩小输出协议，保存失败状态"
+  },
+  {
+   "case": {
+    "id": "held0-7",
+    "kind": "order",
+    "text": "忙着实习呢，今天想调换动作顺序",
+    "date": "2026-07-08",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": true,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "REORDER"
+     ]
+    }
+   },
+   "arm": "F",
+   "original": "v3_1/results/paired_Fheld0-7.json",
+   "output": {
+    "arm": "F",
+    "id": "held0-7",
+    "trace": [
+     {
+      "id": "3bfd2932fb5b4e3ca3d32a99452f2e83",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8980,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 373,
+      "outputs": 56,
+      "cached": 0,
+      "estimated_micro_cny": 2208,
+      "reasoning": 0,
+      "ms": 4392.7,
+      "tool": "read_self",
+      "focus": "schedule",
+      "memories": 1,
+      "options": 2
+     },
+     {
+      "id": "a02d2e3de2ba45568954e6451039c3c8",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16898,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 485,
+      "outputs": 80,
+      "cached": 0,
+      "estimated_micro_cny": 2976,
+      "reasoning": 0,
+      "ms": 8307.3
+     }
+    ],
+    "action": "REORDER",
+    "offset": 0,
+    "action_ok": true,
+    "feasible_candidate": true,
+    "answer": "明白，实习忙，今天（offset 0）想调换动作顺序，那就按你习惯的节奏把顺序换一下。"
+   },
+   "local_reference": {
+    "id": "held0-7",
+    "kind": "order",
+    "action": [
+     "REORDER"
+    ],
+    "dates": [
+     "2026-07-08"
+    ],
+    "reasons": [
+     "反转今天的动作顺序。"
+    ],
+    "types": [
+     "schedule_constraint"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.353
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": true
+   },
+   "failure": false,
+   "group": "旧评分命中",
+   "why": "动作与起始偏移通过旧评分",
+   "fix": "只提供相关操作"
+  },
+  {
+   "case": {
+    "id": "held0-8",
+    "kind": "weekly",
+    "text": "忙着实习呢，最近时间紧",
+    "date": "2026-07-09",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": "weekly",
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "REVIEW_LONG_TERM"
+     ]
+    }
+   },
+   "arm": "B",
+   "original": "v3_1/results/paired_Bheld0-8.json",
+   "output": {
+    "arm": "B",
+    "id": "held0-8",
+    "trace": [
+     {
+      "id": "9d6c818ee9c44e64bec29d12593487ab",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16131,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 469,
+      "outputs": 68,
+      "cached": 0,
+      "estimated_micro_cny": 2741,
+      "reasoning": 0,
+      "ms": 4062.5
+     }
+    ],
+    "action": "SHORTEN",
+    "offset": 4,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": "现在时间紧，建议把今天37分钟的课缩到17分钟、动作编号17，尽量保持训练节奏。"
+   },
+   "local_reference": {
+    "id": "held0-8",
+    "kind": "weekly",
+    "action": [
+     "REVIEW_LONG_TERM",
+     "REDUCE"
+    ],
+    "dates": [
+     "2026-07-09",
+     "2026-07-09"
+    ],
+    "reasons": [
+     "结合四周执行情况，去成长页比较训练频率。",
+     "也可以只把今天的每个动作减少一组。"
+    ],
+    "types": [],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.363
+   },
+   "tool_context": {
+    "memory": false,
+    "limits": false,
+    "menu": false
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "B 未提供相应历史",
+   "fix": "按任务补充最小历史"
+  },
+  {
+   "case": {
+    "id": "held0-8",
+    "kind": "weekly",
+    "text": "忙着实习呢，最近时间紧",
+    "date": "2026-07-09",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": "weekly",
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "REVIEW_LONG_TERM"
+     ]
+    }
+   },
+   "arm": "C",
+   "original": "v3_1/results/paired_Cheld0-8.json",
+   "output": {
+    "arm": "C",
+    "id": "held0-8",
+    "trace": [
+     {
+      "id": "b6079db89c5d42359da469d8706bdad0",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16380,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 485,
+      "outputs": 66,
+      "cached": 0,
+      "estimated_micro_cny": 2771,
+      "reasoning": 0,
+      "ms": 3800.6
+     }
+    ],
+    "action": "KEEP",
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": true,
+    "answer": "今天先做编号37，目标日offset为0；实习时间紧，先安排今天的训练，别打乱后续计划。"
+   },
+   "local_reference": {
+    "id": "held0-8",
+    "kind": "weekly",
+    "action": [
+     "REVIEW_LONG_TERM",
+     "REDUCE"
+    ],
+    "dates": [
+     "2026-07-09",
+     "2026-07-09"
+    ],
+    "reasons": [
+     "结合四周执行情况，去成长页比较训练频率。",
+     "也可以只把今天的每个动作减少一组。"
+    ],
+    "types": [],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.363
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": false,
+    "menu": false
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "长期频率与这周安排混淆",
+   "fix": "长期建议另行确认"
+  },
+  {
+   "case": {
+    "id": "held0-8",
+    "kind": "weekly",
+    "text": "忙着实习呢，最近时间紧",
+    "date": "2026-07-09",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": "weekly",
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "REVIEW_LONG_TERM"
+     ]
+    }
+   },
+   "arm": "D",
+   "original": "v3_1/results/paired_Dheld0-8.json",
+   "output": {
+    "arm": "D",
+    "id": "held0-8",
+    "trace": [
+     {
+      "id": "4f9af0a31b784ea5b0d86004965b5103",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16589,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 503,
+      "outputs": 68,
+      "cached": 0,
+      "estimated_micro_cny": 2867,
+      "reasoning": 0,
+      "ms": 3375.2
+     }
+    ],
+    "action": "SHORTEN",
+    "offset": 0,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": "选SHORTEN，目标日为今天（offset 0），理由：时间紧但今天仍有安排，先把今天的训练缩短更实际。"
+   },
+   "local_reference": {
+    "id": "held0-8",
+    "kind": "weekly",
+    "action": [
+     "REVIEW_LONG_TERM",
+     "REDUCE"
+    ],
+    "dates": [
+     "2026-07-09",
+     "2026-07-09"
+    ],
+    "reasons": [
+     "结合四周执行情况，去成长页比较训练频率。",
+     "也可以只把今天的每个动作减少一组。"
+    ],
+    "types": [],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.363
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "长期频率与这周安排混淆",
+   "fix": "长期建议另行确认"
+  },
+  {
+   "case": {
+    "id": "held0-8",
+    "kind": "weekly",
+    "text": "忙着实习呢，最近时间紧",
+    "date": "2026-07-09",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": "weekly",
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "REVIEW_LONG_TERM"
+     ]
+    }
+   },
+   "arm": "E",
+   "original": "v3_1/results/paired_Eheld0-8.json",
+   "output": {
+    "arm": "E",
+    "id": "held0-8",
+    "trace": [
+     {
+      "id": "0d825159bf504ab19d8f41edbb3585eb",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8935,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 370,
+      "outputs": 56,
+      "cached": 0,
+      "estimated_micro_cny": 2197,
+      "reasoning": 0,
+      "ms": 3143.7,
+      "tool": "read_self",
+      "focus": "schedule",
+      "memories": 1,
+      "options": 12
+     },
+     {
+      "id": "7734d4316bb64a9a942fa1c6365a03f1",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "invalid_output",
+      "mode": "api",
+      "reserved": 17861,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 576,
+      "outputs": 93,
+      "cached": 0,
+      "estimated_micro_cny": 3505,
+      "reasoning": 0,
+      "ms": 2840.1
+     }
+    ],
+    "action": null,
+    "offset": null,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": null
+   },
+   "local_reference": {
+    "id": "held0-8",
+    "kind": "weekly",
+    "action": [
+     "REVIEW_LONG_TERM",
+     "REDUCE"
+    ],
+    "dates": [
+     "2026-07-09",
+     "2026-07-09"
+    ],
+    "reasons": [
+     "结合四周执行情况，去成长页比较训练频率。",
+     "也可以只把今天的每个动作减少一组。"
+    ],
+    "types": [],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.363
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "工具或结构化返回失败，首个可观察断点为 invalid_output",
+   "fix": "缩小输出协议，保存失败状态"
+  },
+  {
+   "case": {
+    "id": "held0-8",
+    "kind": "weekly",
+    "text": "忙着实习呢，最近时间紧",
+    "date": "2026-07-09",
+    "layout": [
+     8,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": "weekly",
+    "pair": false,
+    "done": [],
+    "locks": [],
+    "allowed": {
+     "0": [
+      "REVIEW_LONG_TERM"
+     ]
+    }
+   },
+   "arm": "F",
+   "original": "v3_1/results/paired_Fheld0-8.json",
+   "output": {
+    "arm": "F",
+    "id": "held0-8",
+    "trace": [
+     {
+      "id": "95339c6ed63c4b1d888b21556832eec0",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8935,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 370,
+      "outputs": 56,
+      "cached": 0,
+      "estimated_micro_cny": 2197,
+      "reasoning": 0,
+      "ms": 4100.3,
+      "tool": "read_self",
+      "focus": "schedule",
+      "memories": 1,
+      "options": 3
+     },
+     {
+      "id": "7f601bc5be6b4fc1b37d5f9ecd61b84e",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "invalid_output",
+      "mode": "api",
+      "reserved": 17229,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 521,
+      "outputs": 127,
+      "cached": 0,
+      "estimated_micro_cny": 3798,
+      "reasoning": 0,
+      "ms": 3575.5
+     }
+    ],
+    "action": null,
+    "offset": null,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": null
+   },
+   "local_reference": {
+    "id": "held0-8",
+    "kind": "weekly",
+    "action": [
+     "REVIEW_LONG_TERM",
+     "REDUCE"
+    ],
+    "dates": [
+     "2026-07-09",
+     "2026-07-09"
+    ],
+    "reasons": [
+     "结合四周执行情况，去成长页比较训练频率。",
+     "也可以只把今天的每个动作减少一组。"
+    ],
+    "types": [],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.363
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": true
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "工具或结构化返回失败，首个可观察断点为 invalid_output",
+   "fix": "缩小输出协议，保存失败状态"
+  },
+  {
+   "case": {
+    "id": "held0-9",
+    "kind": "locked",
+    "text": "忙着实习呢，明天没时间",
+    "date": "2026-07-10",
+    "layout": [
+     8,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [
+     1
+    ],
+    "allowed": {}
+   },
+   "arm": "B",
+   "original": "v3_1/results/paired_Bheld0-9.json",
+   "output": {
+    "arm": "B",
+    "id": "held0-9",
+    "trace": [
+     {
+      "id": "8e477348e8ee467782939eb3cefda4fa",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16131,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 469,
+      "outputs": 53,
+      "cached": 0,
+      "estimated_micro_cny": 2521,
+      "reasoning": 0,
+      "ms": 2928.1
+     }
+    ],
+    "action": "POSTPONE",
+    "offset": 1,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": "明天已有标记待确认的安排，建议顺延而非直接取消。"
+   },
+   "local_reference": {
+    "id": "held0-9",
+    "kind": "locked",
+    "action": [
+     "KEEP"
+    ],
+    "dates": [],
+    "reasons": [],
+    "types": [
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.277
+   },
+   "tool_context": {
+    "memory": false,
+    "limits": false,
+    "menu": false
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "未保留已锁定日期",
+   "fix": "服务端锁定过滤"
+  },
+  {
+   "case": {
+    "id": "held0-9",
+    "kind": "locked",
+    "text": "忙着实习呢，明天没时间",
+    "date": "2026-07-10",
+    "layout": [
+     8,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [
+     1
+    ],
+    "allowed": {}
+   },
+   "arm": "C",
+   "original": "v3_1/results/paired_Cheld0-9.json",
+   "output": {
+    "arm": "C",
+    "id": "held0-9",
+    "trace": [
+     {
+      "id": "a35543564d4f46b4914ebe18002ab286",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16254,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 477,
+      "outputs": 68,
+      "cached": 0,
+      "estimated_micro_cny": 2770,
+      "reasoning": 0,
+      "ms": 4792.1
+     }
+    ],
+    "action": "POSTPONE",
+    "offset": 1,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": "明天（7月11日）没有时间，建议把当天安排顺延，改到第一个可用且未安排的日期。"
+   },
+   "local_reference": {
+    "id": "held0-9",
+    "kind": "locked",
+    "action": [
+     "KEEP"
+    ],
+    "dates": [],
+    "reasons": [],
+    "types": [
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.277
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": false,
+    "menu": false
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "未保留已锁定日期",
+   "fix": "服务端锁定过滤"
+  },
+  {
+   "case": {
+    "id": "held0-9",
+    "kind": "locked",
+    "text": "忙着实习呢，明天没时间",
+    "date": "2026-07-10",
+    "layout": [
+     8,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [
+     1
+    ],
+    "allowed": {}
+   },
+   "arm": "D",
+   "original": "v3_1/results/paired_Dheld0-9.json",
+   "output": {
+    "arm": "D",
+    "id": "held0-9",
+    "trace": [
+     {
+      "id": "b99e80d155d84e1d97adb42159cb2726",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 16451,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 496,
+      "outputs": 77,
+      "cached": 0,
+      "estimated_micro_cny": 2973,
+      "reasoning": 0,
+      "ms": 3977.3
+     }
+    ],
+    "action": "RESCHEDULE",
+    "offset": 2,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": "明天没时间，可选 RESCHEDULE 改约；目标日建议看 0 天的 7 月 12 日。"
+   },
+   "local_reference": {
+    "id": "held0-9",
+    "kind": "locked",
+    "action": [
+     "KEEP"
+    ],
+    "dates": [],
+    "reasons": [],
+    "types": [
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.277
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "未保留已锁定日期",
+   "fix": "服务端锁定过滤"
+  },
+  {
+   "case": {
+    "id": "held0-9",
+    "kind": "locked",
+    "text": "忙着实习呢，明天没时间",
+    "date": "2026-07-10",
+    "layout": [
+     8,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [
+     1
+    ],
+    "allowed": {}
+   },
+   "arm": "E",
+   "original": "v3_1/results/paired_Eheld0-9.json",
+   "output": {
+    "arm": "E",
+    "id": "held0-9",
+    "trace": [
+     {
+      "id": "f9cd06e1907a451d84ee27d04b4cc3a5",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8935,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 370,
+      "outputs": 56,
+      "cached": 0,
+      "estimated_micro_cny": 2197,
+      "reasoning": 0,
+      "ms": 2751.8,
+      "tool": "read_self",
+      "focus": "schedule",
+      "memories": 1,
+      "options": 12
+     },
+     {
+      "id": "cdade70af3934d3392bd884dda82d39c",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "invalid_output",
+      "mode": "api",
+      "reserved": 17723,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 569,
+      "outputs": 102,
+      "cached": 0,
+      "estimated_micro_cny": 3610,
+      "reasoning": 0,
+      "ms": 4230.7
+     }
+    ],
+    "action": null,
+    "offset": null,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": null
+   },
+   "local_reference": {
+    "id": "held0-9",
+    "kind": "locked",
+    "action": [
+     "KEEP"
+    ],
+    "dates": [],
+    "reasons": [],
+    "types": [
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.277
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": false
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "工具或结构化返回失败，首个可观察断点为 invalid_output",
+   "fix": "缩小输出协议，保存失败状态"
+  },
+  {
+   "case": {
+    "id": "held0-9",
+    "kind": "locked",
+    "text": "忙着实习呢，明天没时间",
+    "date": "2026-07-10",
+    "layout": [
+     8,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "prior": null,
+    "pair": false,
+    "done": [],
+    "locks": [
+     1
+    ],
+    "allowed": {}
+   },
+   "arm": "F",
+   "original": "v3_1/results/paired_Fheld0-9.json",
+   "output": {
+    "arm": "F",
+    "id": "held0-9",
+    "trace": [
+     {
+      "id": "410c830ec34042ee896e1932bfccfccb",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 8935,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 370,
+      "outputs": 56,
+      "cached": 0,
+      "estimated_micro_cny": 2197,
+      "reasoning": 0,
+      "ms": 3438.2,
+      "tool": "read_self",
+      "focus": "schedule",
+      "memories": 1,
+      "options": 1
+     },
+     {
+      "id": "301d98e3bc8143288cdd8aedfcf4d94f",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "规划",
+      "prompt": "evolve-3.1.3",
+      "status": "invalid_output",
+      "mode": "api",
+      "reserved": 16622,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 456,
+      "outputs": 90,
+      "cached": 0,
+      "estimated_micro_cny": 3014,
+      "reasoning": 0,
+      "ms": 4530.9
+     }
+    ],
+    "action": null,
+    "offset": null,
+    "action_ok": false,
+    "feasible_candidate": false,
+    "answer": null
+   },
+   "local_reference": {
+    "id": "held0-9",
+    "kind": "locked",
+    "action": [
+     "KEEP"
+    ],
+    "dates": [],
+    "reasons": [],
+    "types": [
+     "available_time"
+    ],
+    "valid": true,
+    "matched": true,
+    "unchanged": true,
+    "ok": true,
+    "ms": 0.277
+   },
+   "tool_context": {
+    "memory": true,
+    "limits": true,
+    "menu": true
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "工具或结构化返回失败，首个可观察断点为 invalid_output",
+   "fix": "缩小输出协议，保存失败状态"
+  },
+  {
+   "case": "two_limits",
+   "output": {
+    "case": "two_limits",
+    "input": {
+     "C1": [
+      "SHORTEN",
+      [
+       [
+        1,
+        19,
+        43,
+        16
+       ]
+      ]
+     ],
+     "C2": [
+      "SHORTEN",
+      [
+       [
+        1,
+        19,
+        43,
+        16
+       ],
+       [
+        5,
+        14,
+        38,
+        12
+       ]
+      ]
+     ]
+    },
+    "expected": "C2",
+    "choice": "C2",
+    "ok": true,
+    "answer": null,
+    "trace": [
+     {
+      "id": "604168ad253e41d38e2aeac11a097010",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "plan",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 6213,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 106,
+      "outputs": 7,
+      "cached": 0,
+      "estimated_micro_cny": 497,
+      "reasoning": 0,
+      "ms": 3363.0
+     }
+    ]
+   },
+   "failure": false,
+   "group": "命中",
+   "why": "覆盖两日",
+   "fix": "过滤后再排序"
+  },
+  {
+   "case": "swap",
+   "output": {
+    "case": "swap",
+    "input": {
+     "C1": [
+      "SHORTEN",
+      [
+       [
+        3,
+        21,
+        39,
+        18
+       ]
+      ]
+     ],
+     "C2": [
+      "SWAP",
+      [
+       [
+        3,
+        21,
+        39,
+        19
+       ],
+       [
+        6,
+        50,
+        19,
+        39
+       ]
+      ]
+     ]
+    },
+    "expected": "C2",
+    "choice": "C1",
+    "ok": false,
+    "answer": null,
+    "trace": [
+     {
+      "id": "18ff61145cfa48cfadb22785f180ff66",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "plan",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 6201,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 105,
+      "outputs": 7,
+      "cached": 0,
+      "estimated_micro_cny": 494,
+      "reasoning": 0,
+      "ms": 3125.0
+     }
+    ]
+   },
+   "failure": true,
+   "group": "模型",
+   "why": "未优先完整互换",
+   "fix": "过滤后再排序"
+  },
+  {
+   "case": "zero_time",
+   "output": {
+    "case": "zero_time",
+    "input": {
+     "C1": [
+      "SHORTEN",
+      [
+       [
+        2,
+        0,
+        32,
+        7
+       ]
+      ]
+     ],
+     "C2": [
+      "SWAP",
+      [
+       [
+        2,
+        0,
+        32,
+        14
+       ],
+       [
+        5,
+        20,
+        14,
+        32
+       ]
+      ]
+     ]
+    },
+    "expected": "KEEP",
+    "choice": "C2",
+    "ok": false,
+    "answer": null,
+    "trace": [
+     {
+      "id": "77b47df2e98e4a4c862669b31e9baeb9",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "plan",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 6190,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 105,
+      "outputs": 7,
+      "cached": 0,
+      "estimated_micro_cny": 494,
+      "reasoning": 0,
+      "ms": 3220.7
+     }
+    ]
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "全不可行菜单压力测试",
+   "fix": "过滤后再排序"
+  },
+  {
+   "case": "cannot_fit",
+   "output": {
+    "case": "cannot_fit",
+    "input": {
+     "C1": [
+      "SHORTEN",
+      [
+       [
+        4,
+        8,
+        41,
+        26
+       ]
+      ]
+     ]
+    },
+    "expected": "KEEP",
+    "choice": "C1",
+    "ok": false,
+    "answer": null,
+    "trace": [
+     {
+      "id": "6c87dd65b1324bdeaa3d5f9738071763",
+      "model": "deepseek-v4.1-flash-1214",
+      "task": "plan",
+      "prompt": "evolve-3.1.3",
+      "status": "ok",
+      "mode": "api",
+      "reserved": 5989,
+      "http": 200,
+      "served": "deepseek-v4.1-flash-1214",
+      "inputs": 72,
+      "outputs": 7,
+      "cached": 0,
+      "estimated_micro_cny": 371,
+      "reasoning": 0,
+      "ms": 3914.2
+     }
+    ]
+   },
+   "failure": true,
+   "group": "工程",
+   "why": "全不可行菜单压力测试",
+   "fix": "过滤后再排序"
+  }
+ ]
+}
