@@ -123,13 +123,16 @@ export default function Capture({voice,old,initial,close,allowAuto}: Props) {
     catch (e) { setError(errorMessage(e,'操作失败，请稍后重试。')) }
     finally { locked.current = false; setBusy(false) }
   }
-  function preview(note: boolean) {
+  const [conflict,setConflict]=useState<Preview['conflict']>()
+  function preview(note: boolean, resolution?:import('../api').Resolution) {
+    setConflict(undefined)
     if (!text.trim()) return setError('先写一句想记住的事吧。')
     void run(async () => {
       noteMode.current=note
       persist(text)
       const source = !original ? 'text' : original === text ? 'voice' : 'voice_edited'
-      const result = await evolveApi.preview(text.trim(), source, replaceId, note, flow.current, Math.min(86400000, Math.max(0, Date.now() - opened.current)))
+      const result = await evolveApi.preview(text.trim(), source, replaceId, note, flow.current, Math.min(86400000, Math.max(0, Date.now() - opened.current)),resolution)
+      if(result.conflict)setConflict(result.conflict)
       if (result.questions.length) setError(result.questions.join(' '))
       else setDraft(result)
     })
@@ -218,7 +221,16 @@ export default function Capture({voice,old,initial,close,allowAuto}: Props) {
       {recovery && <Text className='ev-hint'>已恢复本机草稿，请核对后再保存。{noteMode.current?'上次选择了只作随记。':''}</Text>}
       {audio && <Button onClick={()=>void transcribe(audio,++generation.current)}>重试转写本段录音</Button>}
       <Textarea className='ev-field' maxlength={800} value={text} disabled={busy}
-        placeholder='今天做了什么，或者有什么感受？' onInput={e => edit(e.detail.value)} />
+        placeholder='今天做了什么，或者有什么感受？' onInput={e => {setConflict(undefined);edit(e.detail.value)}} />
+      {conflict && <View className='ev-item'>
+        {conflict.rows.map(row=><View key={row.id}>
+          <Text className='ev-hint'>{row.label}</Text>
+          <Button disabled={busy} onClick={()=>preview(false,{action:'append',target:row.id,version:conflict.version})}>把本次输入作为追加组</Button>
+          <Button disabled={busy} onClick={()=>preview(false,{action:'correct',target:row.id,version:conflict.version})}>用本次输入替换这条的全部组</Button>
+        </View>)}
+        <Button disabled={busy} onClick={()=>preview(false,{action:'separate',version:conflict.version})}>这是另一次训练</Button>
+        <Button disabled={busy} onClick={()=>{setConflict(undefined);setError('')}}>取消保存</Button>
+      </View>}
       <View className='ev-row'>
         <Button disabled={busy} onClick={start}>语音输入</Button>
         {!replaceId && <Button disabled={busy} onClick={() => preview(!noteMode.current)}>{noteMode.current?'改作训练记录':'只作随记'}</Button>}

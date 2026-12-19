@@ -444,7 +444,7 @@ async def preview(db, uid, body):
     from app.evolve import memory
 
     info = None
-    if not body.as_note and not body.replace_id:
+    if not body.as_note and not body.replace_id and not body.resolution:
         info = await infer(db, uid, "理解记录", body.text)
     draft = await memory.preview(
         db, uid, body, model_hint=info["output"] if info else None

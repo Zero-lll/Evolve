@@ -15,7 +15,9 @@ type Fragment = {
 }
 
 type Assistant = {mode:string;model?:string;output?:{answer:string;choice:string|null;intent:string;events:string[]}}
+export type Resolution = {action:'append'|'correct'|'separate';target?:string;version:string}
 export type Preview = {
+  conflict?:{version:string;rows:Array<{id:string;label:string}>}
   assistant?:Assistant
   events: Fragment[]
   questions: string[]
@@ -113,8 +115,8 @@ export const evolveApi = {
     '/evolve/transcribe', { method: 'POST', contentType: 'audio/wav', data: wav, timeout: 30000 }
   ),
   voiceStart: (flow: string) => apiRequest<void>('/evolve/voice-start', {method: 'POST',data: {flow}}),
-  preview: (text: string, source: Source = 'text', replaceId?: string, asNote = false, flow?: string, duration?: number) => apiRequest<Preview>(
-    '/evolve/preview', { timeout:75000, method: 'POST', data: { text, source, replace_id: replaceId, as_note: asNote, ...(flow ? {flow, duration_ms: duration} : {}) } }
+  preview: (text: string, source: Source = 'text', replaceId?: string, asNote = false, flow?: string, duration?: number, resolution?:Resolution) => apiRequest<Preview>(
+    '/evolve/preview', { timeout:75000, method: 'POST', data: { text, source, resolution, replace_id: replaceId, as_note: asNote, ...(flow ? {flow, duration_ms: duration} : {}) } }
   ),
   decide: (id: string, version: number, action: 'confirm' | 'reject', autoAdjust=false) =>
     apiRequest<{ status: 'applied' | 'rejected'; memory_ids?: string[]; adjustment?: {day:string;source:string}; adjustment_skipped?:string }>(

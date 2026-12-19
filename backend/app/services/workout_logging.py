@@ -42,7 +42,7 @@ async def validate_owned_exercises(db, user_id, exercise_ids):
     return {row.id: row for row in rows}
 
 
-async def stage_manual_session(db: AsyncSession, user_id: str, body: WorkoutSessionCreate):
+async def stage_manual_session(db: AsyncSession, user_id: str, body: WorkoutSessionCreate, *, session_key: str | None = None):
     """Shared validation and staging. The caller owns the transaction."""
     await lock_training_user(db, user_id)
     catalog = await validate_owned_exercises(db, user_id, {item.exercise_id for item in body.exercises})
@@ -69,6 +69,8 @@ async def stage_manual_session(db: AsyncSession, user_id: str, body: WorkoutSess
         started_at=now,
         completed_at=now,
     )
+    if session_key:
+        session.id = session_key
     db.add(session)
     await db.flush()
 

@@ -178,6 +178,8 @@ class SessionExerciseCreate(BaseModel):
 
 
 class WorkoutSessionCreate(BaseModel):
+    client_request_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{8,80}$")
+    separate_session: bool = False
     trained_at: date
     plan_id: str | None = None
     duration_min: int | None = None

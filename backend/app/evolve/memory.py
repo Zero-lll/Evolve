@@ -11,6 +11,7 @@ from fastapi import HTTPException
 from sqlalchemy import or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.evolve import reconcile
 from app.evolve.events import track
 from app.evolve.extraction import extract
 from app.evolve.inference import embed
@@ -208,6 +209,24 @@ async def preview(db: AsyncSession, uid, body, *, model_hint=None):
             errors = []
     if old and (len(events) != 1 or events[0]["topic"] != old.value_data["topic"]):
         errors.append("纠正时请只提供一条同类型记录。")
+    conflict = None
+    workouts = [e for e in events if e["topic"] == "workout"]
+    if body.resolution and (old or len(workouts) != 1 or len(events) != 1):
+        raise HTTPException(409, "请单独核对一个动作。")
+    if not old:
+        for workout in workouts:
+            matches = await reconcile.matches(db, uid, workout)
+            if body.resolution:
+                decision = body.resolution.model_dump()
+                target = reconcile.check(matches, decision)
+                if decision["action"] == "correct":
+                    old = await reconcile.owner(db, uid, target.id)
+                workout["resolution"] = decision
+                workout["slot"] = old.memory_key if old else "workout:" + str(uuid4())
+            elif matches:
+                if len(workouts) == 1 and len(events) == 1:
+                    conflict = reconcile.choices(matches)
+                errors.append("当天已有相同动作，请单独核对这次训练。")
     slots = set()
     for item in events:
         topic = item["topic"]
@@ -262,7 +281,7 @@ async def preview(db: AsyncSession, uid, body, *, model_hint=None):
             item["replaces"] = previous.id
             # Expose the replaced value only in this owner's preview, never in a new memory.
             item["previous_text"] = previous.value_data["evidence"]
-        if await _duplicates(db, uid, item, previous):
+        if await _duplicates(db, uid, item, previous) and not item.get("resolution"):
             errors.append("历史中已有相同的记录，请核对。")
         item["valid_until"] = expiry(item).isoformat() if expiry(item) else None
     # Multiple movements on the same day become a single manual workout.
@@ -277,6 +296,7 @@ async def preview(db: AsyncSession, uid, body, *, model_hint=None):
                     item["operation"] = "MERGE"
     response = {
         "events": events,
+        "conflict": conflict,
         "questions": list(dict.fromkeys(errors)),
         "proposal_id": None,
     }
@@ -352,7 +372,7 @@ async def _retire(db, uid, row, status, replacement=None):
                 .where(
                     WorkoutSession.user_id == uid,
                     WorkoutSession.id == data["session_id"],
-                    WorkoutSession.plan_id.is_(None),
+                    WorkoutSession.status == "completed",
                     SessionExercise.id == data["session_exercise_id"],
                 )
                 .with_for_update()
@@ -371,10 +391,13 @@ async def _retire(db, uid, row, status, replacement=None):
             exercise.exercise_id, exercise.exercise_name = current.id, current.name_zh
             for key, value in classification_snapshot(current).items():
                 setattr(exercise, key, value)
-            exercise.target_sets = f["sets"]
+            if not session.plan_id:
+                exercise.target_sets = f["sets"]
+            if data.get("independent"):
+                replacement["independent"] = True
             exercise.sets_data = [x.model_dump() for x in actual_sets(f)]
             replacement.update(session_id=session.id, session_exercise_id=exercise.id)
-        else:
+        elif not data.get("independent"):
             await db.delete(exercise)
         await db.flush()
         if not await db.scalar(
@@ -500,7 +523,14 @@ async def decide(db, uid, pid, body):
                 await _retire(db, uid, previous, "deleted")
                 removed.append(previous.id)
                 continue
-            if await _duplicates(db, uid, item, previous):
+            duplicate = await _duplicates(db, uid, item, previous)
+            if item.get("resolution"):
+                await reconcile.apply(db, uid, item)
+            elif duplicate or (
+                item["topic"] == "workout"
+                and not previous
+                and await reconcile.matches(db, uid, item)
+            ):
                 raise HTTPException(409, "历史记录已变化，请重新预览。")
             if previous:
                 await _retire(db, uid, previous, "superseded", item)

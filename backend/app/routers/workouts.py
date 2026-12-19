@@ -516,7 +516,9 @@ async def log_session(
     current_user: User = Depends(get_billed_user),
     db: AsyncSession = Depends(get_db),
 ):
-    session = await stage_manual_session(db, current_user.id, body)
+    from app.evolve.reconcile import log_once
+
+    session = await log_once(db, current_user.id, body, stage_manual_session)
     await db.commit()
     return await build_session_detail(db, session)
 
