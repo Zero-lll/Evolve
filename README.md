@@ -10,6 +10,19 @@
 
 [页面验收](docs/v3_1/07_product_acceptance.md) · [多日规划](docs/v3_1/03_planning_agent.md) · [独立评测](docs/v3_1/04_dynamic_planning_evaluation.md) · [DeepSeek 接入状态](docs/v3_1/01_commercial_model_selection.md)
 
+### V3.1 商业模型实测
+
+通过 CloseAI Asia 发起 202 次真实推理请求，全部使用合成数据。两个 DeepSeek Flash 版本各测相同的 20 题。
+
+| 版本 | 事件提取 F1 | 工具调用成功 | 时间字段匹配 | 中位耗时 |
+|---|---:|---:|---:|---:|
+| 1214 | 55.7% | 20/20 | 18/20 | 6.11 秒 |
+| 1017 | 69.0% | 19/20 | 14/20 | 6.80 秒 |
+
+在另外 10 个规划场景中，1214 直接选择动作与日期命中 3 个，从本地候选中选择命中 2 个。后者有 5 个输出未通过解析或校验。当前保留服务端约束检查和用户确认。小样本结果仅供开发参考。
+
+[原始实验汇总](experiments/v3_1/results/commercial.json) · [费用与延迟](docs/v3_1/06_cost_and_latency.md) · [错误分析](docs/v3_1/05_badcase_iterations.md)
+
 **V3.0 · 今天的反馈，明天的安排**　说一句「明天要加班，只有 20 分钟」，查看精简前后的动作和时间。接受后只调整当天，也可以撤销。长期总计划另行确认。
 
 [本机体验](docs/v3/01_product_definition.md) · [七天回放](docs/v3/week.html) · [计划引擎](docs/v3/05_adaptive_planning.md) · [架构](docs/v3/06_agent_architecture.md) · [个人试用](docs/v3/09_personal_trial.md) · [验收与限制](docs/v3/07_evaluation_results.md)
