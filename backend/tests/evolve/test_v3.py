@@ -79,6 +79,8 @@ async def test_limit_and_retract(client, account, db_session):
     ).status_code == 200
     await capture(client, "刚才说错了，我明天有时间，可以正常练。")
     s = await week(client)
+    assert s["tomorrow"]["minutes"] <= 30 and s["tomorrow"]["restore"]
+    s = (await client.post(ROOT + "/rolling", json=request(s, "undo", 1))).json()
     assert s["tomorrow"]["minutes"] == 37 and not s["tomorrow"]["override"]
     _, headers = await seed(db_session)
     assert (

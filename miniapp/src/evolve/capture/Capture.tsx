@@ -124,6 +124,7 @@ export default function Capture({voice,old,initial,close}: Props) {
       {phase === 'listening' && <Button className='ev-primary' onClick={() => recording.current?.finish()}>说好了</Button>}
       <Button onClick={cancelVoice}>改用打字</Button>
     </View> : draft ? <>
+      {draft.assistant && <Text className='ev-hint'>{draft.assistant.output?'DeepSeek · '+draft.assistant.output.answer:'本地规则 · 模型未参与'}</Text>}
       {draft.events.map((x,i) => <View key={i} className='ev-item'>
         <Text className='ev-hint'>{x.date} · {x.fields.verbatim ? '随记' : labels[x.topic]}{x.ttl_days ? ' · 有效 ' + x.ttl_days + ' 天' : ''}</Text>
         <Text>{detail(x)}</Text>

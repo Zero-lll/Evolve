@@ -14,7 +14,9 @@ type Fragment = {
   replaces?: string
 }
 
+type Assistant = {mode:string;model?:string;output?:{answer:string;choice:string|null;intent:string;events:string[]}}
 export type Preview = {
+  assistant?:Assistant
   events: Fragment[]
   questions: string[]
   proposal_id: string | null
@@ -35,6 +37,7 @@ export type Memory = Fragment & {
 }
 
 export type Advice = {
+  assistant?:Assistant
   journal: Array<{ id: string; type: string; date: string; text: string }>
   reply: string
   evidence: Array<{ memory_id: string; text: string; date: string; topic: string }>
@@ -79,15 +82,18 @@ type Daily = {
   proposal:{action:string;reason:string;items:ExerciseLine[]}
 }
 export type Roll = {
+  assistant?: Assistant
+  candidates:Array<{id:string;day:string;action_type:string;reason:string;affected_dates:string[];original_plan:Record<string,ExerciseLine[]>;proposed_plan:Record<string,ExerciseLine[]>}>
   revision:string; week:Daily[]; tomorrow:Daily; next_training:Daily|null; muted:boolean; trial:boolean
   blocked:boolean; follow:string|null; preferred:string|null; weekly:number|null
   history:Array<{id:string;date:string;days:string[];at:string;reason:string;valid:boolean;executed:boolean;undoable:boolean;before:Record<string,ExerciseLine[]>;after:Record<string,ExerciseLine[]>}>
 }
 export const evolveApi = {
+  weeklySummary:()=>apiRequest<Assistant>('/evolve/weekly/summary',{method:'POST',timeout:75000}),
   rolling: () => apiRequest<Roll>('/evolve/rolling'),
   seen: (day:string) => apiRequest('/evolve/trial/seen',{method:'POST',query:{day}}),
   trial: () => apiRequest<Record<string,unknown>>('/evolve/trial'),
-  change: (data:{day:string;action:string;target?:string;limit?:number;revision:string;request_id:string}) =>
+  change: (data:{day:string;action:string;candidate_id?:string;target?:string;limit?:number;revision:string;request_id:string}) =>
     apiRequest<Roll>('/evolve/rolling',{method:'POST',data}),
   learn: (action:string,kind?:string,version?:string,choice?:string) =>
     apiRequest<{ok:boolean}>('/evolve/learning',{method:'POST',data:{action,kind:kind?.startsWith('swap_')?'swap':kind,version,choice,movement:kind?.startsWith('swap_')?kind:undefined}}),
@@ -101,12 +107,12 @@ export const evolveApi = {
   ),
   voiceStart: (flow: string) => apiRequest<void>('/evolve/voice-start', {method: 'POST',data: {flow}}),
   preview: (text: string, source: Source = 'text', replaceId?: string, asNote = false, flow?: string, duration?: number) => apiRequest<Preview>(
-    '/evolve/preview', { method: 'POST', data: { text, source, replace_id: replaceId, as_note: asNote, ...(flow ? {flow, duration_ms: duration} : {}) } }
+    '/evolve/preview', { timeout:75000, method: 'POST', data: { text, source, replace_id: replaceId, as_note: asNote, ...(flow ? {flow, duration_ms: duration} : {}) } }
   ),
   decide: (id: string, version: number, action: 'confirm' | 'reject') =>
     apiRequest<{ status: 'applied' | 'rejected'; memory_ids?: string[] }>(
       '/evolve/preview/' + encodeURIComponent(id) + '/decision',
-      { method: 'POST', data: { action, expected_version: version } }
+      { timeout:75000, method: 'POST', data: { action, expected_version: version } }
     ),
   memories: (offset = 0, includeExpired = false) => apiRequest<Memory[]>(
     '/evolve/memories', { query: { offset, include_expired: includeExpired } }
@@ -116,7 +122,7 @@ export const evolveApi = {
     { method: 'DELETE', query: { version: memory.version } }
   ),
   coach: (question: string, propose = false, ref?: Advice['history'][number]) => apiRequest<Advice>(
-    '/evolve/coach', { method: 'POST', data: {
+    '/evolve/coach', { timeout:75000, method: 'POST', data: {
       question, propose, reference_session_id: ref?.session_id, reference_exercise_id: ref?.exercise_id
     } }
   )

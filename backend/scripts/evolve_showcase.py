@@ -143,6 +143,9 @@ async def start(name: str, request: Request, response: Response):
         raise HTTPException(403)
     async with gate, AsyncSessionLocal() as db:
         uid = await create(db, name)
+        if os.getenv("EVOLVE_MODE")=="integrated_llm":
+            from app.evolve.agent31 import enrolled
+            enrolled.add(uid)
     response.headers["Cache-Control"] = "no-store"
     return {"access": create_access_token(uid), "refresh": create_refresh_token(uid)}
 

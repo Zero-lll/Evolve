@@ -10,6 +10,7 @@ export function Review({about = false}: {about?: boolean}) {
   const [info, setInfo] = useState<Insights>()
   const [status, setStatus] = useState('')
   const [retry, setRetry] = useState(0)
+  const [summary,setSummary]=useState('')
   const [busy, setBusy] = useState(false)
   const [view, setView] = useState<'weekly'|'timeline'>('weekly')
   const [keep,setKeep] = useState<number[]>([])
@@ -64,6 +65,8 @@ export function Review({about = false}: {about?: boolean}) {
       <Button className={view==='timeline'?'chosen':''} onClick={()=>setView('timeline')}>成长时间线</Button>
     </View>
     {view==='weekly' ? <View className='ev-item ev-review'>
+      <Button className='ev-link' disabled={busy} onClick={async()=>{setBusy(true);try{const r=await evolveApi.weeklySummary();setSummary(r.output?'DeepSeek · '+r.output.answer:'本地复盘 · 请查看下方四周记录')}catch{setSummary('暂时无法生成复盘')}finally{setBusy(false)}}}>听听教练怎么说</Button>
+      {summary && <Text className='ev-line'>{summary}</Text>}
       <Text className='ev-hint'>{data.start} 至 {data.through} · 最近四个完整周</Text>
       {data.sample===0 ? <Text>这四周还没有已完成的训练。随时可以从一笔记录开始。</Text> : <>
         <Text className='ev-heading'>平均每周 {data.average} 练</Text>

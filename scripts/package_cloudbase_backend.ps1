@@ -203,6 +203,8 @@ $excludedFilePatterns = @(
     "evolve_showcase.py",
     ".env",
     ".env.*",
+    "*.env",
+    "*.sqlite*",
     "*.pyc",
     "*.pyo",
     "*.log",

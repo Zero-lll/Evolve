@@ -86,9 +86,7 @@ class Budget(Ledger):
 
 def fee(price, inp, out, cache=0):
     # price in original currency per million, scale includes FX and platform multiplier.
-    a, b, c, scale = map(
-        lambda k: D(str(price[k])), ("input", "output", "cache", "scale")
-    )
+    a, b, c, scale = (D(str(price[k])) for k in ("input", "output", "cache", "scale"))
     if min(a, b, scale) <= 0 or c < 0 or not 0 <= cache <= inp or out < 0:
         raise ValueError()
     return int(
@@ -99,6 +97,8 @@ def fee(price, inp, out, cache=0):
 
 
 def settings_for(model):
+    if model not in {"deepseek-v4.1-flash", "deepseek-v4.1-flash-1214"}:
+        raise ValueError()
     env = config()
     if (
         env.get("EVOLVE_CLOSEAI_BASE_URL") != BASE
@@ -127,19 +127,19 @@ async def chat(
     plain=False,
     transport=None,
 ):
-    meta = dict(
-        id=None,
-        model=model,
-        task=task,
-        prompt=PROMPT,
-        status="disabled",
-        mode="mock" if transport else "api",
-    )
+    meta = {
+        "id": None,
+        "model": model,
+        "task": task,
+        "prompt": PROMPT,
+        "status": "disabled",
+        "mode": "mock" if transport else "api",
+    }
     trace.append(meta)
     t = time.monotonic()
     try:
         env, price, ledger = settings_for(model)
-        payload = dict(model=model, messages=messages, max_tokens=limit)
+        payload = {"model": model, "messages": messages, "max_tokens": limit}
         if tools:
             payload["tools"] = tools
             payload["tool_choice"] = "required"
@@ -209,7 +209,7 @@ async def chat(
         ledger.settle(rid, inp, out, estimate, "usage")
         msg = data["choices"][0]["message"]
         if not isinstance(msg, dict):
-            raise ValueError()
+            raise TypeError()
         meta["status"] = "ok"
         return msg
     except (TimeoutError, httpx.TimeoutException):

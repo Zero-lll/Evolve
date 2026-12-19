@@ -35,6 +35,7 @@ export function Coach({state, refresh}: {state: Dashboard; refresh: () => Promis
     {advice && <View className='ev-item'>
       <Text className='ev-heading'>{question}</Text>
       <Text>{advice.reply}</Text>
+      <Text className='ev-hint'>{advice.assistant?.output?'DeepSeek · 只读建议':'本地规则'}</Text>
       {advice.reflection && <Text className='ev-hint'>待验证 · {advice.reflection.text}</Text>}
       {advice.action === 'suggest' && !state.pending &&
         <Button className='ev-primary' disabled={busy} onClick={() => ask(question,true)}>预览计划调整</Button>}

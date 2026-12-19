@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
 from app.deps import get_current_user
-from app.evolve import inference, memory, rolling
+from app.evolve import agent31, inference, memory, rolling
 from app.evolve.coach import coach
 from app.evolve.dashboard import read_dashboard
 from app.evolve.events import track
@@ -41,12 +41,17 @@ DB = Annotated[AsyncSession, Depends(get_db)]
 
 @router.post("/preview")
 async def preview(body: Capture, user: Account, db: DB):
-    return await memory.preview(db, user.id, body)
+    return await agent31.preview(db, user.id, body)
 
 
 @router.post("/preview/{pid}/decision")
 async def decide(pid: str, body: Decision, user: Account, db: DB):
-    return await memory.decide(db, user.id, pid, body)
+    result = await memory.decide(db, user.id, pid, body)
+    if body.action == "confirm":
+        await agent31.confirmed(db, user.id, pid)
+    else:
+        agent31.prompts.pop((user.id, pid), None)
+    return result
 
 
 @router.get("/memories")
@@ -81,7 +86,7 @@ async def erase(mid: str, version: int, user: Account, db: DB):
 @router.post("/coach")
 async def ask(body: Question, user: Account, db: DB):
     try:
-        return await coach(
+        result = await coach(
             db,
             user.id,
             body.question,
@@ -89,6 +94,17 @@ async def ask(body: Question, user: Account, db: DB):
             reference_session_id=body.reference_session_id,
             reference_exercise_id=body.reference_exercise_id,
         )
+        if (
+            not body.propose
+            and result["action"] not in ("safe_stop", "refuse")
+            and not result.get("proposal")
+        ):
+            info = await agent31.infer(db, user.id, "教练", body.question)
+            if info:
+                result["assistant"] = info
+                if info["output"]:
+                    result["reply"] = info["output"]["answer"]
+        return result
     except PlanProposalError as exc:
         raise HTTPException(exc.status_code, exc.message) from exc
 
@@ -162,12 +178,29 @@ async def weekly(body: WeeklyRequest, user: Account, db: DB):
 
 @router.get("/rolling")
 async def week(user: Account, db: DB):
-    return await rolling.schedule(db, user.id)
+    return agent31.attach(user.id, await rolling.schedule(db, user.id))
+
+
+@router.post("/weekly/summary")
+async def summarize_week(user: Account, db: DB):
+    return await agent31.infer(
+        db, user.id, "复盘", "结合过去四周实际训练记录，给出一句周复盘。"
+    ) or {"mode": "local_rules"}
 
 
 @router.post("/rolling")
 async def change_day(body: rolling.Change, user: Account, db: DB):
-    return await rolling.apply(db, user.id, body)
+    result = await rolling.apply(db, user.id, body)
+    if agent31.enabled(user.id):
+        prev = agent31.latest.get(user.id)
+        agent31.log(
+            {
+                "state": "confirmed",
+                "action": body.action,
+                "trace": prev[1]["trace"] if prev and prev[0] == body.revision else [],
+            }
+        )
+    return result
 
 
 @router.post("/trial/seen")

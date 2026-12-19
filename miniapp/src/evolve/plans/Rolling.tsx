@@ -22,19 +22,24 @@ export function Rolling({data,initial,update,record,growth}:{
   const [trial,showTrial]=useState(false)
   const d=data.week[index]
   const proposal=d.proposal
+  const all=data.candidates||[]
+  const choice=data.assistant?.output?.choice
+  const options=all.filter(x=>x.day===d.date).sort((a,b)=>Number(b.id===choice)-Number(a.id===choice))
+  const primary=all.find(x=>x.id===choice)||all.find(x=>x.action_type!=='REVIEW_LONG_TERM')
+  useEffect(()=>{if(primary)pick(data.week.findIndex(x=>x.date===primary.day))},[data.revision])
   useEffect(()=>{
     if(data.trial && (data.follow || proposal.action!=='keep')) void evolveApi.seen(d.date).catch(()=>undefined)
   },[d.date,data.revision])
   async function change(action:string,target?:string,limit?:number) {
     if(pending) return
-    if(['move','swap','replace','rest','short','reverse','undo'].includes(action)) {
-      const result=await Taro.showModal({title:'确认这次临时调整？',content:d.date+(target?' → '+target:'')+'，总计划保持不变。'})
+    if(['candidate','move','swap','replace','rest','short','reverse','undo'].includes(action)) {
+      const result=await Taro.showModal({title:'确认这次临时调整？',content:action==='candidate'?(options.find(x=>x.id===target)?.reason||d.date)+' 总计划不变。':d.date+(target?' → '+target:'')+'，总计划保持不变。'})
       if(!result.confirm) return
     }
     setPending(true)
     hint('')
     try {
-      const result=await evolveApi.change({day:d.date,action,target,limit,revision:data.revision,request_id:Date.now()+'_'+Math.random().toString(36).slice(2)})
+      const result=await evolveApi.change({day:d.date,action,...(action==='candidate'?{candidate_id:target}:{target}),limit,revision:data.revision,request_id:Date.now()+'_'+Math.random().toString(36).slice(2)})
       update(result)
       toggle(false)
       start(action==='start')
@@ -56,7 +61,7 @@ export function Rolling({data,initial,update,record,growth}:{
   return <>
     <View className='ev-days ev-dates'>{data.week.map((x,i)=>
       <Button key={x.date} className={i===index?'kept':''} onClick={()=>{pick(i);toggle(false);start(false);hint('')}}>
-        {i===0?'今天':i===1?'明天':x.date.slice(8)}<Text>{x.done?'完成':x.locked?'锁定':x.proposal.action!=='keep'?'待定':x.override?'已调':x.items.length?'训练':'休息'}</Text>
+        {i===0?'今天':i===1?'明天':x.date.slice(8)}<Text>{x.done?'完成':x.locked?'锁定':x.proposal.action!=='keep'||all.some(c=>c.day===x.date&&c.action_type!=='REVIEW_LONG_TERM')?'待定':x.override?'已调':x.items.length?'训练':'休息'}</Text>
       </Button>)}</View>
     <View className='ev-item'>
       <Text className='ev-hint'>{d.date} · {d.done?'已有完成记录':d.override?'已确认调整':'原计划'} {data.preferred?' · '+data.preferred:''}</Text>
@@ -65,10 +70,20 @@ export function Rolling({data,initial,update,record,growth}:{
       {d.why && <Text className='ev-hint'>{d.why} · 原安排 {lines(d.base)}</Text>}
       {data.blocked && <Text className='ev-warning'>请先核对训练限制和近期反馈，暂不开始或调整训练。</Text>}
       {d.cap!=null && <Text className='ev-hint'>可用时间 {d.cap} 分钟</Text>}
+      {data.assistant?.output && <Text className='ev-line'>DeepSeek · {data.assistant.output.answer}</Text>}
+      {options.length>0 && <Text className='ev-hint'>{choice?'已通过本地约束检查':'本地规划 · 等你确认'}</Text>}
+      {options.filter(x=>x.action_type!=='REVIEW_LONG_TERM' && (x.action_type!=='ASK'||x.reason!==proposal.reason)).map(x=><View className='ev-item' key={x.id}>
+        <Text className='ev-line'>{x.id===choice?'推荐 · ':''}{x.reason}</Text>
+        {x.action_type==='RESTORE'?button('确认恢复调整前的安排','undo'):['ASK','PROGRESS'].includes(x.action_type)?
+          <Button className='ev-link' onClick={()=>record('')}>补充记录</Button>:<>
+          {x.affected_dates.map(k=><Text className='ev-hint' key={k}>{k.slice(5)} · {lines(x.original_plan[k])} → {lines(x.proposed_plan[k])}</Text>)}
+          {button(({POSTPONE:'确认延期',SWAP:'确认交换',RESCHEDULE:'确认多日重排',REORDER:'确认换序',SUBSTITUTE:'确认替换'} as Record<string,string>)[x.action_type]||'接受这次调整','candidate',x.id)}
+        </>}
+      </View>)}
       {proposal.action!=='keep' && <>
         <Text className='ev-line'>{proposal.reason}</Text>
         {d.sources.map((s,i)=><Text key={i} className='ev-hint'>依据 · {s}</Text>)}
-        {proposal.action!=='ask' && <>
+        {proposal.action!=='ask' && !options.some(x=>['REST','SHORTEN','REDUCE'].includes(x.action_type)) && <>
           <Text className='ev-heading'>建议 · {d.estimate?d.estimate+' 分钟':'休息'}</Text>
           <Text>{lines(proposal.items)}</Text>
           <Button disabled={pending} className='ev-primary' onClick={()=>change('accept')}>接受这次调整</Button>

@@ -9,7 +9,7 @@ from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 
-from app.evolve import memory, patterns
+from app.evolve import candidates, memory, patterns
 from app.evolve.daily import duration, fit, recommend
 from app.evolve.feedback import latest_feedback
 from app.evolve.state import project, summarize
@@ -26,6 +26,7 @@ TYPE = "evolve_day_v3"
 class Change(BaseModel):
     model_config = ConfigDict(extra="forbid")
     action: Literal[
+        "candidate",
         "accept",
         "keep",
         "rest",
@@ -45,6 +46,7 @@ class Change(BaseModel):
         "start",
         "trial",
     ]
+    candidate_id: str | None = Field(None, pattern="^[a-f0-9]{20}$")
     day: date
     target: date | None = None
     limit: int | None = Field(None, ge=5, le=180)
@@ -173,6 +175,22 @@ async def schedule(db, uid):
     review = await patterns.review(db, uid)
     events, state = summarize(rows, today, review, l1, actual)
     log = await records(db, uid)
+    missing = {
+        v for p in log for v in p.payload_data.get("evidence", []) if v not in ids
+    }
+    replaced = (
+        set(
+            await db.scalars(
+                select(AgentMemory.id).where(
+                    AgentMemory.user_id == uid,
+                    AgentMemory.id.in_(missing),
+                    AgentMemory.status == "superseded",
+                )
+            )
+        )
+        if missing
+        else set()
+    )
     revoked = {p.payload_data.get("undo") for p in log}
     locks = set()
     active = {}
@@ -197,7 +215,8 @@ async def schedule(db, uid):
         if a == "unlock":
             locks.discard(k)
         changes = v.get("changes", {})
-        valid = p.id not in revoked and set(v["evidence"]) <= ids
+        stale = not set(v["evidence"]) <= ids
+        valid = p.id not in revoked and set(v["evidence"]) <= (ids | replaced)
         if valid:
             for key, items in changes.items():
                 active[key] = (items, p.id, v["reason"])
@@ -214,6 +233,8 @@ async def schedule(db, uid):
                     "reason": v["reason"],
                     "evidence": v["evidence"],
                     "valid": valid,
+                    "stale": stale,
+                    "kind": v.get("kind"),
                     "executed": any(z in actual and changes[z] for z in changes),
                     "confirmed": True,
                 }
@@ -260,6 +281,10 @@ async def schedule(db, uid):
             and not days[z]["locked"]
             for z in h["days"]
         )
+    for d in days.values():
+        d["restore"] = any(
+            h["undoable"] and h["stale"] and h["id"] == d["override"] for h in history
+        )
     follow = None
     if not muted and str(today) not in dismiss:
         for e in events:
@@ -304,7 +329,7 @@ async def schedule(db, uid):
         [uid, basis, today, blocked, sorted(ids), actual, [x.id for x in log], pref]
     )
     week = list(days.values())
-    return {
+    result = {
         "revision": version,
         "basis": basis,
         "today": str(today),
@@ -322,6 +347,8 @@ async def schedule(db, uid):
         "preferred": pref,
         "weekly": review["suggested"],
     }
+    result["candidates"] = candidates.build(result, validate, digest)
+    return result
 
 
 async def apply(db, uid, body):
@@ -377,7 +404,23 @@ async def apply(db, uid, body):
 
         if settings.EVOLVE_SYNTHETIC or uid.startswith("evolve-smoke-"):
             raise HTTPException(403, "模拟账号不能加入个人试用")
-    if a == "accept":
+    kind = None
+    if a == "candidate":
+        chosen = next(
+            (
+                x
+                for x in snap["candidates"]
+                if x["day"] == k and x["id"] == body.candidate_id
+            ),
+            None,
+        )
+        if not chosen or chosen["original_plan"] == chosen["proposed_plan"]:
+            raise HTTPException(409, "候选已失效或需要先补充信息。")
+        changes = chosen["proposed_plan"]
+        kind = chosen["action_type"]
+        reason = chosen["reason"]
+        proof = chosen["evidence_ids"]
+    elif a == "accept":
         if d["proposal"]["action"] not in ("short", "rest"):
             raise HTTPException(409, "没有待确认的方案")
         changes[k] = d["proposal"]["items"]
@@ -444,6 +487,7 @@ async def apply(db, uid, body):
         payload_data={
             "action": a,
             "day": k,
+            "kind": kind,
             "changes": changes,
             "before": {x: days[x]["items"] for x in changes},
             "reason": reason,
