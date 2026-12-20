@@ -20,16 +20,18 @@ footer{justify-content:start;font-size:14px}p{font-size:14px;color:#b8cfbf}a{col
 <body><main>
 <header><strong>Evolve<b>.</b></strong><span>练完随手记　·　原声《晚霞》</span></header>
 <section>
-<video controls playsinline preload="metadata" poster="cover.jpg" src="evolve.mp4" aria-label="练完随手记 H5 操作短片，含中文画面说明"></video>
+<video controls playsinline preload="metadata" poster="voice.jpg" src="voice-first.mp4" aria-label="练完随手记语音与 H5 操作短片，含中文画面说明"></video>
 <button id="start" hidden>▶　播放原声短片</button></section>
 <footer aria-label="章节">
-<button data-time="0">00:00　选曲与换画</button>
-<button data-time="7.2">00:07　教练与记忆</button>
-<button data-time="16.3">00:16　调期与撤回</button>
-<button data-time="31.8">00:32　记一笔</button>
-<button data-time="42.5">00:43　加练与复盘</button>
+<button data-time="0">00:00　按住说一句</button>
+<button data-time="19.2">00:19　打字记录</button>
+<button data-time="24.3">00:24　选曲与换画</button>
+<button data-time="31.4">00:31　教练与记忆</button>
+<button data-time="40.5">00:41　调期与撤回</button>
+<button data-time="56">00:56　记录卧推</button>
+<button data-time="66.7">01:07　加练与复盘</button>
 </footer>
-<p>H5 体验版实录 · 合成日记与本地规则 · <a href="https://github.com/Zero-lll/Evolve#操作演示">回到 GitHub 项目</a></p>
+<p>微信端模拟演示（合成语音、本地转写）与 H5 体验版实录（合成日记、本地规则） · <a href="https://github.com/Zero-lll/Evolve#操作演示">回到 GitHub 项目</a></p>
 </main><script>
 const video=document.querySelector('video'),start=document.querySelector('#start');
 function play(){video.play().catch(()=>{if(video.paused)start.hidden=false})}
