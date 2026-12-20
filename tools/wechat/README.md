@@ -1,0 +1,45 @@
+# 微信体验版构建与验证
+
+[返回项目首页](../../README.md) · [发布检查](../../docs/wechat-release/README.md) · [早期构建记录](../../docs/v4_0/wechat-build.md)
+
+## 重建
+
+在仓库根目录使用 PowerShell、Python 3.13 和 Node 24。以下步骤只生成本地文件。首次使用时运行 `py -3.13 -m venv .venv`。所有环境参数、模型和产物留在本地。客户端只需小程序 AppID 与 HTTPS 服务根地址，AppSecret 和模型密钥只配置在服务端。
+
+```powershell
+.venv/Scripts/python.exe -m pip install imageio-ffmpeg
+New-Item -ItemType Directory -Force .venv/py4
+Copy-Item services/coach/package*.json .venv/py4/
+npm ci --prefix .venv/py4
+.venv/Scripts/python.exe tools/wechat/package_coach.py
+.venv/Scripts/python.exe -m zipfile -e .venv/ev4/bundle.zip .venv/verify41/evolve-v4
+node --test tests/wechat/*.test.js
+.venv/Scripts/python.exe tests/wechat/test_planning.py
+```
+
+先解压刚生成的教练包再跑测试。缺少解压目录会跳过打包测试，检查输出应为 26 项 Node 通过、0 项跳过，另有 14 项 Python 通过。
+
+## 客户端
+
+在当前终端设置好自己的环境变量，再运行以下命令。用微信开发者工具导入生成的 `.venv/wx-phone`。构建会覆盖该目录，业务修改请在 [apps/wechat](../../apps/wechat) 中完成。
+
+```powershell
+.venv/Scripts/python.exe tools/wechat/build_client.py $env:EV_APPID $env:EV_HTTPS_ORIGIN
+```
+
+## 语音服务
+
+准备中文识别模型目录 `.venv/models/sherpa-onnx-paraformer-zh-small-2024-03-09`，其中须有 `model.int8.onnx` 与 `tokens.txt`。云函数使用 Linux x64 依赖，打包结果在 `.venv/asr9/asr.zip`。
+
+```powershell
+New-Item -ItemType Directory -Force .venv/asr9,.venv/asrCodec
+Copy-Item services/speech/package*.json .venv/asr9/
+Copy-Item services/speech/codec/package*.json .venv/asrCodec/
+npm ci --prefix .venv/asr9 --os=linux --cpu=x64
+npm ci --prefix .venv/asrCodec
+.venv/Scripts/python.exe tools/wechat/package_speech.py
+```
+
+## 兼容性
+
+旧版构建和测试命令保留在 [deploy/phone](../../deploy/phone)。云端路径仍使用 `/evolve-v4` 和原语音接口。不要因为源码目录变化重建数据库或更换用户标识。

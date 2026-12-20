@@ -19,7 +19,7 @@ from app.services.workout_queries import sets_metrics
 
 
 async def journal_entries(db, uid, fact, question, day):
-    """Look up current records in RepLoop itself, even when no memory was captured."""
+    """Look up current records in Evolve itself, even when no memory was captured."""
     if fact == "weight":
         query = select(WeightLog).where(
             WeightLog.user_id == uid, WeightLog.recorded_at <= now()

@@ -60,10 +60,14 @@
   <image class="artline" src="/media/lilies.jpg" mode="aspectFill"/>
   <view class="large">回到你的训练日记</view>
   <view class="hint">微信日记按账号独立保存。待同步的文字会暂存在本机，同一账号登录后自动重试。</view>
+  <view class="hint">微信登录会由服务器验证身份。仅填写愿意保存在云端的运动记录。训练、体重和睡眠信息用于回顾、学习规律与调整计划。待同步的文字会留在本机，退出后仍保留，确认同步后清除。可在「记忆 → 隐私与数据」管理。</view>
+  <button class="inline" bindtap="openPolicy">查看微信隐私保护指引</button>
+  <checkbox-group bindchange="privateConsent"><label class="hint"><checkbox value="journal" color="#29493d"/>我已阅读并同意上述处理，开启私人日记</label></checkbox-group>
   <button class="primary" bindtap="wechat">微信登录个人日记</button><view class="hint">原私人空间单独保存。新微信日记可在「教练」绑定项目主人的 AI 权限。</view><input password placeholder="私人访问码" bindinput="key" confirm-type="done" bindconfirm="login"/><button class="minor" bindtap="login">进入私人空间</button><button class="minor" bindtap="cancelLogin">返回访客演示</button>
  </block>
  <block wx:elif="{{page==='记忆'}}">
   <block wx:if="{{guest}}"><view class="hint">示例数据仅在本次演示中使用，完全关闭小程序后重置。</view><view class="row"><button class="inline" bindtap="resetDemo">重置演示</button><button class="inline" bindtap="privateLogin">私人空间 ›</button></view></block><button wx:else class="minor" bindtap="logout">退出私人空间，返回访客演示</button>
+  <button class="minor" data-to="隐私与数据" bindtap="go">隐私与数据</button>
   <input placeholder="查找动作、偏好或感受" bindinput="search"/>
   <view wx:if="{{queued && !guest}}" class="item">本机有 {{queued}} 项待同步
    <button class="inline" bindtap="retryBox">重新同步</button><button class="inline" bindtap="inspectBox">核对内容</button>
@@ -71,6 +75,19 @@
   <view class="hint" wx:if="{{!notes.length}}">还没有匹配的记忆。</view>
   <view class="item" wx:for="{{notes}}" wx:key="id"><view class="hint">{{item.day}}　{{item.extra?'额外加练':kinds[item.kind]}}</view>{{item.text}}<view><button class="inline" data-id="{{item.id}}" bindtap="write">修改</button><button class="inline warn" data-id="{{item.id}}" bindtap="remove">删除</button></view></view>
   <button class="primary" bindtap="write">记一笔</button><button wx:if="{{!guest}}" class="minor" bindtap="refresh">从云端刷新</button>
+ </block>
+ <block wx:elif="{{page==='隐私与数据'}}">
+  <view class="item">语音与文字</view>
+  <view class="hint">首页按住录音，松手后自动转写并保存。编辑页录音需确认才转写。音频和微信临时登录凭证交给 Evolve 腾讯云服务进行身份验证和语音识别。录音不写入日记。识别失败时可在当前页面重试，离开前请处理好临时录音。</view>
+  <button class="minor" bindtap="micSettings">管理录音权限</button>
+  <view class="item">日记和设备</view>
+  <view class="hint">访客日记仅在内存中。个人日记按账号保存在腾讯云，供跨设备同步、查找记忆、对照训练目标和调整计划使用。可逐条修改或删除。待同步操作含明文，保存在本机，退出后仍可能保留。暂不建议在共用设备登录。</view>
+  <view class="item">教练建议</view>
+  <view class="hint">默认使用规则。已获得权限并主动开启个人 AI 后，请求调期或复盘时才会通过 CloseAI 将匿名候选菜单或四周训练天数发送到 DeepSeek。可在教练页关闭。记录原文、录音、账号和实际重量不发给模型。调整需你确认。</view>
+  <button class="minor" bindtap="openPolicy">微信隐私保护指引</button>
+  <button class="minor" open-type="feedback">反馈问题</button>
+  <button wx:if="{{!guest && queued}}" class="minor" bindtap="clearQueue">丢弃本机待同步操作（{{queued}}）</button>
+  <button wx:if="{{!guest}}" class="minor warn" bindtap="eraseDiary">清空当前云端日记</button>
  </block>
  <block wx:elif="{{page==='成长'}}">
   <view class="large">最近四个完整周</view><view class="item" wx:for="{{weeks}}" wx:key="index">前 {{4-index}} 周　　 {{item}} 天</view>
@@ -85,7 +102,7 @@
  </block>
  <block wx:elif="{{page==='教练'}}">
   <view wx:if="{{guest}}" class="hint">访客演示 · 本地规则建议　试试调整今天的安排，看看过去四周的记录如何影响建议。演示不会调用付费模型。</view>
-  <block wx:elif="{{owner}}"><view class="row">个人 AI · DeepSeek<switch color="#29493d" checked="{{enabled}}" bindchange="consent"/></view>
+  <block wx:elif="{{owner && modelAvailable}}"><view class="row">个人 AI · DeepSeek<switch color="#29493d" checked="{{enabled}}" bindchange="consent"/></view>
   <view class="hint">开启后，仅在你请求建议或复盘时，经 CloseAI 发送脱敏的调期、精简选项或四周训练天数。记录原话、录音和身份不会发给模型。关闭后使用云端规则。</view></block>
   <block wx:if="{{!guest}}">
    <view class="hint">依据你的云端日记 · 最近四周</view>
@@ -105,7 +122,7 @@
   <view wx:if="{{advice}}">{{advice}}</view><button class="minor" wx:if="{{proposal}}" bindtap="accept">采用这次调整</button>
   <button class="minor" wx:if="{{undo}}" bindtap="revert">撤回上次调整</button>
   <button class="minor" data-to="总计划" bindtap="go">查看总计划</button>
-  <block wx:if="{{!guest && !owner}}">
+  <block wx:if="{{!guest && !owner && modelAvailable}}">
    <view class="hint">当前由云端规则提供建议。项目主人可以绑定一个微信使用 DeepSeek。</view>
    <input password placeholder="原私人访问码" bindinput="access"/>
    <button class="minor" bindtap="link">绑定个人 AI 权限</button>

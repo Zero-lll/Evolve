@@ -168,6 +168,7 @@ module.exports={
  },
  beginRecording(){
    if(this.data.page!==(this.quick?'首页':'记一笔')||this.micActive||this.hidden)return
+   if(this.prepareMic&&!this.prepareMic()){this.held=false;return}
    this.releaseAudio()
    this.setData({typing:false,voiceState:'starting',keyboard:0})
    wx.hideKeyboard()

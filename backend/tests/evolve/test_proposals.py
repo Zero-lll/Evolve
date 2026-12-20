@@ -83,7 +83,7 @@ async def test_decision_survives_unrelated_notes(client, account):
     assert not (await ask(client, "下一练卧推怎么调整", True))["proposal"]
 
 
-async def test_completed_reploop_feedback_is_rechecked(client, account, db_session):
+async def test_completed_training_feedback_is_rechecked(client, account, db_session):
     session = WorkoutSession(
         user_id=account,
         trained_at=training_today(),

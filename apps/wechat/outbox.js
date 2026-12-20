@@ -3,6 +3,7 @@ const same=(a,b)=>a===b||!!a&&!!b&&['id','day','kind','text','extra'].every(k=>a
 const nextId=()=>Date.now()*1000+Math.floor(Math.random()*1000)
 const opId=()=>String(nextId())+'-'+Math.random().toString(36).slice(2)
 function reconcile(j,op){
+ if((j.generation||'')!==(op.generation||''))throw 409
  const current=j.entries.find(x=>x.id===op.id)
  if((j.acks||[]).includes(op.key)||same(current,op.after))return null
  if(!same(current,op.before))throw 409
@@ -41,7 +42,7 @@ const methods={
   if(op&&!same(after,op.after))throw 409
   if(!op&&same(this.j.entries.find(x=>x.id===id),after))return
   if(!op){
-   op={key:opId(),id,before,after,base:this.rev}
+   op={key:opId(),id,before,after,base:this.rev,generation:this.j.generation||''}
    this.storeQueue([...this.queue,op])
   }
   await this.deliver(op)

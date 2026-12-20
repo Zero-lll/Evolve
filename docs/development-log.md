@@ -1,12 +1,16 @@
 # Evolve · 本地开发与设计评审
 
+## V4.1.1 练完随手记
+
+[微信授权、清空保护和发布进度](wechat-release/README.md) · [新目录和构建命令](../tools/wechat/README.md)
+
 2026-12-18 · 基线 [RepLoop 7d2315c](https://github.com/ZeHleven/RepLoop/tree/7d2315ca6f3ee61b0ab7204d1c37d697abafc372)。原项目版权归 ZeHleven，MIT 及第三方声明随仓库保留。项目在原有训练模型、权限、Agent 和提案执行器上增量开发。第五稿首页已接入 Taro，当前以本地验证为主。
 
 ## V4.1.0 · 微信语音、弱网同步与行为学习
 
 微信端增加录音超时恢复、分账号待同步队列与同条记录冲突保护。云端把加练和补组分开统计，结合近期明确的时间限制和已采纳调整的执行结果生成七天建议。部署沿用现有数据库与身份映射。
 
-[验收与未决项](../deploy/phone/V4.1.md) · [架构变更和发布条件](v4_1/release.md)
+[验收与未决项](../docs/v4_1/acceptance.md) · [架构变更和发布条件](v4_1/release.md)
 
 ## 2026-12-20 · V4.0.2 微信云端体验版
 

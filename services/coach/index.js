@@ -57,9 +57,11 @@ async function model(who,row,action,input){
 }
 async function handle(req){
  if(req.action==='wechat')return login(req.ticket)
+ const modelAvailable=env.EV_MODEL_DISABLED!=='1'&&!!env.MODEL_KEY
  const who=identity(req)
  if(!who)return reply(401)
  if(req.action==='link'){
+   if(!modelAvailable)return reply(403)
    if(who==='owner'||typeof req.access!=='string'||sha(req.access)!==env.PHONE_HASH)return reply(400,{error:'access'})
    const result=await sync(who,'link')
    return result.entitled?reply(200,result):reply(409,{error:'linked'})
@@ -68,8 +70,25 @@ async function handle(req){
  const owner=row.entitled===true
  const today=new Date(Date.now()+28800000).toISOString().slice(0,10)
  const action=req.action
- if(action==='load')return reply(200,{scope:sign('outbox:'+who).slice(0,32),journal:row.journal,enabled:row.enabled,rev:row.rev,owner})
+ if(action==='load')return reply(200,{scope:sign('outbox:'+who).slice(0,32),journal:row.journal,enabled:row.enabled&&modelAvailable,rev:row.rev,owner,modelAvailable})
  if(req.rev!==row.rev)return reply(409)
+ if(action==='eraseDiary'){
+   if(req.confirm!==true)return reply(400)
+   let rev=row.rev
+   if(row.enabled){
+     const off=await sync(who,'consent',rev,false)
+     if(!off)return reply(409)
+     rev=off.rev
+   }
+   const empty={entries:[],plan:{},generation:crypto.randomBytes(16).toString('hex')}
+   const cleared=await sync(who,'save',rev,empty)
+   return cleared?reply(200,{cleared:true,rev:cleared.rev}):reply(409)
+ }
+ if(action==='save'){
+   const generation=row.journal?.generation||''
+   if((req.generation??'')!==generation||(req.journal?.generation??'')!==generation)return reply(409)
+ }
+ if(action==='consent'&&req.enabled&&!modelAvailable)return reply(403)
  if(action==='save'||action==='consent'){
    if(action==='consent'&&(!owner||typeof req.enabled!=='boolean'))return reply(403)
    if(action==='save'&&Buffer.byteLength(JSON.stringify(req.journal||{}))>450000)return reply(413)
@@ -87,7 +106,7 @@ async function handle(req){
  if(!weekly&&!result.preferred)return reply(200,{reason:result.reason})
  let choice=weekly?'TOTAL':result.preferred
  let source='规则'
- if(row.enabled&&owner){
+ if(row.enabled&&owner&&modelAvailable){
    const selected=await model(who,row,action,weekly?result.weeks:result.menu)
    if(!selected.choice){
      source='模型未返回可用结果，使用规则'

@@ -23,11 +23,11 @@ CloudBase 的 evolve-v4 代码已更新，沿用原数据库、身份映射和�
 
 两轮线上合成测试检查了账号隔离、回读、旧版本 409、无资格开启 AI 返回 403、额外加练排除、偏好与睡眠查询、跨日重排和多日互换。两轮共四个合成账号均已清理。公开音频样本经 8 / 16 / 44.1 / 48 kHz 四种配置解码，均得到 89,784 个有限值采样点。未新增商业模型调用。
 
-本地共 20 项 Node、14 项 Python 通过。商业模型响应和额度在打包测试中模拟。按 [构建说明](README.md#重建) 准备依赖后在仓库根目录执行以下命令。缺少解压目录时打包测试会跳过。
+本地共 20 项 Node、14 项 Python 通过。商业模型响应和额度在打包测试中模拟。按 [构建说明](../../tools/wechat/README.md#重建) 准备依赖后在仓库根目录执行以下命令。缺少解压目录时打包测试会跳过。
 
 ```powershell
-.venv/Scripts/python.exe deploy/phone/package_v4.py
+.venv/Scripts/python.exe tools/wechat/package_coach.py
 .venv/Scripts/python.exe -m zipfile -e .venv/ev4/bundle.zip .venv/verify41/evolve-v4
-node --test deploy/phone/test.js deploy/phone/*.test.js
-.venv/Scripts/python.exe deploy/phone/test_v4.py
+node --test tests/wechat/*.test.js
+.venv/Scripts/python.exe tests/wechat/test_planning.py
 ```

@@ -37,7 +37,7 @@ async def test_scoped_followup_and_forgetting(client, account, db_session):
     assert not (await client.post(ROOT + "/coach", json=query)).json()["history"]
 
 
-async def test_existing_reploop_journals_dashboard_and_privacy(client, account, db_session):
+async def test_existing_training_journals_dashboard_and_privacy(client, account, db_session):
     from app.models.meal import MealItem, MealLog
 
     day = training_today() - timedelta(days=1)

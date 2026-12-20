@@ -5,7 +5,7 @@ const tracks=['afterglow','tide','spring','meadow','summer-night']
 const address='__PHONE_ORIGIN__/evolve-v4'
 const toast=title=>wx.showToast({title,icon:'none',duration:2600})
 Page({
- ...voice,...require('./outbox').methods,
+ ...voice,...require('./privacy'),...require('./outbox').methods,
  data:{voiceState:'',clipReady:false,keyboard:0,seconds:0,typing:false,page:'Evolve',art:'lilies',ready:false,busy:false,enabled:false,playing:false,kinds:['已完成','未完成','随记'],limits:['按历史记录判断','今天没时间','只有 10 分钟','只有 15 分钟','只有 20 分钟','只有 25 分钟','只有 30 分钟'],limit:0},
  onLoad(){
   this.networkListener=r=>{
@@ -19,6 +19,7 @@ Page({
   this.demo()
  },
  demo(){
+  this.audioConsent=false;this.authorizing=false;this.setData({agreed:false,pendingDay:'',editing:0,day:''})
   this.box=null;this.queue=[];this.recheck=false;this.editBase=null;this.original='';this.adjustment=null;this.setData({queued:0,unsaved:'',savedNote:null})
   this.dropQuick()
   this.code='';this.token='';this.access=''
@@ -39,12 +40,12 @@ Page({
  },
  privateLogin(){
   this.stop()
-  this.setData({page:'私人空间',ready:false})
+  this.setData({page:'私人空间',agreed:false,ready:false})
  },
  cancelLogin(){
   if(this.data.busy)return
   this.code='';this.token='';this.access=''
-  this.setData({page:'首页',ready:true})
+  this.setData({page:'首页',agreed:false,ready:true})
   this.play(Number(wx.getStorageSync('music')||0))
  },
  resetDemo(){
@@ -100,12 +101,14 @@ Page({
   if(this.rev!==r.rev)this.setData({proposal:null,advice:'',review:''})
   this.bindBox(r.scope)
   this.rev=r.rev;this.j={plan:{},entries:[],...r.journal}
-  this.setData({owner:r.owner,enabled:r.enabled,ready:true,guest:false,lines:[],history:[],answer:''})
+  this.setData({modelAvailable:r.modelAvailable!==false,owner:r.owner,enabled:r.enabled,ready:true,guest:false,lines:[],history:[],answer:''})
   this.render()
  },
- login(){if(this.data.busy)return;this.token='';if(!this.code)return toast('请输入私人访问码')
+ login(){this.authorizeJournal(()=>this.enterPrivate())},
+ enterPrivate(){if(this.data.busy)return;this.token='';if(!this.code)return toast('请输入私人访问码')
   this.run(async()=>{await this.load();this.back();this.play(Number(wx.getStorageSync('music')||0));await this.flush()})},
- wechat(){
+ wechat(){this.authorizeJournal(()=>this.enterWechat())},
+ enterWechat(){
   this.run(async()=>{
    this.code='';this.token='';this.access=''
    const result=await new Promise((resolve,reject)=>wx.login({success:resolve,fail:reject}))
@@ -134,7 +137,13 @@ Page({
    if(r.confirm)this.run(()=>this.save({learnFrom:date(),adjustments:[],undoFeedback:false}))
   }})
  },
- logout(){if(!this.data.busy){this.stop();this.demo()}},
+ logout(){
+  if(this.data.busy)return
+  if(!this.data.queued){this.stop();this.demo();return}
+  wx.showModal({title:'还有待同步文字',content:'退出后，文字仍在本机，重新登录时会重试。共用设备请先同步，或在隐私与数据中丢弃。',confirmText:'保留退出',cancelText:'返回',success:r=>{
+   if(r.confirm&&!this.data.busy){this.stop();this.demo()}
+  }})
+ },
  refresh(){if(this.data.guest){this.render();if(!this.audio)this.play(Number(wx.getStorageSync('music')||0));return}
   this.run(async()=>{await this.load();if(!this.data.voiceError)await this.flush();if(!this.audio)this.play(Number(wx.getStorageSync('music')||0))})},
  render(){
@@ -151,7 +160,7 @@ Page({
   const journal={...this.j,...patch}
   if(this.data.guest){this.j=journal;this.rev++;this.render();this.setData({proposal:null,advice:'',review:''});if(!quiet)toast('已更新本次演示');return}
   let r
-  try{r=await this.request('save',{journal})}
+  try{r=await this.request('save',{journal,generation:this.j.generation||''})}
   catch(e){
    if(![0,503,504].includes(e)||patch.entries)throw e
    const rev=this.rev
@@ -243,7 +252,7 @@ Page({
     this.setData({proposal:null,advice:''})
     const r=await this.request('plan',{text})
     this.setData({reason:r.reason,advice:!r.changes?r.reason:''})
-    if(!r.changes){if(r.source)toast('保留当前安排');return}
+    if(!r.changes){if(r.source)this.setData({advice:r.source+' · '+r.reason});return}
     if(r.today!==date())return toast('请按北京时间刷新计划')
     const plan={...this.j.plan}
     for(const day of Object.keys(r.changes)){

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evolve · 微信上线填报助手</title>
+<style>
+body{font:16px/1.75 system-ui,sans-serif;color:#203831;max-width:740px;margin:auto;padding:40px 6% 90px}
+header{display:flex;align-items:center;gap:20px}img{border-radius:25%}h1{font-size:24px;margin:0}h2{margin:36px 0 12px;border-top:1px solid #dfe8e3;padding-top:18px;font-size:20px}small{color:#577068}a{color:#20614b}label{display:block;padding:6px 0;font-weight:600}textarea{box-sizing:border-box;width:100%;padding:12px;line-height:1.65;font-size:16px;color:#203831;border:1px solid #bdd0c8;border-radius:8px;background:white}button{float:right;border:0;border-radius:7px;background:#21483e;color:white;padding:7px 14px;cursor:pointer}
+</style>
+<header><img src="Evolve.png" width="76" height="76" alt="Evolve 头像"><div><h1>微信小程序上线材料</h1><small>Evolve 4.1.1　·　个人主体　·　基础资料已填写</small></div></header>
+<p><a href="https://mp.weixin.qq.com/" target="_blank" rel="noopener noreferrer">打开微信公众平台 ↗</a>　 <a href="Evolve.png" download>保存头像 PNG</a></p>
+<p>以下是可编辑草稿。复制后请在微信后台核对并填写。本页不提交资料，也不保存改动。身份证号、住址、手机号、核验码和管理员信息仅在微信或工信部官方页面填写。</p>
+<h2>01　基础信息</h2>
+<label>首选名称</label><textarea rows="1">练完随手记</textarea>
+<small>简称同为「练完随手记」。代码仓库保留 Evolve。正式使用以微信审核结果为准。</small>
+<label>功能介绍</label><textarea rows="3">用语音或文字记录训练和感受，回顾每周进展，根据时间变化和实际完成情况调整训练安排。</textarea>
+<h2>02　服务类目</h2>
+<p>已通过「工具 → 健康管理」（主营）与「体育 → 在线健身」。下方咨询稿用于确认语音识别与模型辅助选项的额外要求。</p>
+<label>类目咨询说明</label><textarea rows="9">个人主体的运动训练日记。支持输入文字，或在同意后把录音交给自有腾讯云上的中文语音识别模型转成文字。用户可以记录训练量、体重、睡眠和感受，按日期检索个人记录。系统按历史执行情况提供训练安排建议，由用户确认采用或撤回。没有公开发帖、医疗诊断或自由生成式聊天。目前获授权的空间可主动开启 DeepSeek，通过 CloseAI 对匿名计划候选项或周训练天数做选择，不接收录音或日记原文。请确认适用的主类目、语音转写与模型选择是否需额外类目，以及个人主体需提供哪些材料。</textarea>
+<p><a href="https://docs.cloudbase.net/ai/release/algorithm-filing">腾讯云深度合成类目说明</a>。如微信确认需要个人主体无法取得的类目，先调整正式发行范围并重新核对界面、服务端与备案内容，再提审。</p>
+<h2>03　备案服务内容</h2>
+<label>备案页填写的服务内容备注（填报参考，以实际提交内容为准）</label><textarea rows="6">本小程序为个人用户提供运动训练日记、训练计划和进度统计服务。用户可通过文字或语音转写记录训练动作、组数、次数、重量及感受，登录后可同步个人日记。系统根据历史记录和可用时间提供计划调整建议，获授权用户可主动开启第三方模型辅助选择候选方案，调整由用户确认。仅供个人运动管理，不提供医疗诊断、治疗或公开信息发布服务。</textarea>
+<p>按后台提示完成主体核验、服务信息及负责人核验。主体身份、接入信息和联系方式必须按实际情况填写。当前微信后台提示未认证不影响版本发布，认证会影响被搜索和被分享的能力。备案完成后按平台要求展示备案编号。</p>
+<h2>04　用户隐私保护指引</h2>
+<p>按实际收集项目逐项匹配。需由运营者填写真实的隐私联系渠道，核对服务商条款、数据留存及删除周期。下列文案不替代正式隐私政策。</p>
+<label>录音与麦克风</label><textarea rows="5">经你同意，使用麦克风采集最长 30 秒录音。首页松手后自动转写并保存文字，上滑取消不上传。编辑页由你确认转写。音频发送至 Evolve 在腾讯云部署的语音识别服务，不写入训练日记，不发送给 DeepSeek。临时音频用于当前页面的试听和重试。</textarea>
+<label>微信身份与账号隔离</label><textarea rows="4">语音转写时使用微信临时登录凭证校验请求。微信登录私人日记时使用账号标识派生专属标识，以隔离不同用户的日记并进行跨设备同步。访客日记改动仅保存在当前会话。</textarea>
+<label>用户填写的训练及身体状态记录</label><textarea rows="5">记录你主动填写的训练内容、计划、重量、组数、次数、偏好及选填的体重和睡眠等信息，用于回顾、统计和提供调整建议。私人日记保存在腾讯云。可在记忆页逐条修改、删除，或在隐私与数据中清空当前空间的日记、计划及学习反馈。清空不会注销账号或解除绑定。</textarea>
+<label>缓存与撤回</label><textarea rows="5">待同步的文字及修改前后内容按账号暂存在本机，退出后仍可能保留。确认同步后清除，用户也可以丢弃本机待同步操作。音乐选择在本机保存。可在微信设置中管理麦克风权限，在教练页关闭个人 AI。请勿在共用设备保留待同步内容。</textarea>
+<label>第三方模型与云服务</label><textarea rows="5">使用腾讯云托管数据和执行语音识别。获授权的用户主动开启个人 AI 后，在请求调期或复盘时，经 CloseAI 将脱敏计划选项或四周训练天数传给 DeepSeek，用于选择候选方案或复盘重点。不发送用户身份、日记原文、实际训练重量或录音。关闭后仍可使用规则规划。</textarea>
+<h2>05　提交前检查</h2>
+<p>用最终包验证首次拒绝录音后仍能打字、授权后录音、退出重登、跨设备弱网冲突和数据清空。清空测试仅用合成日记。核对服务类目、第三方接收方、画作音乐与模型授权、后台隐私指引、备案信息、预算及备份恢复。若有受限功能，提供平台允许的隔离审核路径，不提交个人访问码或私人记录。</p>
+<label>审核人员体验说明草稿</label><textarea rows="6">进入首页即为访客演示。可点「打字记录」输入示例，或同意麦克风授权后按住「记一笔」，松手自动转写，上滑取消。「记忆」可管理记录和查看隐私说明。微信登录私人日记后，可在「总计划」安排训练，在「教练」输入“今天只有15分钟，明天没时间”预览调整。第三方模型仅向已获授权且主动启用的空间提供。</textarea>
+<script>
+for(const box of document.querySelectorAll('textarea')){
+ const b=document.createElement('button'); b.textContent='复制'
+ box.previousElementSibling.prepend(b)
+ b.onclick=async()=>{box.select();try{await navigator.clipboard.writeText(box.value);b.textContent='已复制'}catch{b.textContent=document.execCommand('copy')?'已复制':'请手动复制'}setTimeout(()=>b.textContent='复制',1800)}
+}
+</script>
+</html>

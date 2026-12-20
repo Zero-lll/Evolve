@@ -1,6 +1,6 @@
 # Evolve V4.0.2 阶段验收
 
-2026-12-20 · [项目首页](../../README.md) · [架构与迁移](architecture.md) · [重建步骤](../../deploy/phone/README.md#重建)
+2026-12-20 · [项目首页](../../README.md) · [架构与迁移](architecture.md) · [重建步骤](../../tools/wechat/README.md#重建)
 
 **结论**　微信体验版可供成员试用。已验证云端日记隔离、调期撤回、公开音频样本转写和自动保存。修复后尚缺真机麦克风采集验证，暂不视为公众发布验收通过。
 
@@ -37,11 +37,11 @@
 
 ### 复测命令
 
-在仓库根目录执行。Python 测试需要先按[重建步骤](../../deploy/phone/README.md#重建)生成规划模块。
+在仓库根目录执行。Python 测试需要先按[重建步骤](../../tools/wechat/README.md#重建)生成规划模块。
 
 ```powershell
-node --test deploy/phone/test.js deploy/phone/voice.test.js
-.venv/Scripts/python.exe deploy/phone/test_v4.py
+node --test tests/wechat/guest.test.js tests/wechat/voice.test.js
+.venv/Scripts/python.exe tests/wechat/test_planning.py
 ```
 
 ## 未解决的问题与验收条件

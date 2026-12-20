@@ -1,4 +1,4 @@
-"""Shared RepLoop workout validation and transaction-neutral history logging."""
+"""Shared Evolve workout validation and transaction-neutral history logging."""
 
 from datetime import UTC, datetime
 
