@@ -58,11 +58,13 @@ V3.6 两轮共 120 次请求，题目不同，包含候选倒序复测。复测�
 
 **连续三个星期天都因为加班没练，第四周怎么办？** 从「记忆」找到这三条记录，看看改到明天是否合适。确认调期后，原来的三组目标保留，再记下实际完成的两组。
 
-[![观看 H5 演示，从核对加班记录到确认调期和查看卧推完成量](docs/showcase/walkthrough.gif)](https://raw.githubusercontent.com/Zero-lll/Evolve/main/docs/showcase/evolve.mp4)
+<p align="center">
+  <img src="docs/showcase/walkthrough.gif" width="720" alt="从三次加班记录到确认调期，再核对卧推完成量的 33 秒操作演示">
+  <br>
+  <sub>33 秒循环演示 · 圆点标示点击位置 · 含中文操作说明</sub>
+</p>
 
-**[打开或下载高清 MP4](https://raw.githubusercontent.com/Zero-lll/Evolve/main/docs/showcase/evolve.mp4)** · [仓库内的视频文件](docs/showcase/evolve.mp4) · 33 秒 · 无声，含中文操作说明
-
-视频取自 [H5 体验版](apps/interview/index.html) 的实际交互，使用合成数据和本地规则。画面中的圆点标示点击位置。演示未调用微信录音、云端同步或商业模型。
+演示取自 H5 体验版的实际操作，使用合成数据和本地规则，未调用微信录音、云端同步或商业模型。
 
 | 操作 | 可以看到什么 |
 | --- | --- |
