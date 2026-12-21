@@ -1,42 +1,42 @@
-<!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>练完随手记 · Evolve 产品短片</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#102a26;color:#f7f7ec;font:16px/1.6 system-ui,sans-serif}
-main{width:min(94%,1200px,calc(135svh - 120px));margin:auto;padding:2.2vh 0}
-header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-strong{font:italic bold 31px Georgia,serif}b{color:#f0b454}
-section{position:relative;margin:16px 0}video{width:100%;aspect-ratio:3/2;display:block;border-radius:12px;background:#000}
-button{border:0;font:inherit;cursor:pointer;color:#fff;background:#133e35;border-radius:50px;padding:9px 17px}
-#start{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 3px 22px #172f3250;white-space:nowrap;padding:15px 30px}
-button:hover,button:focus-visible{background:#266654}
-footer{justify-content:start;font-size:14px}p{font-size:14px;color:#b8cfbf}a{color:#f7f7ec}
-@media(max-width:700px){main{width:96%}header{padding:8px}footer{gap:5px}button{padding:8px 12px}}
-@media(orientation:landscape) and (max-height:550px){main{width:min(100%,150svh);padding:0}header{display:none}section{margin:0}}
-</style></head>
-<body><main>
-<header><strong>Evolve<b>.</b></strong><span>练完随手记　·　原声《晚霞》</span></header>
-<section>
-<video controls playsinline preload="metadata" poster="soft.jpg" src="gentle.mp4" aria-label="练完随手记语音与 H5 操作短片，含中文画面说明"></video>
-<button id="start" hidden>▶　播放原声短片</button></section>
-<footer aria-label="章节">
-<button data-time="0">00:00　按住说一句</button>
-<button data-time="15.2">00:15　打字记录</button>
-<button data-time="20.2">00:20　选曲与换画</button>
-<button data-time="27.4">00:27　教练与记忆</button>
-<button data-time="36.5">00:37　调期与撤回</button>
-<button data-time="52">00:52　记录卧推</button>
-<button data-time="62.7">01:03　加练与复盘</button>
-</footer>
-<p>微信端模拟演示（合成语音、本地转写）与 H5 体验版实录（合成日记、本地规则） · <a href="https://github.com/Zero-lll/Evolve#操作演示">回到 GitHub 项目</a></p>
-</main><script>
-const video=document.querySelector('video'),start=document.querySelector('#start');
-function play(){video.play().catch(()=>{if(video.paused)start.hidden=false})}
-video.onplaying=()=>start.hidden=true;
-start.onclick=play;
-for(const b of document.querySelectorAll('[data-time]'))b.onclick=()=>{video.currentTime=Number(b.dataset.time);play()};
-play();
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>练完随手记 · Evolve 产品短片</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102a26;color:#f7f7ec;font:16px/1.6 system-ui,sans-serif}
+main{width:min(94%,1200px,calc(135svh - 120px));margin:auto;padding:2.2vh 0}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+strong{font:italic bold 31px Georgia,serif}b{color:#f0b454}
+section{position:relative;margin:16px 0}video{width:100%;aspect-ratio:3/2;display:block;border-radius:12px;background:#000}
+button{border:0;font:inherit;cursor:pointer;color:#fff;background:#133e35;border-radius:50px;padding:9px 17px}
+#start{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 3px 22px #172f3250;white-space:nowrap;padding:15px 30px}
+button:hover,button:focus-visible{background:#266654}
+footer{justify-content:start;font-size:14px}p{font-size:14px;color:#b8cfbf}a{color:#f7f7ec}
+@media(max-width:700px){main{width:96%}header{padding:8px}footer{gap:5px}button{padding:8px 12px}}
+@media(orientation:landscape) and (max-height:550px){main{width:min(100%,150svh);padding:0}header{display:none}section{margin:0}}
+</style></head>
+<body><main>
+<header><strong>Evolve<b>.</b></strong><span>练完随手记　·　原声《听海》</span></header>
+<section>
+<video controls playsinline preload="metadata" poster="soft.jpg" src="tide.mp4" aria-label="练完随手记语音与 H5 操作短片，含中文画面说明"></video>
+<button id="start" hidden>▶　播放原声短片</button></section>
+<footer aria-label="章节">
+<button data-time="0">00:00　按住说一句</button>
+<button data-time="15.2">00:15　打字记录</button>
+<button data-time="20.2">00:20　选曲与换画</button>
+<button data-time="27.4">00:27　教练与记忆</button>
+<button data-time="36.5">00:37　调期与撤回</button>
+<button data-time="52">00:52　记录卧推</button>
+<button data-time="62.7">01:03　加练与复盘</button>
+</footer>
+<p>微信端模拟演示（合成语音、本地转写）与 H5 体验版实录（合成日记、本地规则） · <a href="https://github.com/Zero-lll/Evolve#操作演示">回到 GitHub 项目</a></p>
+</main><script>
+const video=document.querySelector('video'),start=document.querySelector('#start');
+function play(){video.play().catch(()=>{if(video.paused)start.hidden=false})}
+video.onplaying=()=>start.hidden=true;
+start.onclick=play;
+for(const b of document.querySelectorAll('[data-time]'))b.onclick=()=>{video.currentTime=Number(b.dataset.time);play()};
+play();
 </script></body></html>
