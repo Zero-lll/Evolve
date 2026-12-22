@@ -75,10 +75,10 @@ def main():
         run(*npm,'ci','--prefix',str(deps),'--ignore-scripts','--no-audit','--no-fund','--prefer-offline')
         run(py,'tools/wechat/package_coach.py')
         run(py,'-m','zipfile','-e','.venv/ev4/bundle.zip','.venv/verify41/evolve-v4')
-        run('node','--test','--test-reporter=tap','tests/wechat/*.test.js',suite=True,minimum=47)
+        run('node','--test','--test-reporter=tap','tests/wechat/*.test.js',suite=True,minimum=48)
         for source in (work/'apps/wechat').glob('*.js'):
             run('node','--check',str(source))
-        run(py,'tests/wechat/test_planning.py',minimum=22)
+        run(py,'tests/wechat/test_planning.py',minimum=23)
         run(py,'experiments/v4_2/test_metrics.py',minimum=4)
         run(py,'experiments/v4_2/outcomes.py')
         if args.mp3:

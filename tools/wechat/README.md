@@ -21,7 +21,7 @@ node --test tests/wechat/*.test.js
 .venv/Scripts/python.exe tests/wechat/test_planning.py
 ```
 
-先解压刚生成的教练包再跑测试。手工步骤请在干净副本运行，防止混入旧文件。缺包曾导致两项跳过，现在会直接失败。本轮应有 47 项 Node、22 项规划测试通过，另由推荐入口运行 4 项指标测试。
+先解压刚生成的教练包再跑测试。手工步骤请在干净副本运行，防止混入旧文件。缺包曾导致两项跳过，现在会直接失败。本轮应有 48 项 Node、23 项规划测试通过，另由推荐入口运行 4 项指标测试。
 
 ## 客户端
 
@@ -43,6 +43,8 @@ npm ci --prefix .venv/asr9 --os=linux --cpu=x64
 npm ci --prefix .venv/asrCodec
 .venv/Scripts/python.exe tools/wechat/package_speech.py
 ```
+
+默认打包继续使用 Paraformer。可在独立输出目录[构建 SenseVoice 对照包并复验语音字段](../../experiments/v4_4/README.md)。两个包都要保留各自的 engine.json，旧包缺少该文件时识别为 Paraformer。
 
 ## 兼容性
 

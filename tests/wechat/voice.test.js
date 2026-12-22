@@ -154,3 +154,12 @@ test('speech terminology changes no weight, date or unqualified everyday phrase'
  const s='昨天我推十六公斤圆丁三组只做两组每组八次'
  assert.deepEqual(service.transcript(s),{text:'昨天卧推十六公斤原定三组只做两组每组八次',original:s})
 })
+
+test('speech repairs action and units only in a bounded phrase, preserving numbers and the original',()=>{
+ const s='今天深顿82.5公金，五足6次。'
+ assert.deepEqual(service.transcript(s),{original:s,text:'今天深蹲82.5公斤，五组6次。'})
+ for(const x of ['明天我推45公斤三组8次','今天我推车去了','昨天应拉70公斤两组次','今天我推45公斤三组','今天我推16公斤吗？','今天卧推60公斤3组8次。']){
+  assert.deepEqual(service.transcript(x),{text:x})
+ }
+ assert.equal(service.transcript('今天我推16公斤，不对，是60公斤三组八次').text,'今天卧推16公斤，不对，是60公斤三组八次')
+})

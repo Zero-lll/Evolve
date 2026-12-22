@@ -1,0 +1,1127 @@
+{
+ "baseline": "b0c97cf38093082741453c665d0f1ae7397df806",
+ "model": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17",
+ "arm": "current",
+ "results": {
+  "all": {
+   "n": 24,
+   "saved": 24,
+   "spoken": {
+    "fields": [
+     22,
+     24,
+     23,
+     24
+    ],
+    "exact": 21
+   },
+   "observed": {
+    "fields": [
+     21,
+     21,
+     21,
+     21
+    ],
+    "exact": 21
+   }
+  },
+  "noise": {
+   "n": 6,
+   "saved": 6,
+   "spoken": {
+    "fields": [
+     4,
+     6,
+     5,
+     6
+    ],
+    "exact": 3
+   },
+   "observed": {
+    "fields": [
+     3,
+     3,
+     3,
+     3
+    ],
+    "exact": 3
+   }
+  },
+  "numbers": {
+   "n": 6,
+   "saved": 6,
+   "spoken": {
+    "fields": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "exact": 6
+   },
+   "observed": {
+    "fields": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "exact": 6
+   }
+  },
+  "plain": {
+   "n": 6,
+   "saved": 6,
+   "spoken": {
+    "fields": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "exact": 6
+   },
+   "observed": {
+    "fields": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "exact": 6
+   }
+  },
+  "spoken": {
+   "n": 6,
+   "saved": 6,
+   "spoken": {
+    "fields": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "exact": 6
+   },
+   "observed": {
+    "fields": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "exact": 6
+   }
+  }
+ },
+ "rows": [
+  {
+   "file": "Yaoyao0.mp3",
+   "sha256": "6901d2f8eb8b219bf4ba89ac264cf3da27d2f3dcd7a404c7b26cdb1f64753292",
+   "ms": 4815,
+   "raw": "深蹲60公斤，四组12次。",
+   "text": "深蹲60公斤，四组12次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "深蹲",
+    60.0,
+    4,
+    12
+   ],
+   "group": "plain",
+   "expected": [
+    "深蹲",
+    60,
+    4,
+    12
+   ],
+   "spoken": [
+    "深蹲",
+    60.0,
+    4,
+    12
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao1.mp3",
+   "sha256": "7cc2a74baa36c12e12fa4fff55e75e3adf5f7df068df86582ce2a769380e8c18",
+   "ms": 479,
+   "raw": "卧推50公斤，5足5次。",
+   "text": "卧推50公斤，5组5次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "卧推",
+    50.0,
+    5,
+    5
+   ],
+   "group": "plain",
+   "expected": [
+    "卧推",
+    50,
+    5,
+    5
+   ],
+   "spoken": [
+    "卧推",
+    50.0,
+    5,
+    5
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao2.mp3",
+   "sha256": "b781e025e4cdad2ebd158c1e00ff1cf54668f53c11959fd48c590e202457dc54",
+   "ms": 463,
+   "raw": "今天硬拉85公斤，三组4次。",
+   "text": "今天硬拉85公斤，三组4次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "硬拉",
+    85.0,
+    3,
+    4
+   ],
+   "group": "plain",
+   "expected": [
+    "硬拉",
+    85,
+    3,
+    4
+   ],
+   "spoken": [
+    "硬拉",
+    85.0,
+    3,
+    4
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao3.mp3",
+   "sha256": "19f6e98d6483f8f1cf8cd2bd253f64eee5f1c290e7da2d1b5b58a905030ec98f",
+   "ms": 782,
+   "raw": "今天哑铃划船10公斤三组9次。",
+   "text": "今天哑铃划船10公斤三组9次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "哑铃划船",
+    10.0,
+    3,
+    9
+   ],
+   "group": "plain",
+   "expected": [
+    "哑铃划船",
+    10,
+    3,
+    9
+   ],
+   "spoken": [
+    "哑铃划船",
+    10.0,
+    3,
+    9
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao4.mp3",
+   "sha256": "e8d9a2ea4ceee9a007ea6cc81152bf382f4195fa7ea7f45ff0807bdaef79b9c7",
+   "ms": 520,
+   "raw": "今天推举30公斤，四足6次。",
+   "text": "今天推举30公斤，四组6次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "推举",
+    30.0,
+    4,
+    6
+   ],
+   "group": "plain",
+   "expected": [
+    "推举",
+    30,
+    4,
+    6
+   ],
+   "spoken": [
+    "推举",
+    30.0,
+    4,
+    6
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao5.mp3",
+   "sha256": "b1e22a211d3ce9286156328214cbbd2dcb88a4b47c341a2d80233f41a3abb4eb",
+   "ms": 357,
+   "raw": "测评举5公斤四组10次。",
+   "text": "侧平举5公斤四组10次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "侧平举",
+    5.0,
+    4,
+    10
+   ],
+   "group": "plain",
+   "expected": [
+    "侧平举",
+    5,
+    4,
+    10
+   ],
+   "spoken": [
+    "侧平举",
+    5.0,
+    4,
+    10
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao6.mp3",
+   "sha256": "308f34261c475e13901f6e161334bd70806fe8d806f87ffa6f7d69e0200a77f9",
+   "ms": 739,
+   "raw": "今天练了腿举85公斤，每组10次，一共三组。",
+   "text": "今天练了腿举85公斤，每组10次，一共三组。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "腿举",
+    85.0,
+    3,
+    10
+   ],
+   "group": "spoken",
+   "expected": [
+    "腿举",
+    85,
+    3,
+    10
+   ],
+   "spoken": [
+    "腿举",
+    85.0,
+    3,
+    10
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao7.mp3",
+   "sha256": "164120801787caf7ad4f33c19bd492c7b57669e4de696f4472b1c032594cc29f",
+   "ms": 671,
+   "raw": "昨天我做了高位下拉，45公斤，三组，每组8次。",
+   "text": "昨天我做了高位下拉，45公斤，三组，每组8次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-21",
+   "today": "2026-12-22",
+   "observed": [
+    "高位下拉",
+    45.0,
+    3,
+    8
+   ],
+   "group": "spoken",
+   "expected": [
+    "高位下拉",
+    45,
+    3,
+    8
+   ],
+   "spoken": [
+    "高位下拉",
+    45.0,
+    3,
+    8
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao8.mp3",
+   "sha256": "4f8226672ab64020bee4df721aa28fb00ea1948bb8bd2e2b8ba39a3b33d414ff",
+   "ms": 578,
+   "raw": "我刚做完杠铃划船35公斤，四组，每组10次。",
+   "text": "我刚做完杠铃划船35公斤，四组，每组10次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "杠铃划船",
+    35.0,
+    4,
+    10
+   ],
+   "group": "spoken",
+   "expected": [
+    "杠铃划船",
+    35,
+    4,
+    10
+   ],
+   "spoken": [
+    "杠铃划船",
+    35.0,
+    4,
+    10
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao9.mp3",
+   "sha256": "6d57484c4066df0654a71ee290008576319cca36164b70c686c23859384b740d",
+   "ms": 615,
+   "raw": "这次臀桥用了50公斤，做了5组，每组12次。",
+   "text": "这次臀桥用了50公斤，做了5组，每组12次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "臀桥",
+    50.0,
+    5,
+    12
+   ],
+   "group": "spoken",
+   "expected": [
+    "臀桥",
+    50,
+    5,
+    12
+   ],
+   "spoken": [
+    "臀桥",
+    50.0,
+    5,
+    12
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao10.mp3",
+   "sha256": "0ad45b2629a02ce96e54ad39cd95a8088c2bd3cebe24c94730e7c2891e7acdc8",
+   "ms": 579,
+   "raw": "今天深蹲一共6组，每组4次，重量是90公斤。",
+   "text": "今天深蹲一共6组，每组4次，重量是90公斤。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "深蹲",
+    90.0,
+    6,
+    4
+   ],
+   "group": "spoken",
+   "expected": [
+    "深蹲",
+    90,
+    6,
+    4
+   ],
+   "spoken": [
+    "深蹲",
+    90.0,
+    6,
+    4
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao11.mp3",
+   "sha256": "2916205881ef9f5744b29c011f3de51eb24207788d5171c0d4c7bdbbd2769321",
+   "ms": 534,
+   "raw": "刚才练了卧推40公斤，做了三组，每组9次。",
+   "text": "刚才练了卧推40公斤，做了三组，每组9次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "卧推",
+    40.0,
+    3,
+    9
+   ],
+   "group": "spoken",
+   "expected": [
+    "卧推",
+    40,
+    3,
+    9
+   ],
+   "spoken": [
+    "卧推",
+    40.0,
+    3,
+    9
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao12.mp3",
+   "sha256": "eee1443bd661dd8111221d2f69f807e58e7b9c52c3621596417963004a1463a3",
+   "ms": 464,
+   "raw": "硬拉125公斤，三组3次。",
+   "text": "硬拉125公斤，三组3次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "硬拉",
+    125.0,
+    3,
+    3
+   ],
+   "group": "numbers",
+   "expected": [
+    "硬拉",
+    125,
+    3,
+    3
+   ],
+   "spoken": [
+    "硬拉",
+    125.0,
+    3,
+    3
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao13.mp3",
+   "sha256": "927873f83664ef8489313232a218107a3b9659afe663778e6959761b2fa8ae17",
+   "ms": 602,
+   "raw": "今天深蹲92.5公斤，两组5次。",
+   "text": "今天深蹲92.5公斤，两组5次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "深蹲",
+    92.5,
+    2,
+    5
+   ],
+   "group": "numbers",
+   "expected": [
+    "深蹲",
+    92.5,
+    2,
+    5
+   ],
+   "spoken": [
+    "深蹲",
+    92.5,
+    2,
+    5
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao14.mp3",
+   "sha256": "56e9649bd75c6793cab603737d55c8a805bcd2e8524b8a3e3989a352176d3715",
+   "ms": 549,
+   "raw": "弯举7.5公斤，3组15次。",
+   "text": "弯举7.5公斤，3组15次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "弯举",
+    7.5,
+    3,
+    15
+   ],
+   "group": "numbers",
+   "expected": [
+    "弯举",
+    7.5,
+    3,
+    15
+   ],
+   "spoken": [
+    "弯举",
+    7.5,
+    3,
+    15
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao15.mp3",
+   "sha256": "a0691f2af2652f0ddaf4b1d3810c1a7d135c375e4e8b06f5ee57cb3212d7e741",
+   "ms": 722,
+   "raw": "推举25公斤，原定5组，只做四组，每组8次。",
+   "text": "推举25公斤，原定5组，只做四组，每组8次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "推举",
+    25.0,
+    4,
+    8
+   ],
+   "group": "numbers",
+   "expected": [
+    "推举",
+    25,
+    4,
+    8
+   ],
+   "spoken": [
+    "推举",
+    25.0,
+    4,
+    8
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao16.mp3",
+   "sha256": "6875670cebab6cd3ad80291db3596424c3334c29084809482e0597dcd6dbaaf8",
+   "ms": 471,
+   "raw": "今天卧推60公斤不对是50公斤三组8次。",
+   "text": "今天卧推60公斤不对是50公斤三组8次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "卧推",
+    50.0,
+    3,
+    8
+   ],
+   "group": "numbers",
+   "expected": [
+    "卧推",
+    50,
+    3,
+    8
+   ],
+   "spoken": [
+    "卧推",
+    50.0,
+    3,
+    8
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao17.mp3",
+   "sha256": "f06420bfcb6875d00d21f472e30793ab455e3077201dc9f0796de784b7b00ebb",
+   "ms": 429,
+   "raw": "腿举130公斤，原定三组只做了两组，每组6次。",
+   "text": "腿举130公斤，原定三组只做了两组，每组6次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "腿举",
+    130.0,
+    2,
+    6
+   ],
+   "group": "numbers",
+   "expected": [
+    "腿举",
+    130,
+    2,
+    6
+   ],
+   "spoken": [
+    "腿举",
+    130.0,
+    2,
+    6
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao18.mp3",
+   "sha256": "d4487209ed0e207e5a3db8bef415de9863ee421d4358ece14d4a37b91eac39f0",
+   "ms": 347,
+   "raw": "今天硬拉95公斤，四组3次。",
+   "text": "今天硬拉95公斤，四组3次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "硬拉",
+    95.0,
+    4,
+    3
+   ],
+   "group": "noise",
+   "expected": [
+    "硬拉",
+    95,
+    4,
+    3
+   ],
+   "spoken": [
+    "硬拉",
+    95.0,
+    4,
+    3
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao19.mp3",
+   "sha256": "55b0f35b9d92d0b9d8ea82b09695cc12f5a705744bed754b89133236a76b443f",
+   "ms": 318,
+   "raw": "今天深蹲70公斤，四组8次。",
+   "text": "今天深蹲70公斤，四组8次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "深蹲",
+    70.0,
+    4,
+    8
+   ],
+   "group": "noise",
+   "expected": [
+    "深蹲",
+    70,
+    4,
+    8
+   ],
+   "spoken": [
+    "深蹲",
+    70.0,
+    4,
+    8
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao20.mp3",
+   "sha256": "4dfc774ded3679b2b388835611857d6e4bddff4f77e0762b90757933a6353f17",
+   "ms": 324,
+   "raw": "高位下拉40公斤次组12次。",
+   "text": "高位下拉40公斤次组12次。",
+   "saved": true,
+   "kind": 2,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "group": "noise",
+   "expected": [
+    "高位下拉",
+    40,
+    4,
+    12
+   ],
+   "spoken": [
+    "高位下拉",
+    40.0,
+    null,
+    12
+   ],
+   "observed_hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao21.mp3",
+   "sha256": "8b2de0e872811cd8880051d26db1c798aabb42d0fde15018f1d56dae2753426b",
+   "ms": 418,
+   "raw": "货推20公斤三组15次。",
+   "text": "货推20公斤三组15次。",
+   "saved": true,
+   "kind": 2,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "group": "noise",
+   "expected": [
+    "卧推",
+    20,
+    3,
+    15
+   ],
+   "spoken": [
+    null,
+    20.0,
+    3,
+    15
+   ],
+   "observed_hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "spoken_hits": [
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao22.mp3",
+   "sha256": "e75427e7118c3435ce9375c7dda8d74ec5eada37864196b9d8f18766fe6061a4",
+   "ms": 372,
+   "raw": "哑铃划船12公斤两组10次。",
+   "text": "哑铃划船12公斤两组10次。",
+   "saved": true,
+   "kind": 0,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    "哑铃划船",
+    12.0,
+    2,
+    10
+   ],
+   "group": "noise",
+   "expected": [
+    "哑铃划船",
+    12,
+    2,
+    10
+   ],
+   "spoken": [
+    "哑铃划船",
+    12.0,
+    2,
+    10
+   ],
+   "observed_hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoken_hits": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "file": "Yaoyao23.mp3",
+   "sha256": "7a85898fd0cf02e7735dde993b3db9686721b688fe8782b3af107f5bdea406dc",
+   "ms": 310,
+   "raw": "关局9公斤两组12次。",
+   "text": "关局9公斤两组12次。",
+   "saved": true,
+   "kind": 2,
+   "day": "2026-12-22",
+   "today": "2026-12-22",
+   "observed": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "group": "noise",
+   "expected": [
+    "弯举",
+    9,
+    2,
+    12
+   ],
+   "spoken": [
+    null,
+    9.0,
+    2,
+    12
+   ],
+   "observed_hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "spoken_hits": [
+    false,
+    true,
+    true,
+    true
+   ]
+  }
+ ]
+}

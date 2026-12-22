@@ -27,10 +27,17 @@ def workouts(text, day):
     if not re.search('组|次|×|[xX*]', text):
         return []
     # The saved entry date already includes any day correction in the editor.
-    text = re.sub(r'^(?:昨天|前天)(?=.{0,12}(?:公斤|组))', '', text.strip())
+    text = re.sub(r'^(?:昨天|前天)(?=[^。！？]{0,48}(?:公斤|千克|组))', '', text.strip())
     text = extraction.normalize(text)
+    # Keep short dictated pauses between unambiguous fields of a single exercise.
+    text = re.sub(r'[,，](?=(?:重量是|重量为|用了|负重|一共|共计|共|做了)?\d+(?:\.\d+)?(?:公斤|千克|kg|组|次|下))', '', text, flags=re.I)
+    text = re.sub(r'(?<=组)[,，](?=每组|各)', '', text)
+    text = re.sub(r'(?<=公斤)[,，](?=原定|不对|说错了)', '', text)
     text = re.sub(r'\d+(?:\.\d+)?公斤[,，]?(?:不对|说错了)[,，]?是?(?=\d+(?:\.\d+)?公斤)', '', text)
-    text = re.sub(r'原定\d+组[,，]?只做了?(?=\d+组)', '', text)
+    text = re.sub(r'原定[,，]?\d+组[,，]?只做了?(?=\d+组)', '', text)
+    # Some users dictate reps before the set total. Reject competing counts.
+    if len(re.findall(r'\d+组',text))==1 and len(re.findall(r'\d+(?:次|下|个)',text))==1:
+        text = re.sub(r'每组(\d+)(次|下|个)[,，]?(?:一共|共计|共)?(\d+)组', r'\3组每组\1\2', text)
     events, _ = extraction.extract(text, day, CATALOG, default_day=day)
     return [e['fields'] for e in events if e['topic']=='workout' and e['date']==day.isoformat()]
 

@@ -180,6 +180,18 @@ class Agent(unittest.TestCase):
         self.j['entries'][0]['text']='我昨天不想练了'
         self.assertFalse(self.plan('')['menu'])
 
+    def test_dictation_units_pauses_and_ambiguity(self):
+        from worker import workouts
+        for x,kg,sets,reps in [
+            ('昨天我练了深蹲，重量是72.5公斤，一共四组，每组九次。',72.5,4,9),
+            ('深蹲65公斤，每组12次，一共5组',65,5,12),
+            ('深蹲六十公斤，原定四组，只做了两组，每组八次',60,2,8),
+            ('今天深蹲十六公斤，不对，是六十公斤，三组，每组十次',60,3,10)]:
+            got=workouts(x,TODAY)
+            self.assertEqual([(f['weight_kg'],f['sets'],f['reps']) for f in got],[(kg,sets,reps)],x)
+        for x in ('深蹲三组', '卧推45公斤2组', '准备深蹲45公斤3组8次', '深蹲40公斤或者50公斤3组6次'):
+            self.assertFalse(workouts(x,TODAY),x)
+
     def test_hard_limits_and_no_solution(self):
         self.assertFalse(self.plan('今天只有15分钟，别挪，不要减组')['menu'])
         self.assertFalse(self.plan('今天不舒服，只有15分钟')['menu'])

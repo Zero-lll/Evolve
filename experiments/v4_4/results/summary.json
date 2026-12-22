@@ -1,0 +1,706 @@
+{
+  "development": {
+    "n": 32,
+    "skipped": 0,
+    "baseline": {
+      "saved": 32,
+      "median_ms": 67.5,
+      "spoken": {
+        "fields": [
+          4,
+          25,
+          29,
+          25
+        ],
+        "exact": 3,
+        "failed": 29,
+        "gained": 0,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "exact": 3,
+        "failed": 29,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "rules": {
+      "saved": 32,
+      "median_ms": 91.0,
+      "spoken": {
+        "fields": [
+          5,
+          25,
+          30,
+          25
+        ],
+        "exact": 4,
+        "failed": 28,
+        "gained": 1,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          5,
+          4,
+          5,
+          5
+        ],
+        "exact": 4,
+        "failed": 28,
+        "gained": 1,
+        "lost": 0
+      }
+    },
+    "sensevoice": {
+      "saved": 32,
+      "median_ms": 298.5,
+      "spoken": {
+        "fields": [
+          8,
+          26,
+          26,
+          26
+        ],
+        "exact": 5,
+        "failed": 27,
+        "gained": 3,
+        "lost": 1
+      },
+      "observed": {
+        "fields": [
+          7,
+          8,
+          8,
+          8
+        ],
+        "exact": 7,
+        "failed": 25,
+        "gained": 5,
+        "lost": 1
+      }
+    }
+  },
+  "windows": {
+    "n": 48,
+    "skipped": 0,
+    "baseline": {
+      "saved": 48,
+      "median_ms": 131.0,
+      "spoken": {
+        "fields": [
+          38,
+          48,
+          47,
+          48
+        ],
+        "exact": 37,
+        "failed": 11,
+        "gained": 0,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          35,
+          37,
+          37,
+          37
+        ],
+        "exact": 35,
+        "failed": 13,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "rules": {
+      "saved": 48,
+      "median_ms": 175.0,
+      "spoken": {
+        "fields": [
+          42,
+          48,
+          48,
+          48
+        ],
+        "exact": 42,
+        "failed": 6,
+        "gained": 5,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          42,
+          44,
+          44,
+          44
+        ],
+        "exact": 42,
+        "failed": 6,
+        "gained": 7,
+        "lost": 0
+      }
+    },
+    "sensevoice": {
+      "saved": 48,
+      "median_ms": 494.5,
+      "spoken": {
+        "fields": [
+          44,
+          48,
+          47,
+          48
+        ],
+        "exact": 43,
+        "failed": 5,
+        "gained": 7,
+        "lost": 1
+      },
+      "observed": {
+        "fields": [
+          43,
+          43,
+          43,
+          43
+        ],
+        "exact": 43,
+        "failed": 5,
+        "gained": 9,
+        "lost": 1
+      }
+    }
+  },
+  "aishell": {
+    "n": 24,
+    "skipped": 0,
+    "baseline": {
+      "saved": 24,
+      "median_ms": 94.5,
+      "spoken": {
+        "fields": [
+          6,
+          22,
+          13,
+          16
+        ],
+        "exact": 3,
+        "failed": 21,
+        "gained": 0,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "exact": 3,
+        "failed": 21,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "rules": {
+      "saved": 24,
+      "median_ms": 111.0,
+      "spoken": {
+        "fields": [
+          7,
+          22,
+          13,
+          16
+        ],
+        "exact": 4,
+        "failed": 20,
+        "gained": 1,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "exact": 4,
+        "failed": 20,
+        "gained": 1,
+        "lost": 0
+      }
+    },
+    "sensevoice": {
+      "saved": 24,
+      "median_ms": 304.0,
+      "spoken": {
+        "fields": [
+          9,
+          20,
+          9,
+          15
+        ],
+        "exact": 3,
+        "failed": 21,
+        "gained": 0,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "exact": 3,
+        "failed": 21,
+        "gained": 0,
+        "lost": 0
+      }
+    }
+  },
+  "validation": {
+    "n": 72,
+    "skipped": 0,
+    "baseline": {
+      "saved": 72,
+      "median_ms": 113.5,
+      "spoken": {
+        "fields": [
+          44,
+          70,
+          60,
+          64
+        ],
+        "exact": 40,
+        "failed": 32,
+        "gained": 0,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          38,
+          40,
+          40,
+          40
+        ],
+        "exact": 38,
+        "failed": 34,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "rules": {
+      "saved": 72,
+      "median_ms": 152.5,
+      "spoken": {
+        "fields": [
+          49,
+          70,
+          61,
+          64
+        ],
+        "exact": 46,
+        "failed": 26,
+        "gained": 6,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          46,
+          48,
+          48,
+          48
+        ],
+        "exact": 46,
+        "failed": 26,
+        "gained": 8,
+        "lost": 0
+      }
+    },
+    "sensevoice": {
+      "saved": 72,
+      "median_ms": 424.0,
+      "spoken": {
+        "fields": [
+          53,
+          68,
+          56,
+          63
+        ],
+        "exact": 46,
+        "failed": 26,
+        "gained": 7,
+        "lost": 1
+      },
+      "observed": {
+        "fields": [
+          46,
+          46,
+          46,
+          46
+        ],
+        "exact": 46,
+        "failed": 26,
+        "gained": 9,
+        "lost": 1
+      }
+    }
+  },
+  "plain": {
+    "n": 18,
+    "skipped": 0,
+    "baseline": {
+      "saved": 18,
+      "median_ms": 101.5,
+      "spoken": {
+        "fields": [
+          10,
+          18,
+          14,
+          15
+        ],
+        "exact": 9,
+        "failed": 9,
+        "gained": 0,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          9,
+          10,
+          10,
+          10
+        ],
+        "exact": 9,
+        "failed": 9,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "rules": {
+      "saved": 18,
+      "median_ms": 164.0,
+      "spoken": {
+        "fields": [
+          12,
+          18,
+          15,
+          15
+        ],
+        "exact": 12,
+        "failed": 6,
+        "gained": 3,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          12,
+          13,
+          13,
+          13
+        ],
+        "exact": 12,
+        "failed": 6,
+        "gained": 3,
+        "lost": 0
+      }
+    },
+    "sensevoice": {
+      "saved": 18,
+      "median_ms": 473.0,
+      "spoken": {
+        "fields": [
+          13,
+          17,
+          14,
+          14
+        ],
+        "exact": 13,
+        "failed": 5,
+        "gained": 4,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "exact": 13,
+        "failed": 5,
+        "gained": 4,
+        "lost": 0
+      }
+    }
+  },
+  "spoken": {
+    "n": 18,
+    "skipped": 0,
+    "baseline": {
+      "saved": 18,
+      "median_ms": 147.0,
+      "spoken": {
+        "fields": [
+          11,
+          18,
+          17,
+          16
+        ],
+        "exact": 11,
+        "failed": 7,
+        "gained": 0,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "exact": 9,
+        "failed": 9,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "rules": {
+      "saved": 18,
+      "median_ms": 196.0,
+      "spoken": {
+        "fields": [
+          14,
+          18,
+          17,
+          16
+        ],
+        "exact": 14,
+        "failed": 4,
+        "gained": 3,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          14,
+          14,
+          14,
+          14
+        ],
+        "exact": 14,
+        "failed": 4,
+        "gained": 5,
+        "lost": 0
+      }
+    },
+    "sensevoice": {
+      "saved": 18,
+      "median_ms": 662.5,
+      "spoken": {
+        "fields": [
+          14,
+          18,
+          17,
+          16
+        ],
+        "exact": 13,
+        "failed": 5,
+        "gained": 2,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "exact": 13,
+        "failed": 5,
+        "gained": 4,
+        "lost": 0
+      }
+    }
+  },
+  "numbers": {
+    "n": 18,
+    "skipped": 0,
+    "baseline": {
+      "saved": 18,
+      "median_ms": 127.5,
+      "spoken": {
+        "fields": [
+          14,
+          17,
+          15,
+          17
+        ],
+        "exact": 12,
+        "failed": 6,
+        "gained": 0,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "exact": 12,
+        "failed": 6,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "rules": {
+      "saved": 18,
+      "median_ms": 143.5,
+      "spoken": {
+        "fields": [
+          14,
+          17,
+          15,
+          17
+        ],
+        "exact": 12,
+        "failed": 6,
+        "gained": 0,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "exact": 12,
+        "failed": 6,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "sensevoice": {
+      "saved": 18,
+      "median_ms": 438.5,
+      "spoken": {
+        "fields": [
+          15,
+          17,
+          13,
+          18
+        ],
+        "exact": 12,
+        "failed": 6,
+        "gained": 0,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "exact": 12,
+        "failed": 6,
+        "gained": 0,
+        "lost": 0
+      }
+    }
+  },
+  "noise": {
+    "n": 18,
+    "skipped": 0,
+    "baseline": {
+      "saved": 18,
+      "median_ms": 94.5,
+      "spoken": {
+        "fields": [
+          9,
+          17,
+          14,
+          16
+        ],
+        "exact": 8,
+        "failed": 10,
+        "gained": 0,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "exact": 8,
+        "failed": 10,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "rules": {
+      "saved": 18,
+      "median_ms": 105.0,
+      "spoken": {
+        "fields": [
+          9,
+          17,
+          14,
+          16
+        ],
+        "exact": 8,
+        "failed": 10,
+        "gained": 0,
+        "lost": 0
+      },
+      "observed": {
+        "fields": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "exact": 8,
+        "failed": 10,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "sensevoice": {
+      "saved": 18,
+      "median_ms": 304.5,
+      "spoken": {
+        "fields": [
+          11,
+          16,
+          12,
+          15
+        ],
+        "exact": 8,
+        "failed": 10,
+        "gained": 1,
+        "lost": 1
+      },
+      "observed": {
+        "fields": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "exact": 8,
+        "failed": 10,
+        "gained": 1,
+        "lost": 1
+      }
+    }
+  }
+}
