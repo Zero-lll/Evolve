@@ -6,7 +6,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[2]
 app = root / 'backend/app'
 stage = root / '.venv/ev4'
-stage.mkdir(exist_ok=True)
+stage.mkdir(parents=True,exist_ok=True)
 def selected(source,names):
     mod=ast.parse((app/source).read_text('utf8'))
     return '\n'.join(ast.unparse(n) for n in mod.body if isinstance(n,ast.FunctionDef) and n.name in names or isinstance(n,(ast.Assign,ast.AnnAssign)) and any(isinstance(t,ast.Name) and t.id in names for t in getattr(n,'targets',[getattr(n,'target',None)])))

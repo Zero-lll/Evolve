@@ -4,13 +4,14 @@ const test=require('node:test')
 const assert=require('node:assert/strict')
 const crypto=require('node:crypto')
 const exists=require('node:fs').existsSync(require('node:path').join(__dirname,'../../.venv/verify41/evolve-v4/index.js'))
+assert.ok(exists,'Missing freshly extracted coach bundle. Run python tools/wechat/verify.py')
 const today=new Date(Date.now()+28800000).toISOString().slice(0,10)
 const originalFetch=global.fetch
 const code='synthetic-only'
 process.env.PHONE_HASH=crypto.createHash('sha256').update(code).digest('hex')
 process.env.MODEL_KEY='test'
 process.env.EV_SIGN='test'
-test('packaged Pyodide passes anonymous menu only and falls back when budget is unavailable',{skip:!exists},async t=>{
+test('packaged Pyodide passes anonymous menu only and falls back when budget is unavailable',async t=>{
  const {main}=require('../../.venv/verify41/evolve-v4/index')
  t.after(()=>{global.fetch=originalFetch})
  const row={rev:2,enabled:true,entitled:true,journal:{entries:[],plan:{[today]:{minutes:35,title:'私人深蹲40公斤3组8次'}}}}
@@ -38,7 +39,7 @@ test('packaged Pyodide passes anonymous menu only and falls back when budget is 
  assert.equal((await request()).source,'规则')
  assert.equal(calls,1)
 })
-test('cloud erase uses revision checks, closes AI, blocks pre-reset writes and keeps new ones',{skip:!exists},async t=>{
+test('cloud erase uses revision checks, closes AI, blocks pre-reset writes and keeps new ones',async t=>{
  const {main}=require('../../.venv/verify41/evolve-v4/index')
  t.after(()=>{global.fetch=originalFetch;delete process.env.EV_MODEL_DISABLED})
  const row={rev:2,enabled:true,entitled:true,journal:{entries:[],plan:{}}}

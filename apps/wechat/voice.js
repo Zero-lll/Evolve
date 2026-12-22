@@ -9,6 +9,7 @@ module.exports={
   this.quick=true;this.held=true;this.cancelled=false
   this.touchY=e.touches[0].clientY
   this.noteDay=date()
+  this.voiceGeneration=this.j?.generation||''
   this.setData({savedNote:null,cancelling:false})
   this.beginRecording()
  },
@@ -54,6 +55,7 @@ module.exports={
    if(this.recheck)await this.load()
    this.recheck=true
   }
+  if((this.voiceGeneration||'')!==(this.j.generation||''))throw 409
   const existing=this.j.entries.find(x=>x.id===note.id)
   if(existing&&existing.text!==note.text)throw 409
   if(this.commitEntry){
@@ -64,7 +66,7 @@ module.exports={
   }else if(!existing)await this.save({entries:[note,...this.j.entries]},true)
   this.recheck=false
   this.dropQuick()
-  this.setData({savedNote:note,pending:note.kind===1||/没时间|加班|出差/.test(note.text)?note.text.slice(0,240):'',pendingDay:note.day})
+  this.setData({savedNote:note,checkVoice:/公斤|组|昨天|前天|我推|重量/.test(note.text),pending:note.kind===1||/没时间|加班|出差/.test(note.text)?note.text.slice(0,240):'',pendingDay:note.day})
  },
  async retryQuick(){
   if(this.data.busy||!this.quick)return
@@ -77,7 +79,7 @@ module.exports={
   if(e===401&&this.data.queued&&this.demo){
    this.stop();this.demo();toast('文字已暂存，请重新登录同步');return
   }
-  this.setData({unsaved:this.pendingNote.text,voiceError:e===507?'本机空间不足，请复制文字':e===413?'云端空间已满，请复制文字':e===401?'登录过期，请复制文字后重新登录':e===409?'日记已更新，请重试保存':'尚未确认保存，请重试'})
+  this.setData({unsaved:this.pendingNote.text,voiceError:e===507?'本机空间不足，请复制文字':e===413?'云端空间已满，请复制文字':e===401?'登录过期，请复制文字后重新登录':e===409?'云端有变更，请复制文字后核对记忆':'尚未确认保存，请重试'})
  },
  copyQuick(){if(this.pendingNote)wx.setClipboardData({data:this.pendingNote.text})},
 
@@ -226,7 +228,7 @@ module.exports={
     if(!text)throw 'empty'
     if(text.length>600)throw 'long'
     if(this.quick){
-     this.pendingNote={id:require('./outbox').nextId(),text,day:this.noteDay,kind:this.classify(text),extra:/额外加练|计划外训练/.test(text)}
+     this.pendingNote={id:require('./outbox').nextId(),text,day:this.entryDay&&this.noteDay===date()?this.entryDay(text):this.noteDay,kind:this.classify(text),extra:/额外加练|计划外训练/.test(text)}
      this.recheck=false
      this.setData({converting:false})
      await this.saveQuick()

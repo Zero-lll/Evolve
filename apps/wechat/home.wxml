@@ -13,7 +13,7 @@
     <view class="row"><button bindtap="retryQuick">{{unsaved?'重试保存':'重试转写'}}</button><button wx:if="{{unsaved}}" bindtap="copyQuick">复制</button><button bindtap="abandonQuick">放弃</button></view>
    </view>
    <view wx:elif="{{savedNote}}" class="receipt row">
-    <view class="snippet"><view>{{guest?'本次演示已记住':'已记住'}} ✓</view><view class="ellipsis">{{savedNote.text}}</view></view>
+    <view class="snippet"><view>{{guest?'本次演示已记住':'已记住'}} ✓</view><view class="ellipsis">{{savedNote.text}}</view><view wx:if="{{checkVoice}}" class="tiny">请核对日期、动作和数字</view></view>
     <button bindtap="editQuick">修改</button>
    </view>
    <view wx:else class="holdTip">{{voiceState?'松手结束 · 最长 30 秒':'按住说话，松手云端转写并保存'}}</view>
@@ -69,8 +69,10 @@
   <block wx:if="{{guest}}"><view class="hint">示例数据仅在本次演示中使用，完全关闭小程序后重置。</view><view class="row"><button class="inline" bindtap="resetDemo">重置演示</button><button class="inline" bindtap="privateLogin">私人空间 ›</button></view></block><button wx:else class="minor" bindtap="logout">退出私人空间，返回访客演示</button>
   <button class="minor" data-to="隐私与数据" bindtap="go">隐私与数据</button>
   <input placeholder="查找动作、偏好或感受" bindinput="search"/>
-  <view wx:if="{{queued && !guest}}" class="item">本机有 {{queued}} 项待同步
+  <view wx:if="{{queued && !guest}}" class="item syncIssue">本机有 {{queued}} 项待同步
    <button class="inline" bindtap="retryBox">重新同步</button><button class="inline" bindtap="inspectBox">核对内容</button>
+   <button class="inline" bindtap="copyPending">复制待同步文字</button>
+   <view class="hint">同一条有冲突时，先复制文字，再核对云端记录。放弃本机操作后可重新编辑。</view>
   </view>
   <view class="hint" wx:if="{{!notes.length}}">还没有匹配的记忆。</view>
   <view class="item" wx:for="{{notes}}" wx:key="id"><view class="hint">{{item.day}}　{{item.extra?'额外加练':kinds[item.kind]}}</view>{{item.text}}<view><button class="inline" data-id="{{item.id}}" bindtap="write">修改</button><button class="inline warn" data-id="{{item.id}}" bindtap="remove">删除</button></view></view>
@@ -112,14 +114,26 @@
    <button class="minor" bindtap="ask">查找记忆</button>
    <view class="item" wx:if="{{answer}}">{{answer}}</view>
    <view class="hint">未来七天 · 写下时间变化，或在下方选择时长</view>
-   <input maxlength="240" value="{{schedule}}" bindinput="schedule" placeholder="今天只有15分钟，明天没时间"/>
+   <input maxlength="240" disabled="{{busy}}" value="{{schedule}}" bindinput="schedule" placeholder="今天只有15分钟，明天没时间"/>
   </block>
   <view class="item" wx:if="{{guest}}">{{reason}}</view>
   <view wx:if="{{recent}}" class="hint">最近一次训练 · {{recent}}</view>
   <view wx:if="{{guest && preference}}" class="hint">你提到过 · {{preference}}</view>
-  <picker range="{{limits}}" value="{{limit}}" bindchange="limit"><view class="choice">{{limits[limit]}}　⌄</view></picker>
+  <picker disabled="{{busy}}" range="{{limits}}" value="{{limit}}" bindchange="limit"><view class="choice">{{limits[limit]}}　⌄</view></picker>
   <button class="primary" bindtap="suggest">{{guest?'帮我调整今天':'预览七天调整'}}</button>
-  <view wx:if="{{advice}}">{{advice}}</view><button class="minor" wx:if="{{proposal}}" bindtap="accept">采用这次调整</button>
+  <view wx:if="{{advice}}" class="decision">
+   <view>{{advice}}</view>
+   <view wx:for="{{basis}}" wx:key="id" class="hint">{{item.day}} · {{item.label}}
+    <button class="inline" data-id="{{item.id}}" bindtap="write">查看与更正</button>
+   </view>
+   <block wx:if="{{proposal}}">
+    <view class="item" wx:for="{{diff}}" wx:key="day">
+     <view>{{item.day}}</view><view class="hint">原来　{{item.before}}</view><view>调整后　{{item.after}}</view>
+    </view>
+    <button class="primary" bindtap="accept">采用这次调整</button>
+    <button class="minor" bindtap="decline">保留原计划</button>
+   </block>
+  </view>
   <button class="minor" wx:if="{{undo}}" bindtap="revert">撤回上次调整</button>
   <button class="minor" data-to="总计划" bindtap="go">查看总计划</button>
   <block wx:if="{{!guest && !owner && modelAvailable}}">

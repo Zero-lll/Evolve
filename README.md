@@ -1,6 +1,10 @@
 # 练完随手记 · Evolve
 
-**练完了，想练，或者今天不想练，按住「记一笔」说一句就好。** 松手自动转写保存，也能随时打字。下次遇到同样的困难，AI 教练会结合过去的记录，建议一个更合适的安排。
+**给训练时间常被打断的人。** 练完按住「记一笔」，松手转写保存，听错了可以改，也可以打字。今天只剩 15 分钟时，在教练页对照日记和调整前后的计划，自己决定改期、精简或保留。采用后可以撤回。
+
+**最快体验**　看[操作短片（H5）](https://zero-lll.github.io/Evolve/?voice=5)，或用 Python 3.13 在根目录运行 `python docs/showcase/memory_replay.py`，无需密钥。修改一条漏练记录，就能看到首选日从周一回到周日。
+
+**当前证据**　[微信端本地验收与错例](docs/v4_2/acceptance.md) · [逐题结果](experiments/v4_2/results/plans.json) · [真机清单](docs/v4_2/acceptance.md#真机验收矩阵)。同一批合成题，移除日记命中 20/24，带记忆的规则命中 24/24。当版商业模型增益、真机与真人效果均未验证。
 
 [AI 教练如何做规划](#ai-教练如何做规划)　·　[▶ 观看原声短片](https://zero-lll.github.io/Evolve/?voice=5)　·　[微信界面](#微信界面)　·　[项目流程图](#项目流程图)　·　[版本迭代](#版本迭代)　·　[代码地图](#代码地图)
 
@@ -81,6 +85,16 @@ V3.6 两轮共 120 次请求，题目不同，包含候选倒序复测。复测�
 
 ## 微信界面
 
+**原生微信端改动**　建议里可查看原记录、逐日比较、拒绝或采用。冲突时先复制本机文字，再核对云端。以下是原生模板片段在 Edge 的布局截图，使用合成数据，微信真机显示待核对。
+
+<p align="center">
+  <img src="docs/v4_2/decision-390.png" width="42%" alt="更正依据、调整前后、采用和保留">
+  <img src="docs/v4_2/conflict-320.png" width="35%" alt="窄屏待同步操作和空状态">
+</p>
+
+**历史界面**
+
+
 | 随手记录 | 查看调期依据 | 确认后的安排 |
 | :---: | :---: | :---: |
 | ![微信首页的语音和打字入口](docs/showcase/wechat-home.png) | ![教练展示三次加班记录并建议调期](docs/showcase/wechat-plan.png) | ![调期后今天休息，明天卧推](docs/showcase/wechat-moved.png) |
@@ -156,18 +170,37 @@ flowchart TD
 | [V4.0.2](docs/v4_0/acceptance.md) | 如何减少录完后的操作 | 按住说话、松手自动转写保存、上滑取消、原文修改和失败重试。 |
 | [V4.1.0](docs/v4_1/acceptance.md) | 云端如何延续学习，弱网如何保住记录 | 迁入七日规划与四周反馈，增加待同步队列、去重和冲突核对。 |
 | [V4.1.1](docs/wechat-release/README.md) | 如何让用户控制个人数据 | 语音与私人空间分别授权，清空日记后拦截旧写入，服务端可暂停外部模型。 |
+| [本轮本地改动](docs/v4_2/acceptance.md) | 如何防止旧数据写回，并验证记忆贡献 | 账号与代际检查、错录更正、建议来源、三组对照和独立微信 CI。 |
 
-### 下一阶段验收计划
+## 数据和验收结果
 
-| 优先级 | 待验证项 | 验收依据 |
+周初锁定任务，改期保留任务身份。合成例中按原目标达成 1/5，按调整后目标达成 2/5，减量 1、删除 1、结果未知 2。保留原分母，避免删掉任务后完成率虚高。详见[指标与试用方案](docs/v4_2/acceptance.md#如何判断产品价值)。
+
+| 验证对象 | 结果及边界 | 复验 |
 | --- | --- | --- |
-| P0 | 微信最终包与双设备同步 | 真机覆盖拒绝、撤回、断网重试和清空后重连，确认不重复、不覆盖、不恢复旧记录。 |
-| P0 | 云端 Agent 独立复测 | 用新合成题分别报告可行菜单、无解题和多日重排表现，对照规则首选并核对最终计划。 |
-| P1 | 个性化建议的长期效果 | 在用户同意后，分开观察建议采纳、撤回和采用后的逐组达标，缺少记录单列。 |
+| 本轮四组规则 | 4/4，验证补录和明确意愿 | [规则回放](docs/showcase/memory_replay.py) |
+| 本轮规划 wx42a | 规则和模拟选择最终均 24/24。倒序原始选择 0/7，校正后 7/7。真实 DeepSeek 未验证 | [分组结果](experiments/v4_2/results/summary.json) |
+| V3.6 历史真实模型 | 档案复算，第二轮 24 题加 12 次倒序共 36/36，压力题 10/24，无解 0/8 | [原验收](docs/v3_6/acceptance.md) |
+| 本轮微信集成 | [44 项 Node、21 项规划、4 项指标](experiments/v4_2/results/tests.json)通过，0 跳过。微信 API、数据库、商业模型用替身 | [独立 CI](.github/workflows/wechat.yml) |
+| 本地合成语音 | [手机参数 MP3](experiments/v4_2/results/mp3.json)解码 6/6，字符错误 15/87，保存 6/6，首次字段仅 5/24，按标签改正后 24/24。卧推常被听成我推 | [语音复验](docs/v4_2/acceptance.md#语音与更正) |
+| 微信真机 | 本轮未验证 | [设备矩阵](docs/v4_2/acceptance.md#真机验收矩阵) |
+| 真人长期效果 | 未验证，无真实采集 | [空白模板](experiments/v4_2/trial.csv) |
+
+### 本地复验
+
+Python 3.13、Node 24 和 npm。首条仅用标准库。第二条在新临时目录按锁文件安装依赖、打包、解压、跑完整微信测试及纯文字样例。首次安装需要访问 npm 或已有缓存。第三条仅复算归档。
+
+```sh
+python docs/showcase/memory_replay.py
+python tools/wechat/verify.py
+python experiments/v4_2/report.py
+```
+
+手工打包用 `python tools/wechat/package_coach.py`，依赖准备与解压见[重建步骤](tools/wechat/README.md)。旧测试缺包会跳过两项，本轮缺包直接失败。弱网先在「记忆」核对待同步内容。服务端 `EV_MODEL_DISABLED=1` 停用外部模型。[恢复与回退](docs/v4_2/acceptance.md#恢复与回退)须保留版本与清空代际。
 
 ## 版本与开发
 
-当前为 **V4.1.1 微信小程序体验版**。云函数已部署，微信后台已确认体验版本。小程序备案已提交，正在审核。正式版尚未提审。
+[2026-12-20 的仓库记录](docs/wechat-release/README.md)确认微信体验版 V4.1.1，当时备案审核中，正式版未提审。2026-12-22 本轮仅在本地验收，线上状态未重新核实。
 
 [微信构建与测试](tools/wechat/README.md) · [上线准备与剩余问题](docs/wechat-release/README.md) · [本地开发](docs/getting-started.md) · [历史版本和模型实验](CHANGELOG.md)
 
@@ -189,12 +222,12 @@ flowchart TD
 | 独立 H5 演示与 Taro 客户端 | [apps/interview](apps/interview) · [miniapp](miniapp) |
 | 早期日记服务和旧命令入口 | [services/legacy-journal](services/legacy-journal) · [deploy/phone](deploy/phone) |
 
-## 验证范围
+## 历史验证范围（V4.1.1 重组）
 
 重组前后的本地构建逐文件比对一致，覆盖微信工程 21 个文件、教练包 33 个文件、语音包 65 个文件。新旧入口各通过同一组 26 项 Node 和 14 项 Python 测试，另有 13 项 Taro 测试通过。打包测试模拟商业模型响应。正式提审前还需用最终包在手机上复核授权、跨设备同步和数据清空。
 
 ## 来源与许可
 
-Evolve 基于 ZeHleven 的 [RepLoop 7d2315c](https://github.com/ZeHleven/RepLoop/tree/7d2315ca6f3ee61b0ab7204d1c37d697abafc372) 二次开发，保留原作者的 [MIT 许可证](LICENSE)。
+Evolve 基于 ZeHleven 的 [RepLoop 7d2315c](https://github.com/ZeHleven/RepLoop/tree/7d2315ca6f3ee61b0ab7204d1c37d697abafc372) 二次开发，沿用训练记录、计划管理及早期客户端和后端基础。Evolve 新增原生微信入口、语音快速记录、基于日记的行为学习和需本人确认的七日规划。保留原作者的 [MIT 许可证](LICENSE)。
 
 [上游资料](docs/upstream) · [第三方声明](miniapp/THIRD-PARTY-NOTICES.md) · [画作、音频和模型来源](docs/development-log.md) · [安全说明](SECURITY.md)

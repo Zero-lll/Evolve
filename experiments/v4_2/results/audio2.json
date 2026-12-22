@@ -1,0 +1,274 @@
+{
+  "mode": "synthetic-audio",
+  "rows": {
+    "weight": {
+      "decoded": true,
+      "sha256": "54fdf80df6f3d83b5579c6cec7c8fdb72edc91284779320850a5107c494b2581",
+      "text": "今天我推六十公斤三组八次",
+      "chars": 12,
+      "edits": 1,
+      "decode_asr_ms": 129.95,
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天我推六十公斤三组八次",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推六十公斤三组八次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 2.77,
+      "corrections": 1,
+      "edit_ms": 0.96,
+      "expected": [
+        60,
+        3,
+        8,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        60.0,
+        3,
+        8,
+        0
+      ],
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "date": {
+      "decoded": true,
+      "sha256": "5cd544eeb6b2538599b2b9013f981345b730a95137049081ecbfd57b603de5e6",
+      "text": "我天我推四十公斤两组十次",
+      "chars": 12,
+      "edits": 2,
+      "decode_asr_ms": 132.6,
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "我天我推四十公斤两组十次",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-21",
+        "text": "昨天卧推四十公斤两组十次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.55,
+      "corrections": 1,
+      "edit_ms": 0.29,
+      "expected": [
+        40,
+        2,
+        10,
+        -1
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        40.0,
+        2,
+        10,
+        -1
+      ],
+      "hits": 0,
+      "first_error": "asr"
+    },
+    "correction": {
+      "decoded": true,
+      "sha256": "900d30ed1605ceb19fd0bec2086f0debb0f7d4d8a56ab3e513589adcbcd90a46",
+      "text": "今天我推十六公斤不对十六十公斤三组八次",
+      "chars": 19,
+      "edits": 2,
+      "decode_asr_ms": 178.48,
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天我推十六公斤不对十六十公斤三组八次",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推十六公斤不对是六十公斤三组八次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.29,
+      "corrections": 1,
+      "edit_ms": 0.24,
+      "expected": [
+        60,
+        3,
+        8,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        60.0,
+        3,
+        8,
+        0
+      ],
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "partial": {
+      "decoded": true,
+      "sha256": "569a85810986238de67d22bf0f93cf16e0caaf965cb46479cbc737077aced255",
+      "text": "今天我推六十公斤圆定三组只做两组每组八次",
+      "chars": 20,
+      "edits": 2,
+      "decode_asr_ms": 322.64,
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天我推六十公斤圆定三组只做两组每组八次",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推六十公斤原定三组只做两组每组八次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.25,
+      "corrections": 1,
+      "edit_ms": 0.2,
+      "expected": [
+        60,
+        2,
+        8,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        60.0,
+        2,
+        8,
+        0
+      ],
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "noise": {
+      "decoded": true,
+      "sha256": "70b2ab2620eae8845c649b1c0f659862a9779751efd6687967df5c0d57e737e5",
+      "text": "今天我推三十公斤三组十岁",
+      "chars": 12,
+      "edits": 2,
+      "decode_asr_ms": 181.52,
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天我推三十公斤三组十岁",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推三十公斤三组十次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.32,
+      "corrections": 1,
+      "edit_ms": 0.26,
+      "expected": [
+        30,
+        3,
+        10,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        30.0,
+        3,
+        10,
+        0
+      ],
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "offline": {
+      "decoded": true,
+      "sha256": "3119b7088be18c6e65ec7ea674ddfea8a62c144c0715d6e2157aef5dfa58b3e3",
+      "text": "明天我推五十公斤一组八次",
+      "chars": 12,
+      "edits": 2,
+      "decode_asr_ms": 127.86,
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "明天我推五十公斤一组八次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推五十公斤一组八次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 1.35,
+      "corrections": 1,
+      "edit_ms": 0.64,
+      "expected": [
+        50,
+        1,
+        8,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        50.0,
+        1,
+        8,
+        0
+      ],
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "cancel": {
+      "cancel": true,
+      "uploads": 0,
+      "writes": 0
+    }
+  }
+}

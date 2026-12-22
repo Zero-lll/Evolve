@@ -68,3 +68,14 @@ test('guest launch, edits and reset never read private data or use the network',
  await assert.rejects(page.request('load'))
  assert.equal(requests,0)
 })
+
+test('guest feedback respects corrections, extra sessions, pain and a duration ceiling',()=>{
+ const j={plan:{[date()]:{minutes:35}},entries:[7,14,21].map(n=>({day:date(-n),kind:1}))}
+ j.entries.push({day:date(-7),kind:0,extra:true})
+ assert.equal(propose(j,0,false).move,1)
+ j.entries.at(-1).extra=false
+ assert.equal(propose(j,0,false).move,undefined)
+ assert.equal(propose(j,40,false).minutes,0)
+ j.entries.push({day:date(),kind:2,text:'肩膀疼'})
+ assert.equal(propose(j,15,false).move,undefined)
+})

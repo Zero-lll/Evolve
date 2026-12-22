@@ -2,6 +2,10 @@
 
 [返回项目首页](../../README.md) · [发布检查](../../docs/wechat-release/README.md) · [早期构建记录](../../docs/v4_0/wechat-build.md)
 
+## 推荐验收入口
+
+使用 Python 3.13、Node 24 和 npm 运行 `python tools/wechat/verify.py`。脚本在全新临时目录中打包，缺包、测试数量减少或跳过都会失败。可加 `--out` 指定全新的临时结果目录。若 npm 未加入 PATH，环境变量 `NPM_CLI` 可指向本机 npm-cli.js。无需云凭据。详见[本轮复验](../../docs/v4_2/acceptance.md)。
+
 ## 重建
 
 在仓库根目录使用 PowerShell、Python 3.13 和 Node 24。以下步骤只生成本地文件。首次使用时运行 `py -3.13 -m venv .venv`。所有环境参数、模型和产物留在本地。客户端只需小程序 AppID 与 HTTPS 服务根地址，AppSecret 和模型密钥只配置在服务端。
@@ -17,7 +21,7 @@ node --test tests/wechat/*.test.js
 .venv/Scripts/python.exe tests/wechat/test_planning.py
 ```
 
-先解压刚生成的教练包再跑测试。缺少解压目录会跳过打包测试，检查输出应为 26 项 Node 通过、0 项跳过，另有 14 项 Python 通过。
+先解压刚生成的教练包再跑测试。手工步骤请在干净副本运行，防止混入旧文件。缺包曾导致两项跳过，现在会直接失败。本轮应有 44 项 Node、21 项规划测试通过，另由推荐入口运行 4 项指标测试。
 
 ## 客户端
 

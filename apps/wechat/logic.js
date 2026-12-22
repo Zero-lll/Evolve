@@ -17,7 +17,9 @@ function propose(journal,minutes,blocked){
  const today=date()
  if(!plan[today]) return {reason:'今天还没有安排。可以先在「总计划」里选一个训练日。'}
  if(entries.some(e=>e.day===today&&e.kind===0)) return {reason:'今天已有完成记录，保留原安排。'}
- const missed=entries.filter(e=>e.day<today&&e.day>=date(-28)&&e.kind===1)
+ if(entries.some(e=>e.day===today&&/疼|痛|受伤|头晕|不舒服|身体不适/.test(e.text)))return {reason:'今天记录了不适，暂不调整。'}
+ const done=new Set(entries.filter(e=>e.kind===0&&!e.extra).map(e=>e.day))
+ const missed=entries.filter(e=>!done.has(e.day)&&e.day<today&&e.day>=date(-28)&&e.kind===1)
  const count=new Set(missed.filter(e=>weekday(e.day)===weekday(today)).map(e=>e.day)).size
  const skip=entries.some(e=>e.day===today&&e.kind===1)
  if(!blocked&&!skip&&!minutes&&count<3) return {reason:'目前没有明显冲突。若今天时间有变，选一下可用时长。'}
@@ -29,6 +31,6 @@ function propose(journal,minutes,blocked){
   if(!plan[day]&&avoid<3){move=i;break}
  }
  const reason=count>=3?'过去四周，周'+'日一二三四五六'[weekday(today)]+'有 '+count+' 次没练成。':skip?'今天有未完成记录。':'根据你今天的空闲时间。'
- return {reason,move,minutes:blocked||skip?0:minutes}
+ return {reason,move,minutes:blocked||skip||minutes<10||minutes>=plan[today].minutes?0:minutes}
 }
 module.exports={date,weekday,weeks,propose}

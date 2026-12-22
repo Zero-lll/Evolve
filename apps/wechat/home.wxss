@@ -51,6 +51,14 @@ button{margin:0}.icon{height:76rpx;flex:none}.item.row{width:100%}.item.row text
 .receipt{width:91%;box-sizing:border-box;padding:14rpx 28rpx;font-size:28rpx;max-width:640rpx}
 .receipt button{color:#ffda8c;font-weight:600;padding:10rpx 4rpx;flex:none}
 .snippet{flex:1;min-width:0}
+.decision{overflow-wrap:anywhere;line-height:1.65}
+.decision .hint{margin:16rpx 0}
+.decision .item{padding:20rpx 0}
+.decision .item,.syncIssue{white-space:normal}
+.syncIssue .inline,.decision .inline{color:#21644c;padding:10rpx;min-height:36px}
+.syncIssue .inline:first-child{margin-left:10rpx}
+.decision .inline{min-height:64rpx}
+@media (min-width:640px){.sheet{max-width:640px;margin:0 auto;box-sizing:border-box;font-size:18px}.decision .hint,.decision .inline,.syncIssue .inline,.sheet .hint{font-size:16px}}
 .snippet .ellipsis{font-size:26rpx;opacity:.94}
 .center{min-height:0}
 .scene .voice{width:min(320rpx,33vh);height:min(320rpx,33vh);flex:none}

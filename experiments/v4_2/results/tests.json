@@ -1,0 +1,9 @@
+{
+  "passed": {
+    "node": 44,
+    "tests/wechat/test_planning.py": 21,
+    "experiments/v4_2/test_metrics.py": 4
+  },
+  "failed": 0,
+  "skipped": 0
+}

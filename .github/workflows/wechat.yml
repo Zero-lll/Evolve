@@ -1,0 +1,22 @@
+name: Native WeChat regression
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  packaged-coach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python tools/wechat/verify.py --out "${{ runner.temp }}/wx-results"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-wechat
+          path: ${{ runner.temp }}/wx-results
+          if-no-files-found: error

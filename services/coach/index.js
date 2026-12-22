@@ -1,5 +1,6 @@
 const crypto=require('node:crypto')
 const run=require('./bridge')
+const {safeMenu,parseChoice}=require('./menu')
 const env=process.env
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex')
 const sign=x=>crypto.createHmac('sha256',env.EV_SIGN).update(x).digest('hex')
@@ -46,12 +47,12 @@ async function model(who,row,action,input){
  const rule=weekly?'根据四周训练天数，选择 TOTAL、RANGE、RECENT 或 KEEP。':'选择一个菜单编号。每行是[距今天数,分钟上限,原时长,新时长]。优先完整调期 RESCHEDULE 或互换 SWAP，其次精简 SHORTEN，不能超限。无解选 KEEP。'
  const body=JSON.stringify({model:'deepseek-v4.1-flash-1214',messages:[{role:'system',content:'只输出 JSON 对象，唯一键 choice。'+rule},{role:'user',content:JSON.stringify(input)}],max_tokens:32,response_format:{type:'json_object'},thinking:{type:'disabled'}})
  if(!env.MODEL_KEY||!row.enabled||Buffer.byteLength(body)>1500)return {error:'disabled'}
- if(!await sync(who,'charge',row.rev))return {error:'limit'}
  try{
+  if(!await sync(who,'charge',row.rev))return {error:'limit'}
   const r=await fetch('https://api.openai-proxy.org/v1/chat/completions',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+env.MODEL_KEY,'Content-Type':'application/json'},body,signal:AbortSignal.timeout(15500)})
   if(!r.ok)return {error:'upstream',status:r.status}
   const result=await r.json()
-  const choice=JSON.parse(result.choices[0].message.content).choice
+  const choice=parseChoice(result)
   return options.includes(choice)?{choice}:{error:'invalid'}
  }catch(e){return {error:'model',type:e.name,code:e.cause?.code}}
 }
@@ -104,9 +105,10 @@ async function handle(req){
  if(action==='ask')return reply(200,{answer:result.answer})
  const weekly=action==='weekly'
  if(!weekly&&!result.preferred)return reply(200,{reason:result.reason})
+ if(!weekly&&!safeMenu(result,journal,today))return reply(200,{reason:'候选校验未通过，保留原计划。'})
  let choice=weekly?'TOTAL':result.preferred
  let source='规则'
- if(row.enabled&&owner&&modelAvailable){
+ if(row.enabled===true&&owner&&modelAvailable){
    const selected=await model(who,row,action,weekly?result.weeks:result.menu)
    if(!selected.choice){
      source='模型未返回可用结果，使用规则'
@@ -121,7 +123,7 @@ async function handle(req){
    }
  }
  if(!weekly&&choice==='KEEP')return reply(200,{source,reason:'建议保留原计划。'})
- return weekly?reply(200,{choice,days:result.weeks,source}):reply(200,{today,source,kind:result.menu[choice][0],reason:result.reason,...result.options[choice]})
+ return weekly?reply(200,{choice,days:result.weeks,source}):reply(200,{today,source,basis:result.basis,kind:result.menu[choice][0],reason:result.reason,...result.options[choice]})
 }
 exports.main=async event=>{
  try{

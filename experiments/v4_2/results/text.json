@@ -1,0 +1,244 @@
+{
+  "mode": "text-only",
+  "rows": {
+    "weight": {
+      "text": "今天卧推六十公斤三组八次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天卧推六十公斤三组八次",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推六十公斤三组八次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 4.57,
+      "corrections": 0,
+      "edit_ms": 0,
+      "expected": [
+        60,
+        3,
+        8,
+        0
+      ],
+      "fields": [
+        60.0,
+        3,
+        8,
+        0
+      ],
+      "corrected": [
+        60.0,
+        3,
+        8,
+        0
+      ],
+      "hits": 4,
+      "first_error": null
+    },
+    "date": {
+      "text": "昨天卧推四十公斤两组十次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-21",
+        "text": "昨天卧推四十公斤两组十次",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-21",
+        "text": "昨天卧推四十公斤两组十次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.87,
+      "corrections": 0,
+      "edit_ms": 0,
+      "expected": [
+        40,
+        2,
+        10,
+        -1
+      ],
+      "fields": [
+        40.0,
+        2,
+        10,
+        -1
+      ],
+      "corrected": [
+        40.0,
+        2,
+        10,
+        -1
+      ],
+      "hits": 4,
+      "first_error": null
+    },
+    "correction": {
+      "text": "今天卧推十六公斤不对是六十公斤三组八次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天卧推十六公斤不对是六十公斤三组八次",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推十六公斤不对是六十公斤三组八次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.4,
+      "corrections": 0,
+      "edit_ms": 0,
+      "expected": [
+        60,
+        3,
+        8,
+        0
+      ],
+      "fields": [
+        60.0,
+        3,
+        8,
+        0
+      ],
+      "corrected": [
+        60.0,
+        3,
+        8,
+        0
+      ],
+      "hits": 4,
+      "first_error": null
+    },
+    "partial": {
+      "text": "今天卧推六十公斤原定三组只做两组每组八次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天卧推六十公斤原定三组只做两组每组八次",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推六十公斤原定三组只做两组每组八次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.36,
+      "corrections": 0,
+      "edit_ms": 0,
+      "expected": [
+        60,
+        2,
+        8,
+        0
+      ],
+      "fields": [
+        60.0,
+        2,
+        8,
+        0
+      ],
+      "corrected": [
+        60.0,
+        2,
+        8,
+        0
+      ],
+      "hits": 4,
+      "first_error": null
+    },
+    "noise": {
+      "text": "今天卧推三十公斤三组十次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天卧推三十公斤三组十次",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推三十公斤三组十次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.35,
+      "corrections": 0,
+      "edit_ms": 0,
+      "expected": [
+        30,
+        3,
+        10,
+        0
+      ],
+      "fields": [
+        30.0,
+        3,
+        10,
+        0
+      ],
+      "corrected": [
+        30.0,
+        3,
+        10,
+        0
+      ],
+      "hits": 4,
+      "first_error": null
+    },
+    "offline": {
+      "text": "今天卧推五十公斤一组八次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天卧推五十公斤一组八次",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推五十公斤一组八次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.77,
+      "corrections": 0,
+      "edit_ms": 0,
+      "expected": [
+        50,
+        1,
+        8,
+        0
+      ],
+      "fields": [
+        50.0,
+        1,
+        8,
+        0
+      ],
+      "corrected": [
+        50.0,
+        1,
+        8,
+        0
+      ],
+      "hits": 4,
+      "first_error": null
+    },
+    "cancel": {
+      "cancel": true,
+      "uploads": 0,
+      "writes": 0
+    }
+  }
+}

@@ -119,5 +119,64 @@ class Agent(unittest.TestCase):
         self.j["entries"].append(entry(5,"完成训练",0,-1))
         self.assertIn("2 个未完成日",str(analyze(self.j,TODAY)[0]["lines"]))
 
+    def test_same_day_threshold_and_boundary(self):
+        self.j['plan']={day(0):dict(title='卧推',minutes=35)}
+        for offsets,trigger in [([7,14],False),([7,7,14],False),([7,14,28],True),([7,14,29],False)]:
+            self.j['entries']=[entry(i,'加班没练',1,-n) for i,n in enumerate(offsets)]
+            result=self.plan('')
+            self.assertEqual(bool(result['menu']),trigger)
+            if trigger:
+                self.assertEqual(len(result['basis']),3)
+                self.assertIn('冲突',result['reason'])
+
+    def test_correction_and_deletion_restore_evidence(self):
+        self.j['entries']=[entry(i,'没时间没练',1,-7*i) for i in (1,2,3)]
+        self.assertTrue(self.plan('')['menu'])
+        self.j['entries'].append(entry(4,'完成卧推三组',0,-7))
+        self.assertFalse(self.plan('')['menu'])
+        self.j['entries'].pop()
+        self.assertTrue(self.plan('')['menu'])
+        self.j['entries'][0]['kind']=2
+        self.assertFalse(self.plan('')['menu'])
+
+    def test_no_permanent_preference_from_temporary_state(self):
+        self.j['entries']=[entry(1,'今天喜欢晚上练',2),entry(2,'这次不想训练',2)]
+        self.assertEqual(analyze(self.j,TODAY)[0]['memory'],{})
+
+    def test_actual_not_intent_and_explicit_weight_correction(self):
+        from worker import workouts
+        for s,sets in [('今天卧推十六公斤不对是六十公斤三组八次',3),
+                       ('今天卧推六十公斤原定三组只做两组每组八次',2)]:
+            actual=workouts(s,TODAY)[0]
+            self.assertEqual((actual['sets'],actual['reps'],actual['weight_kg']),(sets,8,60))
+        self.assertEqual(workouts('卧推16公斤3组8次',TODAY)[0]['weight_kg'],16)
+
+    def test_correct_weight_changes_feedback_and_candidate_order(self):
+        self.j['adjustments']=[]
+        for i in range(1,4):
+            self.j['entries'].append(entry(i,'深蹲16公斤3组8次',0,-i))
+            self.j['plan'][day(-i)]=self.j['plan'][day(0)]
+        def selected():
+            result=self.plan('今天只有15分钟')
+            return result['menu'][result['preferred']][0]
+        self.assertEqual(selected(),'SHORTEN')
+        self.j['entries'][0]['text']='深蹲40公斤3组8次'
+        self.assertEqual(selected(),'RESCHEDULE')
+
+    def test_explicit_availability_overrides_history_and_pain_blocks(self):
+        self.j['plan'].pop(day(1))
+        self.j['entries']=[entry(i,'没练',1,-i) for i in (6,13,20)]
+        r=self.plan('今天没时间，明天有40分钟')
+        self.assertIn(day(1),r['options'][r['preferred']]['changes'])
+        self.j['entries'].append(entry(100,'今天肩膀疼',2,0))
+        self.assertFalse(self.plan('今天只有15分钟')['menu'])
+
+    def test_hard_limits_and_no_solution(self):
+        self.assertFalse(self.plan('今天只有15分钟，别挪，不要减组')['menu'])
+        self.assertFalse(self.plan('今天不舒服，只有15分钟')['menu'])
+        self.j['entries']=[entry(8,'明天没时间',2,0)]
+        result=self.plan('今天没时间，明天只有60分钟')
+        self.assertTrue(result['menu'])
+
 if __name__=="__main__":
     unittest.main()
