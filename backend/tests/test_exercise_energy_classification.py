@@ -100,10 +100,16 @@ async def create(client, headers, category=None):
     return r.json()
 
 
-async def log(client, headers, exercise):
-    r = await client.post('/api/v1/workouts/sessions', headers=headers, json={
+async def log(client, headers, exercise, *, separate=False):
+    body = {
         'trained_at': str(training_today()), 'exercises': [{'exercise_id': exercise['exercise_id'], 'sets_data': [{'reps': 8, 'weight_kg': 20}]}],
-    })
+    }
+    if separate:
+        # These snapshots intentionally concern different sessions on the same day.
+        conflict = await client.post('/api/v1/workouts/sessions', headers=headers, json=body)
+        assert conflict.status_code == 409 and '当天已有相同动作' in conflict.text, conflict.text
+        body.update(separate_session=True, client_request_id=str(uuid4()))
+    r = await client.post('/api/v1/workouts/sessions', headers=headers, json=body)
     assert r.status_code == 201, r.text
     return r.json()
 
@@ -119,7 +125,7 @@ def update_body(record, category='resistance_training', future=False):
 async def test_session_only_and_future_updates_snapshots_energy_and_no_proposal(client, db_session):
     h = await auth(client)
     e = await create(client, h)
-    first, other = await log(client, h, e), await log(client, h, e)
+    first, other = await log(client, h, e), await log(client, h, e, separate=True)
     stored = await db_session.get(WorkoutSession, first['id'])
     stored.started_at = stored.completed_at - timedelta(hours=1)
     await db_session.commit()
@@ -140,7 +146,7 @@ async def test_session_only_and_future_updates_snapshots_energy_and_no_proposal(
     assert r.status_code == 200, r.text
     latest = r.json()
     assert latest['exercises'][0]['library_energy_category'] == 'bodyweight_resistance'
-    assert (await log(client, h, e))['exercises'][0]['energy_category'] == 'bodyweight_resistance'
+    assert (await log(client, h, e, separate=True))['exercises'][0]['energy_category'] == 'bodyweight_resistance'
     assert (await client.get(f'/api/v1/workouts/sessions/{other["id"]}', headers=h)).json()['exercises'][0]['energy_category'] is None
     day = (await client.get('/api/v1/meals/today', headers=h)).json()['energy_estimate']
     assert next(w for w in day['workouts'] if w['session_id'] == first['id'])['met'] == 3
@@ -165,7 +171,7 @@ async def test_library_changes_do_not_touch_started_or_finished_records(client, 
     assert (await client.put(path, headers=h, json=change)).status_code == 409
     assert (await client.get(f'/api/v1/workouts/sessions/{started["id"]}', headers=h)).json()['exercises'][0]['energy_category'] == 'bodyweight_resistance'
     assert (await client.put(f'/api/v1/workouts/sessions/{started["id"]}/energy-classifications', headers=h, json=update_body(started))).status_code == 409
-    recorded = await log(client, h, e)
+    recorded = await log(client, h, e, separate=True)
     await client.post(f'/api/v1/workouts/sessions/{started["id"]}/finish-early', headers=h)
     exercise = await db_session.get(Exercise, e['exercise_id'])
     exercise.is_active = False
@@ -251,7 +257,7 @@ async def test_standard_and_other_session_and_empty_rows_cannot_be_classified(cl
     path = f'/api/v1/workouts/sessions/{standard_record["id"]}/energy-classifications'
     assert (await client.put(path, headers=h, json=update_body(standard_record))).status_code == 404
     custom = await create(client, h)
-    first, other = await log(client, h, custom), await log(client, h, custom)
+    first, other = await log(client, h, custom), await log(client, h, custom, separate=True)
     assert (await client.put(f'/api/v1/workouts/sessions/{first["id"]}/energy-classifications', headers=h, json=update_body(other))).status_code == 404
     from app.models.workout import SessionExercise
     row = await db_session.get(SessionExercise, first['exercises'][0]['id'])
