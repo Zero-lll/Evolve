@@ -181,7 +181,7 @@ Page({
   }
   if(session!==this.session||box!==this.box)throw 401
   if(r.rev!==this.rev+1)throw 0
-  this.rev=r.rev;this.j=journal;this.render();this.setData({proposal:null,advice:'',review:'',lines:[],history:[],answer:'',pending:''});if(!quiet)toast('已保存到云端')
+  this.rev=r.rev;this.j=journal;this.render();this.setData({proposal:null,advice:'',review:'',lines:[],history:[],answer:'',pending:'',proactive:''});if(!quiet)toast('已保存到云端')
  },
  go(e){if(this.data.busy||this.micActive||this.data.voiceError||this.data.voiceState)return;this.setData({savedNote:null});this.render()
   const page=e.currentTarget.dataset.to
@@ -227,7 +227,7 @@ Page({
    }
    toast(this.data.guest?'已更新本次演示':'已保存到云端')
    this.back()
-   if(!this.data.guest&&day===date()&&kind!==0&&(kind===1||/分钟|没时间|没空|出差|开会|加班/.test(text))){
+   if(!this.data.guest&&day===date()&&kind!==0&&(kind===1||/分钟|没时间|没空|出差|开会|加班|想休息|不想练/.test(text))){
     this.setData({pending:text.slice(0,240),pendingDay:date()})
     toast('记录已保存，可在教练页预览调整')
    }})

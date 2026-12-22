@@ -1,0 +1,114 @@
+[
+  {
+    "id": "stable",
+    "expected": 2,
+    "offset": 2,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟。近八周有 3 个周四 达标，可作为调期参考",
+    "sources": 3
+  },
+  {
+    "id": "two",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "duplicate",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "extra",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "reset",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "unavailable",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "current",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "fixed",
+    "expected": 0,
+    "offset": 0,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟。按你的要求不换日期",
+    "sources": 0
+  },
+  {
+    "id": "partial",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "old",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "rest",
+    "expected": 2,
+    "offset": 2,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用0分钟。近八周有 3 个周四 达标，可作为调期参考",
+    "sources": 3
+  },
+  {
+    "id": "sore",
+    "expected": null,
+    "offset": null,
+    "ok": true,
+    "reason": "保留原计划，不自动调整。",
+    "sources": 0
+  },
+  {
+    "id": "newer",
+    "expected": 2,
+    "offset": 2,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟。近八周有 4 个周四 达标，可作为调期参考",
+    "sources": 3
+  },
+  {
+    "id": "refuse",
+    "expected": null,
+    "offset": null,
+    "ok": true,
+    "reason": "保留原计划。",
+    "sources": 0
+  }
+]

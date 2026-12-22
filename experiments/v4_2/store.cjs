@@ -9,6 +9,7 @@ async function capture(key,target,expected){
  const o=observations[key],db=cloud(),p=client(db)
  await p.load()
  p.audioConsent=true
+ const response=process.argv[4]==='raw'?{text:o.text}:require('../../services/speech').transcript(o.text||'')
  const cb={}
  let uploads=0
  Object.assign(p.ui,{
@@ -16,7 +17,7 @@ async function capture(key,target,expected){
    start(){cb.start()},stop(){for(let i=0;i<2;i++)cb.stop({duration:2300,tempFilePath:'sample.wav'})}}),
   authorize:r=>r.success(),login:r=>r.success({code:'test'}),
   getFileSystemManager:()=>({unlink(){},readFile:o=>o.success({data:'fixture'})}),
-  request:r=>{uploads++;r.success({statusCode:200,data:{text:o.text}})}
+  request:r=>{uploads++;r.success({statusCode:200,data:response})}
  })
  const start=performance.now()
  p.holdStart({touches:[{clientY:180}]})
@@ -33,13 +34,14 @@ async function capture(key,target,expected){
   await p.retryQuick()
  }
  const initial=db.row.journal.entries[0]
- const saved=uploads===1&&db.writes===1&&initial?.text===o.text
+ const saved=uploads===1&&db.writes===1&&initial?.text===response.text&&(response.original??response.text)===o.text
  const save_ms=performance.now()-start
  if(!initial)throw Error('missing record: '+key)
  const correction=initial.text!==target||initial.day!==date(expected[3])||initial.kind!==0
  const edit=performance.now()
  if(correction){
   p.editQuick()
+  if(response.original)p.ui.modal.success({confirm:true})
   p.draft({detail:{value:target}})
   p.day({detail:{value:date(expected[3])}})
   p.selectType({currentTarget:{dataset:{kind:0}}})
@@ -54,6 +56,6 @@ async function capture(key,target,expected){
 }
 ;(async()=>{
  const rows={}
- for(const args of require('./speech.json'))rows[args[0]]=await capture(...args)
+ for(const args of require(process.argv[3]||'./speech.json'))rows[args[0]]=await capture(...args)
  process.stdout.write(JSON.stringify(rows))
 })().catch(e=>{console.error(e);process.exitCode=1})

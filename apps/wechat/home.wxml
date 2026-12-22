@@ -13,7 +13,7 @@
     <view class="row"><button bindtap="retryQuick">{{unsaved?'重试保存':'重试转写'}}</button><button wx:if="{{unsaved}}" bindtap="copyQuick">复制</button><button bindtap="abandonQuick">放弃</button></view>
    </view>
    <view wx:elif="{{savedNote}}" class="receipt row">
-    <view class="snippet"><view>{{guest?'本次演示已记住':'已记住'}} ✓</view><view class="ellipsis">{{savedNote.text}}</view><view wx:if="{{checkVoice}}" class="tiny">请核对日期、动作和数字</view></view>
+    <view class="snippet"><view>{{guest?'本次演示已记住':'已记住'}} ✓</view><view class="ellipsis">{{savedNote.text}}</view><view wx:if="{{checkVoice}}" class="tiny">{{voiceAdjusted?'已校正用词，点修改看原文':savedNote.kind===2?'已存随记，点修改核对训练':'请核对日期、动作和数字'}}</view></view>
     <button bindtap="editQuick">修改</button>
    </view>
    <view wx:else class="holdTip">{{voiceState?'松手结束 · 最长 30 秒':'按住说话，松手云端转写并保存'}}</view>
@@ -107,7 +107,7 @@
   <block wx:elif="{{owner && modelAvailable}}"><view class="row">个人 AI · DeepSeek<switch color="#29493d" checked="{{enabled}}" bindchange="consent"/></view>
   <view class="hint">开启后，仅在你请求建议或复盘时，经 CloseAI 发送脱敏的调期、精简选项或四周训练天数。记录原话、录音和身份不会发给模型。关闭后使用云端规则。</view></block>
   <block wx:if="{{!guest}}">
-   <view class="hint">依据你的云端日记 · 最近四周</view>
+   <view class="hint">依据你的云端日记 · 近期训练与习惯</view>
    <view class="item" wx:for="{{lines}}" wx:key="*this">{{item}}</view>
    <view class="item" wx:if="{{proactive}}">{{proactive}}</view>
    <input maxlength="240" bindinput="question" placeholder="上次深蹲做了多少？" bindconfirm="ask"/>

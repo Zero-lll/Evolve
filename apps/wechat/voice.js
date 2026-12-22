@@ -4,6 +4,13 @@ const message=e=>({401:'微信验证失败，请重试',413:'录音太长，请�
 const toast=title=>wx.showToast({title,icon:'none',duration:2600})
 const erase=file=>{if(file)wx.getFileSystemManager().unlink({filePath:file,fail:()=>{}})}
 module.exports={
+ voiceKind(text){
+  const kind=this.classify(text)
+  // A garbled set count alone must not mark the day's training complete.
+  if(kind===0&&/公斤|组|次/.test(text)&&
+     !/深蹲|卧推|硬拉|俯卧撑|引体向上|仰卧起坐|划船|推举|弯举|腿举|平板支撑|臀桥|高位下拉|侧平举|箭步蹲|练完|完成了|训练完成/.test(text))return 2
+  return kind
+ },
  holdStart(e){
   if(this.data.page!=='首页'||this.data.busy||this.data.voiceState||this.micActive||this.data.voiceError)return
   this.quick=true;this.held=true;this.cancelled=false
@@ -40,13 +47,22 @@ module.exports={
  },
  dropQuick(){
   this.clearClip();this.quick=false;this.pendingNote=null
-  this.setData({voiceError:'',unsaved:'',savedNote:null})
+  this.voiceOriginal=''
+  this.setData({voiceError:'',unsaved:'',savedNote:null,voiceAdjusted:false})
  },
  editQuick(){
   const item=this.data.savedNote
   if(item&&this.j.entries.some(x=>x.id===item.id)){
+   const original=this.voiceOriginal
    this.dropQuick()
    this.write({currentTarget:{dataset:{id:item.id}}})
+   if(original&&this.editBase===item){
+    const session=this.session
+    wx.showModal({title:'已校正训练用词',content:'语音原文：'+original,confirmText:'保留校正',cancelText:'恢复原文',success:r=>{
+     if(r.cancel&&session===this.session&&this.editBase===item&&this.data.draft===item.text)
+      this.draft({detail:{value:original}})
+    }})
+   }
   }
  },
  async saveQuick(){
@@ -65,8 +81,10 @@ module.exports={
    }
   }else if(!existing)await this.save({entries:[note,...this.j.entries]},true)
   this.recheck=false
+  const original=this.voiceOriginal
   this.dropQuick()
-  this.setData({savedNote:note,checkVoice:/公斤|组|昨天|前天|我推|重量/.test(note.text),pending:note.kind===1||/没时间|加班|出差/.test(note.text)?note.text.slice(0,240):'',pendingDay:note.day})
+  this.voiceOriginal=original
+  this.setData({voiceAdjusted:!!original,savedNote:note,checkVoice:/公斤|组|次|昨天|前天|我推|重量/.test(note.text),pending:note.kind===1||/没时间|加班|出差|分钟|不想练|想休息/.test(note.text)?note.text.slice(0,240):'',pendingDay:note.day})
  },
  async retryQuick(){
   if(this.data.busy||!this.quick)return
@@ -228,7 +246,8 @@ module.exports={
     if(!text)throw 'empty'
     if(text.length>600)throw 'long'
     if(this.quick){
-     this.pendingNote={id:require('./outbox').nextId(),text,day:this.entryDay&&this.noteDay===date()?this.entryDay(text):this.noteDay,kind:this.classify(text),extra:/额外加练|计划外训练/.test(text)}
+     this.voiceOriginal=res.data.original||''
+     this.pendingNote={id:require('./outbox').nextId(),text,day:this.entryDay&&this.noteDay===date()?this.entryDay(text):this.noteDay,kind:this.voiceKind(text),extra:/额外加练|计划外训练/.test(text)}
      this.recheck=false
      this.setData({converting:false})
      await this.saveQuick()

@@ -15,6 +15,15 @@ function speech(samples){
  model.decode(stream)
  return model.getResult(stream).text.trim()
 }
+// Correct only a tightly bounded lifting phrase. Never infer dates or quantities.
+function transcript(original){
+ const count='[0-9一二两三四五六七八九十百零点.]+'
+ const context=new RegExp('(^|[，,。]|今天|昨天|前天|完成了|练了)(我推|我退|卧退)(?=\\s*'+count+'\\s*公斤.{0,22}'+count+'组.{0,6}'+count+'次)','g')
+ const text=original.replace(context,'$1卧推')
+   .replace(/(卧推[^，。]{1,15}公斤)圆丁(?=[一二两三四五六七八九十0-9]+组只做)/g,'$1原定')
+ return text===original?{text}:{text,original}
+}
+exports.transcript=transcript
 const reply=(statusCode,data={})=>({statusCode,isBase64Encoded:false,headers:{'Content-Type':'application/json','Cache-Control':'no-store'},body:JSON.stringify(data)})
 exports.main=async event=>{
  try{
@@ -25,7 +34,7 @@ exports.main=async event=>{
    if(!r.ok||!(await r.json()).openid)return reply(401)
   if(typeof req.audio!=='string'||req.audio.length>4200000)return reply(413)
   const text=speech(await decode(Buffer.from(req.audio,'base64')))
-  return reply(200,{text})
+  return reply(200,transcript(text))
  }catch(e){
   return reply(e.message==='wav'?422:503)
  }

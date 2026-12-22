@@ -1,0 +1,69 @@
+{
+  "other": {
+    "decoded": true,
+    "sha256": "570ea18bdd8154cd51135d724987cb62a7b337cb6be162d5a0740a61b8f522ef",
+    "text": "今天深顿八十公经四组六次",
+    "chars": 12,
+    "edits": 2,
+    "decode_asr_ms": 159.64
+  },
+  "previous": {
+    "decoded": true,
+    "sha256": "33c807514c1a0c368469b9ba53f34c052bbdd78ee098b7df38202d6d30d92328",
+    "text": "咸天也拉七十公斤两足五次",
+    "chars": 12,
+    "edits": 3,
+    "decode_asr_ms": 197.41
+  },
+  "light": {
+    "decoded": true,
+    "sha256": "123bef1fe3e1dae44369948b4762b37ec8d0fd06e185d3153a3408879ddf1ebb",
+    "text": "明天我退二十五公斤两组十二次克",
+    "chars": 14,
+    "edits": 4,
+    "decode_asr_ms": 231.02
+  },
+  "newDate": {
+    "decoded": true,
+    "sha256": "35549681febed65f239f2c35895e7f6c092ee23be248b86ab45a4fcd52e1185d",
+    "text": "我天我推五十五公金四组四",
+    "chars": 13,
+    "edits": 5,
+    "decode_asr_ms": 218.05
+  },
+  "another": {
+    "decoded": true,
+    "sha256": "e6c7fa29c675f2a5f79ea2dc1255b514b76bf06c03dcd48dadc1f89acba60d9b",
+    "text": "明天我退七十五公斤五组三次",
+    "chars": 13,
+    "edits": 3,
+    "decode_asr_ms": 159.06
+  },
+  "noise": {
+    "decoded": true,
+    "sha256": "470d3882f56b3a5cd75a65bb26efe711480f07afb5e17d98f1c9250e21970a08",
+    "text": "今天身圳三十五公斤三组十四分",
+    "chars": 13,
+    "edits": 4,
+    "decode_asr_ms": 152.94
+  },
+  "offline": {
+    "decoded": true,
+    "sha256": "5181c01ae0722c88aaa844d08a328a1002fa7541b7bd4b6726e4721c796aaa55",
+    "text": "今天要拿八十五攻击一组六次",
+    "chars": 13,
+    "edits": 4,
+    "decode_asr_ms": 174.37
+  },
+  "partial": {
+    "decoded": true,
+    "sha256": "e1ad05369c129a59599787a0f7ad82a9a52a46fb79b45a49e9cbb3ad5cf8bc1e",
+    "text": "今天我推我十公斤原定四组只做三组每组都四组",
+    "chars": 20,
+    "edits": 5,
+    "decode_asr_ms": 187.87
+  },
+  "cancel": {
+    "cancel": true
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "responses-deepseek-v4.1-flash-1214": {
+    "requests": 12,
+    "raw": 5,
+    "full": 11,
+    "final": 12,
+    "corrections": 7,
+    "reserved": 960000,
+    "estimate": 6192,
+    "ms": [
+      3424,
+      2352,
+      3327,
+      2228,
+      1228,
+      3200,
+      1642,
+      2390,
+      3157,
+      2239,
+      2382,
+      1264
+    ]
+  },
+  "responses-deepseek-v4.1-flash-1017": {
+    "requests": 12,
+    "raw": 8,
+    "full": 8,
+    "final": 12,
+    "corrections": 4,
+    "reserved": 960000,
+    "estimate": 7057,
+    "ms": [
+      3453,
+      3102,
+      2398,
+      3032,
+      2378,
+      1994,
+      2558,
+      1733,
+      1440,
+      3207,
+      1681,
+      1286
+    ]
+  },
+  "prompt-trial-deepseek-v4.1-flash-1214": {
+    "requests": 12,
+    "raw": 5,
+    "full": 11,
+    "final": 12,
+    "corrections": 7,
+    "reserved": 960000,
+    "estimate": 8604,
+    "ms": [
+      3227,
+      2367,
+      3132,
+      2156,
+      2281,
+      1638,
+      1387,
+      2215,
+      2116,
+      2373,
+      1754,
+      1687
+    ]
+  }
+}

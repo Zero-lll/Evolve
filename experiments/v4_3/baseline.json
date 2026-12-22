@@ -1,0 +1,114 @@
+[
+  {
+    "id": "stable",
+    "expected": 2,
+    "offset": 1,
+    "ok": false,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "two",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "duplicate",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "extra",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "reset",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "unavailable",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "current",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "fixed",
+    "expected": 0,
+    "offset": 0,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟。按你的要求不换日期",
+    "sources": 0
+  },
+  {
+    "id": "partial",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "old",
+    "expected": 1,
+    "offset": 1,
+    "ok": true,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "rest",
+    "expected": 2,
+    "offset": null,
+    "ok": false,
+    "reason": "未来七天没有可确认的冲突。可说明具体日期和可用时长。",
+    "sources": 0
+  },
+  {
+    "id": "sore",
+    "expected": null,
+    "offset": null,
+    "ok": true,
+    "reason": "保留原计划，不自动调整。",
+    "sources": 0
+  },
+  {
+    "id": "newer",
+    "expected": 2,
+    "offset": 1,
+    "ok": false,
+    "reason": "12-22 原需35分钟，可用15分钟",
+    "sources": 0
+  },
+  {
+    "id": "refuse",
+    "expected": null,
+    "offset": null,
+    "ok": true,
+    "reason": "保留原计划。",
+    "sources": 0
+  }
+]

@@ -1,0 +1,1957 @@
+{
+  "raw": {
+    "other": {
+      "decoded": true,
+      "sha256": "72a3905628d7f50b6726b6943518a73c9a99c253f850ffe33acaee5b896289de",
+      "text": "今天深顿霸手共经四组六次",
+      "chars": 12,
+      "edits": 5,
+      "decode_asr_ms": 200.3,
+      "padded": "今天深顿霸十共经四组六次",
+      "slower": "今天深顿霸十共经四组六次",
+      "faster": "今天深顿霸十公金四组六次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天深顿霸手共经四组六次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天深蹲八十公斤四组六次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 15.08,
+      "corrections": 1,
+      "edit_ms": 7.93,
+      "expected": [
+        80,
+        4,
+        6,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        80.0,
+        4,
+        6,
+        0
+      ],
+      "processed_edits": 5,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "previous": {
+      "decoded": true,
+      "sha256": "7803b186d6f33d8cd6f2f3fe55fe075f9e8429c804b4b87a950d4dceb7a10785",
+      "text": "显天眼拉七十公斤两足五次",
+      "chars": 12,
+      "edits": 3,
+      "decode_asr_ms": 171.7,
+      "padded": "闲天眼拉七十公斤两足五次",
+      "slower": "显天也拉七十公斤两做五次",
+      "faster": "显天眼拉七十公斤两度刺",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "显天眼拉七十公斤两足五次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-20",
+        "text": "前天硬拉七十公斤两组五次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 39.73,
+      "corrections": 1,
+      "edit_ms": 3.2,
+      "expected": [
+        70,
+        2,
+        5,
+        -2
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        70.0,
+        2,
+        5,
+        -2
+      ],
+      "processed_edits": 3,
+      "hits": 0,
+      "first_error": "asr"
+    },
+    "light": {
+      "decoded": true,
+      "sha256": "df86fb74ea3bd1f59b753d88573f37c84191b9cee1f5da9bf7aa035556e6f434",
+      "text": "今天我推二十五公斤两组十二次",
+      "chars": 14,
+      "edits": 1,
+      "decode_asr_ms": 168.88,
+      "padded": "今天我推二十五公斤两组十二次",
+      "slower": "今天我推二十五公斤两组十二次",
+      "faster": "今天我推二十五公斤两组十二次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天我推二十五公斤两组十二次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推二十五公斤两组十二次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 3.82,
+      "corrections": 1,
+      "edit_ms": 8.67,
+      "expected": [
+        25,
+        2,
+        12,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        25.0,
+        2,
+        12,
+        0
+      ],
+      "processed_edits": 1,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "newDate": {
+      "decoded": true,
+      "sha256": "1901de9a6121d1edc3f70969269d91003534530c382bb391e2b33b489d7955df",
+      "text": "我天我推五十五公进四组次",
+      "chars": 13,
+      "edits": 4,
+      "decode_asr_ms": 193.56,
+      "padded": "我天我推五十五公进四组四",
+      "slower": "我天我退五十五公进四组次",
+      "faster": "我天我退五十五公斤四组四",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "我天我推五十五公进四组次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-21",
+        "text": "昨天卧推五十五公斤四组五次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 8.75,
+      "corrections": 1,
+      "edit_ms": 13.09,
+      "expected": [
+        55,
+        4,
+        5,
+        -1
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        55.0,
+        4,
+        5,
+        -1
+      ],
+      "processed_edits": 4,
+      "hits": 0,
+      "first_error": "asr"
+    },
+    "another": {
+      "decoded": true,
+      "sha256": "e6d7969b974d0e23bb2adce517f2b7e97824f1c51311926b35ed30100c48bf89",
+      "text": "明天我推七十五公斤五组三次",
+      "chars": 13,
+      "edits": 2,
+      "decode_asr_ms": 164.66,
+      "padded": "明天我推七十五公斤五组三次",
+      "slower": "明天我推七十五公斤五组三次",
+      "faster": "明天我推七十五公斤五组三次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "明天我推七十五公斤五组三次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推七十五公斤五组三次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 65.41,
+      "corrections": 1,
+      "edit_ms": 1.42,
+      "expected": [
+        75,
+        5,
+        3,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        75.0,
+        5,
+        3,
+        0
+      ],
+      "processed_edits": 2,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "noise": {
+      "decoded": true,
+      "sha256": "5dcb4547327e54c47b4937f68204f81dae8274b916962804292912cfa190e6eb",
+      "text": "今天是论三十五公斤三组十四次",
+      "chars": 13,
+      "edits": 3,
+      "decode_asr_ms": 206.16,
+      "padded": "今天是嫩饭十五公斤三组十四",
+      "slower": "今天是顿饭十五公斤三组十四",
+      "faster": "今天深圳三十五公斤三组十四",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天是论三十五公斤三组十四次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天深蹲三十五公斤三组十次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 3.19,
+      "corrections": 1,
+      "edit_ms": 1.09,
+      "expected": [
+        35,
+        3,
+        10,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        35.0,
+        3,
+        10,
+        0
+      ],
+      "processed_edits": 3,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "offline": {
+      "decoded": true,
+      "sha256": "c25bba6c740ae1ca519e844927d1e48878a983b3af85ff8ce0a65e24263a6c58",
+      "text": "今天要拿八十五公斤一组六次",
+      "chars": 13,
+      "edits": 2,
+      "decode_asr_ms": 212.4,
+      "padded": "今天也拉八十五公斤一组六次",
+      "slower": "今天要拿八十五公斤一组六次",
+      "faster": "今天也拉八十五公斤一组右次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天要拿八十五公斤一组六次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天硬拉八十五公斤一组六次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 3.58,
+      "corrections": 1,
+      "edit_ms": 0.64,
+      "expected": [
+        85,
+        1,
+        6,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        85.0,
+        1,
+        6,
+        0
+      ],
+      "processed_edits": 2,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "partial": {
+      "decoded": true,
+      "sha256": "2122a4ae2226101f5cce886a9ed587896bf4fde4b5f19a15e786c718c6e48deb",
+      "text": "今天我退五十公斤原定四组只做三组每组六次",
+      "chars": 20,
+      "edits": 2,
+      "decode_asr_ms": 270.99,
+      "padded": "今天我退五十公径原定四组只做三组每组六次",
+      "slower": "今天我退五十公径原定四组只做三组每组六次",
+      "faster": "今天我退五十公径原定四组只做三组每组六次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天我退五十公斤原定四组只做三组每组六次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推五十公斤原定四组只做三组每组六次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.54,
+      "corrections": 1,
+      "edit_ms": 0.4,
+      "expected": [
+        50,
+        3,
+        6,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        50.0,
+        3,
+        6,
+        0
+      ],
+      "processed_edits": 2,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "cancel": {
+      "cancel": true,
+      "uploads": 0,
+      "writes": 0
+    }
+  },
+  "corrected": {
+    "other": {
+      "decoded": true,
+      "sha256": "72a3905628d7f50b6726b6943518a73c9a99c253f850ffe33acaee5b896289de",
+      "text": "今天深顿霸手共经四组六次",
+      "chars": 12,
+      "edits": 5,
+      "decode_asr_ms": 200.3,
+      "padded": "今天深顿霸十共经四组六次",
+      "slower": "今天深顿霸十共经四组六次",
+      "faster": "今天深顿霸十公金四组六次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天深顿霸手共经四组六次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天深蹲八十公斤四组六次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 4.93,
+      "corrections": 1,
+      "edit_ms": 2.01,
+      "expected": [
+        80,
+        4,
+        6,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        80.0,
+        4,
+        6,
+        0
+      ],
+      "processed_edits": 5,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "previous": {
+      "decoded": true,
+      "sha256": "7803b186d6f33d8cd6f2f3fe55fe075f9e8429c804b4b87a950d4dceb7a10785",
+      "text": "显天眼拉七十公斤两足五次",
+      "chars": 12,
+      "edits": 3,
+      "decode_asr_ms": 171.7,
+      "padded": "闲天眼拉七十公斤两足五次",
+      "slower": "显天也拉七十公斤两做五次",
+      "faster": "显天眼拉七十公斤两度刺",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "显天眼拉七十公斤两足五次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-20",
+        "text": "前天硬拉七十公斤两组五次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.79,
+      "corrections": 1,
+      "edit_ms": 0.44,
+      "expected": [
+        70,
+        2,
+        5,
+        -2
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        70.0,
+        2,
+        5,
+        -2
+      ],
+      "processed_edits": 3,
+      "hits": 0,
+      "first_error": "asr"
+    },
+    "light": {
+      "decoded": true,
+      "sha256": "df86fb74ea3bd1f59b753d88573f37c84191b9cee1f5da9bf7aa035556e6f434",
+      "text": "今天我推二十五公斤两组十二次",
+      "chars": 14,
+      "edits": 1,
+      "decode_asr_ms": 168.88,
+      "padded": "今天我推二十五公斤两组十二次",
+      "slower": "今天我推二十五公斤两组十二次",
+      "faster": "今天我推二十五公斤两组十二次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天卧推二十五公斤两组十二次",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推二十五公斤两组十二次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 1.04,
+      "corrections": 0,
+      "edit_ms": 0,
+      "expected": [
+        25,
+        2,
+        12,
+        0
+      ],
+      "fields": [
+        25.0,
+        2,
+        12,
+        0
+      ],
+      "corrected": [
+        25.0,
+        2,
+        12,
+        0
+      ],
+      "processed_edits": 0,
+      "hits": 4,
+      "first_error": "asr"
+    },
+    "newDate": {
+      "decoded": true,
+      "sha256": "1901de9a6121d1edc3f70969269d91003534530c382bb391e2b33b489d7955df",
+      "text": "我天我推五十五公进四组次",
+      "chars": 13,
+      "edits": 4,
+      "decode_asr_ms": 193.56,
+      "padded": "我天我推五十五公进四组四",
+      "slower": "我天我退五十五公进四组次",
+      "faster": "我天我退五十五公斤四组四",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "我天我推五十五公进四组次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-21",
+        "text": "昨天卧推五十五公斤四组五次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.45,
+      "corrections": 1,
+      "edit_ms": 0.29,
+      "expected": [
+        55,
+        4,
+        5,
+        -1
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        55.0,
+        4,
+        5,
+        -1
+      ],
+      "processed_edits": 4,
+      "hits": 0,
+      "first_error": "asr"
+    },
+    "another": {
+      "decoded": true,
+      "sha256": "e6d7969b974d0e23bb2adce517f2b7e97824f1c51311926b35ed30100c48bf89",
+      "text": "明天我推七十五公斤五组三次",
+      "chars": 13,
+      "edits": 2,
+      "decode_asr_ms": 164.66,
+      "padded": "明天我推七十五公斤五组三次",
+      "slower": "明天我推七十五公斤五组三次",
+      "faster": "明天我推七十五公斤五组三次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "明天我推七十五公斤五组三次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推七十五公斤五组三次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.36,
+      "corrections": 1,
+      "edit_ms": 0.3,
+      "expected": [
+        75,
+        5,
+        3,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        75.0,
+        5,
+        3,
+        0
+      ],
+      "processed_edits": 2,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "noise": {
+      "decoded": true,
+      "sha256": "5dcb4547327e54c47b4937f68204f81dae8274b916962804292912cfa190e6eb",
+      "text": "今天是论三十五公斤三组十四次",
+      "chars": 13,
+      "edits": 3,
+      "decode_asr_ms": 206.16,
+      "padded": "今天是嫩饭十五公斤三组十四",
+      "slower": "今天是顿饭十五公斤三组十四",
+      "faster": "今天深圳三十五公斤三组十四",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天是论三十五公斤三组十四次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天深蹲三十五公斤三组十次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.36,
+      "corrections": 1,
+      "edit_ms": 0.28,
+      "expected": [
+        35,
+        3,
+        10,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        35.0,
+        3,
+        10,
+        0
+      ],
+      "processed_edits": 3,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "offline": {
+      "decoded": true,
+      "sha256": "c25bba6c740ae1ca519e844927d1e48878a983b3af85ff8ce0a65e24263a6c58",
+      "text": "今天要拿八十五公斤一组六次",
+      "chars": 13,
+      "edits": 2,
+      "decode_asr_ms": 212.4,
+      "padded": "今天也拉八十五公斤一组六次",
+      "slower": "今天要拿八十五公斤一组六次",
+      "faster": "今天也拉八十五公斤一组右次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天要拿八十五公斤一组六次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天硬拉八十五公斤一组六次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.89,
+      "corrections": 1,
+      "edit_ms": 0.3,
+      "expected": [
+        85,
+        1,
+        6,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        85.0,
+        1,
+        6,
+        0
+      ],
+      "processed_edits": 2,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "partial": {
+      "decoded": true,
+      "sha256": "2122a4ae2226101f5cce886a9ed587896bf4fde4b5f19a15e786c718c6e48deb",
+      "text": "今天我退五十公斤原定四组只做三组每组六次",
+      "chars": 20,
+      "edits": 2,
+      "decode_asr_ms": 270.99,
+      "padded": "今天我退五十公径原定四组只做三组每组六次",
+      "slower": "今天我退五十公径原定四组只做三组每组六次",
+      "faster": "今天我退五十公径原定四组只做三组每组六次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天卧推五十公斤原定四组只做三组每组六次",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推五十公斤原定四组只做三组每组六次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.36,
+      "corrections": 0,
+      "edit_ms": 0,
+      "expected": [
+        50,
+        3,
+        6,
+        0
+      ],
+      "fields": [
+        50.0,
+        3,
+        6,
+        0
+      ],
+      "corrected": [
+        50.0,
+        3,
+        6,
+        0
+      ],
+      "processed_edits": 0,
+      "hits": 4,
+      "first_error": "asr"
+    },
+    "cancel": {
+      "cancel": true,
+      "uploads": 0,
+      "writes": 0
+    }
+  },
+  "padded": {
+    "other": {
+      "decoded": true,
+      "sha256": "72a3905628d7f50b6726b6943518a73c9a99c253f850ffe33acaee5b896289de",
+      "text": "今天深顿霸十共经四组六次",
+      "chars": 12,
+      "edits": 4,
+      "decode_asr_ms": 200.3,
+      "padded": "今天深顿霸十共经四组六次",
+      "slower": "今天深顿霸十共经四组六次",
+      "faster": "今天深顿霸十公金四组六次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天深顿霸十共经四组六次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天深蹲八十公斤四组六次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 3.83,
+      "corrections": 1,
+      "edit_ms": 1.28,
+      "expected": [
+        80,
+        4,
+        6,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        80.0,
+        4,
+        6,
+        0
+      ],
+      "processed_edits": 4,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "previous": {
+      "decoded": true,
+      "sha256": "7803b186d6f33d8cd6f2f3fe55fe075f9e8429c804b4b87a950d4dceb7a10785",
+      "text": "闲天眼拉七十公斤两足五次",
+      "chars": 12,
+      "edits": 3,
+      "decode_asr_ms": 171.7,
+      "padded": "闲天眼拉七十公斤两足五次",
+      "slower": "显天也拉七十公斤两做五次",
+      "faster": "显天眼拉七十公斤两度刺",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "闲天眼拉七十公斤两足五次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-20",
+        "text": "前天硬拉七十公斤两组五次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.68,
+      "corrections": 1,
+      "edit_ms": 0.38,
+      "expected": [
+        70,
+        2,
+        5,
+        -2
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        70.0,
+        2,
+        5,
+        -2
+      ],
+      "processed_edits": 3,
+      "hits": 0,
+      "first_error": "asr"
+    },
+    "light": {
+      "decoded": true,
+      "sha256": "df86fb74ea3bd1f59b753d88573f37c84191b9cee1f5da9bf7aa035556e6f434",
+      "text": "今天我推二十五公斤两组十二次",
+      "chars": 14,
+      "edits": 1,
+      "decode_asr_ms": 168.88,
+      "padded": "今天我推二十五公斤两组十二次",
+      "slower": "今天我推二十五公斤两组十二次",
+      "faster": "今天我推二十五公斤两组十二次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天卧推二十五公斤两组十二次",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推二十五公斤两组十二次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.56,
+      "corrections": 0,
+      "edit_ms": 0,
+      "expected": [
+        25,
+        2,
+        12,
+        0
+      ],
+      "fields": [
+        25.0,
+        2,
+        12,
+        0
+      ],
+      "corrected": [
+        25.0,
+        2,
+        12,
+        0
+      ],
+      "processed_edits": 0,
+      "hits": 4,
+      "first_error": "asr"
+    },
+    "newDate": {
+      "decoded": true,
+      "sha256": "1901de9a6121d1edc3f70969269d91003534530c382bb391e2b33b489d7955df",
+      "text": "我天我推五十五公进四组四",
+      "chars": 13,
+      "edits": 5,
+      "decode_asr_ms": 193.56,
+      "padded": "我天我推五十五公进四组四",
+      "slower": "我天我退五十五公进四组次",
+      "faster": "我天我退五十五公斤四组四",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "我天我推五十五公进四组四",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-21",
+        "text": "昨天卧推五十五公斤四组五次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.41,
+      "corrections": 1,
+      "edit_ms": 0.3,
+      "expected": [
+        55,
+        4,
+        5,
+        -1
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        55.0,
+        4,
+        5,
+        -1
+      ],
+      "processed_edits": 5,
+      "hits": 0,
+      "first_error": "asr"
+    },
+    "another": {
+      "decoded": true,
+      "sha256": "e6d7969b974d0e23bb2adce517f2b7e97824f1c51311926b35ed30100c48bf89",
+      "text": "明天我推七十五公斤五组三次",
+      "chars": 13,
+      "edits": 2,
+      "decode_asr_ms": 164.66,
+      "padded": "明天我推七十五公斤五组三次",
+      "slower": "明天我推七十五公斤五组三次",
+      "faster": "明天我推七十五公斤五组三次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "明天我推七十五公斤五组三次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推七十五公斤五组三次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.3,
+      "corrections": 1,
+      "edit_ms": 0.3,
+      "expected": [
+        75,
+        5,
+        3,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        75.0,
+        5,
+        3,
+        0
+      ],
+      "processed_edits": 2,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "noise": {
+      "decoded": true,
+      "sha256": "5dcb4547327e54c47b4937f68204f81dae8274b916962804292912cfa190e6eb",
+      "text": "今天是嫩饭十五公斤三组十四",
+      "chars": 13,
+      "edits": 4,
+      "decode_asr_ms": 206.16,
+      "padded": "今天是嫩饭十五公斤三组十四",
+      "slower": "今天是顿饭十五公斤三组十四",
+      "faster": "今天深圳三十五公斤三组十四",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天是嫩饭十五公斤三组十四",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天深蹲三十五公斤三组十次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.42,
+      "corrections": 1,
+      "edit_ms": 0.63,
+      "expected": [
+        35,
+        3,
+        10,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        35.0,
+        3,
+        10,
+        0
+      ],
+      "processed_edits": 4,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "offline": {
+      "decoded": true,
+      "sha256": "c25bba6c740ae1ca519e844927d1e48878a983b3af85ff8ce0a65e24263a6c58",
+      "text": "今天也拉八十五公斤一组六次",
+      "chars": 13,
+      "edits": 1,
+      "decode_asr_ms": 212.4,
+      "padded": "今天也拉八十五公斤一组六次",
+      "slower": "今天要拿八十五公斤一组六次",
+      "faster": "今天也拉八十五公斤一组右次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天也拉八十五公斤一组六次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天硬拉八十五公斤一组六次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 1.86,
+      "corrections": 1,
+      "edit_ms": 0.43,
+      "expected": [
+        85,
+        1,
+        6,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        85.0,
+        1,
+        6,
+        0
+      ],
+      "processed_edits": 1,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "partial": {
+      "decoded": true,
+      "sha256": "2122a4ae2226101f5cce886a9ed587896bf4fde4b5f19a15e786c718c6e48deb",
+      "text": "今天我退五十公径原定四组只做三组每组六次",
+      "chars": 20,
+      "edits": 3,
+      "decode_asr_ms": 270.99,
+      "padded": "今天我退五十公径原定四组只做三组每组六次",
+      "slower": "今天我退五十公径原定四组只做三组每组六次",
+      "faster": "今天我退五十公径原定四组只做三组每组六次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天我退五十公径原定四组只做三组每组六次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推五十公斤原定四组只做三组每组六次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.42,
+      "corrections": 1,
+      "edit_ms": 0.38,
+      "expected": [
+        50,
+        3,
+        6,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        50.0,
+        3,
+        6,
+        0
+      ],
+      "processed_edits": 3,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "cancel": {
+      "cancel": true,
+      "uploads": 0,
+      "writes": 0
+    }
+  },
+  "slower": {
+    "other": {
+      "decoded": true,
+      "sha256": "72a3905628d7f50b6726b6943518a73c9a99c253f850ffe33acaee5b896289de",
+      "text": "今天深顿霸十共经四组六次",
+      "chars": 12,
+      "edits": 4,
+      "decode_asr_ms": 200.3,
+      "padded": "今天深顿霸十共经四组六次",
+      "slower": "今天深顿霸十共经四组六次",
+      "faster": "今天深顿霸十公金四组六次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天深顿霸十共经四组六次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天深蹲八十公斤四组六次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 4.37,
+      "corrections": 1,
+      "edit_ms": 1.73,
+      "expected": [
+        80,
+        4,
+        6,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        80.0,
+        4,
+        6,
+        0
+      ],
+      "processed_edits": 4,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "previous": {
+      "decoded": true,
+      "sha256": "7803b186d6f33d8cd6f2f3fe55fe075f9e8429c804b4b87a950d4dceb7a10785",
+      "text": "显天也拉七十公斤两做五次",
+      "chars": 12,
+      "edits": 3,
+      "decode_asr_ms": 171.7,
+      "padded": "闲天眼拉七十公斤两足五次",
+      "slower": "显天也拉七十公斤两做五次",
+      "faster": "显天眼拉七十公斤两度刺",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "显天也拉七十公斤两做五次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-20",
+        "text": "前天硬拉七十公斤两组五次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.67,
+      "corrections": 1,
+      "edit_ms": 0.37,
+      "expected": [
+        70,
+        2,
+        5,
+        -2
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        70.0,
+        2,
+        5,
+        -2
+      ],
+      "processed_edits": 3,
+      "hits": 0,
+      "first_error": "asr"
+    },
+    "light": {
+      "decoded": true,
+      "sha256": "df86fb74ea3bd1f59b753d88573f37c84191b9cee1f5da9bf7aa035556e6f434",
+      "text": "今天我推二十五公斤两组十二次",
+      "chars": 14,
+      "edits": 1,
+      "decode_asr_ms": 168.88,
+      "padded": "今天我推二十五公斤两组十二次",
+      "slower": "今天我推二十五公斤两组十二次",
+      "faster": "今天我推二十五公斤两组十二次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天卧推二十五公斤两组十二次",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推二十五公斤两组十二次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.46,
+      "corrections": 0,
+      "edit_ms": 0,
+      "expected": [
+        25,
+        2,
+        12,
+        0
+      ],
+      "fields": [
+        25.0,
+        2,
+        12,
+        0
+      ],
+      "corrected": [
+        25.0,
+        2,
+        12,
+        0
+      ],
+      "processed_edits": 0,
+      "hits": 4,
+      "first_error": "asr"
+    },
+    "newDate": {
+      "decoded": true,
+      "sha256": "1901de9a6121d1edc3f70969269d91003534530c382bb391e2b33b489d7955df",
+      "text": "我天我退五十五公进四组次",
+      "chars": 13,
+      "edits": 5,
+      "decode_asr_ms": 193.56,
+      "padded": "我天我推五十五公进四组四",
+      "slower": "我天我退五十五公进四组次",
+      "faster": "我天我退五十五公斤四组四",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "我天我退五十五公进四组次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-21",
+        "text": "昨天卧推五十五公斤四组五次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.36,
+      "corrections": 1,
+      "edit_ms": 0.26,
+      "expected": [
+        55,
+        4,
+        5,
+        -1
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        55.0,
+        4,
+        5,
+        -1
+      ],
+      "processed_edits": 5,
+      "hits": 0,
+      "first_error": "asr"
+    },
+    "another": {
+      "decoded": true,
+      "sha256": "e6d7969b974d0e23bb2adce517f2b7e97824f1c51311926b35ed30100c48bf89",
+      "text": "明天我推七十五公斤五组三次",
+      "chars": 13,
+      "edits": 2,
+      "decode_asr_ms": 164.66,
+      "padded": "明天我推七十五公斤五组三次",
+      "slower": "明天我推七十五公斤五组三次",
+      "faster": "明天我推七十五公斤五组三次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "明天我推七十五公斤五组三次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推七十五公斤五组三次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.27,
+      "corrections": 1,
+      "edit_ms": 0.27,
+      "expected": [
+        75,
+        5,
+        3,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        75.0,
+        5,
+        3,
+        0
+      ],
+      "processed_edits": 2,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "noise": {
+      "decoded": true,
+      "sha256": "5dcb4547327e54c47b4937f68204f81dae8274b916962804292912cfa190e6eb",
+      "text": "今天是顿饭十五公斤三组十四",
+      "chars": 13,
+      "edits": 4,
+      "decode_asr_ms": 206.16,
+      "padded": "今天是嫩饭十五公斤三组十四",
+      "slower": "今天是顿饭十五公斤三组十四",
+      "faster": "今天深圳三十五公斤三组十四",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天是顿饭十五公斤三组十四",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天深蹲三十五公斤三组十次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.33,
+      "corrections": 1,
+      "edit_ms": 0.25,
+      "expected": [
+        35,
+        3,
+        10,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        35.0,
+        3,
+        10,
+        0
+      ],
+      "processed_edits": 4,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "offline": {
+      "decoded": true,
+      "sha256": "c25bba6c740ae1ca519e844927d1e48878a983b3af85ff8ce0a65e24263a6c58",
+      "text": "今天要拿八十五公斤一组六次",
+      "chars": 13,
+      "edits": 2,
+      "decode_asr_ms": 212.4,
+      "padded": "今天也拉八十五公斤一组六次",
+      "slower": "今天要拿八十五公斤一组六次",
+      "faster": "今天也拉八十五公斤一组右次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天要拿八十五公斤一组六次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天硬拉八十五公斤一组六次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.95,
+      "corrections": 1,
+      "edit_ms": 0.4,
+      "expected": [
+        85,
+        1,
+        6,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        85.0,
+        1,
+        6,
+        0
+      ],
+      "processed_edits": 2,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "partial": {
+      "decoded": true,
+      "sha256": "2122a4ae2226101f5cce886a9ed587896bf4fde4b5f19a15e786c718c6e48deb",
+      "text": "今天我退五十公径原定四组只做三组每组六次",
+      "chars": 20,
+      "edits": 3,
+      "decode_asr_ms": 270.99,
+      "padded": "今天我退五十公径原定四组只做三组每组六次",
+      "slower": "今天我退五十公径原定四组只做三组每组六次",
+      "faster": "今天我退五十公径原定四组只做三组每组六次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天我退五十公径原定四组只做三组每组六次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推五十公斤原定四组只做三组每组六次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.29,
+      "corrections": 1,
+      "edit_ms": 0.2,
+      "expected": [
+        50,
+        3,
+        6,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        50.0,
+        3,
+        6,
+        0
+      ],
+      "processed_edits": 3,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "cancel": {
+      "cancel": true,
+      "uploads": 0,
+      "writes": 0
+    }
+  },
+  "faster": {
+    "other": {
+      "decoded": true,
+      "sha256": "72a3905628d7f50b6726b6943518a73c9a99c253f850ffe33acaee5b896289de",
+      "text": "今天深顿霸十公金四组六次",
+      "chars": 12,
+      "edits": 3,
+      "decode_asr_ms": 200.3,
+      "padded": "今天深顿霸十共经四组六次",
+      "slower": "今天深顿霸十共经四组六次",
+      "faster": "今天深顿霸十公金四组六次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天深顿霸十公金四组六次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天深蹲八十公斤四组六次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 3.25,
+      "corrections": 1,
+      "edit_ms": 1.14,
+      "expected": [
+        80,
+        4,
+        6,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        80.0,
+        4,
+        6,
+        0
+      ],
+      "processed_edits": 3,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "previous": {
+      "decoded": true,
+      "sha256": "7803b186d6f33d8cd6f2f3fe55fe075f9e8429c804b4b87a950d4dceb7a10785",
+      "text": "显天眼拉七十公斤两度刺",
+      "chars": 12,
+      "edits": 5,
+      "decode_asr_ms": 171.7,
+      "padded": "闲天眼拉七十公斤两足五次",
+      "slower": "显天也拉七十公斤两做五次",
+      "faster": "显天眼拉七十公斤两度刺",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "显天眼拉七十公斤两度刺",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-20",
+        "text": "前天硬拉七十公斤两组五次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.67,
+      "corrections": 1,
+      "edit_ms": 0.37,
+      "expected": [
+        70,
+        2,
+        5,
+        -2
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        70.0,
+        2,
+        5,
+        -2
+      ],
+      "processed_edits": 5,
+      "hits": 0,
+      "first_error": "asr"
+    },
+    "light": {
+      "decoded": true,
+      "sha256": "df86fb74ea3bd1f59b753d88573f37c84191b9cee1f5da9bf7aa035556e6f434",
+      "text": "今天我推二十五公斤两组十二次",
+      "chars": 14,
+      "edits": 1,
+      "decode_asr_ms": 168.88,
+      "padded": "今天我推二十五公斤两组十二次",
+      "slower": "今天我推二十五公斤两组十二次",
+      "faster": "今天我推二十五公斤两组十二次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天卧推二十五公斤两组十二次",
+        "kind": 0
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推二十五公斤两组十二次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.42,
+      "corrections": 0,
+      "edit_ms": 0,
+      "expected": [
+        25,
+        2,
+        12,
+        0
+      ],
+      "fields": [
+        25.0,
+        2,
+        12,
+        0
+      ],
+      "corrected": [
+        25.0,
+        2,
+        12,
+        0
+      ],
+      "processed_edits": 0,
+      "hits": 4,
+      "first_error": "asr"
+    },
+    "newDate": {
+      "decoded": true,
+      "sha256": "1901de9a6121d1edc3f70969269d91003534530c382bb391e2b33b489d7955df",
+      "text": "我天我退五十五公斤四组四",
+      "chars": 13,
+      "edits": 5,
+      "decode_asr_ms": 193.56,
+      "padded": "我天我推五十五公进四组四",
+      "slower": "我天我退五十五公进四组次",
+      "faster": "我天我退五十五公斤四组四",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "我天我退五十五公斤四组四",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-21",
+        "text": "昨天卧推五十五公斤四组五次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.34,
+      "corrections": 1,
+      "edit_ms": 0.24,
+      "expected": [
+        55,
+        4,
+        5,
+        -1
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        55.0,
+        4,
+        5,
+        -1
+      ],
+      "processed_edits": 5,
+      "hits": 0,
+      "first_error": "asr"
+    },
+    "another": {
+      "decoded": true,
+      "sha256": "e6d7969b974d0e23bb2adce517f2b7e97824f1c51311926b35ed30100c48bf89",
+      "text": "明天我推七十五公斤五组三次",
+      "chars": 13,
+      "edits": 2,
+      "decode_asr_ms": 164.66,
+      "padded": "明天我推七十五公斤五组三次",
+      "slower": "明天我推七十五公斤五组三次",
+      "faster": "明天我推七十五公斤五组三次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "明天我推七十五公斤五组三次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推七十五公斤五组三次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.25,
+      "corrections": 1,
+      "edit_ms": 0.27,
+      "expected": [
+        75,
+        5,
+        3,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        75.0,
+        5,
+        3,
+        0
+      ],
+      "processed_edits": 2,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "noise": {
+      "decoded": true,
+      "sha256": "5dcb4547327e54c47b4937f68204f81dae8274b916962804292912cfa190e6eb",
+      "text": "今天深圳三十五公斤三组十四",
+      "chars": 13,
+      "edits": 2,
+      "decode_asr_ms": 206.16,
+      "padded": "今天是嫩饭十五公斤三组十四",
+      "slower": "今天是顿饭十五公斤三组十四",
+      "faster": "今天深圳三十五公斤三组十四",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天深圳三十五公斤三组十四",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天深蹲三十五公斤三组十次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.32,
+      "corrections": 1,
+      "edit_ms": 0.24,
+      "expected": [
+        35,
+        3,
+        10,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        35.0,
+        3,
+        10,
+        0
+      ],
+      "processed_edits": 2,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "offline": {
+      "decoded": true,
+      "sha256": "c25bba6c740ae1ca519e844927d1e48878a983b3af85ff8ce0a65e24263a6c58",
+      "text": "今天也拉八十五公斤一组右次",
+      "chars": 13,
+      "edits": 2,
+      "decode_asr_ms": 212.4,
+      "padded": "今天也拉八十五公斤一组六次",
+      "slower": "今天要拿八十五公斤一组六次",
+      "faster": "今天也拉八十五公斤一组右次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天也拉八十五公斤一组右次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天硬拉八十五公斤一组六次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.74,
+      "corrections": 1,
+      "edit_ms": 0.26,
+      "expected": [
+        85,
+        1,
+        6,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        85.0,
+        1,
+        6,
+        0
+      ],
+      "processed_edits": 2,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "partial": {
+      "decoded": true,
+      "sha256": "2122a4ae2226101f5cce886a9ed587896bf4fde4b5f19a15e786c718c6e48deb",
+      "text": "今天我退五十公径原定四组只做三组每组六次",
+      "chars": 20,
+      "edits": 3,
+      "decode_asr_ms": 270.99,
+      "padded": "今天我退五十公径原定四组只做三组每组六次",
+      "slower": "今天我退五十公径原定四组只做三组每组六次",
+      "faster": "今天我退五十公径原定四组只做三组每组六次",
+      "uploads": 1,
+      "today": "2026-12-22",
+      "initial": {
+        "day": "2026-12-22",
+        "text": "今天我退五十公径原定四组只做三组每组六次",
+        "kind": 2
+      },
+      "final": {
+        "day": "2026-12-22",
+        "text": "今天卧推五十公斤原定四组只做三组每组六次",
+        "kind": 0
+      },
+      "saved": true,
+      "save_ms": 0.26,
+      "corrections": 1,
+      "edit_ms": 0.19,
+      "expected": [
+        50,
+        3,
+        6,
+        0
+      ],
+      "fields": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "corrected": [
+        50.0,
+        3,
+        6,
+        0
+      ],
+      "processed_edits": 3,
+      "hits": 1,
+      "first_error": "asr"
+    },
+    "cancel": {
+      "cancel": true,
+      "uploads": 0,
+      "writes": 0
+    }
+  }
+}

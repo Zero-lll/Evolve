@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CASES = json.loads(Path(__file__).with_suffix('.json').read_text('utf8'))
 
 
-def recognize(tts_dir, asr_dir, mp3=False):
+def recognize(tts_dir, asr_dir, mp3=False, compare=False):
     import numpy as np
     import sherpa_onnx as so
     from contextlib import chdir
@@ -63,6 +63,16 @@ def recognize(tts_dir, asr_dir, mp3=False):
             results[key] = dict(decoded=len(decoded)>0, sha256=hashlib.sha256(decoded).hexdigest(),
                 text=observed, chars=len(text), edits=distance(text,observed),
                 decode_asr_ms=round(1000*(time.perf_counter()-start),2))
+            if compare:
+                pcm=np.frombuffer(decoded,dtype=np.float32)
+                variants={'padded':np.pad(pcm,(5600,8800))}
+                for name,ratio in [('slower',0.9),('faster',1.1)]:
+                    variants[name]=np.interp(np.arange(0,len(pcm),ratio),np.arange(len(pcm)),pcm).astype('float32')
+                for name,variant in variants.items():
+                    alt=rec.create_stream()
+                    alt.accept_waveform(16000,variant)
+                    rec.decode_stream(alt)
+                    results[key][name]=alt.result.text.strip()
     return results
 
 
@@ -83,6 +93,7 @@ def score(observed, root):
             return [f.get('weight_kg'),f.get('sets'),f.get('reps'),(when-date.fromisoformat(r['today'])).days]
         before, after = extract(r['initial']), extract(r['final'])
         result[key] = {**r,'expected':expected,'fields':before,'corrected':after,
+            'processed_edits':distance(target,r['initial']['text']),
             'hits':sum(a==b for a,b in zip(before,expected)),
             'first_error':('asr' if r.get('edits') else 'fields' if before!=expected
                            else 'storage' if not r['saved'] else None)}

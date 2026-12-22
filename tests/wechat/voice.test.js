@@ -146,3 +146,11 @@ test('short clips and repeated stop callbacks never upload',async()=>{
  assert.equal(requests(),0)
  assert(!p.data.voiceState)
 })
+
+test('speech terminology changes no weight, date or unqualified everyday phrase',()=>{
+ for(const s of ['我推车走了','我推十公斤','今天卧推十六公斤三组八次','昨天我推了朋友一下','我退了两组']){
+  assert.deepEqual(service.transcript(s),{text:s})
+ }
+ const s='昨天我推十六公斤圆丁三组只做两组每组八次'
+ assert.deepEqual(service.transcript(s),{text:'昨天卧推十六公斤原定三组只做两组每组八次',original:s})
+})

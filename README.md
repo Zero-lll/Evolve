@@ -4,7 +4,9 @@
 
 **最快体验**　看[操作短片（H5）](https://zero-lll.github.io/Evolve/?voice=5)，或用 Python 3.13 在根目录运行 `python docs/showcase/memory_replay.py`，无需密钥。修改一条漏练记录，就能看到首选日从周一回到周日。
 
-**当前证据**　[微信端本地验收与错例](docs/v4_2/acceptance.md) · [逐题结果](experiments/v4_2/results/plans.json) · [真机清单](docs/v4_2/acceptance.md#真机验收矩阵)。同一批合成题，移除日记命中 20/24，带记忆的规则命中 24/24。当版商业模型增益、真机与真人效果均未验证。
+**V4.3 阶段记录**　[八周达标记忆、动态调整与真实模型对照](docs/v4_3/acceptance.md)。说「今天不想练」，教练会参考你过去实际达标的日期，给出调整建议。补录或修改训练后，下次预览重新计算。14 个合成场景从 11 个符合预期到 14 个。两款 DeepSeek 共 36 次调用，未证明模型单独看菜单能判断个人习惯，继续由服务端结合记忆校正。
+
+**上一阶段证据**　[微信端本地验收与错例](docs/v4_2/acceptance.md) · [逐题结果](experiments/v4_2/results/plans.json) · [真机清单](docs/v4_2/acceptance.md#真机验收矩阵)。同一批合成题，移除日记命中 20/24，带记忆的规则命中 24/24。商业模型相对规则的增益、真机与真人效果均未验证。
 
 [AI 教练如何做规划](#ai-教练如何做规划)　·　[▶ 观看原声短片](https://zero-lll.github.io/Evolve/?voice=5)　·　[微信界面](#微信界面)　·　[项目流程图](#项目流程图)　·　[版本迭代](#版本迭代)　·　[代码地图](#代码地图)
 
@@ -172,17 +174,26 @@ flowchart TD
 | [V4.1.1](docs/wechat-release/README.md) | 如何让用户控制个人数据 | 语音与私人空间分别授权，清空日记后拦截旧写入，服务端可暂停外部模型。 |
 | [本轮本地改动](docs/v4_2/acceptance.md) | 如何防止旧数据写回，并验证记忆贡献 | 账号与代际检查、错录更正、建议来源、三组对照和独立微信 CI。 |
 
+## V4.3 尚未解决的问题
+
+- 真实模型只接收匿名菜单。六个独立场景中有三对菜单相同、历史不同，36 次请求的原始选择有 18 次未命中。服务端校正结果不能代表模型独立判断能力。
+- 语音首轮追加样本仅命中 6/32 个字段。V4.3 统计重量、组数、次数和日期，尚缺动作单项准确率。噪声、口音、同音词和数字仍需核对。
+- 微信双真机、云端恢复和真人长期训练效果未验证。详见[版本验收和复验入口](docs/v4_3/acceptance.md)。
+
 ## 数据和验收结果
 
 周初锁定任务，改期保留任务身份。合成例中按原目标达成 1/5，按调整后目标达成 2/5，减量 1、删除 1、结果未知 2。保留原分母，避免删掉任务后完成率虚高。详见[指标与试用方案](docs/v4_2/acceptance.md#如何判断产品价值)。
 
 | 验证对象 | 结果及边界 | 复验 |
 | --- | --- | --- |
-| 本轮四组规则 | 4/4，验证补录和明确意愿 | [规则回放](docs/showcase/memory_replay.py) |
-| 本轮规划 wx42a | 规则和模拟选择最终均 24/24。倒序原始选择 0/7，校正后 7/7。真实 DeepSeek 未验证 | [分组结果](experiments/v4_2/results/summary.json) |
+| wx43 本地回归 | [47 项 Node、22 项规划、4 项指标](experiments/v4_3/results/tests.json)，另有四组回放，零跳过 | [本地报告](docs/v4_3/acceptance.md) |
+| wx43 动态规划 | 新增习惯回归 14/14。真实模型原始选择 5/12、8/12、5/12，程序校正各 12/12，共六个不同场景 | [模型对照](experiments/v4_3/results/model.json) |
+| wx43 语音 | 相同 MP3 转写经用词校正，首次字段由 5/24 至 11/24。新增八条首轮仍为 6/32，底模不变 | [逐条记录](experiments/v4_3/results/mp3-replay.json) |
+| 四组规则 | 4/4，验证补录和明确意愿 | [规则回放](docs/showcase/memory_replay.py) |
+| wx42a 规划 | 规则和模拟选择最终均 24/24。倒序原始选择 0/7，校正后 7/7。真实 DeepSeek 未验证 | [分组结果](experiments/v4_2/results/summary.json) |
 | V3.6 历史真实模型 | 档案复算，第二轮 24 题加 12 次倒序共 36/36，压力题 10/24，无解 0/8 | [原验收](docs/v3_6/acceptance.md) |
-| 本轮微信集成 | [44 项 Node、21 项规划、4 项指标](experiments/v4_2/results/tests.json)通过，0 跳过。微信 API、数据库、商业模型用替身 | [独立 CI](.github/workflows/wechat.yml) |
-| 本地合成语音 | [手机参数 MP3](experiments/v4_2/results/mp3.json)解码 6/6，字符错误 15/87，保存 6/6，首次字段仅 5/24，按标签改正后 24/24。卧推常被听成我推 | [语音复验](docs/v4_2/acceptance.md#语音与更正) |
+| wx42a 微信集成 | [44 项 Node、21 项规划、4 项指标](experiments/v4_2/results/tests.json)通过，0 跳过。微信 API、数据库、商业模型用替身 | [独立 CI](.github/workflows/wechat.yml) |
+| wx42a 合成语音 | [手机参数 MP3](experiments/v4_2/results/mp3.json)解码 6/6，字符错误 15/87，保存 6/6，首次字段仅 5/24，按标签改正后 24/24。卧推常被听成我推 | [语音复验](docs/v4_2/acceptance.md#语音与更正) |
 | 微信真机 | 本轮未验证 | [设备矩阵](docs/v4_2/acceptance.md#真机验收矩阵) |
 | 真人长期效果 | 未验证，无真实采集 | [空白模板](experiments/v4_2/trial.csv) |
 
@@ -199,6 +210,8 @@ python experiments/v4_2/report.py
 手工打包用 `python tools/wechat/package_coach.py`，依赖准备与解压见[重建步骤](tools/wechat/README.md)。旧测试缺包会跳过两项，本轮缺包直接失败。弱网先在「记忆」核对待同步内容。服务端 `EV_MODEL_DISABLED=1` 停用外部模型。[恢复与回退](docs/v4_2/acceptance.md#恢复与回退)须保留版本与清空代际。
 
 ## 版本与开发
+
+2026-12-22 的 V4.3（wx43）为源码和实验快照，未部署或发布。已留档的微信基线是 [a4fce9d](https://github.com/Zero-lll/Evolve/commit/a4fce9d945b253a33283be9c483f762f34ef4011)。
 
 [2026-12-20 的仓库记录](docs/wechat-release/README.md)确认微信体验版 V4.1.1，当时备案审核中，正式版未提审。2026-12-22 本轮仅在本地验收，线上状态未重新核实。
 

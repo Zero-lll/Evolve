@@ -12,7 +12,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ['apps/wechat', 'services/coach', 'services/speech', 'services/legacy-journal',
            'tools/wechat', 'tests/wechat', 'docs/showcase/memory_replay.py',
-           'backend/app/evolve', 'backend/app/services/agent_intent.py', 'experiments/v4_2']
+           'backend/app/evolve', 'backend/app/services/agent_intent.py', 'experiments/v4_2', 'experiments/v4_3']
 
 
 def main():
@@ -21,6 +21,7 @@ def main():
     parser.add_argument('--tts',type=Path)
     parser.add_argument('--asr',type=Path)
     parser.add_argument('--replay',type=Path)
+    parser.add_argument('--voice-audit',action='store_true')
     parser.add_argument('--mp3',action='store_true')
     parser.add_argument('--layout', action='store_true', help='Render local WXML previews using Edge and Playwright')
     args = parser.parse_args()
@@ -30,6 +31,8 @@ def main():
         parser.error('use --tts and --asr together, or --replay')
     speech = (['--tts',str(args.tts.resolve()),'--asr',str(args.asr.resolve())] if args.tts
               else ['--replay',str(args.replay.resolve())] if args.replay else [])
+    if args.voice_audit and (not args.mp3 or not args.out):
+        parser.error('--voice-audit requires --mp3 and --out')
     if args.mp3:
         if not args.tts:
             parser.error('--mp3 requires local --tts and --asr models')
@@ -72,10 +75,10 @@ def main():
         run(*npm,'ci','--prefix',str(deps),'--ignore-scripts','--no-audit','--no-fund','--prefer-offline')
         run(py,'tools/wechat/package_coach.py')
         run(py,'-m','zipfile','-e','.venv/ev4/bundle.zip','.venv/verify41/evolve-v4')
-        run('node','--test','--test-reporter=tap','tests/wechat/*.test.js',suite=True,minimum=44)
+        run('node','--test','--test-reporter=tap','tests/wechat/*.test.js',suite=True,minimum=47)
         for source in (work/'apps/wechat').glob('*.js'):
             run('node','--check',str(source))
-        run(py,'tests/wechat/test_planning.py',minimum=21)
+        run(py,'tests/wechat/test_planning.py',minimum=22)
         run(py,'experiments/v4_2/test_metrics.py',minimum=4)
         run(py,'experiments/v4_2/outcomes.py')
         if args.mp3:
@@ -83,7 +86,11 @@ def main():
             run(*npm,'ci','--prefix',str(codec),'--ignore-scripts','--no-audit','--no-fund','--prefer-offline')
             shutil.copyfile(codec.parent/'audio.js',codec/'audio.js')
         run(py,'experiments/v4_2/speech.py','--out','scores',*speech)
+        if args.voice_audit:
+            run(py,'experiments/v4_3/voice_audit.py',str(args.tts.resolve()),str(args.asr.resolve()),'scores')
         run(py,'docs/showcase/memory_replay.py')
+        run('node','experiments/v4_3/habits.cjs','scores/habits.json')
+        run('node','experiments/v4_3/replay.cjs','scores/model.json')
         run('node','experiments/v4_2/plans.cjs','plans.json')
         if args.layout:
             run('node','experiments/v4_2/layout.cjs',str(args.out.resolve()/'layout'))

@@ -171,6 +171,15 @@ class Agent(unittest.TestCase):
         self.j['entries'].append(entry(100,'今天肩膀疼',2,0))
         self.assertFalse(self.plan('今天只有15分钟')['menu'])
 
+    def test_recorded_refusal_blocks_proactive_replanning(self):
+        self.j['entries']=[entry(101,'今天不想练，别改计划',2,0)]
+        self.assertFalse(self.plan('')['menu'])
+        for wording in ('今天不想练','我今天真的不想练了','今天我想休息一下'):
+            self.j['entries'][0]['text']=wording
+            self.assertTrue(self.plan('')['menu'],wording)
+        self.j['entries'][0]['text']='我昨天不想练了'
+        self.assertFalse(self.plan('')['menu'])
+
     def test_hard_limits_and_no_solution(self):
         self.assertFalse(self.plan('今天只有15分钟，别挪，不要减组')['menu'])
         self.assertFalse(self.plan('今天不舒服，只有15分钟')['menu'])
