@@ -14,7 +14,7 @@ for(const path of readdirSync(root,{recursive:true})){
   sizes[part]=(sizes[part]||0)+file.size
   if(path.endsWith('.js')){
     const js=readFileSync(name,'utf8')
-    if(/sk-[a-zA-Z0-9_-]{28,}|-----BEGIN PRIVATE KEY-----/.test(js))throw Error('Unexpected credential pattern')
+    if(/sk-[a-zA-Z0-9_-]{28,}|-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----/.test(js))throw Error('Unexpected credential pattern')
     if(api && js.includes(api))apiFound=true
   }
 }
